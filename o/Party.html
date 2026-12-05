@@ -33,7 +33,7 @@
 
     <h2>Place in the ontology</h2>
     <div class="grid3">
-      <div><h3>Is a kind of</h3><p class="muted">A top class</p></div>
+      <div><h3>Is a kind of</h3><ul class="refs"><li><a href="http://www.w3.org/ns/prov#Agent" title="An agent is something that bears some form of responsibility for an activity taking place, for the existence of an entity, or for another agent&#39;s activity.">Agent</a></li></ul></div>
       <div><h3>Kinds of Party</h3><ul class="refs"><li><a href="../o/Carrier.html" title="A company that physically transports shipments on our behalf.">Carrier</a></li><li><a href="../o/Consignee.html" title="The party to whom a shipment is delivered.">Consignee</a></li><li><a href="../o/Shipper.html" title="The party that sends a shipment.">Shipper</a></li></ul></div>
       <div><h3>Never also</h3><p class="muted">None</p></div>
     </div>
@@ -50,6 +50,7 @@
 
     <h2>History</h2>
 <ol class="history">
+  <li><span class="muted small">6 December 2026</span> Sync with termloom: PROV-O as an external ontology; Party is a kind of prov:Agent <span class="muted small">· mluttikh</span></li>
   <li><span class="muted small">5 December 2026</span> Shipping becomes an ontology: classes, properties and rules next to the terms <span class="muted small">· mluttikh</span></li>
 </ol>
 <p class="muted small">Contributors: mluttikh. <a href="https://github.com/mluttikh/acme-logistics-demo/commits/main/vocab/shipping/_ontology/Party.ttl">All changes</a></p>
@@ -65,6 +66,7 @@
 @prefix admsstatus: &lt;http://purl.org/adms/status/&gt; .
 @prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
 @prefix owl: &lt;http://www.w3.org/2002/07/owl#&gt; .
+@prefix prov: &lt;http://www.w3.org/ns/prov#&gt; .
 @prefix rdfs: &lt;http://www.w3.org/2000/01/rdf-schema#&gt; .
 @prefix skos: &lt;http://www.w3.org/2004/02/skos/core#&gt; .
 
@@ -74,6 +76,7 @@ acmeo:Party
         &#34;Partij&#34;@nl ;
     skos:definition &#34;A person or organisation that plays a role in a shipment.&#34;@en,
         &#34;Een persoon of organisatie met een rol in een zending.&#34;@nl ;
+    rdfs:subClassOf prov:Agent ;
     adms:status admsstatus:Completed ;
     dcterms:subject acme:party ;
     rdfs:isDefinedBy acme:shipping .
@@ -83,14 +86,14 @@ acmeo:Party
   <aside class="feedback" aria-labelledby="fb-title">
     <h2 id="fb-title">Is this right?</h2>
     <p>Your input goes straight to the people who maintain this class (@mluttikh).</p>
-    <a class="btn primary" href="https://github.com/mluttikh/acme-logistics-demo/issues/new?template=term-comment.yml&amp;title=%5Bcomment%5D+Party&amp;concept=Party+%28https%3A%2F%2Fexample.org%2Facme%2Fdef%2Fontology%2FParty%29&amp;page=https%3A%2F%2Fmluttikh.github.io%2Facme-logistics-demo%2Fo%2FParty.html&amp;version=6a211fd&amp;current=A+person+or+organisation+that+plays+a+role+in+a+shipment." target="_blank" rel="noopener">Comment or ask a question</a>
-    <a class="btn" href="https://github.com/mluttikh/acme-logistics-demo/issues/new?template=suggest-change.yml&amp;title=%5Bchange%5D+Party&amp;concept=Party+%28https%3A%2F%2Fexample.org%2Facme%2Fdef%2Fontology%2FParty%29&amp;page=https%3A%2F%2Fmluttikh.github.io%2Facme-logistics-demo%2Fo%2FParty.html&amp;version=6a211fd&amp;current=A+person+or+organisation+that+plays+a+role+in+a+shipment." target="_blank" rel="noopener">Suggest a change</a>
+    <a class="btn primary" href="https://github.com/mluttikh/acme-logistics-demo/issues/new?template=term-comment.yml&amp;title=%5Bcomment%5D+Party&amp;concept=Party+%28https%3A%2F%2Fexample.org%2Facme%2Fdef%2Fontology%2FParty%29&amp;page=https%3A%2F%2Fmluttikh.github.io%2Facme-logistics-demo%2Fo%2FParty.html&amp;version=2bf9acb&amp;current=A+person+or+organisation+that+plays+a+role+in+a+shipment." target="_blank" rel="noopener">Comment or ask a question</a>
+    <a class="btn" href="https://github.com/mluttikh/acme-logistics-demo/issues/new?template=suggest-change.yml&amp;title=%5Bchange%5D+Party&amp;concept=Party+%28https%3A%2F%2Fexample.org%2Facme%2Fdef%2Fontology%2FParty%29&amp;page=https%3A%2F%2Fmluttikh.github.io%2Facme-logistics-demo%2Fo%2FParty.html&amp;version=2bf9acb&amp;current=A+person+or+organisation+that+plays+a+role+in+a+shipment." target="_blank" rel="noopener">Suggest a change</a>
     <p class="muted small">Opens a short form on GitHub with this class already filled in. <a href="../feedback.html">More about feedback</a></p>
 <p class="muted small edit-link">Maintainer? <a href="../edit/#class=Party">Edit this class</a></p>  </aside>
 </div>
 </main>
 <footer class="wrap foot">
-  <span>Acme Logistics Vocabulary · version 6a211fd · built 2026-12-05</span>
+  <span>Acme Logistics Vocabulary · version 2bf9acb · built 2026-12-05</span>
   <span><a href="../feedback.html">How to give feedback</a> · made with termloom 0.1.0</span>
 </footer>
 </body>
