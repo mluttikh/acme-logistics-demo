@@ -1,6 +1,6 @@
 id,module,label,definition,broader,synonyms,related,status,label@nl,definition@nl
 air-transport,shipping,Air transport,Moving shipments by aircraft.,transport-mode,air freight,,approved,Luchtvervoer,Het vervoeren van zendingen per vliegtuig.
-bulk-store,warehousing,Bulk store,"A warehouse for goods stored loose and unpackaged, such as grain, sand or coal.",warehouse,bulk warehouse,,draft,,
+bulk-store,warehousing,Bulk warehouse store,"A warehouse for goods stored loose and unpackaged, such as grain, sand or coal.",warehouse,bulk warehouse,,draft,,
 carrier,shipping,Carrier,A company that physically transports shipments on our behalf.,,haulier; transporter,transport-mode,approved,Vervoerder,Een bedrijf dat namens ons zendingen fysiek vervoert.
 consignee,shipping,Consignee,The party to whom a shipment is delivered.,party,receiver; recipient,delivery,approved,Ontvanger,De partij aan wie een zending wordt afgeleverd.
 container,shipping,Container,"A standardised, reusable steel box used to move goods between ships, trains and trucks without unpacking them.",shipping-unit,intermodal container; shipping container,sea-transport,approved,Container,"Een gestandaardiseerde, herbruikbare stalen doos waarmee goederen zonder uitpakken tussen schip, trein en vrachtwagen worden overgezet."
