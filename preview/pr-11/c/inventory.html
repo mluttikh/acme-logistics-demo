@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Preview · Inventory · Acme Logistics Vocabulary</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search-index.js" defer></script>
+<script src="../assets/app.js" defer></script>
+</head>
+<body data-root="../">
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="../index.html">Acme Logistics Vocabulary</a>
+    <nav class="modules">
+<a href="../m/shipping.html">Shipping</a><a href="../m/warehousing.html">Warehousing</a>    </nav>
+    <div class="search">
+      <input id="q" type="search" placeholder="Search terms and synonyms…" autocomplete="off" aria-label="Search terms">
+      <ol id="results" class="results" hidden></ol>
+    </div>
+  </div>
+</header>
+<div class="preview-bar" role="note">
+  <div class="wrap">
+    <strong>Preview of proposal #11.</strong> This is not the official vocabulary.
+    <a href="../changes.html">What changed (1)</a>
+ · <a href="https://github.com/mluttikh/acme-logistics-demo/pull/11">Discuss this proposal</a> · <a href="https://mluttikh.github.io/acme-logistics-demo/">Official version</a>  </div>
+</div>
+<main class="wrap">
+<nav class="crumbs">
+  <a href="../index.html">Home</a>
+ › <a href="../m/warehousing.html">Warehousing</a></nav>
+
+<div class="concept">
+  <article>
+    <h1>Inventory <span class="badge s-approved">approved</span></h1>
+<p class="definition">The quantity of goods held in stock at a given moment.</p>
+    <p><span class="label">Also called</span> <span class="chip">stock</span></p>
+
+    <h2>Connections</h2>
+    <figure class="graph-wrap"><svg class="graph" viewBox="0 0 760 228" role="img" aria-label="How Inventory relates to other terms"><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="arrowhead"/></marker></defs><text x="388.0" y="102" class="col">Related</text><path d="M380.0 76.0 V 116" class="edge rel"/><a href="../c/stock-keeping-unit.html"><title>Stock-keeping unit: A distinct type of item tracked in inventory and identified by a unique code.</title><rect x="280" y="116" width="200" height="36" rx="8" class="n rel"/><text x="380.0" y="138.5" text-anchor="middle" class="n-t">Stock-keeping unit</text></a><a href="../c/warehouse.html"><title>Warehouse: A building where goods are stored and handled before they are shipped onward.</title><rect x="280" y="164" width="200" height="36" rx="8" class="n rel"/><text x="380.0" y="186.5" text-anchor="middle" class="n-t">Warehouse</text></a><rect x="280" y="40.0" width="200" height="36" rx="8" class="me"/><text x="380.0" y="62.5" text-anchor="middle" class="me-t">Inventory</text></svg></figure>
+    <div class="grid3">
+      <div><h3>Broader</h3><p class="muted">Top term of its module</p></div>
+      <div><h3>Narrower</h3><p class="muted">None</p></div>
+      <div><h3>Related</h3><ul class="refs"><li><a href="../c/stock-keeping-unit.html" title="A distinct type of item tracked in inventory and identified by a unique code.">Stock-keeping unit</a></li><li><a href="../c/warehouse.html" title="A building where goods are stored and handled before they are shipped onward.">Warehouse</a></li></ul></div>
+    </div>
+
+    <h2>Other languages</h2>
+    <table class="langs">
+      <thead><tr><th>Language</th><th>Name</th><th>Synonyms</th><th>Definition</th></tr></thead>
+      <tbody>
+        <tr><td>English</td><td>Inventory</td><td>stock</td><td>The quantity of goods held in stock at a given moment.</td></tr>
+        <tr><td>Dutch</td><td>Voorraad</td><td></td><td>De hoeveelheid goederen die op een bepaald moment op voorraad is.</td></tr>
+      </tbody>
+    </table>
+
+
+    <details class="expert">
+      <summary>Technical details</summary>
+      <p><span class="label">Identifier</span> <code id="iri">https://example.org/acme/def/inventory</code> <button type="button" class="copy" data-copy="https://example.org/acme/def/inventory">Copy</button></p>
+      <p><span class="label">Short form</span> <code>acme:inventory</code> · <span class="label">File</span> <code>vocab/warehousing/inventory.ttl</code></p>
+<p><a href="https://github.com/mluttikh/acme-logistics-demo/blob/main/vocab/warehousing/inventory.ttl">View on GitHub</a> · <a href="https://github.com/mluttikh/acme-logistics-demo/commits/main/vocab/warehousing/inventory.ttl">Change history</a> · <a href="https://github.com/mluttikh/acme-logistics-demo/edit/main/vocab/warehousing/inventory.ttl">Edit file</a></p><pre class="source"><code>@prefix acme: &lt;https://example.org/acme/def/&gt; .
+@prefix adms: &lt;http://www.w3.org/ns/adms#&gt; .
+@prefix admsstatus: &lt;http://purl.org/adms/status/&gt; .
+@prefix skos: &lt;http://www.w3.org/2004/02/skos/core#&gt; .
+
+acme:inventory
+    a skos:Concept ;
+    skos:prefLabel &#34;Inventory&#34;@en,
+        &#34;Voorraad&#34;@nl ;
+    skos:altLabel &#34;stock&#34;@en ;
+    skos:definition &#34;The quantity of goods held in stock at a given moment.&#34;@en,
+        &#34;De hoeveelheid goederen die op een bepaald moment op voorraad is.&#34;@nl ;
+    skos:topConceptOf acme:warehousing ;
+    skos:inScheme acme:warehousing ;
+    adms:status admsstatus:Completed .
+</code></pre>    </details>
+  </article>
+
+  <aside class="feedback" aria-labelledby="fb-title">
+    <h2 id="fb-title">Is this right?</h2>
+    <p>This page shows a <strong>proposed</strong> version. Tell the authors what you think of the proposal before it is accepted.</p>
+<a class="btn primary" href="https://github.com/mluttikh/acme-logistics-demo/pull/11" target="_blank" rel="noopener">Discuss this proposal</a>    <a class="btn" href="../changes.html">See everything that changes</a>
+<a class="btn" href="https://mluttikh.github.io/acme-logistics-demo/c/inventory.html">Official version of this page</a>  </aside>
+</div>
+</main>
+<footer class="wrap foot">
+  <span>Acme Logistics Vocabulary · version 2f9c17d · built 2026-12-05</span>
+  <span><a href="../feedback.html">How to give feedback</a> · made with termloom 0.1.0</span>
+</footer>
+</body>
+</html>
