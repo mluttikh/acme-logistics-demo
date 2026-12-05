@@ -1,10 +1,17 @@
 @prefix acme: <https://example.org/acme/def/> .
+@prefix acmeo: <https://example.org/acme/def/ontology/> .
 @prefix adms: <http://www.w3.org/ns/adms#> .
 @prefix admsstatus: <http://purl.org/adms/status/> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+acme:ontology
+    a owl:Ontology ;
+    dcterms:title "Acme Logistics Vocabulary ontology"@en ;
+    dcterms:description "Shared terms for shipping and warehousing at Acme Logistics, a fictional company used to demonstrate termloom."@en .
 
 acme:shipping
     a skos:ConceptScheme ;
@@ -205,6 +212,201 @@ acme:last-mile-delivery
     skos:inScheme acme:shipping ;
     rdfs:seeAlso <https://en.wikipedia.org/wiki/Last_mile_(transportation)> ;
     adms:status admsstatus:UnderDevelopment .
+
+acmeo:Carrier
+    a owl:Class ;
+    rdfs:label "Carrier"@en,
+        "Vervoerder"@nl ;
+    skos:definition "A company that physically transports shipments on our behalf."@en,
+        "Een bedrijf dat namens ons zendingen fysiek vervoert."@nl ;
+    rdfs:subClassOf acmeo:Party ;
+    adms:status admsstatus:Completed ;
+    dcterms:subject acme:carrier ;
+    rdfs:isDefinedBy acme:shipping .
+
+acmeo:Consignee
+    a owl:Class ;
+    rdfs:label "Consignee"@en,
+        "Ontvanger"@nl ;
+    skos:definition "The party to whom a shipment is delivered."@en,
+        "De partij aan wie een zending wordt afgeleverd."@nl ;
+    rdfs:subClassOf acmeo:Party ;
+    adms:status admsstatus:Completed ;
+    dcterms:subject acme:consignee ;
+    rdfs:isDefinedBy acme:shipping .
+
+acmeo:Container
+    a owl:Class ;
+    rdfs:label "Container"@en,
+        "Container"@nl ;
+    skos:definition "A standardised, reusable steel box used to move goods between ships, trains and trucks without unpacking them."@en,
+        "Een gestandaardiseerde, herbruikbare stalen doos waarmee goederen zonder uitpakken tussen schip, trein en vrachtwagen worden overgezet."@nl ;
+    rdfs:subClassOf acmeo:ShippingUnit ;
+    adms:status admsstatus:Completed ;
+    dcterms:subject acme:container ;
+    rdfs:isDefinedBy acme:shipping .
+
+acmeo:Pallet
+    a owl:Class ;
+    rdfs:label "Pallet"@en,
+        "Pallet"@nl ;
+    skos:definition "A flat transport structure that supports goods so that they can be lifted by a forklift or pallet jack."@en,
+        "Een platte draagconstructie waarop goederen staan zodat ze met een heftruck of palletwagen kunnen worden opgetild."@nl ;
+    rdfs:subClassOf acmeo:ShippingUnit ;
+    adms:status admsstatus:Completed ;
+    dcterms:subject acme:pallet ;
+    rdfs:isDefinedBy acme:shipping .
+
+acmeo:Parcel
+    a owl:Class ;
+    rdfs:label "Parcel"@en,
+        "Pakket"@nl ;
+    skos:definition "A shipping unit small enough for one person to lift, usually sent through a parcel carrier."@en,
+        "Een verzendeenheid die klein genoeg is om door één persoon te worden getild."@nl ;
+    rdfs:subClassOf acmeo:ShippingUnit ;
+    adms:status admsstatus:Completed ;
+    dcterms:subject acme:parcel ;
+    rdfs:isDefinedBy acme:shipping .
+
+acmeo:Party
+    a owl:Class ;
+    rdfs:label "Party"@en,
+        "Partij"@nl ;
+    skos:definition "A person or organisation that plays a role in a shipment."@en,
+        "Een persoon of organisatie met een rol in een zending."@nl ;
+    adms:status admsstatus:Completed ;
+    dcterms:subject acme:party ;
+    rdfs:isDefinedBy acme:shipping .
+
+acmeo:Shipment
+    a owl:Class ;
+    rdfs:label "Shipment"@en,
+        "Zending"@nl ;
+    skos:definition "A collection of goods transported together from one shipper to one consignee under a single transport contract."@en,
+        "Een verzameling goederen die samen worden vervoerd van één verzender naar één ontvanger onder één vervoerscontract."@nl ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onClass acmeo:Consignee ;
+        owl:onProperty acmeo:hasConsignee ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger
+    ],
+        [
+            a owl:Restriction ;
+            owl:onClass acmeo:Shipper ;
+            owl:onProperty acmeo:hasShipper ;
+            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger
+        ],
+        [
+            a owl:Restriction ;
+            owl:onProperty acmeo:containsUnit ;
+            owl:someValuesFrom acmeo:ShippingUnit
+        ] ;
+    adms:status admsstatus:Completed ;
+    dcterms:subject acme:shipment ;
+    rdfs:isDefinedBy acme:shipping .
+
+acmeo:Shipper
+    a owl:Class ;
+    rdfs:label "Shipper"@en,
+        "Verzender"@nl ;
+    skos:definition "The party that sends a shipment."@en,
+        "De partij die een zending verstuurt."@nl ;
+    rdfs:subClassOf acmeo:Party ;
+    adms:status admsstatus:Completed ;
+    dcterms:subject acme:shipper ;
+    rdfs:isDefinedBy acme:shipping .
+
+acmeo:ShippingUnit
+    a owl:Class ;
+    rdfs:label "Shipping unit"@en,
+        "Verzendeenheid"@nl ;
+    skos:definition "A physical unit in which goods are handled and transported as one piece."@en,
+        "Een fysieke eenheid waarin goederen als één geheel worden behandeld en vervoerd."@nl ;
+    adms:status admsstatus:Completed ;
+    dcterms:subject acme:shipping-unit ;
+    rdfs:isDefinedBy acme:shipping .
+
+acmeo:TransportMode
+    a owl:Class ;
+    rdfs:label "Transport mode"@en,
+        "Vervoerswijze"@nl ;
+    skos:definition "The means by which a shipment is moved from one place to another."@en,
+        "De manier waarop een zending van de ene naar de andere plaats wordt verplaatst."@nl ;
+    adms:status admsstatus:UnderDevelopment ;
+    dcterms:subject acme:transport-mode ;
+    rdfs:isDefinedBy acme:shipping .
+
+acmeo:containsUnit
+    a owl:ObjectProperty ;
+    rdfs:label "contains unit"@en ;
+    skos:definition "A shipping unit that is part of the shipment."@en ;
+    adms:status admsstatus:Completed ;
+    rdfs:domain acmeo:Shipment ;
+    rdfs:isDefinedBy acme:shipping ;
+    rdfs:range acmeo:ShippingUnit .
+
+acmeo:grossWeight
+    a owl:DatatypeProperty ;
+    rdfs:label "gross weight"@en ;
+    skos:definition "The weight of the unit including packaging, in kilograms."@en ;
+    adms:status admsstatus:Completed ;
+    rdfs:domain acmeo:ShippingUnit ;
+    rdfs:isDefinedBy acme:shipping ;
+    rdfs:range xsd:decimal .
+
+acmeo:hasCarrier
+    a owl:ObjectProperty ;
+    rdfs:label "has carrier"@en ;
+    skos:definition "The party that transports the shipment."@en ;
+    adms:status admsstatus:UnderDevelopment ;
+    rdfs:domain acmeo:Shipment ;
+    rdfs:isDefinedBy acme:shipping ;
+    rdfs:range acmeo:Carrier .
+
+acmeo:hasConsignee
+    a owl:ObjectProperty ;
+    rdfs:label "has consignee"@en ;
+    skos:definition "The party that receives the shipment."@en ;
+    adms:status admsstatus:Completed ;
+    rdfs:domain acmeo:Shipment ;
+    rdfs:isDefinedBy acme:shipping ;
+    rdfs:range acmeo:Consignee .
+
+acmeo:hasShipper
+    a owl:ObjectProperty ;
+    rdfs:label "has shipper"@en ;
+    skos:definition "The party that sends the shipment."@en ;
+    adms:status admsstatus:Completed ;
+    rdfs:domain acmeo:Shipment ;
+    rdfs:isDefinedBy acme:shipping ;
+    rdfs:range acmeo:Shipper .
+
+acmeo:shippedOn
+    a owl:DatatypeProperty ;
+    rdfs:label "shipped on"@en ;
+    skos:definition "The date the shipment left the shipper."@en ;
+    adms:status admsstatus:UnderDevelopment ;
+    rdfs:domain acmeo:Shipment ;
+    rdfs:isDefinedBy acme:shipping ;
+    rdfs:range xsd:date .
+
+acmeo:trackingNumber
+    a owl:DatatypeProperty ;
+    rdfs:label "tracking number"@en ;
+    skos:definition "The number customers use to follow the shipment."@en ;
+    adms:status admsstatus:Completed ;
+    rdfs:domain acmeo:Shipment ;
+    rdfs:isDefinedBy acme:shipping ;
+    rdfs:range xsd:string .
+
+acmeo:usesTransportMode
+    a owl:ObjectProperty ;
+    rdfs:label "uses transport mode"@en ;
+    skos:definition "How the shipment travels: by road, rail, sea or air."@en ;
+    adms:status admsstatus:UnderDevelopment ;
+    rdfs:domain acmeo:Shipment ;
+    rdfs:isDefinedBy acme:shipping ;
+    rdfs:range acmeo:TransportMode .
 
 acme:outbound-shipment
     a skos:Concept ;
@@ -531,3 +733,7 @@ acme:warehouse-process
     skos:topConceptOf acme:warehousing ;
     skos:inScheme acme:warehousing ;
     adms:status admsstatus:Completed .
+
+_:b0
+    a owl:AllDisjointClasses ;
+    owl:members ( acmeo:Pallet acmeo:Container acmeo:Parcel ) .
