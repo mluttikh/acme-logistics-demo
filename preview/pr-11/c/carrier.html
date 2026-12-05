@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Preview · Carrier · Acme Logistics Vocabulary</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search-index.js" defer></script>
+<script src="../assets/app.js" defer></script>
+</head>
+<body data-root="../">
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="../index.html">Acme Logistics Vocabulary</a>
+    <nav class="modules">
+<a href="../m/shipping.html">Shipping</a><a href="../m/warehousing.html">Warehousing</a>    </nav>
+    <div class="search">
+      <input id="q" type="search" placeholder="Search terms and synonyms…" autocomplete="off" aria-label="Search terms">
+      <ol id="results" class="results" hidden></ol>
+    </div>
+  </div>
+</header>
+<div class="preview-bar" role="note">
+  <div class="wrap">
+    <strong>Preview of proposal #11.</strong> This is not the official vocabulary.
+    <a href="../changes.html">What changed (1)</a>
+ · <a href="https://github.com/mluttikh/acme-logistics-demo/pull/11">Discuss this proposal</a> · <a href="https://mluttikh.github.io/acme-logistics-demo/">Official version</a>  </div>
+</div>
+<main class="wrap">
+<nav class="crumbs">
+  <a href="../index.html">Home</a>
+ › <a href="../m/shipping.html">Shipping</a></nav>
+
+<div class="concept">
+  <article>
+    <h1>Carrier <span class="badge s-approved">approved</span></h1>
+<p class="definition">A company that physically transports shipments on our behalf.</p>
+    <p><span class="label">Also called</span> <span class="chip">haulier</span><span class="chip">transporter</span></p>
+
+    <h2>Connections</h2>
+    <figure class="graph-wrap"><svg class="graph" viewBox="0 0 760 276" role="img" aria-label="How Carrier relates to other terms"><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="arrowhead"/></marker></defs><text x="388.0" y="102" class="col">Related</text><path d="M380.0 76.0 V 116" class="edge rel"/><a href="../c/dispatch.html"><title>Dispatch: Handing over packed shipping units to a carrier.</title><rect x="280" y="116" width="200" height="36" rx="8" class="n rel"/><text x="380.0" y="138.5" text-anchor="middle" class="n-t">Dispatch</text></a><a href="../c/shipment.html"><title>Shipment: A collection of goods transported together from one shipper to one consignee under a single transport contract.</title><rect x="280" y="164" width="200" height="36" rx="8" class="n rel"/><text x="380.0" y="186.5" text-anchor="middle" class="n-t">Shipment</text></a><a href="../c/transport-mode.html"><title>Transport mode: The means by which a shipment is moved from one place to another.</title><rect x="280" y="212" width="200" height="36" rx="8" class="n rel"/><text x="380.0" y="234.5" text-anchor="middle" class="n-t">Transport mode</text></a><rect x="280" y="40.0" width="200" height="36" rx="8" class="me"/><text x="380.0" y="62.5" text-anchor="middle" class="me-t">Carrier</text></svg></figure>
+    <div class="grid3">
+      <div><h3>Broader</h3><p class="muted">Top term of its module</p></div>
+      <div><h3>Narrower</h3><p class="muted">None</p></div>
+      <div><h3>Related</h3><ul class="refs"><li><a href="../c/dispatch.html" title="Handing over packed shipping units to a carrier.">Dispatch</a></li><li><a href="../c/shipment.html" title="A collection of goods transported together from one shipper to one consignee under a single transport contract.">Shipment</a></li><li><a href="../c/transport-mode.html" title="The means by which a shipment is moved from one place to another.">Transport mode</a></li></ul></div>
+    </div>
+
+    <h2>Other languages</h2>
+    <table class="langs">
+      <thead><tr><th>Language</th><th>Name</th><th>Synonyms</th><th>Definition</th></tr></thead>
+      <tbody>
+        <tr><td>English</td><td>Carrier</td><td>haulier, transporter</td><td>A company that physically transports shipments on our behalf.</td></tr>
+        <tr><td>Dutch</td><td>Vervoerder</td><td>transporteur</td><td>Een bedrijf dat namens ons zendingen fysiek vervoert.</td></tr>
+      </tbody>
+    </table>
+
+
+    <details class="expert">
+      <summary>Technical details</summary>
+      <p><span class="label">Identifier</span> <code id="iri">https://example.org/acme/def/carrier</code> <button type="button" class="copy" data-copy="https://example.org/acme/def/carrier">Copy</button></p>
+      <p><span class="label">Short form</span> <code>acme:carrier</code> · <span class="label">File</span> <code>vocab/shipping/carrier.ttl</code></p>
+<p><a href="https://github.com/mluttikh/acme-logistics-demo/blob/main/vocab/shipping/carrier.ttl">View on GitHub</a> · <a href="https://github.com/mluttikh/acme-logistics-demo/commits/main/vocab/shipping/carrier.ttl">Change history</a> · <a href="https://github.com/mluttikh/acme-logistics-demo/edit/main/vocab/shipping/carrier.ttl">Edit file</a></p><pre class="source"><code>@prefix acme: &lt;https://example.org/acme/def/&gt; .
+@prefix adms: &lt;http://www.w3.org/ns/adms#&gt; .
+@prefix admsstatus: &lt;http://purl.org/adms/status/&gt; .
+@prefix skos: &lt;http://www.w3.org/2004/02/skos/core#&gt; .
+
+acme:carrier
+    a skos:Concept ;
+    skos:prefLabel &#34;Carrier&#34;@en,
+        &#34;Vervoerder&#34;@nl ;
+    skos:altLabel &#34;haulier&#34;@en,
+        &#34;transporter&#34;@en,
+        &#34;transporteur&#34;@nl ;
+    skos:definition &#34;A company that physically transports shipments on our behalf.&#34;@en,
+        &#34;Een bedrijf dat namens ons zendingen fysiek vervoert.&#34;@nl ;
+    skos:related acme:transport-mode ;
+    skos:topConceptOf acme:shipping ;
+    skos:inScheme acme:shipping ;
+    adms:status admsstatus:Completed .
+</code></pre>    </details>
+  </article>
+
+  <aside class="feedback" aria-labelledby="fb-title">
+    <h2 id="fb-title">Is this right?</h2>
+    <p>This page shows a <strong>proposed</strong> version. Tell the authors what you think of the proposal before it is accepted.</p>
+<a class="btn primary" href="https://github.com/mluttikh/acme-logistics-demo/pull/11" target="_blank" rel="noopener">Discuss this proposal</a>    <a class="btn" href="../changes.html">See everything that changes</a>
+<a class="btn" href="https://mluttikh.github.io/acme-logistics-demo/c/carrier.html">Official version of this page</a>  </aside>
+</div>
+</main>
+<footer class="wrap foot">
+  <span>Acme Logistics Vocabulary · version 2f9c17d · built 2026-12-05</span>
+  <span><a href="../feedback.html">How to give feedback</a> · made with termloom 0.1.0</span>
+</footer>
+</body>
+</html>
