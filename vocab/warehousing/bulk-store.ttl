@@ -7,7 +7,7 @@ acme:bulk-store
     a skos:Concept ;
     skos:prefLabel "Bulk store"@en ;
     skos:altLabel "bulk warehouse"@en ;
-    skos:definition "A warehouse for goods stored loose and unpackaged, such as grain or sand."@en ;
+    skos:definition "A warehouse for goods stored loose and unpackaged, such as grain, sand or coal."@en ;
     skos:broader acme:warehouse ;
     skos:inScheme acme:warehousing ;
     adms:status admsstatus:UnderDevelopment .
