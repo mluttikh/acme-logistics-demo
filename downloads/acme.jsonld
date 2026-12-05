@@ -31,148 +31,54 @@
   },
   "@graph": [
     {
-      "@id": "https://example.org/acme/def/shipping-unit",
+      "@id": "https://example.org/acme/def/warehouse",
       "@type": "skos:Concept",
       "http://www.w3.org/ns/adms#status": {
         "@id": "http://purl.org/adms/status/Completed"
       },
-      "skos:altLabel": [
-        {
-          "@language": "en",
-          "@value": "handling unit"
-        },
-        {
-          "@language": "nl",
-          "@value": "ladingdrager"
-        },
-        {
-          "@language": "en",
-          "@value": "logistic unit"
-        }
-      ],
-      "skos:definition": [
-        {
-          "@language": "en",
-          "@value": "A physical unit in which goods are handled and transported as one piece."
-        },
-        {
-          "@language": "nl",
-          "@value": "Een fysieke eenheid waarin goederen als één geheel worden behandeld en vervoerd."
-        }
-      ],
-      "skos:inScheme": {
-        "@id": "https://example.org/acme/def/shipping"
-      },
-      "skos:narrower": [
-        {
-          "@id": "https://example.org/acme/def/container"
-        },
-        {
-          "@id": "https://example.org/acme/def/pallet"
-        },
-        {
-          "@id": "https://example.org/acme/def/parcel"
-        }
-      ],
-      "skos:prefLabel": [
-        {
-          "@language": "nl",
-          "@value": "Verzendeenheid"
-        },
-        {
-          "@language": "en",
-          "@value": "Shipping unit"
-        }
-      ],
-      "skos:topConceptOf": {
-        "@id": "https://example.org/acme/def/shipping"
-      }
-    },
-    {
-      "@id": "https://example.org/acme/def/pallet-rack-location",
-      "@type": "skos:Concept",
-      "http://www.w3.org/ns/adms#status": {
-        "@id": "http://purl.org/adms/status/Completed"
+      "rdfs:seeAlso": {
+        "@id": "https://en.wikipedia.org/wiki/Warehouse"
       },
       "skos:altLabel": {
-        "@language": "en",
-        "@value": "pallet position"
-      },
-      "skos:broader": {
-        "@id": "https://example.org/acme/def/storage-location"
+        "@language": "nl",
+        "@value": "pakhuis"
       },
       "skos:definition": [
         {
           "@language": "nl",
-          "@value": "Een opslaglocatie in een palletstelling waarin één pallet past."
+          "@value": "Een gebouw waar goederen worden opgeslagen en behandeld voordat ze verder worden verzonden."
         },
         {
           "@language": "en",
-          "@value": "A storage location in a pallet racking system that holds one pallet."
+          "@value": "A building where goods are stored and handled before they are shipped onward."
         }
       ],
       "skos:inScheme": {
         "@id": "https://example.org/acme/def/warehousing"
       },
+      "skos:narrower": [
+        {
+          "@id": "https://example.org/acme/def/cross-dock"
+        },
+        {
+          "@id": "https://example.org/acme/def/distribution-centre"
+        }
+      ],
       "skos:prefLabel": [
         {
           "@language": "en",
-          "@value": "Pallet rack location"
+          "@value": "Warehouse"
         },
         {
           "@language": "nl",
-          "@value": "Palletlocatie"
-        }
-      ]
-    },
-    {
-      "@id": "https://example.org/acme/def/carrier",
-      "@type": "skos:Concept",
-      "http://www.w3.org/ns/adms#status": {
-        "@id": "http://purl.org/adms/status/Completed"
-      },
-      "skos:altLabel": [
-        {
-          "@language": "en",
-          "@value": "haulier"
-        },
-        {
-          "@language": "nl",
-          "@value": "transporteur"
-        },
-        {
-          "@language": "en",
-          "@value": "transporter"
-        }
-      ],
-      "skos:definition": [
-        {
-          "@language": "en",
-          "@value": "A company that physically transports shipments on our behalf."
-        },
-        {
-          "@language": "nl",
-          "@value": "Een bedrijf dat namens ons zendingen fysiek vervoert."
-        }
-      ],
-      "skos:inScheme": {
-        "@id": "https://example.org/acme/def/shipping"
-      },
-      "skos:prefLabel": [
-        {
-          "@language": "nl",
-          "@value": "Vervoerder"
-        },
-        {
-          "@language": "en",
-          "@value": "Carrier"
+          "@value": "Magazijn"
         }
       ],
       "skos:related": {
-        "@id": "https://example.org/acme/def/transport-mode"
+        "@id": "https://example.org/acme/def/inventory"
       },
       "skos:topConceptOf": {
-        "@id": "https://example.org/acme/def/shipping"
+        "@id": "https://example.org/acme/def/warehousing"
       }
     },
     {
@@ -187,250 +93,29 @@
       "owl:deprecated": true,
       "skos:definition": [
         {
-          "@language": "nl",
-          "@value": "Voormalige naam voor een verzendeenheid."
-        },
-        {
           "@language": "en",
           "@value": "Former name for a shipping unit."
+        },
+        {
+          "@language": "nl",
+          "@value": "Voormalige naam voor een verzendeenheid."
         }
       ],
       "skos:inScheme": {
         "@id": "https://example.org/acme/def/shipping"
       },
       "skos:prefLabel": [
-        {
-          "@language": "en",
-          "@value": "Package unit"
-        },
         {
           "@language": "nl",
           "@value": "Colli"
+        },
+        {
+          "@language": "en",
+          "@value": "Package unit"
         }
       ],
       "skos:topConceptOf": {
         "@id": "https://example.org/acme/def/shipping"
-      }
-    },
-    {
-      "@id": "https://example.org/acme/def/container",
-      "@type": "skos:Concept",
-      "http://www.w3.org/ns/adms#status": {
-        "@id": "http://purl.org/adms/status/Completed"
-      },
-      "rdfs:seeAlso": {
-        "@id": "https://en.wikipedia.org/wiki/Intermodal_container"
-      },
-      "skos:altLabel": [
-        {
-          "@language": "en",
-          "@value": "intermodal container"
-        },
-        {
-          "@language": "en",
-          "@value": "shipping container"
-        },
-        {
-          "@language": "nl",
-          "@value": "zeecontainer"
-        }
-      ],
-      "skos:broader": {
-        "@id": "https://example.org/acme/def/shipping-unit"
-      },
-      "skos:definition": [
-        {
-          "@language": "en",
-          "@value": "A standardised, reusable steel box used to move goods between ships, trains and trucks without unpacking them."
-        },
-        {
-          "@language": "nl",
-          "@value": "Een gestandaardiseerde, herbruikbare stalen doos waarmee goederen zonder uitpakken tussen schip, trein en vrachtwagen worden overgezet."
-        }
-      ],
-      "skos:inScheme": {
-        "@id": "https://example.org/acme/def/shipping"
-      },
-      "skos:narrower": [
-        {
-          "@id": "https://example.org/acme/def/forty-foot-container"
-        },
-        {
-          "@id": "https://example.org/acme/def/twenty-foot-container"
-        }
-      ],
-      "skos:prefLabel": [
-        {
-          "@language": "nl",
-          "@value": "Container"
-        },
-        {
-          "@language": "en",
-          "@value": "Container"
-        }
-      ],
-      "skos:related": {
-        "@id": "https://example.org/acme/def/sea-transport"
-      }
-    },
-    {
-      "@id": "https://example.org/acme/def/transport-mode",
-      "@type": "skos:Concept",
-      "http://www.w3.org/ns/adms#status": {
-        "@id": "http://purl.org/adms/status/Completed"
-      },
-      "skos:altLabel": [
-        {
-          "@language": "nl",
-          "@value": "modaliteit"
-        },
-        {
-          "@language": "en",
-          "@value": "mode of transport"
-        }
-      ],
-      "skos:definition": [
-        {
-          "@language": "en",
-          "@value": "The means by which a shipment is moved from one place to another."
-        },
-        {
-          "@language": "nl",
-          "@value": "De manier waarop een zending van de ene naar de andere plaats wordt verplaatst."
-        }
-      ],
-      "skos:inScheme": {
-        "@id": "https://example.org/acme/def/shipping"
-      },
-      "skos:narrower": [
-        {
-          "@id": "https://example.org/acme/def/air-transport"
-        },
-        {
-          "@id": "https://example.org/acme/def/rail-transport"
-        },
-        {
-          "@id": "https://example.org/acme/def/road-transport"
-        },
-        {
-          "@id": "https://example.org/acme/def/sea-transport"
-        }
-      ],
-      "skos:prefLabel": [
-        {
-          "@language": "en",
-          "@value": "Transport mode"
-        },
-        {
-          "@language": "nl",
-          "@value": "Vervoerswijze"
-        }
-      ],
-      "skos:topConceptOf": {
-        "@id": "https://example.org/acme/def/shipping"
-      }
-    },
-    {
-      "@id": "https://example.org/acme/def/dispatch",
-      "@type": "skos:Concept",
-      "http://www.w3.org/ns/adms#status": {
-        "@id": "http://purl.org/adms/status/Completed"
-      },
-      "skos:altLabel": [
-        {
-          "@language": "nl",
-          "@value": "uitslag"
-        },
-        {
-          "@language": "en",
-          "@value": "shipping"
-        },
-        {
-          "@language": "en",
-          "@value": "goods-out"
-        }
-      ],
-      "skos:broader": {
-        "@id": "https://example.org/acme/def/warehouse-process"
-      },
-      "skos:definition": [
-        {
-          "@language": "nl",
-          "@value": "Het overdragen van verpakte verzendeenheden aan een vervoerder."
-        },
-        {
-          "@language": "en",
-          "@value": "Handing over packed shipping units to a carrier."
-        }
-      ],
-      "skos:inScheme": {
-        "@id": "https://example.org/acme/def/warehousing"
-      },
-      "skos:prefLabel": [
-        {
-          "@language": "nl",
-          "@value": "Expeditie"
-        },
-        {
-          "@language": "en",
-          "@value": "Dispatch"
-        }
-      ],
-      "skos:related": {
-        "@id": "https://example.org/acme/def/carrier"
-      }
-    },
-    {
-      "@id": "https://example.org/acme/def/stock-keeping-unit",
-      "@type": "skos:Concept",
-      "http://www.w3.org/ns/adms#status": {
-        "@id": "http://purl.org/adms/status/Completed"
-      },
-      "rdfs:seeAlso": {
-        "@id": "https://en.wikipedia.org/wiki/Stock_keeping_unit"
-      },
-      "skos:altLabel": [
-        {
-          "@language": "nl",
-          "@value": "SKU"
-        },
-        {
-          "@language": "en",
-          "@value": "article"
-        },
-        {
-          "@language": "en",
-          "@value": "SKU"
-        }
-      ],
-      "skos:definition": [
-        {
-          "@language": "en",
-          "@value": "A distinct type of item tracked in inventory and identified by a unique code."
-        },
-        {
-          "@language": "nl",
-          "@value": "Een afzonderlijk soort artikel dat in de voorraad wordt bijgehouden en een unieke code heeft."
-        }
-      ],
-      "skos:inScheme": {
-        "@id": "https://example.org/acme/def/warehousing"
-      },
-      "skos:prefLabel": [
-        {
-          "@language": "nl",
-          "@value": "Artikel"
-        },
-        {
-          "@language": "en",
-          "@value": "Stock-keeping unit"
-        }
-      ],
-      "skos:related": {
-        "@id": "https://example.org/acme/def/inventory"
-      },
-      "skos:topConceptOf": {
-        "@id": "https://example.org/acme/def/warehousing"
       }
     },
     {
@@ -462,6 +147,181 @@
       "skos:prefLabel": {
         "@language": "en",
         "@value": "Shipping"
+      }
+    },
+    {
+      "@id": "https://example.org/acme/def/return-shipment",
+      "@type": "skos:Concept",
+      "http://www.w3.org/ns/adms#status": {
+        "@id": "http://purl.org/adms/status/Completed"
+      },
+      "skos:altLabel": [
+        {
+          "@language": "en",
+          "@value": "reverse shipment"
+        },
+        {
+          "@language": "nl",
+          "@value": "retour"
+        },
+        {
+          "@language": "en",
+          "@value": "return"
+        }
+      ],
+      "skos:broader": {
+        "@id": "https://example.org/acme/def/shipment"
+      },
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "A shipment sent back by a customer to one of our facilities."
+        },
+        {
+          "@language": "nl",
+          "@value": "Een zending die een klant terugstuurt naar een van onze locaties."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://example.org/acme/def/shipping"
+      },
+      "skos:prefLabel": [
+        {
+          "@language": "nl",
+          "@value": "Retourzending"
+        },
+        {
+          "@language": "en",
+          "@value": "Return shipment"
+        }
+      ]
+    },
+    {
+      "@id": "https://example.org/acme/def/parcel",
+      "@type": "skos:Concept",
+      "http://www.w3.org/ns/adms#status": {
+        "@id": "http://purl.org/adms/status/Completed"
+      },
+      "skos:altLabel": [
+        {
+          "@language": "nl",
+          "@value": "pakje"
+        },
+        {
+          "@language": "en",
+          "@value": "package"
+        }
+      ],
+      "skos:broader": {
+        "@id": "https://example.org/acme/def/shipping-unit"
+      },
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "A shipping unit small enough for one person to lift, usually sent through a parcel carrier."
+        },
+        {
+          "@language": "nl",
+          "@value": "Een verzendeenheid die klein genoeg is om door één persoon te worden getild."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://example.org/acme/def/shipping"
+      },
+      "skos:prefLabel": [
+        {
+          "@language": "nl",
+          "@value": "Pakket"
+        },
+        {
+          "@language": "en",
+          "@value": "Parcel"
+        }
+      ],
+      "skos:related": {
+        "@id": "https://example.org/acme/def/packing"
+      }
+    },
+    {
+      "@id": "https://example.org/acme/def/packing",
+      "@type": "skos:Concept",
+      "http://www.w3.org/ns/adms#status": {
+        "@id": "http://purl.org/adms/status/Completed"
+      },
+      "skos:broader": {
+        "@id": "https://example.org/acme/def/warehouse-process"
+      },
+      "skos:definition": [
+        {
+          "@language": "nl",
+          "@value": "Het plaatsen van verzamelde goederen in verzendeenheden en ze gereedmaken voor verzending."
+        },
+        {
+          "@language": "en",
+          "@value": "Placing picked goods in shipping units and preparing them for dispatch."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://example.org/acme/def/warehousing"
+      },
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Packing"
+        },
+        {
+          "@language": "nl",
+          "@value": "Inpakken"
+        }
+      ],
+      "skos:related": {
+        "@id": "https://example.org/acme/def/shipping-unit"
+      }
+    },
+    {
+      "@id": "https://example.org/acme/def/put-away",
+      "@type": "skos:Concept",
+      "http://www.w3.org/ns/adms#status": {
+        "@id": "http://purl.org/adms/status/Completed"
+      },
+      "skos:altLabel": [
+        {
+          "@language": "nl",
+          "@value": "inslag"
+        },
+        {
+          "@language": "en",
+          "@value": "putaway"
+        }
+      ],
+      "skos:broader": {
+        "@id": "https://example.org/acme/def/warehouse-process"
+      },
+      "skos:definition": [
+        {
+          "@language": "nl",
+          "@value": "Het verplaatsen van ontvangen goederen naar de opslaglocatie waar ze worden bewaard."
+        },
+        {
+          "@language": "en",
+          "@value": "Moving received goods to the storage location where they will be kept."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://example.org/acme/def/warehousing"
+      },
+      "skos:prefLabel": [
+        {
+          "@language": "nl",
+          "@value": "Wegzetten"
+        },
+        {
+          "@language": "en",
+          "@value": "Put-away"
+        }
+      ],
+      "skos:related": {
+        "@id": "https://example.org/acme/def/storage-location"
       }
     },
     {
@@ -516,11 +376,11 @@
       "skos:altLabel": [
         {
           "@language": "en",
-          "@value": "distribution center"
+          "@value": "DC"
         },
         {
           "@language": "en",
-          "@value": "DC"
+          "@value": "distribution center"
         },
         {
           "@language": "nl",
@@ -558,223 +418,67 @@
       ]
     },
     {
-      "@id": "https://example.org/acme/def/put-away",
-      "@type": "skos:Concept",
-      "http://www.w3.org/ns/adms#status": {
-        "@id": "http://purl.org/adms/status/Completed"
-      },
-      "skos:altLabel": [
-        {
-          "@language": "en",
-          "@value": "putaway"
-        },
-        {
-          "@language": "nl",
-          "@value": "inslag"
-        }
-      ],
-      "skos:broader": {
-        "@id": "https://example.org/acme/def/warehouse-process"
-      },
-      "skos:definition": [
-        {
-          "@language": "nl",
-          "@value": "Het verplaatsen van ontvangen goederen naar de opslaglocatie waar ze worden bewaard."
-        },
-        {
-          "@language": "en",
-          "@value": "Moving received goods to the storage location where they will be kept."
-        }
-      ],
-      "skos:inScheme": {
-        "@id": "https://example.org/acme/def/warehousing"
-      },
-      "skos:prefLabel": [
-        {
-          "@language": "nl",
-          "@value": "Wegzetten"
-        },
-        {
-          "@language": "en",
-          "@value": "Put-away"
-        }
-      ],
-      "skos:related": {
-        "@id": "https://example.org/acme/def/storage-location"
-      }
-    },
-    {
-      "@id": "https://example.org/acme/def/return-shipment",
-      "@type": "skos:Concept",
-      "http://www.w3.org/ns/adms#status": {
-        "@id": "http://purl.org/adms/status/Completed"
-      },
-      "skos:altLabel": [
-        {
-          "@language": "en",
-          "@value": "reverse shipment"
-        },
-        {
-          "@language": "nl",
-          "@value": "retour"
-        },
-        {
-          "@language": "en",
-          "@value": "return"
-        }
-      ],
-      "skos:broader": {
-        "@id": "https://example.org/acme/def/shipment"
-      },
-      "skos:definition": [
-        {
-          "@language": "nl",
-          "@value": "Een zending die een klant terugstuurt naar een van onze locaties."
-        },
-        {
-          "@language": "en",
-          "@value": "A shipment sent back by a customer to one of our facilities."
-        }
-      ],
-      "skos:inScheme": {
-        "@id": "https://example.org/acme/def/shipping"
-      },
-      "skos:prefLabel": [
-        {
-          "@language": "en",
-          "@value": "Return shipment"
-        },
-        {
-          "@language": "nl",
-          "@value": "Retourzending"
-        }
-      ]
-    },
-    {
-      "@id": "https://example.org/acme/def/road-transport",
+      "@id": "https://example.org/acme/def/shipment",
       "@type": "skos:Concept",
       "http://www.w3.org/ns/adms#status": {
         "@id": "http://purl.org/adms/status/Completed"
       },
       "skos:altLabel": {
         "@language": "en",
-        "@value": "trucking"
-      },
-      "skos:broader": {
-        "@id": "https://example.org/acme/def/transport-mode"
+        "@value": "consignment"
       },
       "skos:definition": [
         {
-          "@language": "en",
-          "@value": "Moving shipments by truck or van over public roads."
+          "@language": "nl",
+          "@value": "Een verzameling goederen die samen worden vervoerd van één verzender naar één ontvanger onder één vervoerscontract."
         },
         {
-          "@language": "nl",
-          "@value": "Het vervoeren van zendingen per vrachtwagen of bestelbus over de openbare weg."
+          "@language": "en",
+          "@value": "A collection of goods transported together from one shipper to one consignee under a single transport contract."
         }
       ],
+      "skos:example": {
+        "@language": "en",
+        "@value": "Forty cartons of coffee sent from the Rotterdam warehouse to one café chain."
+      },
       "skos:inScheme": {
         "@id": "https://example.org/acme/def/shipping"
-      },
-      "skos:prefLabel": [
-        {
-          "@language": "en",
-          "@value": "Road transport"
-        },
-        {
-          "@language": "nl",
-          "@value": "Wegvervoer"
-        }
-      ]
-    },
-    {
-      "@id": "https://example.org/acme/def/outbound-shipment",
-      "@type": "skos:Concept",
-      "http://www.w3.org/ns/adms#status": {
-        "@id": "http://purl.org/adms/status/Completed"
-      },
-      "skos:broader": {
-        "@id": "https://example.org/acme/def/shipment"
-      },
-      "skos:definition": [
-        {
-          "@language": "nl",
-          "@value": "Een zending die een van onze locaties verlaat richting een klant."
-        },
-        {
-          "@language": "en",
-          "@value": "A shipment that leaves one of our facilities for a customer."
-        }
-      ],
-      "skos:inScheme": {
-        "@id": "https://example.org/acme/def/shipping"
-      },
-      "skos:prefLabel": [
-        {
-          "@language": "en",
-          "@value": "Outbound shipment"
-        },
-        {
-          "@language": "nl",
-          "@value": "Uitgaande zending"
-        }
-      ],
-      "skos:related": {
-        "@id": "https://example.org/acme/def/dispatch"
-      }
-    },
-    {
-      "@id": "https://example.org/acme/def/warehouse-process",
-      "@type": "skos:Concept",
-      "http://www.w3.org/ns/adms#status": {
-        "@id": "http://purl.org/adms/status/Completed"
-      },
-      "skos:definition": [
-        {
-          "@language": "nl",
-          "@value": "Een handeling die in een magazijn met goederen wordt uitgevoerd."
-        },
-        {
-          "@language": "en",
-          "@value": "An activity performed on goods inside a warehouse."
-        }
-      ],
-      "skos:inScheme": {
-        "@id": "https://example.org/acme/def/warehousing"
       },
       "skos:narrower": [
         {
-          "@id": "https://example.org/acme/def/dispatch"
+          "@id": "https://example.org/acme/def/inbound-shipment"
         },
         {
-          "@id": "https://example.org/acme/def/packing"
+          "@id": "https://example.org/acme/def/outbound-shipment"
         },
         {
-          "@id": "https://example.org/acme/def/picking"
-        },
-        {
-          "@id": "https://example.org/acme/def/put-away"
-        },
-        {
-          "@id": "https://example.org/acme/def/receiving"
+          "@id": "https://example.org/acme/def/return-shipment"
         }
       ],
       "skos:prefLabel": [
         {
           "@language": "en",
-          "@value": "Warehouse process"
+          "@value": "Shipment"
         },
         {
           "@language": "nl",
-          "@value": "Magazijnproces"
+          "@value": "Zending"
+        }
+      ],
+      "skos:related": [
+        {
+          "@id": "https://example.org/acme/def/delivery"
+        },
+        {
+          "@id": "https://example.org/acme/def/carrier"
         }
       ],
       "skos:topConceptOf": {
-        "@id": "https://example.org/acme/def/warehousing"
+        "@id": "https://example.org/acme/def/shipping"
       }
     },
     {
-      "@id": "https://example.org/acme/def/parcel",
+      "@id": "https://example.org/acme/def/forty-foot-container",
       "@type": "skos:Concept",
       "http://www.w3.org/ns/adms#status": {
         "@id": "http://purl.org/adms/status/Completed"
@@ -782,24 +486,24 @@
       "skos:altLabel": [
         {
           "@language": "en",
-          "@value": "package"
-        },
-        {
-          "@language": "nl",
-          "@value": "pakje"
-        }
-      ],
-      "skos:broader": {
-        "@id": "https://example.org/acme/def/shipping-unit"
-      },
-      "skos:definition": [
-        {
-          "@language": "nl",
-          "@value": "Een verzendeenheid die klein genoeg is om door één persoon te worden getild."
+          "@value": "40ft container"
         },
         {
           "@language": "en",
-          "@value": "A shipping unit small enough for one person to lift, usually sent through a parcel carrier."
+          "@value": "FEU"
+        }
+      ],
+      "skos:broader": {
+        "@id": "https://example.org/acme/def/container"
+      },
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "A container 40 feet long, equal to two twenty-foot equivalent units."
+        },
+        {
+          "@language": "nl",
+          "@value": "Een container van 40 voet lang, gelijk aan twee TEU."
         }
       ],
       "skos:inScheme": {
@@ -807,141 +511,12 @@
       },
       "skos:prefLabel": [
         {
-          "@language": "en",
-          "@value": "Parcel"
-        },
-        {
           "@language": "nl",
-          "@value": "Pakket"
-        }
-      ],
-      "skos:related": {
-        "@id": "https://example.org/acme/def/packing"
-      }
-    },
-    {
-      "@id": "https://example.org/acme/def/receiving",
-      "@type": "skos:Concept",
-      "http://www.w3.org/ns/adms#status": {
-        "@id": "http://purl.org/adms/status/Completed"
-      },
-      "skos:altLabel": [
-        {
-          "@language": "en",
-          "@value": "goods receipt"
+          "@value": "Veertigvoetscontainer"
         },
         {
           "@language": "en",
-          "@value": "goods-in"
-        },
-        {
-          "@language": "nl",
-          "@value": "goederenontvangst"
-        }
-      ],
-      "skos:broader": {
-        "@id": "https://example.org/acme/def/warehouse-process"
-      },
-      "skos:definition": [
-        {
-          "@language": "en",
-          "@value": "Accepting and checking goods that arrive at the warehouse."
-        },
-        {
-          "@language": "nl",
-          "@value": "Het in ontvangst nemen en controleren van goederen die bij het magazijn aankomen."
-        }
-      ],
-      "skos:inScheme": {
-        "@id": "https://example.org/acme/def/warehousing"
-      },
-      "skos:prefLabel": [
-        {
-          "@language": "nl",
-          "@value": "Ontvangst"
-        },
-        {
-          "@language": "en",
-          "@value": "Receiving"
-        }
-      ]
-    },
-    {
-      "@id": "https://example.org/acme/def/inbound-shipment",
-      "@type": "skos:Concept",
-      "http://www.w3.org/ns/adms#status": {
-        "@id": "http://purl.org/adms/status/Completed"
-      },
-      "skos:broader": {
-        "@id": "https://example.org/acme/def/shipment"
-      },
-      "skos:definition": [
-        {
-          "@language": "nl",
-          "@value": "Een zending die vanaf een leverancier bij een van onze locaties aankomt."
-        },
-        {
-          "@language": "en",
-          "@value": "A shipment that arrives at one of our facilities from a supplier."
-        }
-      ],
-      "skos:inScheme": {
-        "@id": "https://example.org/acme/def/shipping"
-      },
-      "skos:prefLabel": [
-        {
-          "@language": "en",
-          "@value": "Inbound shipment"
-        },
-        {
-          "@language": "nl",
-          "@value": "Inkomende zending"
-        }
-      ],
-      "skos:related": {
-        "@id": "https://example.org/acme/def/receiving"
-      }
-    },
-    {
-      "@id": "https://example.org/acme/def/euro-pallet",
-      "@type": "skos:Concept",
-      "http://www.w3.org/ns/adms#status": {
-        "@id": "http://purl.org/adms/status/Completed"
-      },
-      "skos:altLabel": [
-        {
-          "@language": "en",
-          "@value": "EPAL pallet"
-        },
-        {
-          "@language": "en",
-          "@value": "EUR pallet"
-        }
-      ],
-      "skos:broader": {
-        "@id": "https://example.org/acme/def/pallet"
-      },
-      "skos:definition": [
-        {
-          "@language": "en",
-          "@value": "A pallet of 1200 by 800 millimetres that conforms to the EPAL standard."
-        },
-        {
-          "@language": "nl",
-          "@value": "Een pallet van 1200 bij 800 millimeter volgens de EPAL-norm."
-        }
-      ],
-      "skos:inScheme": {
-        "@id": "https://example.org/acme/def/shipping"
-      },
-      "skos:prefLabel": [
-        {
-          "@language": "en",
-          "@value": "Euro pallet"
-        },
-        {
-          "@language": "nl",
-          "@value": "Europallet"
+          "@value": "Forty-foot container"
         }
       ]
     },
@@ -1025,7 +600,154 @@
       }
     },
     {
-      "@id": "https://example.org/acme/def/consignee",
+      "@id": "https://example.org/acme/def/container",
+      "@type": "skos:Concept",
+      "http://www.w3.org/ns/adms#status": {
+        "@id": "http://purl.org/adms/status/Completed"
+      },
+      "rdfs:seeAlso": {
+        "@id": "https://en.wikipedia.org/wiki/Intermodal_container"
+      },
+      "skos:altLabel": [
+        {
+          "@language": "en",
+          "@value": "intermodal container"
+        },
+        {
+          "@language": "en",
+          "@value": "shipping container"
+        },
+        {
+          "@language": "nl",
+          "@value": "zeecontainer"
+        }
+      ],
+      "skos:broader": {
+        "@id": "https://example.org/acme/def/shipping-unit"
+      },
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "A standardised, reusable steel box used to move goods between ships, trains and trucks without unpacking them."
+        },
+        {
+          "@language": "nl",
+          "@value": "Een gestandaardiseerde, herbruikbare stalen doos waarmee goederen zonder uitpakken tussen schip, trein en vrachtwagen worden overgezet."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://example.org/acme/def/shipping"
+      },
+      "skos:narrower": [
+        {
+          "@id": "https://example.org/acme/def/forty-foot-container"
+        },
+        {
+          "@id": "https://example.org/acme/def/twenty-foot-container"
+        }
+      ],
+      "skos:prefLabel": [
+        {
+          "@language": "nl",
+          "@value": "Container"
+        },
+        {
+          "@language": "en",
+          "@value": "Container"
+        }
+      ],
+      "skos:related": {
+        "@id": "https://example.org/acme/def/sea-transport"
+      }
+    },
+    {
+      "@id": "https://example.org/acme/def/warehouse-process",
+      "@type": "skos:Concept",
+      "http://www.w3.org/ns/adms#status": {
+        "@id": "http://purl.org/adms/status/Completed"
+      },
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "An activity performed on goods inside a warehouse."
+        },
+        {
+          "@language": "nl",
+          "@value": "Een handeling die in een magazijn met goederen wordt uitgevoerd."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://example.org/acme/def/warehousing"
+      },
+      "skos:narrower": [
+        {
+          "@id": "https://example.org/acme/def/dispatch"
+        },
+        {
+          "@id": "https://example.org/acme/def/packing"
+        },
+        {
+          "@id": "https://example.org/acme/def/picking"
+        },
+        {
+          "@id": "https://example.org/acme/def/put-away"
+        },
+        {
+          "@id": "https://example.org/acme/def/receiving"
+        }
+      ],
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Warehouse process"
+        },
+        {
+          "@language": "nl",
+          "@value": "Magazijnproces"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://example.org/acme/def/warehousing"
+      }
+    },
+    {
+      "@id": "https://example.org/acme/def/inbound-shipment",
+      "@type": "skos:Concept",
+      "http://www.w3.org/ns/adms#status": {
+        "@id": "http://purl.org/adms/status/Completed"
+      },
+      "skos:broader": {
+        "@id": "https://example.org/acme/def/shipment"
+      },
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "A shipment that arrives at one of our facilities from a supplier."
+        },
+        {
+          "@language": "nl",
+          "@value": "Een zending die vanaf een leverancier bij een van onze locaties aankomt."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://example.org/acme/def/shipping"
+      },
+      "skos:prefLabel": [
+        {
+          "@language": "nl",
+          "@value": "Inkomende zending"
+        },
+        {
+          "@language": "en",
+          "@value": "Inbound shipment"
+        }
+      ],
+      "skos:related": {
+        "@id": "https://example.org/acme/def/receiving"
+      }
+    },
+    {
+      "@id": "https://example.org/acme/def/storage-location",
       "@type": "skos:Concept",
       "http://www.w3.org/ns/adms#status": {
         "@id": "http://purl.org/adms/status/Completed"
@@ -1033,178 +755,25 @@
       "skos:altLabel": [
         {
           "@language": "nl",
-          "@value": "geadresseerde"
+          "@value": "locatie"
         },
         {
           "@language": "en",
-          "@value": "recipient"
+          "@value": "bin location"
         },
         {
           "@language": "en",
-          "@value": "receiver"
+          "@value": "slot"
         }
       ],
-      "skos:broader": {
-        "@id": "https://example.org/acme/def/party"
-      },
-      "skos:definition": [
-        {
-          "@language": "en",
-          "@value": "The party to whom a shipment is delivered."
-        },
-        {
-          "@language": "nl",
-          "@value": "De partij aan wie een zending wordt afgeleverd."
-        }
-      ],
-      "skos:inScheme": {
-        "@id": "https://example.org/acme/def/shipping"
-      },
-      "skos:prefLabel": [
-        {
-          "@language": "en",
-          "@value": "Consignee"
-        },
-        {
-          "@language": "nl",
-          "@value": "Ontvanger"
-        }
-      ],
-      "skos:related": {
-        "@id": "https://example.org/acme/def/delivery"
-      }
-    },
-    {
-      "@id": "https://example.org/acme/def/packing",
-      "@type": "skos:Concept",
-      "http://www.w3.org/ns/adms#status": {
-        "@id": "http://purl.org/adms/status/Completed"
-      },
-      "skos:broader": {
-        "@id": "https://example.org/acme/def/warehouse-process"
-      },
-      "skos:definition": [
-        {
-          "@language": "en",
-          "@value": "Placing picked goods in shipping units and preparing them for dispatch."
-        },
-        {
-          "@language": "nl",
-          "@value": "Het plaatsen van verzamelde goederen in verzendeenheden en ze gereedmaken voor verzending."
-        }
-      ],
-      "skos:inScheme": {
-        "@id": "https://example.org/acme/def/warehousing"
-      },
-      "skos:prefLabel": [
-        {
-          "@language": "en",
-          "@value": "Packing"
-        },
-        {
-          "@language": "nl",
-          "@value": "Inpakken"
-        }
-      ],
-      "skos:related": {
-        "@id": "https://example.org/acme/def/shipping-unit"
-      }
-    },
-    {
-      "@id": "https://example.org/acme/def/air-transport",
-      "@type": "skos:Concept",
-      "http://www.w3.org/ns/adms#status": {
-        "@id": "http://purl.org/adms/status/Completed"
-      },
-      "skos:altLabel": {
-        "@language": "en",
-        "@value": "air freight"
-      },
-      "skos:broader": {
-        "@id": "https://example.org/acme/def/transport-mode"
-      },
-      "skos:definition": [
-        {
-          "@language": "en",
-          "@value": "Moving shipments by aircraft."
-        },
-        {
-          "@language": "nl",
-          "@value": "Het vervoeren van zendingen per vliegtuig."
-        }
-      ],
-      "skos:inScheme": {
-        "@id": "https://example.org/acme/def/shipping"
-      },
-      "skos:prefLabel": [
-        {
-          "@language": "en",
-          "@value": "Air transport"
-        },
-        {
-          "@language": "nl",
-          "@value": "Luchtvervoer"
-        }
-      ]
-    },
-    {
-      "@id": "https://example.org/acme/def/inventory",
-      "@type": "skos:Concept",
-      "http://www.w3.org/ns/adms#status": {
-        "@id": "http://purl.org/adms/status/Completed"
-      },
-      "skos:altLabel": {
-        "@language": "en",
-        "@value": "stock"
-      },
-      "skos:definition": [
-        {
-          "@language": "en",
-          "@value": "The quantity of goods held in stock at a given moment."
-        },
-        {
-          "@language": "nl",
-          "@value": "De hoeveelheid goederen die op een bepaald moment op voorraad is."
-        }
-      ],
-      "skos:inScheme": {
-        "@id": "https://example.org/acme/def/warehousing"
-      },
-      "skos:prefLabel": [
-        {
-          "@language": "nl",
-          "@value": "Voorraad"
-        },
-        {
-          "@language": "en",
-          "@value": "Inventory"
-        }
-      ],
-      "skos:topConceptOf": {
-        "@id": "https://example.org/acme/def/warehousing"
-      }
-    },
-    {
-      "@id": "https://example.org/acme/def/warehouse",
-      "@type": "skos:Concept",
-      "http://www.w3.org/ns/adms#status": {
-        "@id": "http://purl.org/adms/status/Completed"
-      },
-      "rdfs:seeAlso": {
-        "@id": "https://en.wikipedia.org/wiki/Warehouse"
-      },
-      "skos:altLabel": {
-        "@language": "nl",
-        "@value": "pakhuis"
-      },
       "skos:definition": [
         {
           "@language": "nl",
-          "@value": "Een gebouw waar goederen worden opgeslagen en behandeld voordat ze verder worden verzonden."
+          "@value": "Een adresseerbare plek in een magazijn waar goederen kunnen worden opgeslagen."
         },
         {
           "@language": "en",
-          "@value": "A building where goods are stored and handled before they are shipped onward."
+          "@value": "An addressable place in a warehouse where goods can be stored."
         }
       ],
       "skos:inScheme": {
@@ -1212,136 +781,43 @@
       },
       "skos:narrower": [
         {
-          "@id": "https://example.org/acme/def/cross-dock"
+          "@id": "https://example.org/acme/def/pallet-rack-location"
         },
         {
-          "@id": "https://example.org/acme/def/distribution-centre"
+          "@id": "https://example.org/acme/def/shelf-location"
         }
       ],
       "skos:prefLabel": [
         {
-          "@language": "nl",
-          "@value": "Magazijn"
+          "@language": "en",
+          "@value": "Storage location"
         },
         {
-          "@language": "en",
-          "@value": "Warehouse"
+          "@language": "nl",
+          "@value": "Opslaglocatie"
         }
       ],
-      "skos:related": {
-        "@id": "https://example.org/acme/def/inventory"
-      },
       "skos:topConceptOf": {
         "@id": "https://example.org/acme/def/warehousing"
       }
     },
     {
-      "@id": "https://example.org/acme/def/party",
+      "@id": "https://example.org/acme/def/outbound-shipment",
       "@type": "skos:Concept",
       "http://www.w3.org/ns/adms#status": {
         "@id": "http://purl.org/adms/status/Completed"
-      },
-      "skos:definition": [
-        {
-          "@language": "en",
-          "@value": "A person or organisation that plays a role in a shipment."
-        },
-        {
-          "@language": "nl",
-          "@value": "Een persoon of organisatie met een rol in een zending."
-        }
-      ],
-      "skos:inScheme": {
-        "@id": "https://example.org/acme/def/shipping"
-      },
-      "skos:narrower": [
-        {
-          "@id": "https://example.org/acme/def/consignee"
-        },
-        {
-          "@id": "https://example.org/acme/def/shipper"
-        }
-      ],
-      "skos:prefLabel": [
-        {
-          "@language": "nl",
-          "@value": "Partij"
-        },
-        {
-          "@language": "en",
-          "@value": "Party"
-        }
-      ],
-      "skos:topConceptOf": {
-        "@id": "https://example.org/acme/def/shipping"
-      }
-    },
-    {
-      "@id": "https://example.org/acme/def/delivery",
-      "@type": "skos:Concept",
-      "http://www.w3.org/ns/adms#status": {
-        "@id": "http://purl.org/adms/status/Completed"
-      },
-      "skos:altLabel": {
-        "@language": "nl",
-        "@value": "levering"
-      },
-      "skos:definition": [
-        {
-          "@language": "en",
-          "@value": "The handover of a shipment to the consignee at the agreed place and time."
-        },
-        {
-          "@language": "nl",
-          "@value": "De overdracht van een zending aan de ontvanger op de afgesproken plaats en tijd."
-        }
-      ],
-      "skos:inScheme": {
-        "@id": "https://example.org/acme/def/shipping"
-      },
-      "skos:narrower": [
-        {
-          "@id": "https://example.org/acme/def/last-mile-delivery"
-        },
-        {
-          "@id": "https://example.org/acme/def/proof-of-delivery"
-        }
-      ],
-      "skos:prefLabel": [
-        {
-          "@language": "en",
-          "@value": "Delivery"
-        },
-        {
-          "@language": "nl",
-          "@value": "Aflevering"
-        }
-      ],
-      "skos:topConceptOf": {
-        "@id": "https://example.org/acme/def/shipping"
-      }
-    },
-    {
-      "@id": "https://example.org/acme/def/rail-transport",
-      "@type": "skos:Concept",
-      "http://www.w3.org/ns/adms#status": {
-        "@id": "http://purl.org/adms/status/UnderDevelopment"
-      },
-      "skos:altLabel": {
-        "@language": "en",
-        "@value": "rail freight"
       },
       "skos:broader": {
-        "@id": "https://example.org/acme/def/transport-mode"
+        "@id": "https://example.org/acme/def/shipment"
       },
       "skos:definition": [
         {
           "@language": "nl",
-          "@value": "Het vervoeren van zendingen per trein over het spoorwegnet."
+          "@value": "Een zending die een van onze locaties verlaat richting een klant."
         },
         {
           "@language": "en",
-          "@value": "Moving shipments by train on a railway network."
+          "@value": "A shipment that leaves one of our facilities for a customer."
         }
       ],
       "skos:inScheme": {
@@ -1349,14 +825,17 @@
       },
       "skos:prefLabel": [
         {
-          "@language": "en",
-          "@value": "Rail transport"
+          "@language": "nl",
+          "@value": "Uitgaande zending"
         },
         {
-          "@language": "nl",
-          "@value": "Spoorvervoer"
+          "@language": "en",
+          "@value": "Outbound shipment"
         }
-      ]
+      ],
+      "skos:related": {
+        "@id": "https://example.org/acme/def/dispatch"
+      }
     },
     {
       "@id": "https://example.org/acme/def/picking",
@@ -1408,66 +887,6 @@
       }
     },
     {
-      "@id": "https://example.org/acme/def/shipment",
-      "@type": "skos:Concept",
-      "http://www.w3.org/ns/adms#status": {
-        "@id": "http://purl.org/adms/status/Completed"
-      },
-      "skos:altLabel": {
-        "@language": "en",
-        "@value": "consignment"
-      },
-      "skos:definition": [
-        {
-          "@language": "en",
-          "@value": "A collection of goods transported together from one shipper to one consignee under a single transport contract."
-        },
-        {
-          "@language": "nl",
-          "@value": "Een verzameling goederen die samen worden vervoerd van één verzender naar één ontvanger onder één vervoerscontract."
-        }
-      ],
-      "skos:example": {
-        "@language": "en",
-        "@value": "Forty cartons of coffee sent from the Rotterdam warehouse to one café chain."
-      },
-      "skos:inScheme": {
-        "@id": "https://example.org/acme/def/shipping"
-      },
-      "skos:narrower": [
-        {
-          "@id": "https://example.org/acme/def/inbound-shipment"
-        },
-        {
-          "@id": "https://example.org/acme/def/outbound-shipment"
-        },
-        {
-          "@id": "https://example.org/acme/def/return-shipment"
-        }
-      ],
-      "skos:prefLabel": [
-        {
-          "@language": "nl",
-          "@value": "Zending"
-        },
-        {
-          "@language": "en",
-          "@value": "Shipment"
-        }
-      ],
-      "skos:related": [
-        {
-          "@id": "https://example.org/acme/def/carrier"
-        },
-        {
-          "@id": "https://example.org/acme/def/delivery"
-        }
-      ],
-      "skos:topConceptOf": {
-        "@id": "https://example.org/acme/def/shipping"
-      }
-    },
-    {
       "@id": "https://example.org/acme/def/proof-of-delivery",
       "@type": "skos:Concept",
       "http://www.w3.org/ns/adms#status": {
@@ -1482,12 +901,12 @@
       },
       "skos:definition": [
         {
-          "@language": "en",
-          "@value": "A record confirming that the consignee received the shipment, such as a signature or photo."
-        },
-        {
           "@language": "nl",
           "@value": "Een vastlegging die bevestigt dat de ontvanger de zending heeft ontvangen, zoals een handtekening of foto."
+        },
+        {
+          "@language": "en",
+          "@value": "A record confirming that the consignee received the shipment, such as a signature or photo."
         }
       ],
       "skos:inScheme": {
@@ -1505,26 +924,36 @@
       ]
     },
     {
-      "@id": "https://example.org/acme/def/fulfilment-centre",
+      "@id": "https://example.org/acme/def/stock-keeping-unit",
       "@type": "skos:Concept",
       "http://www.w3.org/ns/adms#status": {
-        "@id": "http://purl.org/adms/status/UnderDevelopment"
+        "@id": "http://purl.org/adms/status/Completed"
       },
-      "skos:altLabel": {
-        "@language": "en",
-        "@value": "fulfillment center"
+      "rdfs:seeAlso": {
+        "@id": "https://en.wikipedia.org/wiki/Stock_keeping_unit"
       },
-      "skos:broader": {
-        "@id": "https://example.org/acme/def/distribution-centre"
-      },
-      "skos:definition": [
+      "skos:altLabel": [
         {
-          "@language": "nl",
-          "@value": "Een distributiecentrum dat individuele klantorders verzamelt en verpakt, meestal voor webwinkels."
+          "@language": "en",
+          "@value": "SKU"
         },
         {
           "@language": "en",
-          "@value": "A distribution centre that picks and packs individual customer orders, typically for online shops."
+          "@value": "article"
+        },
+        {
+          "@language": "nl",
+          "@value": "SKU"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "A distinct type of item tracked in inventory and identified by a unique code."
+        },
+        {
+          "@language": "nl",
+          "@value": "Een afzonderlijk soort artikel dat in de voorraad wordt bijgehouden en een unieke code heeft."
         }
       ],
       "skos:inScheme": {
@@ -1532,100 +961,78 @@
       },
       "skos:prefLabel": [
         {
-          "@language": "en",
-          "@value": "Fulfilment centre"
+          "@language": "nl",
+          "@value": "Artikel"
         },
         {
-          "@language": "nl",
-          "@value": "Fulfilmentcentrum"
+          "@language": "en",
+          "@value": "Stock-keeping unit"
         }
       ],
       "skos:related": {
-        "@id": "https://example.org/acme/def/picking"
+        "@id": "https://example.org/acme/def/inventory"
+      },
+      "skos:topConceptOf": {
+        "@id": "https://example.org/acme/def/warehousing"
       }
     },
     {
-      "@id": "https://example.org/acme/def/forty-foot-container",
+      "@id": "https://example.org/acme/def/shipping-unit",
       "@type": "skos:Concept",
       "http://www.w3.org/ns/adms#status": {
         "@id": "http://purl.org/adms/status/Completed"
       },
       "skos:altLabel": [
         {
-          "@language": "en",
-          "@value": "40ft container"
+          "@language": "nl",
+          "@value": "ladingdrager"
         },
         {
           "@language": "en",
-          "@value": "FEU"
+          "@value": "handling unit"
+        },
+        {
+          "@language": "en",
+          "@value": "logistic unit"
         }
       ],
-      "skos:broader": {
-        "@id": "https://example.org/acme/def/container"
-      },
       "skos:definition": [
         {
-          "@language": "nl",
-          "@value": "Een container van 40 voet lang, gelijk aan twee TEU."
+          "@language": "en",
+          "@value": "A physical unit in which goods are handled and transported as one piece."
         },
         {
-          "@language": "en",
-          "@value": "A container 40 feet long, equal to two twenty-foot equivalent units."
+          "@language": "nl",
+          "@value": "Een fysieke eenheid waarin goederen als één geheel worden behandeld en vervoerd."
         }
       ],
       "skos:inScheme": {
         "@id": "https://example.org/acme/def/shipping"
       },
-      "skos:prefLabel": [
+      "skos:narrower": [
         {
-          "@language": "en",
-          "@value": "Forty-foot container"
+          "@id": "https://example.org/acme/def/container"
         },
         {
-          "@language": "nl",
-          "@value": "Veertigvoetscontainer"
-        }
-      ]
-    },
-    {
-      "@id": "https://example.org/acme/def/cross-dock",
-      "@type": "skos:Concept",
-      "http://www.w3.org/ns/adms#status": {
-        "@id": "http://purl.org/adms/status/Completed"
-      },
-      "rdfs:seeAlso": {
-        "@id": "https://en.wikipedia.org/wiki/Cross-docking"
-      },
-      "skos:altLabel": {
-        "@language": "en",
-        "@value": "cross-docking terminal"
-      },
-      "skos:broader": {
-        "@id": "https://example.org/acme/def/warehouse"
-      },
-      "skos:definition": [
-        {
-          "@language": "nl",
-          "@value": "Een locatie waar binnenkomende goederen zonder of met zeer korte opslag direct naar uitgaande voertuigen gaan."
+          "@id": "https://example.org/acme/def/pallet"
         },
         {
-          "@language": "en",
-          "@value": "A facility where incoming goods are moved directly to outbound vehicles with little or no storage."
+          "@id": "https://example.org/acme/def/parcel"
         }
       ],
-      "skos:inScheme": {
-        "@id": "https://example.org/acme/def/warehousing"
-      },
       "skos:prefLabel": [
         {
           "@language": "en",
-          "@value": "Cross-dock"
+          "@value": "Shipping unit"
         },
         {
           "@language": "nl",
-          "@value": "Crossdock"
+          "@value": "Verzendeenheid"
         }
-      ]
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://example.org/acme/def/shipping"
+      }
     },
     {
       "@id": "https://example.org/acme/def/shipper",
@@ -1635,16 +1042,16 @@
       },
       "skos:altLabel": [
         {
-          "@language": "nl",
-          "@value": "afzender"
+          "@language": "en",
+          "@value": "consignor"
         },
         {
           "@language": "en",
           "@value": "sender"
         },
         {
-          "@language": "en",
-          "@value": "consignor"
+          "@language": "nl",
+          "@value": "afzender"
         }
       ],
       "skos:broader": {
@@ -1652,12 +1059,12 @@
       },
       "skos:definition": [
         {
-          "@language": "en",
-          "@value": "The party that sends a shipment."
-        },
-        {
           "@language": "nl",
           "@value": "De partij die een zending verstuurt."
+        },
+        {
+          "@language": "en",
+          "@value": "The party that sends a shipment."
         }
       ],
       "skos:inScheme": {
@@ -1665,14 +1072,57 @@
       },
       "skos:prefLabel": [
         {
-          "@language": "en",
-          "@value": "Shipper"
-        },
-        {
           "@language": "nl",
           "@value": "Verzender"
+        },
+        {
+          "@language": "en",
+          "@value": "Shipper"
         }
       ]
+    },
+    {
+      "@id": "https://example.org/acme/def/last-mile-delivery",
+      "@type": "skos:Concept",
+      "http://www.w3.org/ns/adms#status": {
+        "@id": "http://purl.org/adms/status/UnderDevelopment"
+      },
+      "rdfs:seeAlso": {
+        "@id": "https://en.wikipedia.org/wiki/Last_mile_(transportation)"
+      },
+      "skos:altLabel": {
+        "@language": "en",
+        "@value": "final-mile delivery"
+      },
+      "skos:broader": {
+        "@id": "https://example.org/acme/def/delivery"
+      },
+      "skos:definition": [
+        {
+          "@language": "nl",
+          "@value": "De laatste stap van de aflevering, van een lokale hub naar het adres van de ontvanger."
+        },
+        {
+          "@language": "en",
+          "@value": "The final stage of delivery, from a local hub to the consignee's address."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://example.org/acme/def/shipping"
+      },
+      "skos:prefLabel": [
+        {
+          "@language": "nl",
+          "@value": "Laatste-kilometerlevering"
+        },
+        {
+          "@language": "en",
+          "@value": "Last-mile delivery"
+        }
+      ],
+      "skos:related": {
+        "@id": "https://example.org/acme/def/parcel"
+      }
     },
     {
       "@id": "https://example.org/acme/def/warehousing",
@@ -1700,29 +1150,312 @@
       }
     },
     {
-      "@id": "https://example.org/acme/def/last-mile-delivery",
+      "@id": "https://example.org/acme/def/receiving",
       "@type": "skos:Concept",
       "http://www.w3.org/ns/adms#status": {
-        "@id": "http://purl.org/adms/status/UnderDevelopment"
+        "@id": "http://purl.org/adms/status/Completed"
       },
-      "rdfs:seeAlso": {
-        "@id": "https://en.wikipedia.org/wiki/Last_mile_(transportation)"
-      },
-      "skos:altLabel": {
-        "@language": "en",
-        "@value": "final-mile delivery"
-      },
+      "skos:altLabel": [
+        {
+          "@language": "nl",
+          "@value": "goederenontvangst"
+        },
+        {
+          "@language": "en",
+          "@value": "goods receipt"
+        },
+        {
+          "@language": "en",
+          "@value": "goods-in"
+        }
+      ],
       "skos:broader": {
-        "@id": "https://example.org/acme/def/delivery"
+        "@id": "https://example.org/acme/def/warehouse-process"
       },
       "skos:definition": [
         {
           "@language": "en",
-          "@value": "The final stage of delivery, from a local hub to the consignee's address."
+          "@value": "Accepting and checking goods that arrive at the warehouse."
         },
         {
           "@language": "nl",
-          "@value": "De laatste stap van de aflevering, van een lokale hub naar het adres van de ontvanger."
+          "@value": "Het in ontvangst nemen en controleren van goederen die bij het magazijn aankomen."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://example.org/acme/def/warehousing"
+      },
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Receiving"
+        },
+        {
+          "@language": "nl",
+          "@value": "Ontvangst"
+        }
+      ]
+    },
+    {
+      "@id": "https://example.org/acme/def/dispatch",
+      "@type": "skos:Concept",
+      "http://www.w3.org/ns/adms#status": {
+        "@id": "http://purl.org/adms/status/Completed"
+      },
+      "skos:altLabel": [
+        {
+          "@language": "en",
+          "@value": "shipping"
+        },
+        {
+          "@language": "nl",
+          "@value": "uitslag"
+        },
+        {
+          "@language": "en",
+          "@value": "goods-out"
+        }
+      ],
+      "skos:broader": {
+        "@id": "https://example.org/acme/def/warehouse-process"
+      },
+      "skos:definition": [
+        {
+          "@language": "nl",
+          "@value": "Het overdragen van verpakte verzendeenheden aan een vervoerder."
+        },
+        {
+          "@language": "en",
+          "@value": "Handing over packed shipping units to a carrier."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://example.org/acme/def/warehousing"
+      },
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Dispatch"
+        },
+        {
+          "@language": "nl",
+          "@value": "Expeditie"
+        }
+      ],
+      "skos:related": {
+        "@id": "https://example.org/acme/def/carrier"
+      }
+    },
+    {
+      "@id": "https://example.org/acme/def/party",
+      "@type": "skos:Concept",
+      "http://www.w3.org/ns/adms#status": {
+        "@id": "http://purl.org/adms/status/Completed"
+      },
+      "skos:definition": [
+        {
+          "@language": "nl",
+          "@value": "Een persoon of organisatie met een rol in een zending."
+        },
+        {
+          "@language": "en",
+          "@value": "A person or organisation that plays a role in a shipment."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://example.org/acme/def/shipping"
+      },
+      "skos:narrower": [
+        {
+          "@id": "https://example.org/acme/def/consignee"
+        },
+        {
+          "@id": "https://example.org/acme/def/shipper"
+        }
+      ],
+      "skos:prefLabel": [
+        {
+          "@language": "nl",
+          "@value": "Partij"
+        },
+        {
+          "@language": "en",
+          "@value": "Party"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://example.org/acme/def/shipping"
+      }
+    },
+    {
+      "@id": "https://example.org/acme/def/fulfilment-centre",
+      "@type": "skos:Concept",
+      "http://www.w3.org/ns/adms#status": {
+        "@id": "http://purl.org/adms/status/UnderDevelopment"
+      },
+      "skos:altLabel": {
+        "@language": "en",
+        "@value": "fulfillment center"
+      },
+      "skos:broader": {
+        "@id": "https://example.org/acme/def/distribution-centre"
+      },
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "A distribution centre that picks and packs individual customer orders, typically for online shops."
+        },
+        {
+          "@language": "nl",
+          "@value": "Een distributiecentrum dat individuele klantorders verzamelt en verpakt, meestal voor webwinkels."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://example.org/acme/def/warehousing"
+      },
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Fulfilment centre"
+        },
+        {
+          "@language": "nl",
+          "@value": "Fulfilmentcentrum"
+        }
+      ],
+      "skos:related": {
+        "@id": "https://example.org/acme/def/picking"
+      }
+    },
+    {
+      "@id": "https://example.org/acme/def/transport-mode",
+      "@type": "skos:Concept",
+      "http://www.w3.org/ns/adms#status": {
+        "@id": "http://purl.org/adms/status/Completed"
+      },
+      "skos:altLabel": [
+        {
+          "@language": "en",
+          "@value": "mode of transport"
+        },
+        {
+          "@language": "nl",
+          "@value": "modaliteit"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@language": "nl",
+          "@value": "De manier waarop een zending van de ene naar de andere plaats wordt verplaatst."
+        },
+        {
+          "@language": "en",
+          "@value": "The means by which a shipment is moved from one place to another."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://example.org/acme/def/shipping"
+      },
+      "skos:narrower": [
+        {
+          "@id": "https://example.org/acme/def/air-transport"
+        },
+        {
+          "@id": "https://example.org/acme/def/rail-transport"
+        },
+        {
+          "@id": "https://example.org/acme/def/road-transport"
+        },
+        {
+          "@id": "https://example.org/acme/def/sea-transport"
+        }
+      ],
+      "skos:prefLabel": [
+        {
+          "@language": "nl",
+          "@value": "Vervoerswijze"
+        },
+        {
+          "@language": "en",
+          "@value": "Transport mode"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://example.org/acme/def/shipping"
+      }
+    },
+    {
+      "@id": "https://example.org/acme/def/delivery",
+      "@type": "skos:Concept",
+      "http://www.w3.org/ns/adms#status": {
+        "@id": "http://purl.org/adms/status/Completed"
+      },
+      "skos:altLabel": {
+        "@language": "nl",
+        "@value": "levering"
+      },
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "The handover of a shipment to the consignee at the agreed place and time."
+        },
+        {
+          "@language": "nl",
+          "@value": "De overdracht van een zending aan de ontvanger op de afgesproken plaats en tijd."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://example.org/acme/def/shipping"
+      },
+      "skos:narrower": [
+        {
+          "@id": "https://example.org/acme/def/last-mile-delivery"
+        },
+        {
+          "@id": "https://example.org/acme/def/proof-of-delivery"
+        }
+      ],
+      "skos:prefLabel": [
+        {
+          "@language": "nl",
+          "@value": "Aflevering"
+        },
+        {
+          "@language": "en",
+          "@value": "Delivery"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://example.org/acme/def/shipping"
+      }
+    },
+    {
+      "@id": "https://example.org/acme/def/euro-pallet",
+      "@type": "skos:Concept",
+      "http://www.w3.org/ns/adms#status": {
+        "@id": "http://purl.org/adms/status/Completed"
+      },
+      "skos:altLabel": [
+        {
+          "@language": "en",
+          "@value": "EUR pallet"
+        },
+        {
+          "@language": "en",
+          "@value": "EPAL pallet"
+        }
+      ],
+      "skos:broader": {
+        "@id": "https://example.org/acme/def/pallet"
+      },
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "A pallet of 1200 by 800 millimetres that conforms to the EPAL standard."
+        },
+        {
+          "@language": "nl",
+          "@value": "Een pallet van 1200 bij 800 millimeter volgens de EPAL-norm."
         }
       ],
       "skos:inScheme": {
@@ -1731,15 +1464,300 @@
       "skos:prefLabel": [
         {
           "@language": "en",
-          "@value": "Last-mile delivery"
+          "@value": "Euro pallet"
         },
         {
           "@language": "nl",
-          "@value": "Laatste-kilometerlevering"
+          "@value": "Europallet"
+        }
+      ]
+    },
+    {
+      "@id": "https://example.org/acme/def/pallet-rack-location",
+      "@type": "skos:Concept",
+      "http://www.w3.org/ns/adms#status": {
+        "@id": "http://purl.org/adms/status/Completed"
+      },
+      "skos:altLabel": {
+        "@language": "en",
+        "@value": "pallet position"
+      },
+      "skos:broader": {
+        "@id": "https://example.org/acme/def/storage-location"
+      },
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "A storage location in a pallet racking system that holds one pallet."
+        },
+        {
+          "@language": "nl",
+          "@value": "Een opslaglocatie in een palletstelling waarin één pallet past."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://example.org/acme/def/warehousing"
+      },
+      "skos:prefLabel": [
+        {
+          "@language": "nl",
+          "@value": "Palletlocatie"
+        },
+        {
+          "@language": "en",
+          "@value": "Pallet rack location"
+        }
+      ]
+    },
+    {
+      "@id": "https://example.org/acme/def/rail-transport",
+      "@type": "skos:Concept",
+      "http://www.w3.org/ns/adms#status": {
+        "@id": "http://purl.org/adms/status/UnderDevelopment"
+      },
+      "skos:altLabel": {
+        "@language": "en",
+        "@value": "rail freight"
+      },
+      "skos:broader": {
+        "@id": "https://example.org/acme/def/transport-mode"
+      },
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "Moving shipments by train on a railway network."
+        },
+        {
+          "@language": "nl",
+          "@value": "Het vervoeren van zendingen per trein over het spoorwegnet."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://example.org/acme/def/shipping"
+      },
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Rail transport"
+        },
+        {
+          "@language": "nl",
+          "@value": "Spoorvervoer"
+        }
+      ]
+    },
+    {
+      "@id": "https://example.org/acme/def/cross-dock",
+      "@type": "skos:Concept",
+      "http://www.w3.org/ns/adms#status": {
+        "@id": "http://purl.org/adms/status/Completed"
+      },
+      "rdfs:seeAlso": {
+        "@id": "https://en.wikipedia.org/wiki/Cross-docking"
+      },
+      "skos:altLabel": {
+        "@language": "en",
+        "@value": "cross-docking terminal"
+      },
+      "skos:broader": {
+        "@id": "https://example.org/acme/def/warehouse"
+      },
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "A facility where incoming goods are moved directly to outbound vehicles with little or no storage."
+        },
+        {
+          "@language": "nl",
+          "@value": "Een locatie waar binnenkomende goederen zonder of met zeer korte opslag direct naar uitgaande voertuigen gaan."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://example.org/acme/def/warehousing"
+      },
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Cross-dock"
+        },
+        {
+          "@language": "nl",
+          "@value": "Crossdock"
+        }
+      ]
+    },
+    {
+      "@id": "https://example.org/acme/def/consignee",
+      "@type": "skos:Concept",
+      "http://www.w3.org/ns/adms#status": {
+        "@id": "http://purl.org/adms/status/Completed"
+      },
+      "skos:altLabel": [
+        {
+          "@language": "en",
+          "@value": "receiver"
+        },
+        {
+          "@language": "en",
+          "@value": "recipient"
+        },
+        {
+          "@language": "nl",
+          "@value": "geadresseerde"
+        }
+      ],
+      "skos:broader": {
+        "@id": "https://example.org/acme/def/party"
+      },
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "The party to whom a shipment is delivered."
+        },
+        {
+          "@language": "nl",
+          "@value": "De partij aan wie een zending wordt afgeleverd."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://example.org/acme/def/shipping"
+      },
+      "skos:prefLabel": [
+        {
+          "@language": "nl",
+          "@value": "Ontvanger"
+        },
+        {
+          "@language": "en",
+          "@value": "Consignee"
         }
       ],
       "skos:related": {
-        "@id": "https://example.org/acme/def/parcel"
+        "@id": "https://example.org/acme/def/delivery"
+      }
+    },
+    {
+      "@id": "https://example.org/acme/def/inventory",
+      "@type": "skos:Concept",
+      "http://www.w3.org/ns/adms#status": {
+        "@id": "http://purl.org/adms/status/Completed"
+      },
+      "skos:altLabel": {
+        "@language": "en",
+        "@value": "stock"
+      },
+      "skos:definition": [
+        {
+          "@language": "nl",
+          "@value": "De hoeveelheid goederen die op een bepaald moment op voorraad is."
+        },
+        {
+          "@language": "en",
+          "@value": "The quantity of goods held in stock at a given moment."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://example.org/acme/def/warehousing"
+      },
+      "skos:prefLabel": [
+        {
+          "@language": "nl",
+          "@value": "Voorraad"
+        },
+        {
+          "@language": "en",
+          "@value": "Inventory"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://example.org/acme/def/warehousing"
+      }
+    },
+    {
+      "@id": "https://example.org/acme/def/road-transport",
+      "@type": "skos:Concept",
+      "http://www.w3.org/ns/adms#status": {
+        "@id": "http://purl.org/adms/status/Completed"
+      },
+      "skos:altLabel": {
+        "@language": "en",
+        "@value": "trucking"
+      },
+      "skos:broader": {
+        "@id": "https://example.org/acme/def/transport-mode"
+      },
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "Moving shipments by truck or van over public roads."
+        },
+        {
+          "@language": "nl",
+          "@value": "Het vervoeren van zendingen per vrachtwagen of bestelbus over de openbare weg."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://example.org/acme/def/shipping"
+      },
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Road transport"
+        },
+        {
+          "@language": "nl",
+          "@value": "Wegvervoer"
+        }
+      ]
+    },
+    {
+      "@id": "https://example.org/acme/def/carrier",
+      "@type": "skos:Concept",
+      "http://www.w3.org/ns/adms#status": {
+        "@id": "http://purl.org/adms/status/Completed"
+      },
+      "skos:altLabel": [
+        {
+          "@language": "en",
+          "@value": "haulier"
+        },
+        {
+          "@language": "en",
+          "@value": "transporter"
+        },
+        {
+          "@language": "nl",
+          "@value": "transporteur"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "A company that physically transports shipments on our behalf."
+        },
+        {
+          "@language": "nl",
+          "@value": "Een bedrijf dat namens ons zendingen fysiek vervoert."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://example.org/acme/def/shipping"
+      },
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Carrier"
+        },
+        {
+          "@language": "nl",
+          "@value": "Vervoerder"
+        }
+      ],
+      "skos:related": {
+        "@id": "https://example.org/acme/def/transport-mode"
+      },
+      "skos:topConceptOf": {
+        "@id": "https://example.org/acme/def/shipping"
       }
     },
     {
@@ -1763,12 +1781,49 @@
       },
       "skos:definition": [
         {
+          "@language": "en",
+          "@value": "Moving shipments by ship across seas and oceans."
+        },
+        {
           "@language": "nl",
           "@value": "Het vervoeren van zendingen per schip over zeeën en oceanen."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://example.org/acme/def/shipping"
+      },
+      "skos:prefLabel": [
+        {
+          "@language": "nl",
+          "@value": "Zeevervoer"
         },
         {
           "@language": "en",
-          "@value": "Moving shipments by ship across seas and oceans."
+          "@value": "Sea transport"
+        }
+      ]
+    },
+    {
+      "@id": "https://example.org/acme/def/air-transport",
+      "@type": "skos:Concept",
+      "http://www.w3.org/ns/adms#status": {
+        "@id": "http://purl.org/adms/status/Completed"
+      },
+      "skos:altLabel": {
+        "@language": "en",
+        "@value": "air freight"
+      },
+      "skos:broader": {
+        "@id": "https://example.org/acme/def/transport-mode"
+      },
+      "skos:definition": [
+        {
+          "@language": "nl",
+          "@value": "Het vervoeren van zendingen per vliegtuig."
+        },
+        {
+          "@language": "en",
+          "@value": "Moving shipments by aircraft."
         }
       ],
       "skos:inScheme": {
@@ -1777,68 +1832,13 @@
       "skos:prefLabel": [
         {
           "@language": "en",
-          "@value": "Sea transport"
+          "@value": "Air transport"
         },
         {
           "@language": "nl",
-          "@value": "Zeevervoer"
+          "@value": "Luchtvervoer"
         }
       ]
-    },
-    {
-      "@id": "https://example.org/acme/def/storage-location",
-      "@type": "skos:Concept",
-      "http://www.w3.org/ns/adms#status": {
-        "@id": "http://purl.org/adms/status/Completed"
-      },
-      "skos:altLabel": [
-        {
-          "@language": "en",
-          "@value": "slot"
-        },
-        {
-          "@language": "nl",
-          "@value": "locatie"
-        },
-        {
-          "@language": "en",
-          "@value": "bin location"
-        }
-      ],
-      "skos:definition": [
-        {
-          "@language": "nl",
-          "@value": "Een adresseerbare plek in een magazijn waar goederen kunnen worden opgeslagen."
-        },
-        {
-          "@language": "en",
-          "@value": "An addressable place in a warehouse where goods can be stored."
-        }
-      ],
-      "skos:inScheme": {
-        "@id": "https://example.org/acme/def/warehousing"
-      },
-      "skos:narrower": [
-        {
-          "@id": "https://example.org/acme/def/pallet-rack-location"
-        },
-        {
-          "@id": "https://example.org/acme/def/shelf-location"
-        }
-      ],
-      "skos:prefLabel": [
-        {
-          "@language": "nl",
-          "@value": "Opslaglocatie"
-        },
-        {
-          "@language": "en",
-          "@value": "Storage location"
-        }
-      ],
-      "skos:topConceptOf": {
-        "@id": "https://example.org/acme/def/warehousing"
-      }
     }
   ]
 }
