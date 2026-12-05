@@ -33,6 +33,30 @@
   <li class="" title="Knowledge graph">Knowledge graph</li>
 </ol>
 
+<details class="readiness panel">
+  <summary>Ready for the next stage: <strong>Thesaurus</strong></summary>
+  <h3>Taxonomy <span class="muted small">this stage</span></h3>
+  <ul class="checks">
+    <li class="ok"><span class="mark" aria-hidden="true">✓</span>
+      Every term has a broader term, or is a top term <span class="muted small">(15 of 15 terms)</span></li>
+    <li class="ok"><span class="mark" aria-hidden="true">✓</span>
+      At most 12 top terms <span class="muted small">(5 top terms)</span></li>
+    <li class="advice"><span class="mark" aria-hidden="true">·</span>
+      No term with only one narrower term <span class="muted small">(1 found)</span> <span class="muted small">advice</span><span class="muted small"> · Distribution centre (acme:distribution-centre)</span></li>
+  </ul>
+  <h3>Thesaurus <span class="muted small">next stage</span></h3>
+  <ul class="checks">
+    <li class="ok"><span class="mark" aria-hidden="true">✓</span>
+      Synonyms are recorded <span class="muted small">(12 of 15 terms have synonyms)</span></li>
+    <li class="ok"><span class="mark" aria-hidden="true">✓</span>
+      Related terms are linked <span class="muted small">(7 of 15 terms have related terms)</span></li>
+    <li class="ok"><span class="mark" aria-hidden="true">✓</span>
+      No synonym is the name of another term</li>
+    <li class="ok"><span class="mark" aria-hidden="true">✓</span>
+      Names and definitions in every language (en, nl) <span class="muted small">(15 of 15 terms)</span></li>
+  </ul>
+<p class="muted small">A maintainer moves the module up by changing its <code>stage</code> in <code>ontology.yaml</code>.</p></details>
+
 <div class="toolbar">
   <button type="button" data-tree="open">Expand all</button>
   <button type="button" data-tree="close">Collapse all</button>
@@ -104,9 +128,10 @@
     </details>
   </li>
 </ul>
+
 </main>
 <footer class="wrap foot">
-  <span>Acme Logistics Vocabulary · version 317b514 · built 2026-12-05</span>
+  <span>Acme Logistics Vocabulary · version 6a211fd · built 2026-12-05</span>
   <span><a href="../feedback.html">How to give feedback</a> · made with termloom 0.1.0</span>
 </footer>
 </body>

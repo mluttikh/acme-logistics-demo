@@ -33,6 +33,35 @@
   <li class="" title="Knowledge graph">Knowledge graph</li>
 </ol>
 
+<details class="readiness panel" open>
+  <summary>Before the next stage, <strong>Knowledge graph</strong>: 1 to do</summary>
+  <h3>Taxonomy <span class="muted small">still open</span></h3>
+  <ul class="checks">
+    <li class="advice"><span class="mark" aria-hidden="true">·</span>
+      No term with only one narrower term <span class="muted small">(1 found)</span> <span class="muted small">advice</span><span class="muted small"> · Pallet (acme:pallet)</span></li>
+  </ul>
+  <h3>Ontology <span class="muted small">this stage</span></h3>
+  <ul class="checks">
+    <li class="ok"><span class="mark" aria-hidden="true">✓</span>
+      Competency questions are written down <span class="muted small">(6 in questions/shipping.yaml)</span></li>
+    <li class="ok"><span class="mark" aria-hidden="true">✓</span>
+      The ontology has classes <span class="muted small">(10 classes)</span></li>
+    <li class="ok"><span class="mark" aria-hidden="true">✓</span>
+      Every class has a definition <span class="muted small">(10 of 10 classes)</span></li>
+    <li class="ok"><span class="mark" aria-hidden="true">✓</span>
+      Every property says what it is used for and what its value is</li>
+    <li class="ok"><span class="mark" aria-hidden="true">✓</span>
+      No class that can never have members</li>
+  </ul>
+  <h3>Knowledge graph <span class="muted small">next stage</span></h3>
+  <ul class="checks">
+    <li class="todo"><span class="mark" aria-hidden="true">✗</span>
+      Every competency question has a query that answers it <span class="muted small">(5 of 6 answered)</span></li>
+    <li class="ok"><span class="mark" aria-hidden="true">✓</span>
+      Example data shows the ontology in use <span class="muted small">(example data files in the questions)</span></li>
+  </ul>
+</details>
+
 <div class="toolbar">
   <button type="button" data-tree="open">Expand all</button>
   <button type="button" data-tree="close">Collapse all</button>
@@ -204,9 +233,26 @@
     <tr><td><a href="../o/usesTransportMode.html" title="How the shipment travels: by road, rail, sea or air.">uses transport mode</a></td><td><a href="../o/Shipment.html" title="A collection of goods transported together from one shipper to one consignee under a single transport contract.">Shipment</a></td><td><a href="../o/TransportMode.html" title="The means by which a shipment is moved from one place to another.">Transport mode</a></td></tr>
   </tbody>
 </table>
+<h2 id="questions">Competency questions</h2>
+<p class="muted">The questions this module's data must be able to answer. Each with a query is checked on every change.</p>
+<ul class="checks questions">
+  <li class="ok"><span class="mark" aria-hidden="true">✓</span>
+    Which kinds of shipping unit are there? <span class="muted small">answered</span></li>
+  <li class="ok"><span class="mark" aria-hidden="true">✓</span>
+    Which parties can be involved in a shipment? <span class="muted small">answered</span></li>
+  <li class="ok"><span class="mark" aria-hidden="true">✓</span>
+    Which carrier handles shipment ACME-1001? <span class="muted small">answered</span></li>
+  <li class="ok"><span class="mark" aria-hidden="true">✓</span>
+    Which shipments go to Contoso? <span class="muted small">answered</span></li>
+  <li class="ok"><span class="mark" aria-hidden="true">✓</span>
+    Which shipments weigh more than 100 kg? <span class="muted small">answered</span></li>
+  <li class="advice"><span class="mark" aria-hidden="true">–</span>
+    Which shipments contain dangerous goods? <span class="muted small">no query yet</span></li>
+</ul>
+
 </main>
 <footer class="wrap foot">
-  <span>Acme Logistics Vocabulary · version 317b514 · built 2026-12-05</span>
+  <span>Acme Logistics Vocabulary · version 6a211fd · built 2026-12-05</span>
   <span><a href="../feedback.html">How to give feedback</a> · made with termloom 0.1.0</span>
 </footer>
 </body>
