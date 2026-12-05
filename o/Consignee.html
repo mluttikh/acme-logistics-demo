@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Consignee · Acme Logistics Vocabulary</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search-index.js" defer></script>
+<script src="../assets/app.js" defer></script>
+</head>
+<body data-root="../">
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="../index.html">Acme Logistics Vocabulary</a>
+    <nav class="modules">
+<a href="../m/shipping.html">Shipping</a><a href="../m/warehousing.html">Warehousing</a><a href="../reviews.html" class="nav-review">Reviews <span class="count">1</span></a>    </nav>
+    <div class="search">
+      <input id="q" type="search" placeholder="Search terms and synonyms…" autocomplete="off" aria-label="Search terms">
+      <ol id="results" class="results" hidden></ol>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+<nav class="crumbs">
+  <a href="../index.html">Home</a>
+ › <a href="../m/shipping.html#classes">Shipping</a> › <a href="../o/Party.html">Party</a></nav>
+
+<div class="concept">
+  <article>
+    <p class="kind">Class</p>
+    <h1>Consignee <span class="badge s-approved">approved</span></h1>
+<p class="definition">The party to whom a shipment is delivered.</p>    <p><span class="label">Models the term</span> <a href="../c/consignee.html" title="The party to whom a shipment is delivered.">Consignee</a></p>
+
+    <h2>Place in the ontology</h2>
+    <div class="grid3">
+      <div><h3>Is a kind of</h3><ul class="refs"><li><a href="../o/Party.html" title="A person or organisation that plays a role in a shipment.">Party</a></li></ul></div>
+      <div><h3>Kinds of Consignee</h3><p class="muted">None</p></div>
+      <div><h3>Never also</h3><p class="muted">None</p></div>
+    </div>
+    <h2>Properties</h2>
+<p class="muted">No properties have this class as their domain.</p><p><span class="label">Used as value of</span> <a href="../o/hasConsignee.html">has consignee</a></p>
+    <h2>Other languages</h2>
+    <table class="langs">
+      <thead><tr><th>Language</th><th>Name</th><th>Definition</th></tr></thead>
+      <tbody>
+        <tr><td>English</td><td>Consignee</td><td>The party to whom a shipment is delivered.</td></tr>
+        <tr><td>Dutch</td><td>Ontvanger</td><td>De partij aan wie een zending wordt afgeleverd.</td></tr>
+      </tbody>
+    </table>
+
+    <details class="expert">
+      <summary>Technical details</summary>
+      <p><span class="label">Identifier</span> <code id="iri">https://example.org/acme/def/ontology/Consignee</code> <button type="button" class="copy" data-copy="https://example.org/acme/def/ontology/Consignee">Copy</button></p>
+      <p><span class="label">Short form</span> <code>acmeo:Consignee</code> · <span class="label">File</span> <code>vocab/shipping/_ontology/Consignee.ttl</code></p>
+<p><a href="https://github.com/mluttikh/acme-logistics-demo/blob/main/vocab/shipping/_ontology/Consignee.ttl">View on GitHub</a> · <a href="https://github.com/mluttikh/acme-logistics-demo/commits/main/vocab/shipping/_ontology/Consignee.ttl">Change history</a> · <a href="https://github.com/mluttikh/acme-logistics-demo/edit/main/vocab/shipping/_ontology/Consignee.ttl">Edit file</a></p><pre class="source"><code>@prefix acme: &lt;https://example.org/acme/def/&gt; .
+@prefix acmeo: &lt;https://example.org/acme/def/ontology/&gt; .
+@prefix adms: &lt;http://www.w3.org/ns/adms#&gt; .
+@prefix admsstatus: &lt;http://purl.org/adms/status/&gt; .
+@prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
+@prefix owl: &lt;http://www.w3.org/2002/07/owl#&gt; .
+@prefix rdfs: &lt;http://www.w3.org/2000/01/rdf-schema#&gt; .
+@prefix skos: &lt;http://www.w3.org/2004/02/skos/core#&gt; .
+
+acmeo:Consignee
+    a owl:Class ;
+    rdfs:label &#34;Consignee&#34;@en,
+        &#34;Ontvanger&#34;@nl ;
+    skos:definition &#34;The party to whom a shipment is delivered.&#34;@en,
+        &#34;De partij aan wie een zending wordt afgeleverd.&#34;@nl ;
+    rdfs:subClassOf acmeo:Party ;
+    adms:status admsstatus:Completed ;
+    dcterms:subject acme:consignee ;
+    rdfs:isDefinedBy acme:shipping .
+</code></pre>    </details>
+  </article>
+
+  <aside class="feedback" aria-labelledby="fb-title">
+    <h2 id="fb-title">Is this right?</h2>
+    <p>Your input goes straight to the people who maintain this class (@mluttikh).</p>
+    <a class="btn primary" href="https://github.com/mluttikh/acme-logistics-demo/issues/new?template=term-comment.yml&amp;title=%5Bcomment%5D+Consignee&amp;concept=Consignee+%28https%3A%2F%2Fexample.org%2Facme%2Fdef%2Fontology%2FConsignee%29&amp;page=https%3A%2F%2Fmluttikh.github.io%2Facme-logistics-demo%2Fo%2FConsignee.html&amp;version=b6ef487&amp;current=The+party+to+whom+a+shipment+is+delivered." target="_blank" rel="noopener">Comment or ask a question</a>
+    <a class="btn" href="https://github.com/mluttikh/acme-logistics-demo/issues/new?template=suggest-change.yml&amp;title=%5Bchange%5D+Consignee&amp;concept=Consignee+%28https%3A%2F%2Fexample.org%2Facme%2Fdef%2Fontology%2FConsignee%29&amp;page=https%3A%2F%2Fmluttikh.github.io%2Facme-logistics-demo%2Fo%2FConsignee.html&amp;version=b6ef487&amp;current=The+party+to+whom+a+shipment+is+delivered." target="_blank" rel="noopener">Suggest a change</a>
+    <p class="muted small">Opens a short form on GitHub with this class already filled in. <a href="../feedback.html">More about feedback</a></p>
+  </aside>
+</div>
+</main>
+<footer class="wrap foot">
+  <span>Acme Logistics Vocabulary · version b6ef487 · built 2026-12-05</span>
+  <span><a href="../feedback.html">How to give feedback</a> · made with termloom 0.1.0</span>
+</footer>
+</body>
+</html>
