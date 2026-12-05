@@ -28,6 +28,30 @@ const MANAGED = new Set([
   STATUS, DEPRECATED, REPLACED_BY, ...Object.keys(LINK_KINDS),
 ]);
 
+/** The triples of `subject` and of the blank nodes it leads to (its restrictions, lists, ...): what moves
+ * with it to another file, as termloom's Python code does (bundle._closure). */
+export function closureOf(triples, subject) {
+  const bySubject = new Map();
+  for (const t of triples) {
+    const k = t[0].t + ":" + t[0].v;
+    if (!bySubject.has(k)) bySubject.set(k, []);
+    bySubject.get(k).push(t);
+  }
+  const out = [];
+  const seen = new Set();
+  const todo = [subject.t + ":" + subject.v];
+  while (todo.length) {
+    const k = todo.pop();
+    if (seen.has(k)) continue;
+    seen.add(k);
+    for (const t of bySubject.get(k) || []) {
+      out.push(t);
+      if (t[2].t === "bnode") todo.push("bnode:" + t[2].v);
+    }
+  }
+  return out;
+}
+
 export function slugify(text) {
   return text.normalize("NFKD").replace(/[̀-ͯ]/g, "").replace(/[^\x00-\x7f]/g, "")
     .replace(/[^A-Za-z0-9]+/g, "-").replace(/^-+|-+$/g, "").toLowerCase() || "term";
@@ -84,6 +108,7 @@ export class Vocabulary {
         });
       }
     }
+    if (this.ontology) this.ontology.reindex();
     this.children = new Map();
     for (const t of this.terms.values()) {
       for (const b of t.broader) {
@@ -219,7 +244,10 @@ export class Vocabulary {
   termsIn(text) {
     if (!text) return new Set();
     try {
-      return new Set(parse(text).triples.filter(([, p, o]) => p.v === RDF_TYPE && o.v === SKOS("Concept")).map(([s]) => s.v));
+      // Terms, and the ontology's classes and properties.
+      const ns = this.s.ontologyNs;
+      return new Set(parse(text).triples.filter(([s, p, o]) => p.v === RDF_TYPE && (o.v === SKOS("Concept") || (ns && s.t === "iri" && s.v.startsWith(ns))))
+        .map(([s]) => s.v));
     } catch (e) {
       return new Set();
     }
@@ -240,8 +268,8 @@ export class Vocabulary {
     if (!form.home || form.home === form.module) {
       return [{ path: file.path, text: this.write(this.applyForm(file.triples, form), file.prefixes), sha: file.sha }];
     }
-    const mine = file.triples.filter(([s]) => s.v === t.iri);
-    const rest = file.triples.filter(([s]) => s.v !== t.iri);
+    const mine = closureOf(file.triples, iri(t.iri));
+    const rest = file.triples.filter((x) => !mine.includes(x));
     return [
       { path: file.path, text: rest.length ? this.write(rest, file.prefixes) : null, sha: file.sha },
       { path: this.pathFor(form.module, t.id), text: this.write(this.applyForm(mine, form), file.prefixes), sha: null },
@@ -263,15 +291,17 @@ export class Vocabulary {
     }
     const refs = this.referencesTo(t.iri).filter((r) => r.subject !== this.s.baseIri + t.module);
     if (refs.length) {
-      const names = [...new Set(refs.map((r) => (this.terms.has(r.subject) ? this.label(r.subject) : r.subject)))];
-      return { ok: false, reason: `Other terms refer to "${this.label(t.iri)}": ${names.slice(0, 5).join(", ")}${names.length > 5 ? ", …" : ""}. Change those first.` };
+      const names = [...new Set(refs.map((r) => (this.terms.has(r.subject) ? this.label(r.subject)
+        : this.ontology && this.ontology.items.has(r.subject) ? this.ontology.name(r.subject) : r.subject)))];
+      return { ok: false, reason: `Other terms or classes refer to "${this.label(t.iri)}": ${names.slice(0, 5).join(", ")}${names.length > 5 ? ", …" : ""}. Change those first.` };
     }
     return { ok: true, reason: "" };
   }
 
   /** The file change that deletes term `t` from `file`: the file goes, unless other terms are in it. */
   deletion(t, file) {
-    const rest = file.triples.filter(([s]) => s.v !== t.iri);
+    const mine = closureOf(file.triples, iri(t.iri));
+    const rest = file.triples.filter((x) => !mine.includes(x));
     return [{ path: file.path, text: rest.length ? this.write(rest, file.prefixes) : null, sha: file.sha }];
   }
 
