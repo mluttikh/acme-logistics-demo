@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Consignee · Acme Logistics Vocabulary</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search-index.js" defer></script>
+<script src="../assets/app.js" defer></script>
+</head>
+<body data-root="../">
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="../index.html">Acme Logistics Vocabulary</a>
+    <nav class="modules">
+<a href="../m/shipping.html">Shipping</a><a href="../m/warehousing.html">Warehousing</a>    </nav>
+    <div class="search">
+      <input id="q" type="search" placeholder="Search terms and synonyms…" autocomplete="off" aria-label="Search terms">
+      <ol id="results" class="results" hidden></ol>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+<nav class="crumbs">
+  <a href="../index.html">Home</a>
+ › <a href="../m/shipping.html">Shipping</a> › <a href="../c/party.html">Party</a></nav>
+
+<div class="concept">
+  <article>
+    <h1>Consignee <span class="badge s-approved">approved</span></h1>
+<p class="definition">The party to whom a shipment is delivered.</p>
+    <p><span class="label">Also called</span> <span class="chip">receiver</span><span class="chip">recipient</span></p>
+
+    <h2>Connections</h2>
+    <figure class="graph-wrap"><svg class="graph" viewBox="0 0 760 180" role="img" aria-label="How Consignee relates to other terms"><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="arrowhead"/></marker></defs><text x="24" y="22" class="col">Broader</text><path d="M224 58.0 C 250 58.0, 254 58.0, 280 58.0" class="edge" marker-end="url(#arr)"/><a href="../c/party.html"><title>Party: A person or organisation that plays a role in a shipment.</title><rect x="24" y="40.0" width="200" height="36" rx="8" class="n"/><text x="124.0" y="62.5" text-anchor="middle" class="n-t">Party</text></a><text x="388.0" y="102" class="col">Related</text><path d="M380.0 76.0 V 116" class="edge rel"/><a href="../c/delivery.html"><title>Delivery: The handover of a shipment to the consignee at the agreed place and time.</title><rect x="280" y="116" width="200" height="36" rx="8" class="n rel"/><text x="380.0" y="138.5" text-anchor="middle" class="n-t">Delivery</text></a><rect x="280" y="40.0" width="200" height="36" rx="8" class="me"/><text x="380.0" y="62.5" text-anchor="middle" class="me-t">Consignee</text></svg></figure>
+    <div class="grid3">
+      <div><h3>Broader</h3><ul class="refs"><li><a href="../c/party.html" title="A person or organisation that plays a role in a shipment.">Party</a></li></ul></div>
+      <div><h3>Narrower</h3><p class="muted">None</p></div>
+      <div><h3>Related</h3><ul class="refs"><li><a href="../c/delivery.html" title="The handover of a shipment to the consignee at the agreed place and time.">Delivery</a></li></ul></div>
+    </div>
+
+    <h2>Other languages</h2>
+    <table class="langs">
+      <thead><tr><th>Language</th><th>Name</th><th>Synonyms</th><th>Definition</th></tr></thead>
+      <tbody>
+        <tr><td>English</td><td>Consignee</td><td>receiver, recipient</td><td>The party to whom a shipment is delivered.</td></tr>
+        <tr><td>Dutch</td><td>Ontvanger</td><td>geadresseerde</td><td>De partij aan wie een zending wordt afgeleverd.</td></tr>
+      </tbody>
+    </table>
+
+
+    <details class="expert">
+      <summary>Technical details</summary>
+      <p><span class="label">Identifier</span> <code id="iri">https://example.org/acme/def/consignee</code> <button type="button" class="copy" data-copy="https://example.org/acme/def/consignee">Copy</button></p>
+      <p><span class="label">Short form</span> <code>acme:consignee</code> · <span class="label">File</span> <code>vocab/shipping/consignee.ttl</code></p>
+<p><a href="https://github.com/mluttikh/acme-logistics-demo/blob/main/vocab/shipping/consignee.ttl">View on GitHub</a> · <a href="https://github.com/mluttikh/acme-logistics-demo/commits/main/vocab/shipping/consignee.ttl">Change history</a> · <a href="https://github.com/mluttikh/acme-logistics-demo/edit/main/vocab/shipping/consignee.ttl">Edit file</a></p><pre class="source"><code>@prefix acme: &lt;https://example.org/acme/def/&gt; .
+@prefix adms: &lt;http://www.w3.org/ns/adms#&gt; .
+@prefix admsstatus: &lt;http://purl.org/adms/status/&gt; .
+@prefix skos: &lt;http://www.w3.org/2004/02/skos/core#&gt; .
+
+acme:consignee
+    a skos:Concept ;
+    skos:prefLabel &#34;Consignee&#34;@en,
+        &#34;Ontvanger&#34;@nl ;
+    skos:altLabel &#34;receiver&#34;@en,
+        &#34;recipient&#34;@en,
+        &#34;geadresseerde&#34;@nl ;
+    skos:definition &#34;The party to whom a shipment is delivered.&#34;@en,
+        &#34;De partij aan wie een zending wordt afgeleverd.&#34;@nl ;
+    skos:broader acme:party ;
+    skos:related acme:delivery ;
+    skos:inScheme acme:shipping ;
+    adms:status admsstatus:Completed .
+</code></pre>    </details>
+  </article>
+
+  <aside class="feedback" aria-labelledby="fb-title">
+    <h2 id="fb-title">Is this right?</h2>
+    <p>Your input goes straight to the people who maintain this term (@mluttikh).</p>
+    <a class="btn primary" href="https://github.com/mluttikh/acme-logistics-demo/issues/new?template=term-comment.yml&amp;title=%5Bcomment%5D+Consignee&amp;concept=Consignee+%28https%3A%2F%2Fexample.org%2Facme%2Fdef%2Fconsignee%29&amp;page=https%3A%2F%2Fmluttikh.github.io%2Facme-logistics-demo%2Fc%2Fconsignee.html&amp;version=5cbf080&amp;current=The+party+to+whom+a+shipment+is+delivered." target="_blank" rel="noopener">Comment or ask a question</a>
+    <a class="btn" href="https://github.com/mluttikh/acme-logistics-demo/issues/new?template=suggest-change.yml&amp;title=%5Bchange%5D+Consignee&amp;concept=Consignee+%28https%3A%2F%2Fexample.org%2Facme%2Fdef%2Fconsignee%29&amp;page=https%3A%2F%2Fmluttikh.github.io%2Facme-logistics-demo%2Fc%2Fconsignee.html&amp;version=5cbf080&amp;current=The+party+to+whom+a+shipment+is+delivered." target="_blank" rel="noopener">Suggest a change</a>
+    <a class="btn" href="https://github.com/mluttikh/acme-logistics-demo/issues/new?template=new-term.yml&amp;title=%5Bnew+term%5D+under+Consignee&amp;concept=Consignee+%28https%3A%2F%2Fexample.org%2Facme%2Fdef%2Fconsignee%29&amp;page=https%3A%2F%2Fmluttikh.github.io%2Facme-logistics-demo%2Fc%2Fconsignee.html&amp;version=5cbf080&amp;parent=Consignee+%28https%3A%2F%2Fexample.org%2Facme%2Fdef%2Fconsignee%29" target="_blank" rel="noopener">Propose a narrower term</a>
+    <p class="muted small">Opens a short form on GitHub with this term already filled in. <a href="../feedback.html">More about feedback</a></p>
+  </aside>
+</div>
+</main>
+<footer class="wrap foot">
+  <span>Acme Logistics Vocabulary · version 5cbf080 · built 2026-12-05</span>
+  <span><a href="../feedback.html">How to give feedback</a> · made with termloom 0.1.0</span>
+</footer>
+</body>
+</html>
