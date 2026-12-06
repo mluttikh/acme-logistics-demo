@@ -6,6 +6,7 @@
 import { Vocabulary, LINK_KINDS, slugify } from "./model.js";
 import { Ontology, KIND_NAMES, CHARACTERISTICS, classId, propertyId, classIndex } from "./ontology.js";
 import { NS } from "./turtle.js";
+import { expressionWords, ExpressionError, facetDatatype } from "./expressions.js";
 import { Shapes, SEVERITIES } from "./shapes.js";
 import { LocalBackend, GitHubBackend, ConflictError, blobSha } from "./backends.js";
 import { exportSheet, columnHelp, writeXlsx, toCsv, readTable, planImport, sentence } from "./sheet.js";
@@ -262,6 +263,45 @@ function isDirty() {
   return !!(editor && editor.dirty);
 }
 
+/** What the open, changed form is about, for messages: "the class Shipment", "a new term". */
+function editorSubject() {
+  const kind = editor.onto ? what(editor.form.kind) : "term";
+  const name = (editor.form.labels?.[S.defaultLanguage] || "").trim();
+  return editor.form.isNew ? (name ? `the new ${kind} "${name}"` : `a new ${kind}`) : `the ${kind} "${name || editor.id}"`;
+}
+
+/** Someone wants to go elsewhere (`hash`) with unsaved changes: ask, where they are, whether to save them
+ * first, discard them, or stay. */
+function askLeave(hash) {
+  const table = !editor.saveBtn; // changed rows in the table view
+  const canSave = !table && !editor.readOnly;
+  const fields = editor.onto && editor.original ? changedFields(editor.original, editor.form) : [];
+  const saveAndGo = h("button", { class: "ed-btn primary", type: "button", onclick: async () => {
+    $("#ed-dialog").close();
+    await (editor.onto ? saveItem() : save());
+    if (!isDirty()) go(hash); // not saved (a problem to fix first): the form shows why
+  } }, "Save and go on");
+  dialog(h("h2", {}, "Unsaved changes"),
+    h("p", {}, table ? `You changed ${editor.form.labels[S.defaultLanguage]} and haven't saved them.`
+      : `You changed ${editorSubject()}${fields.length ? ` (${fields.join(", ")})` : ""} and haven't saved it yet.`),
+    h("p", { class: "muted" }, canSave ? "Save your changes before you go on, or discard them." : "Discard your changes to go on, or stay to save them."),
+    h("div", { class: "ed-actions" }, canSave ? saveAndGo : null,
+      h("button", { class: "ed-btn", type: "button", onclick: () => { $("#ed-dialog").close(); editor.dirty = false; go(hash); } }, "Discard changes"),
+      closeButton("Keep editing")));
+  (canSave ? saveAndGo : $("#ed-dialog").querySelector("button")).focus();
+}
+
+/** An action that needs the changes saved first: say so where it is seen, and point at the Save button. */
+function saveFirst() {
+  toast(`Save or undo your changes to ${editorSubject()} first.`);
+  const btn = editor.saveBtn;
+  if (btn) {
+    btn.classList.remove("ed-attention");
+    void btn.offsetWidth; // restart the animation
+    btn.classList.add("ed-attention");
+  }
+}
+
 let lastHash = "";
 function route() {
   if (suppressHash) { suppressHash = false; return; }
@@ -273,9 +313,7 @@ function route() {
   if (isDirty() && hash !== lastHash) {
     suppressHash = true;
     location.hash = lastHash;
-    notice([`You have unsaved changes to "${editor.form.labels[S.defaultLanguage] || "a new term"}". `,
-      h("button", { class: "ed-btn", type: "button", onclick: () => { notice(""); save(); } }, "Save"), " ",
-      h("button", { class: "ed-btn", type: "button", onclick: () => { editor.dirty = false; notice(""); go(hash); } }, "Discard changes")]);
+    askLeave(hash);
     return;
   }
   if (hash !== lastHash) {
@@ -505,9 +543,15 @@ function openNew(moduleId, broader) {
   renderForm();
 }
 
+/** A form value as JSON, without empty texts and lists: an emptied field is no change. */
+const sameJson = (x) => JSON.stringify(x, (k, v) => {
+  if (!v || typeof v !== "object" || Array.isArray(v)) return v;
+  return Object.fromEntries(Object.entries(v).filter(([, y]) => y !== "" && !(Array.isArray(y) && !y.length)));
+});
+
 function markDirty() {
   if (!editor) return;
-  editor.dirty = editor.original ? JSON.stringify(editor.form) !== JSON.stringify(editor.original) : true;
+  editor.dirty = editor.original ? sameJson(editor.form) !== sameJson(editor.original) : true;
   updateFormState();
 }
 
@@ -851,7 +895,7 @@ async function save() {
 
 async function askDelete() {
   if (!editor || editor.form.isNew) return;
-  if (editor.dirty) return notice("Save or undo your changes to this term first.", true);
+  if (editor.dirty) return saveFirst();
   const t = V.terms.get(editor.form.iri);
   const name = V.label(t.iri);
   const dlg = $("#ed-dialog");
@@ -930,7 +974,7 @@ function chips(form, lang, ro, key = "synonyms") {
 
 /** Choose terms (broader, related, replacedBy), or classes and properties (`source`), by typing part of
  * their name. Classes and properties of other ontologies can be given as prefix:name or a full IRI. */
-function picker(form, key, { single = false, ro = false, source = SOURCES.term, onchange = null } = {}) {
+function picker(form, key, { single = false, ro = false, source = SOURCES.term, onchange = null, repeat = false } = {}) {
   const box = h("div", { class: "ed-chips" });
   const values = () => (single ? (form[key] ? [form[key]] : []) : form[key]);
   const input = h("input", { type: "text", disabled: ro, placeholder: source.placeholder, autocomplete: "off", role: "combobox", "aria-expanded": "false" });
@@ -945,7 +989,7 @@ function picker(form, key, { single = false, ro = false, source = SOURCES.term, 
     else markDirty();
   }
   function pick(iriValue) {
-    if (!values().includes(iriValue)) set(single ? [iriValue] : [...values(), iriValue]);
+    if (repeat || !values().includes(iriValue)) set(single ? [iriValue] : [...values(), iriValue]);
     input.value = "";
     closeMenu();
     input.focus();
@@ -956,7 +1000,7 @@ function picker(form, key, { single = false, ro = false, source = SOURCES.term, 
   }
   function suggest() {
     const self = editor ? editor.form.iri || (editor.onto ? S.ontologyNs : S.baseIri) + editor.id : "";
-    hits = source.find(input.value).filter((i) => i !== self && !values().includes(i));
+    hits = source.find(input.value).filter((i) => (repeat || i !== self) && (repeat || !values().includes(i)));
     active = 0;
     menu.replaceChildren(...hits.map((i, n) => h("li", { role: "option", class: n === active ? "active" : null, onmousedown: (e) => { e.preventDefault(); pick(i); } },
       source.label(i), h("small", {}, source.sub(i) || ""))));
@@ -979,9 +1023,9 @@ function picker(form, key, { single = false, ro = false, source = SOURCES.term, 
     else if (e.key === "Backspace" && !input.value && values().length) set(values().slice(0, -1));
   });
   function draw() {
-    box.replaceChildren(...values().map((i) => h("span", { class: "ed-chip" },
+    box.replaceChildren(...values().map((i, n) => h("span", { class: "ed-chip" },
       source.href(i) ? h("a", { href: source.href(i) }, source.label(i)) : source.label(i),
-      ro ? null : h("button", { type: "button", "aria-label": `Remove ${source.label(i)}`, onclick: () => set(values().filter((x) => x !== i)) }, "×"))),
+      ro ? null : h("button", { type: "button", "aria-label": `Remove ${source.label(i)}`, onclick: () => set(values().filter((_, m) => m !== n)) }, "×"))),
     ...(single && values().length ? [] : [input]), menu);
   }
   draw();
@@ -1139,7 +1183,7 @@ const listOf = (xs, max = 40) => h("ul", { class: "ed-import" }, xs.slice(0, max
 /** Merge the open term into another: it is deprecated, and everything that pointed to it points to the other. */
 function askMerge() {
   if (!editor || editor.form.isNew) return;
-  if (editor.dirty) return notice("Save or undo your changes to this term first.", true);
+  if (editor.dirty) return saveFirst();
   const from = editor.form.iri;
   const name = V.label(from);
   const choice = { into: "" };
@@ -1173,7 +1217,7 @@ function askMerge() {
 /** Move the open term and its narrower terms to another module. */
 function askMoveBranch() {
   if (!editor || editor.form.isNew) return;
-  if (editor.dirty) return notice("Save or undo your changes to this term first.", true);
+  if (editor.dirty) return saveFirst();
   const top = editor.form.iri;
   const name = V.label(top);
   const branch = branchOf(V, top);
@@ -1270,7 +1314,7 @@ function sheetSection(moduleId) {
 }
 
 async function importSheet(moduleId, file) {
-  if (isDirty()) return notice("Save or undo your changes to the open term first.", true);
+  if (isDirty()) return saveFirst();
   let plan;
   try {
     plan = planImport(V, await readTable(new Uint8Array(await file.arrayBuffer())), moduleId);
@@ -1593,9 +1637,11 @@ function openPalette() {
 const HOW = { some: "at least one", only: "only", exactly: "exactly", min: "at least", max: "at most" };
 const KIND_HINT = { object: "Links one thing to another, such as a shipment to its carrier.", datatype: "Holds a value, such as a weight, a date or a code." };
 const FIELD_WORDS = { labels: "name", otherNames: "other names", definitions: "definition", comments: "comment", superclasses: "broader classes",
-  equivalent: "equivalent classes", disjoint: "classes it never overlaps with", rules: "rules", status: "status", replacedBy: "replacement",
+  equivalent: "equivalent classes", defined: "full definition", disjoint: "classes it never overlaps with", rules: "rules", status: "status", replacedBy: "replacement",
   term: "term", domain: "used for", range: "value", superproperties: "broader properties", inverse: "other direction",
-  characteristics: "characteristics", kind: "kind", kept: "other statements", types: "classes", values: "values", checks: "checks on data" };
+  characteristics: "characteristics", sameProperties: "same properties", disjointProperties: "properties never together", chains: "chains",
+  keys: "keys", divisions: "kinds it is divided into", sameAs: "same as", differentFrom: "different from",
+  kind: "kind", kept: "other statements", types: "classes", values: "values", checks: "checks on data" };
 
 const moduleTitle = (id) => (S.modules.find((m) => m.id === id) || {}).title || id || "";
 const itemHref = (v) => (O.items.has(v) ? `#${O.items.get(v).kind === "individual" ? "individual" : "class"}=${encodeURIComponent(O.items.get(v).id)}` : null);
@@ -1832,20 +1878,33 @@ function renderItemForm() {
     sections.push(...individualSections(form, ro, moduleField, field));
   } else if (isClass) {
     const rulesBox = h("div", { class: "ed-rules", dataset: { field: "rules" } });
-    const drawRules = () => rulesBox.replaceChildren(...form.rules.map((r, k) => ruleRow(r, k, ro, () => { form.rules.splice(k, 1); drawRules(); markDirty(); })));
+    const drawRules = () => rulesBox.replaceChildren(...form.rules.map((r, k) => expressionBox(form.rules, k, { ro, field: `rule-${k}`,
+      remove: () => { form.rules.splice(k, 1); drawRules(); markDirty(); } })));
     drawRules();
+    const definedBox = h("div", { class: "ed-rules", dataset: { field: "defined" } });
+    const drawDefined = () => definedBox.replaceChildren(...form.defined.map((d, k) => expressionBox(form.defined, k, { ro, field: `defined-${k}`, what: "definition",
+      remove: () => { form.defined.splice(k, 1); drawDefined(); markDirty(); } })));
+    drawDefined();
     const inherited = inheritedRules(form.iri);
     sections.push(h("section", { class: "ed-section" }, h("h2", {}, "Place among the classes"),
       moduleField,
       field("Is a kind of", "Broader classes: every member of this class is also a member of these.", picker(form, "superclasses", { ro, source: SOURCES.class }), "superclasses"),
       field("Exactly the same as", "Classes with exactly the same members, for example the same class in another ontology.", picker(form, "equivalent", { ro, source: SOURCES.class }), "equivalent"),
-      field("Never overlaps with", "Classes that can't share a member with this one: nothing is both.", picker(form, "disjoint", { ro, source: SOURCES.class }), "disjoint")));
+      field("Never overlaps with", "Classes that can't share a member with this one: nothing is both.", picker(form, "disjoint", { ro, source: SOURCES.class }), "disjoint"),
+      disjointGroups(form.iri),
+      divisionsField(form, name)));
+    sections.push(h("section", { class: "ed-section" }, h("h2", {}, "Full definition"),
+      h("p", { class: "ed-hint" }, `What makes something ${name ? `a ${name}` : "a member"}, and nothing else: for example, "Vehicle and has driver: at least one Person". `
+        + "A reasoner then counts everything that fits as a member, even if nobody said so."),
+      definedBox,
+      ro ? null : h("button", { class: "ed-btn", type: "button", onclick: () => { form.defined.push({ t: "and", items: [form.superclasses[0] || "", newRule()] }); drawDefined(); markDirty(); } }, "+ Add a full definition")));
     sections.push(h("section", { class: "ed-section" }, h("h2", {}, "Rules"),
       h("p", { class: "ed-hint" }, `What is true of every ${name || "member"}: for example, "has shipper: exactly 1 Shipper".`),
       rulesBox,
-      ro ? null : h("button", { class: "ed-btn", type: "button", onclick: () => { form.rules.push({ prop: "", how: "some", n: 1, value: "" }); drawRules(); markDirty(); } }, "+ Add rule"),
+      ro ? null : h("button", { class: "ed-btn", type: "button", onclick: () => { form.rules.push(newRule()); drawRules(); markDirty(); } }, "+ Add rule"),
       inherited.length ? h("div", { class: "ed-inherited" }, h("h3", {}, "From broader classes"),
         h("ul", {}, inherited.map(([owner, words]) => h("li", {}, words, h("span", { class: "muted small" }, " · from ", h("a", { href: itemHref(owner) }, O.name(owner))))))) : null));
+    sections.push(h("section", { class: "ed-section" }, h("h2", {}, "Identity"), keysField(form, name)));
     if (form.checks) sections.push(checksSection(form, ro, name));
     const members = form.iri ? O.membersOf(form.iri) : [];
     if (members.length || (!form.isNew && canWrite)) {
@@ -1855,8 +1914,20 @@ function renderItemForm() {
         !form.isNew && canWrite ? h("a", { class: "ed-btn", href: `#newindividual=${encodeURIComponent(form.module)}&type=${encodeURIComponent(editor.id)}` }, "+ Individual") : null));
     }
   } else {
+    const limitsBox = h("div", { class: "ed-range-limits" });
+    const drawLimits = () => {
+      const show = form.kind === "datatype" && form.range;
+      limitsBox.replaceChildren(...(show ? [h("span", { class: "ed-hint" }, "Limits: which values fit, such as at least 0, or at most 8 characters."),
+        facetRows(() => form.range, form.rangeLimits, ro, markDirty, () => { drawLimits(); markDirty(); })] : []));
+    };
+    drawLimits();
     const rangeControl = form.kind === "datatype"
-      ? h("select", { disabled: ro, name: "range", onchange: (e) => { form.range = e.target.value; markDirty(); } },
+      ? h("select", { disabled: ro, name: "range", onchange: (e) => {
+        form.range = e.target.value;
+        form.rangeLimits.forEach((f) => { f.v = { ...f.v, dt: facetDatatype(form.range, f.f) }; });
+        drawLimits();
+        markDirty();
+      } },
         h("option", { value: "", selected: !form.range }, "Any value"),
         S.datatypeChoices.map(([v, n]) => h("option", { value: v, selected: v === form.range }, n)),
         form.range && !S.datatypeChoices.some(([v]) => v === form.range) ? h("option", { value: form.range, selected: true }, O.name(form.range)) : null)
@@ -1865,12 +1936,16 @@ function renderItemForm() {
       moduleField,
       field("Used for", "The classes this property describes. Anything that has it is then a member of these.", picker(form, "domain", { ro, source: SOURCES.class }), "domain"),
       field(form.kind === "datatype" ? "Kind of value" : "Links to", form.kind === "datatype" ? "" : "The class of the things it links to.", rangeControl, "range"),
+      form.kind === "datatype" ? limitsBox : null,
       h("fieldset", { class: "ed-checks", dataset: { field: "characteristics" } }, h("legend", {}, "Characteristics"),
         Object.entries(CHARACTERISTICS).filter(([, c]) => c.kinds.includes(form.kind)).map(([k, c]) => h("label", { class: "ed-check" },
           h("input", { type: "checkbox", checked: !!form.characteristics[k], disabled: ro, onchange: (e) => { form.characteristics[k] = e.target.checked; markDirty(); } }),
           h("span", {}, h("strong", {}, c.label), " ", h("span", { class: "ed-hint" }, c.hint))))),
       field("Is a kind of", "Broader properties: whatever has this property also has these.", picker(form, "superproperties", { ro, source: SOURCES.property }), "superproperties"),
-      form.kind === "object" ? field("Other direction", "The property that says the same, the other way round: \"carries\" for \"carried by\".", picker(form, "inverse", { single: true, ro, source: SOURCES.property }), "inverse") : null));
+      form.kind === "object" ? field("Other direction", "The property that says the same, the other way round: \"carries\" for \"carried by\".", picker(form, "inverse", { single: true, ro, source: SOURCES.property }), "inverse") : null,
+      field("Same as", "Properties that mean exactly the same, for example in another ontology: whatever has one has the other.", picker(form, "sameProperties", { ro, source: SOURCES.property }), "sameProperties"),
+      field("Never together with", "Properties that never link the same two things: \"parent of\" and \"married to\".", picker(form, "disjointProperties", { ro, source: SOURCES.property }), "disjointProperties"),
+      form.kind === "object" ? chainsField(form) : null));
   }
   if (others.length) {
     sections.push(h("section", { class: "ed-section" }, h("h2", {}, "Other languages"),
@@ -1948,7 +2023,10 @@ function individualSections(form, ro, moduleField, field) {
   return [
     h("section", { class: "ed-section" }, h("h2", {}, "What it is"),
       moduleField,
-      field("Is a", "The classes it is a member of: a carrier, a transport mode.", picker(form, "types", { ro, source: SOURCES.class, onchange: () => draw() }), "types")),
+      field("Is a", "The classes it is a member of: a carrier, a transport mode.", picker(form, "types", { ro, source: SOURCES.class, onchange: () => draw() }), "types"),
+      field("Same as", "Other names for the same thing, such as the same individual in another dataset.", picker(form, "sameAs", { ro, source: SOURCES.individual }), "sameAs"),
+      field("Different from", "Individuals that are surely not this one, even if they look alike. Reasoners don't assume that two names mean two things.",
+        picker(form, "differentFrom", { ro, source: SOURCES.individual }), "differentFrom")),
     h("section", { class: "ed-section" }, h("h2", {}, "Values"),
       h("p", { class: "ed-hint" }, "What is known about it: a property, and its value. A relationship links to another individual."),
       rows, hints,
@@ -1967,22 +2045,299 @@ function ontoProblems() {
     ? { ...p, level: "warning", message: `${p.message} (This was already so before your change.)` } : p));
 }
 
-/** One rule: [property] [at least one | only | exactly | at least | at most] [n] [class or kind of value]. */
-function ruleRow(r, k, ro, remove) {
-  const del = ro ? null : h("button", { class: "ed-btn link", type: "button", "aria-label": "Remove rule", onclick: remove }, "Remove");
-  if (r.fixed) {
-    return h("div", { class: "ed-rule fixed", dataset: { field: `rule-${k}` } }, h("span", {}, r.fixed),
-      h("span", { class: "muted small" }, " · kept as written; change it in the file"), del);
+/** Groups of classes that never overlap (owl:AllDisjointClasses in a module's _ontology.ttl) with `v` in them. */
+function disjointGroups(v) {
+  if (!v) return null;
+  const groups = [];
+  for (const x of O.g.subjects(NS.rdf + "type", { t: "iri", v: NS.owl + "AllDisjointClasses" })) {
+    for (const m of O.g.objects(x, NS.owl + "members")) {
+      const members = O.g.list(m).filter((c) => c.t === "iri").map((c) => c.v);
+      if (members.includes(v)) groups.push(members.filter((c) => c !== v));
+    }
   }
+  return groups.length ? h("p", { class: "ed-hint" }, "Also never overlaps, in a group of classes written in the module's _ontology.ttl: ",
+    groups.map((g, i) => [i ? "; " : "", g.map((c, j) => [j ? ", " : "", itemHref(c) ? h("a", { href: itemHref(c) }, O.name(c)) : O.name(c)])])) : null;
+}
+
+/** A field of lists, each a row of chips: chains (properties one after the other), keys (properties that
+ * together identify a member) and divisions (the classes a class is divided into). `say(list)` puts a row
+ * in words. */
+function listsField(form, key, { label, hint, source, repeat = false, what, add, say, empty }) {
+  const box = h("div", { class: "ed-rules" });
+  const prefix = { chains: "chain", keys: "key", divisions: "division" }[key];
+  const draw = () => box.replaceChildren(...form[key].map((_, k) => {
+    const words = h("p", { class: "ed-expr-words muted small" });
+    const update = () => { words.textContent = say(form[key][k]); }; // the picker replaces the list: read it afresh
+    update();
+    return h("div", { class: "ed-expr", dataset: { field: `${prefix}-${k}` } },
+      h("div", { class: key === "chains" ? "ed-chain" : null }, picker(form[key], k, { ro: editor.readOnly, repeat, source, onchange: () => { update(); markDirty(); } })),
+      h("div", { class: "ed-expr-foot" }, words, editor.readOnly ? null : h("button", { class: "ed-btn link", type: "button", "aria-label": `Remove ${what}`,
+        onclick: () => { form[key].splice(k, 1); draw(); markDirty(); } }, "Remove")));
+  }));
+  draw();
+  return h("div", { class: "ed-field", dataset: { field: key } }, h("span", {}, label), h("span", { class: "ed-hint" }, hint),
+    box, form[key].length || editor.readOnly ? null : empty ? h("span", { class: "muted small" }, empty) : null,
+    editor.readOnly ? null : h("button", { class: "ed-btn", type: "button", onclick: () => { form[key].push([]); draw(); markDirty(); } }, add));
+}
+
+/** "Follows from": property chains. "has vehicle, then has driver" for "has driver of shipment" says: if a
+ * shipment has a vehicle, and that vehicle has a driver, the shipment has that driver too. */
+function chainsField(form) {
+  const name = (form.labels[S.defaultLanguage] || "").trim() || "this property";
+  const L = (i) => String.fromCharCode(65 + i);
+  return listsField(form, "chains", { label: "Follows from", what: "chain", add: "+ Add a chain", source: SOURCES.property, repeat: true,
+    hint: "Properties one after the other that imply this one: \"has vehicle\", then \"has driver\" gives a shipment's driver.",
+    say: (chain) => (chain.length < 2 ? "Choose two or more properties, in order."
+      : `Means: if A ${chain.map((p, i) => `${i ? `, and ${L(i)} ` : ""}${O.name(p)} ${L(i + 1)}`).join("")}, then A ${name} ${L(chain.length)}.`) });
+}
+
+/** "Identified by": keys (owl:hasKey). */
+function keysField(form, name) {
+  return listsField(form, "keys", { label: "Identified by", what: "key", add: "+ Add a key", source: SOURCES.property,
+    hint: "Properties whose values together identify a member: two members with the same values are the same thing.",
+    say: (key) => (!key.length ? "Choose one or more properties." : `Means: no two different ${name || "members"}s have the same ${key.map((p) => O.name(p)).join(" and ")}.`) });
+}
+
+/** "Is divided into": a disjoint union (owl:disjointUnionOf). */
+function divisionsField(form, name) {
+  return listsField(form, "divisions", { label: "Is divided into", what: "division", add: "+ Divide into kinds", source: SOURCES.class,
+    hint: "Kinds that together make up this class, without overlap: every member is exactly one of them.",
+    say: (parts) => (parts.length < 2 ? "Choose two or more classes."
+      : `Means: every ${name || "member"} is exactly one of ${parts.map((c) => O.name(c)).join(", ")}; each of them is a kind of ${name || "this class"}.`) });
+}
+
+// -- the class-expression builder -----------------------------------------------------------------------
+
+const COUNTED = ["exactly", "min", "max"];
+const GROUPS = { and: "all of", or: "any of" };
+const restrictionOf = (x) => x && typeof x === "object" && !x.fixed && (x.t || "restriction") === "restriction";
+
+/** A rule, or a full definition, in the class-expression builder: in words (groups of "all of" / "any of" /
+ * "not", and rules of property · how many · what), or as text in Manchester syntax. Both views edit the
+ * same expression, `holder[key]`; a sentence below says what it means. */
+function expressionBox(holder, key, { ro = false, remove = null, field = "", what = "rule" } = {}) {
+  const x0 = holder[key];
+  if (x0.fixed || x0.t === "fixed") {
+    return h("div", { class: "ed-rule fixed", dataset: { field } }, h("span", {}, x0.fixed || x0.words),
+      h("span", { class: "muted small" }, " · kept as written; change it in the file"),
+      ro || !remove ? null : h("button", { class: "ed-btn link", type: "button", "aria-label": `Remove ${what}`, onclick: remove }, "Remove"));
+  }
+  let mode = "words";
+  const box = h("div", { class: "ed-expr", dataset: { field } });
+  const body = h("div", { class: "ed-expr-body" });
+  const words = h("p", { class: "ed-expr-words muted small", "aria-live": "polite" });
+  const toggle = h("button", { class: "ed-btn link", type: "button", "aria-pressed": "false", title: "Write it in Manchester syntax, as in Protégé" });
+  const say = () => { words.textContent = `Means: ${expressionWords(holder[key], (v) => (v === NS.owl + "Thing" ? "thing" : O.name(v)))}.`; };
+  const changed = () => { say(); markDirty(); };
+  const redraw = () => { draw(); changed(); };
+  function draw() {
+    toggle.textContent = mode === "words" ? "As text" : "In words";
+    toggle.setAttribute("aria-pressed", String(mode === "text"));
+    body.replaceChildren(mode === "words" ? exprNode(holder, key, { ro, changed, redraw, top: true }) : exprText(holder, key, { ro, changed }));
+    say();
+  }
+  toggle.onclick = () => {
+    if (mode === "words" && O.expressionText(holder[key]) === null) return toast("Part of this is kept as written, so it can't be shown as text.");
+    mode = mode === "words" ? "text" : "words";
+    draw();
+  };
+  draw();
+  box.append(body, h("div", { class: "ed-expr-foot" }, words, h("span", { class: "ed-expr-actions" }, toggle,
+    ro || !remove ? null : h("button", { class: "ed-btn link", type: "button", "aria-label": `Remove ${what}`, onclick: remove }, "Remove"))));
+  return box;
+}
+
+/** One part of an expression in words; `parent[key]` is a class (a string), a group, a "not", "one of" or a rule. */
+function exprNode(parent, key, ctx) {
+  const { ro, changed, redraw } = ctx;
+  const x = parent[key];
+  const set = (y) => { parent[key] = y; redraw(); };
+  if (typeof x === "string") {
+    return h("div", { class: "ed-expr-class" },
+      h("div", { class: "ed-rule-value" }, picker(parent, key, { single: true, ro, source: SOURCES.value, onchange: changed })),
+      ro ? null : combineMenu(x, set, ctx.top, false, O.isDatatype(x || "-")));
+  }
+  const t = x.t || "restriction";
+  if (t === "and" || t === "or") {
+    const items = x.items.map((_, k) => h("div", { class: "ed-expr-item" }, exprNode(x.items, k, { ...ctx, top: false }),
+      ro ? null : h("button", { class: "ed-btn link", type: "button", "aria-label": "Remove this part", title: "Remove this part",
+        onclick: () => { x.items.splice(k, 1); if (x.items.length === 1) parent[key] = x.items[0]; redraw(); } }, "×")));
+    return h("div", { class: "ed-expr-group" },
+      h("div", { class: "ed-expr-head" },
+        h("select", { disabled: ro, "aria-label": "All or any", onchange: (e) => { x.t = e.target.value; redraw(); } },
+          Object.entries(GROUPS).map(([v, w]) => h("option", { value: v, selected: v === t }, w))),
+        ro ? null : h("span", { class: "ed-expr-add" },
+          h("button", { class: "ed-btn link", type: "button", onclick: () => { x.items.push(""); redraw(); } }, "+ class"),
+          h("button", { class: "ed-btn link", type: "button", onclick: () => { x.items.push(newRule()); redraw(); } }, "+ rule"),
+          h("button", { class: "ed-btn link", type: "button", onclick: () => { x.items.push({ t: t === "and" ? "or" : "and", items: ["", ""] }); redraw(); } }, `+ ${t === "and" ? "any of" : "all of"}`))),
+      items);
+  }
+  if (t === "not") {
+    return h("div", { class: "ed-expr-group not" },
+      h("div", { class: "ed-expr-head" }, h("strong", {}, "not"),
+        ro ? null : h("button", { class: "ed-btn link", type: "button", onclick: () => set(x.item) }, "Drop the not")),
+      h("div", { class: "ed-expr-item" }, exprNode(x, "item", { ...ctx, top: false })));
+  }
+  if (t === "facets") {
+    return h("div", { class: "ed-expr-group" },
+      h("div", { class: "ed-expr-head" },
+        h("select", { disabled: ro, "aria-label": "Kind of value", onchange: (e) => { x.base = e.target.value; redraw(); } },
+          S.datatypeChoices.map(([v, n]) => h("option", { value: v, selected: v === x.base }, n)),
+          S.datatypeChoices.some(([v]) => v === x.base) ? null : h("option", { value: x.base, selected: true }, O.name(x.base))),
+        h("strong", {}, "with limits"),
+        ro ? null : h("button", { class: "ed-btn link", type: "button", onclick: () => set(x.base) }, "Drop the limits")),
+      facetRows(() => x.base, x.facets, ro, changed, redraw));
+  }
+  if (t === "oneOf") {
+    const holder = { iris: x.items.filter((i) => i.t === "iri").map((i) => i.v) };
+    const values = x.items.filter((i) => i.t !== "iri");
+    return h("div", { class: "ed-expr-group" }, h("div", { class: "ed-expr-head" }, h("strong", {}, "one of")),
+      values.length ? h("p", { class: "muted small" }, `Values: ${values.map((i) => i.v).join(", ")} (change them as text)`)
+        : picker(holder, "iris", { ro, source: SOURCES.individual, onchange: () => { x.items = holder.iris.map((v) => ({ t: "iri", v })); changed(); } }));
+  }
+  return ruleNode(x, ctx, set);
+}
+
+/** A rule: [property] [at least one | only | exactly | at least | at most | is | itself] [n] [what]. */
+function ruleNode(r, ctx, set) {
+  const { ro, changed, redraw } = ctx;
+  const kind = O.items.get(r.prop)?.kind;
   const count = h("input", { class: "ed-input ed-count-input", type: "number", min: 0, step: 1, value: r.n, disabled: ro, "aria-label": "How many",
-    hidden: !["exactly", "min", "max"].includes(r.how), oninput: (e) => { r.n = e.target.value === "" ? "" : Number(e.target.value); markDirty(); } });
-  return h("div", { class: "ed-rule", dataset: { field: `rule-${k}` } },
-    h("div", { class: "ed-rule-prop" }, picker(r, "prop", { single: true, ro, source: SOURCES.property })),
-    h("select", { disabled: ro, "aria-label": "How many values", onchange: (e) => { r.how = e.target.value; count.hidden = !["exactly", "min", "max"].includes(r.how); markDirty(); } },
-      Object.entries(HOW).map(([v, w]) => h("option", { value: v, selected: v === r.how }, w))),
-    count,
-    h("div", { class: "ed-rule-value" }, picker(r, "value", { single: true, ro, source: SOURCES.value })),
-    del);
+    oninput: (e) => { r.n = e.target.value === "" ? "" : Number(e.target.value); changed(); } });
+  const hows = { ...HOW, value: "is", ...(kind === "datatype" ? {} : { self: "itself" }) };
+  const value = () => {
+    if (r.how === "self") return null;
+    if (r.how === "value") {
+      if (kind === "datatype" || (r.value && r.value.t === "lit")) {
+        const range = (O.g.objects({ t: "iri", v: r.prop }, NS.rdfs + "range").find((o) => o.t === "iri") || {}).v || "";
+        const dt = (r.value && r.value.dt) || (range && O.isDatatype(range) && range !== NS.xsd + "string" ? range : "");
+        const kindName = dt ? S.datatypeNames[dt] || dt.split("#").pop() : "text";
+        return h("input", { class: "ed-input ed-rule-value", value: r.value ? r.value.v : "", disabled: ro, placeholder: kindName, "aria-label": `Value (${kindName})`,
+          oninput: (e) => { r.value = { t: "lit", v: e.target.value.trim(), lang: "", dt }; changed(); } });
+      }
+      const box = { v: r.value && r.value.t === "iri" ? r.value.v : "" };
+      return h("div", { class: "ed-rule-value" }, picker(box, "v", { single: true, ro, source: SOURCES.individual, onchange: () => { r.value = box.v ? { t: "iri", v: box.v } : ""; changed(); } }));
+    }
+    if (typeof r.value === "string") {
+      return h("div", { class: "ed-expr-class ed-rule-value" }, picker(r, "value", { single: true, ro, source: SOURCES.value, onchange: changed }),
+        ro ? null : combineMenu(r.value, (y) => { r.value = y; redraw(); }, false, true, !!r.value && O.isDatatype(r.value)));
+    }
+    return h("div", { class: "ed-expr-nested" }, exprNode(r, "value", { ...ctx, top: false }));
+  };
+  return h("div", { class: "ed-rule" },
+    h("div", { class: "ed-rule-prop" }, picker(r, "prop", { single: true, ro, source: SOURCES.property, onchange: redraw })),
+    r.inverse ? h("span", { class: "ed-tag", title: "The rule is about the other direction of the property" }, "the other way round") : null,
+    h("select", { disabled: ro, "aria-label": "How many values", onchange: (e) => {
+      const was = r.how;
+      r.how = e.target.value;
+      if ((was === "value") !== (r.how === "value") || r.how === "self") r.value = "";
+      redraw();
+    } }, Object.entries(hows).map(([v, w]) => h("option", { value: v, selected: v === r.how }, w))),
+    COUNTED.includes(r.how) ? count : null,
+    value());
+}
+
+const newRule = () => ({ prop: "", how: "some", n: 1, value: "" });
+
+// Limits on a kind of value, in words; texts get lengths and a pattern, other kinds comparisons.
+const FACET_CHOICES = { minInclusive: "at least", minExclusive: "more than", maxInclusive: "at most", maxExclusive: "less than",
+  minLength: "at least … characters", maxLength: "at most … characters", length: "exactly … characters", pattern: "matching the pattern" };
+const TEXT_TYPES = ["string", "normalizedString", "token", "anyURI", "language", "Name", "NCName"].map((n) => NS.xsd + n);
+const isText = (base) => TEXT_TYPES.includes(base) || base === NS.rdf + "langString";
+const defaultFacet = (base) => (isText(base) ? "maxLength" : "minInclusive");
+
+/** Rows of limits on a kind of value (`base()`): [at least | more than | ... ] [value] ×, and "+ limit". */
+function facetRows(base, facets, ro, changed, redraw) {
+  const fit = (f) => (isText(base()) ? ["minLength", "maxLength", "length", "pattern"] : ["minInclusive", "minExclusive", "maxInclusive", "maxExclusive", "pattern"]).includes(f);
+  const rows = facets.map((f, k) => h("div", { class: "ed-expr-item ed-facet" },
+    h("select", { disabled: ro, "aria-label": "Limit", onchange: (e) => { f.f = e.target.value; f.v = { ...f.v, dt: facetDatatype(base(), f.f) }; changed(); } },
+      Object.entries(FACET_CHOICES).filter(([v]) => fit(v) || v === f.f).map(([v, w]) => h("option", { value: v, selected: v === f.f }, w))),
+    h("input", { class: "ed-input", value: f.v ? f.v.v : "", disabled: ro, "aria-label": "Limit value",
+      placeholder: f.f === "pattern" ? "^ACME-[0-9]+$" : f.f.endsWith("Length") || f.f === "length" ? "8" : S.datatypeNames[base()] || "value",
+      oninput: (e) => { f.v = { t: "lit", v: e.target.value.trim(), lang: "", dt: (f.v && f.v.dt) || facetDatatype(base(), f.f) }; changed(); } }),
+    ro ? null : h("button", { class: "ed-btn link", type: "button", "aria-label": "Remove this limit", onclick: () => { facets.splice(k, 1); redraw(); } }, "×")));
+  return h("div", { class: "ed-facets" }, rows,
+    ro ? null : h("button", { class: "ed-btn link", type: "button", onclick: () => {
+      const f = defaultFacet(base());
+      facets.push({ f, v: { t: "lit", v: "", lang: "", dt: facetDatatype(base(), f) } });
+      redraw();
+    } }, "+ limit"));
+}
+
+/** "Combine…": turn a class into a group, a "not", a list of individuals or a rule. */
+function combineMenu(x, set, top, filler = false, datatype = false) {
+  const options = { ...(datatype ? { facets: "with limits: at least, at most, …" } : {}),
+    and: "all of: this and…", or: "any of: this or…", not: "not this", oneOf: "one of these individuals", rule: "a rule about a property" };
+  if (filler || datatype) delete options.oneOf;
+  if (datatype) delete options.rule;
+  return h("select", { class: "ed-expr-combine", "aria-label": "Combine", title: "Combine with other classes and rules",
+    onchange: (e) => {
+      const v = e.target.value;
+      e.target.value = "";
+      set(v === "facets" ? { t: "facets", base: x, facets: [{ f: defaultFacet(x), v: { t: "lit", v: "", lang: "", dt: facetDatatype(x, defaultFacet(x)) } }] }
+        : v === "and" || v === "or" ? { t: v, items: [x, ""] } : v === "not" ? { t: "not", item: x } : v === "oneOf" ? { t: "oneOf", items: [] } : newRule());
+    } }, h("option", { value: "", selected: true }, "Combine…"), Object.entries(options).map(([v, w]) => h("option", { value: v }, w)));
+}
+
+/** The expression as text in Manchester syntax, checked as people type, with names suggested. */
+function exprText(holder, key, { ro, changed }) {
+  const area = h("textarea", { class: "ed-input ed-expr-text", rows: 2, disabled: ro, spellcheck: "false", "aria-label": "In Manchester syntax",
+    placeholder: "Vehicle and (hasDriver some Person)" });
+  area.value = O.expressionText(holder[key]) || "";
+  const message = h("p", { class: "ed-expr-error", role: "status" }, area.value.includes("…") ? "Replace each … with a name." : "");
+  const menu = h("ul", { class: "ed-suggest", role: "listbox", hidden: true });
+  let hits = [];
+  let active = 0;
+  const word = () => /(?:'[^']*|[\w:.-]*)$/.exec(area.value.slice(0, area.selectionStart))[0];
+  const close = () => { menu.hidden = true; hits = []; };
+  const pick = (v) => {
+    const w = word();
+    const name = O.manchesterName(v);
+    const at = area.selectionStart - w.length;
+    area.value = area.value.slice(0, at) + name + area.value.slice(area.selectionStart);
+    area.selectionStart = area.selectionEnd = at + name.length;
+    close();
+    check();
+  };
+  const suggest = () => {
+    const w = word().replace(/^'/, "");
+    hits = w.length < 2 ? [] : [...S.datatypeChoices.filter(([, n]) => n.startsWith(w.toLowerCase())).map(([v]) => v), ...O.search(w, { limit: 8 })].slice(0, 8);
+    active = 0;
+    menu.replaceChildren(...hits.map((v, n) => h("li", { role: "option", class: n === active ? "active" : null, onmousedown: (e) => { e.preventDefault(); pick(v); } },
+      O.manchesterName(v), h("small", {}, O.name(v)))));
+    menu.hidden = !hits.length;
+  };
+  // The expression changes as soon as the text makes sense; a mistake is shown after a pause in typing.
+  let timer = null;
+  const check = (now = true) => {
+    clearTimeout(timer);
+    try {
+      holder[key] = O.parseExpression(area.value);
+      message.textContent = "";
+      area.removeAttribute("aria-invalid");
+      changed();
+    } catch (e) {
+      if (!(e instanceof ExpressionError)) throw e;
+      const show = () => { message.textContent = e.message; area.setAttribute("aria-invalid", "true"); };
+      if (now) show();
+      else timer = setTimeout(show, 900);
+    }
+  };
+  area.addEventListener("input", () => { check(false); suggest(); });
+  area.addEventListener("blur", () => { setTimeout(close, 100); check(); });
+  area.addEventListener("keydown", (e) => {
+    if (menu.hidden) return;
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      e.preventDefault();
+      active = (active + (e.key === "ArrowDown" ? 1 : hits.length - 1)) % hits.length;
+      [...menu.children].forEach((li, n) => li.classList.toggle("active", n === active));
+    } else if (e.key === "Enter" || e.key === "Tab") {
+      e.preventDefault();
+      pick(hits[active]);
+    } else if (e.key === "Escape") close();
+  });
+  return h("div", { class: "ed-expr-textbox" }, h("div", { class: "ed-expr-textwrap" }, area, menu), message,
+    h("p", { class: "ed-hint" }, "Use and, or, not, some, only, value, min, max, exactly, and brackets. Write names as identifiers (hasDriver), prefix:name, or 'in quotes'."));
 }
 
 /** "Checks on data": the SHACL property shapes of the class, a row each. Unlike rules (what is true of every
@@ -2073,7 +2428,7 @@ function inheritedRules(v) {
 }
 
 function changedFields(before, after) {
-  return Object.keys(FIELD_WORDS).filter((k) => JSON.stringify(before[k]) !== JSON.stringify(after[k])).map((k) => FIELD_WORDS[k]);
+  return Object.keys(FIELD_WORDS).filter((k) => sameJson(before[k]) !== sameJson(after[k])).map((k) => FIELD_WORDS[k]);
 }
 
 async function saveItem() {
@@ -2140,7 +2495,7 @@ async function saveItem() {
 
 async function askDeleteItem() {
   if (!editor || editor.form.isNew) return;
-  if (editor.dirty) return notice(`Save or undo your changes to this ${what(editor.form.kind)} first.`, true);
+  if (editor.dirty) return saveFirst();
   const item = O.items.get(editor.form.iri);
   const name = O.name(item.iri);
   const dlg = $("#ed-dialog");
