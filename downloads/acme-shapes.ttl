@@ -1,9 +1,11 @@
+@prefix acmeo: <https://example.org/acme/def/ontology/> .
 @prefix adms: <http://www.w3.org/ns/adms#> .
 @prefix admsstatus: <http://purl.org/adms/status/> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix sh: <http://www.w3.org/ns/shacl#> .
 @prefix shapes: <https://example.org/acme/def/shapes/> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 shapes:ConceptDefinition
     sh:path skos:definition ;
@@ -46,3 +48,21 @@ shapes:SchemeShape
         sh:message "module has no name." ;
         sh:minCount 1
     ] .
+
+shapes:Shipment
+    a sh:NodeShape ;
+    sh:targetClass acmeo:Shipment ;
+    sh:property [
+        sh:path acmeo:trackingNumber ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1 ;
+        sh:message "needs one tracking number such as ACME-1001."@en ;
+        sh:minCount 1 ;
+        sh:pattern "^ACME-[0-9]+$"
+    ],
+        [
+            sh:path acmeo:usesTransportMode ;
+            sh:class acmeo:TransportMode ;
+            sh:maxCount 1 ;
+            sh:message "travels by one transport mode: road, rail, sea or air."@en
+        ] .
