@@ -43,7 +43,7 @@
   <h3>Ontology <span class="muted small">this stage</span></h3>
   <ul class="checks">
     <li class="ok"><span class="mark" aria-hidden="true">✓</span>
-      Competency questions are written down <span class="muted small">(6 in questions/shipping.yaml)</span></li>
+      Competency questions are written down <span class="muted small">(8 in questions/shipping.yaml)</span></li>
     <li class="ok"><span class="mark" aria-hidden="true">✓</span>
       The ontology has classes <span class="muted small">(10 classes)</span></li>
     <li class="ok"><span class="mark" aria-hidden="true">✓</span>
@@ -56,7 +56,7 @@
   <h3>Knowledge graph <span class="muted small">next stage</span></h3>
   <ul class="checks">
     <li class="todo"><span class="mark" aria-hidden="true">✗</span>
-      Every competency question has a query that answers it <span class="muted small">(5 of 6 answered)</span></li>
+      Every competency question has a query that answers it <span class="muted small">(7 of 8 answered)</span></li>
     <li class="ok"><span class="mark" aria-hidden="true">✓</span>
       Example data shows the ontology in use <span class="muted small">(example data files in the questions)</span></li>
   </ul>
@@ -233,6 +233,16 @@
     <tr><td><a href="../o/usesTransportMode.html" title="How the shipment travels: by road, rail, sea or air.">uses transport mode</a></td><td><a href="../o/Shipment.html" title="A collection of goods transported together from one shipper to one consignee under a single transport contract.">Shipment</a></td><td><a href="../o/TransportMode.html" title="The means by which a shipment is moved from one place to another.">Transport mode</a></td></tr>
   </tbody>
 </table>
+<h3>Individuals</h3>
+<table class="props">
+  <thead><tr><th>Individual</th><th>Is a</th></tr></thead>
+  <tbody>
+    <tr><td><a href="../i/air.html" title="Transport by aircraft.">Air</a></td><td>Transport mode</td></tr>
+    <tr><td><a href="../i/rail.html" title="Transport by train over the rail network.">Rail</a></td><td>Transport mode</td></tr>
+    <tr><td><a href="../i/road.html" title="Transport by truck or van over public roads.">Road</a></td><td>Transport mode</td></tr>
+    <tr><td><a href="../i/sea.html" title="Transport by ship.">Sea</a></td><td>Transport mode</td></tr>
+  </tbody>
+</table>
 <h2 id="questions">Competency questions</h2>
 <p class="muted">The questions this module's data must be able to answer. Each with a query is checked on every change.</p>
 <ul class="checks questions">
@@ -248,11 +258,15 @@
     Which shipments weigh more than 100 kg? <span class="muted small">answered</span></li>
   <li class="advice"><span class="mark" aria-hidden="true">–</span>
     Which shipments contain dangerous goods? <span class="muted small">no query yet</span></li>
+  <li class="ok"><span class="mark" aria-hidden="true">✓</span>
+    Which transport modes can a shipment use? <span class="muted small">answered</span></li>
+  <li class="ok"><span class="mark" aria-hidden="true">✓</span>
+    Which shipments go by road? <span class="muted small">answered</span></li>
 </ul>
 
 </main>
 <footer class="wrap foot">
-  <span>Acme Logistics Vocabulary · version dc08d94 · built 2026-12-05</span>
+  <span>Acme Logistics Vocabulary · version 081d40b · built 2026-12-06</span>
   <span><a href="../feedback.html">How to give feedback</a> · made with termloom 0.1.0</span>
 </footer>
 </body>
