@@ -97,6 +97,9 @@ body.ed { min-height: 100vh; display: flex; flex-direction: column; }
 .ed-dialog { width: min(640px, calc(100vw - 32px)); padding: 20px 24px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); color: var(--ink); box-shadow: 0 20px 60px rgba(0,0,0,.25); }
 .ed-dialog::backdrop { background: rgba(15, 20, 30, .45); }
 .ed-dialog h2 { margin: 0 0 10px; font-size: 1.2rem; }
+.ed-btn.ed-attention { animation: ed-attention 0.9s ease-in-out 2; }
+@keyframes ed-attention { 50% { box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent, #2563eb) 35%, transparent); } }
+@media (prefers-reduced-motion: reduce) { .ed-btn.ed-attention { animation: none; outline: 3px solid var(--accent, #2563eb); } }
 .ed-dialog ul { padding-left: 18px; }
 .ed-toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: var(--ink); color: var(--card); padding: 10px 18px; border-radius: 99px; font-size: 0.93rem; z-index: 20; }
 @media (max-width: 760px) {
@@ -117,6 +120,38 @@ body.ed { min-height: 100vh; display: flex; flex-direction: column; }
 .ed-form .ed-rule .ed-count-input { width: 4.5em; flex: 0 0 4.5em; }
 .ed-count-input[hidden] { display: none; }
 .ed-rule [aria-invalid], .ed-rule:has([aria-invalid]) { border-color: var(--danger, #b42318); }
+/* the class-expression builder: groups (all of / any of / not) and rules, or the same as text */
+.ed-expr { border: 1px solid var(--line); border-radius: 8px; padding: 8px; display: grid; gap: 6px; }
+.ed-expr:has([aria-invalid]) { border-color: var(--danger, #b42318); }
+.ed-expr > .ed-expr-body > .ed-rule { border: 0; padding: 0; }
+.ed-expr-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px; }
+.ed-expr-words { margin: 0; }
+.ed-expr-actions { display: inline-flex; gap: 10px; }
+.ed-expr-class { display: flex; align-items: center; gap: 6px; flex: 1.3 1 220px; min-width: 180px; }
+.ed-expr-class > .ed-rule-value { flex: 1 1 auto; }
+.ed-form select.ed-expr-combine { max-width: 7.5em; }
+.ed-form select.ed-expr-combine, .ed-form .ed-expr-head select { width: auto; flex: 0 0 auto; padding: 5px 6px; font: inherit; font-size: 0.88rem; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--muted, inherit); }
+.ed-expr-group { display: grid; gap: 6px; padding: 6px 8px 8px 10px; border-left: 3px solid var(--accent, #3b6); border-radius: 4px; background: color-mix(in srgb, var(--accent-soft, #eef) 45%, transparent); flex: 1 1 100%; }
+.ed-expr-group.not { border-left-color: var(--danger, #b42318); }
+.ed-expr-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.ed-expr-add { display: inline-flex; gap: 10px; }
+.ed-expr-item { display: flex; align-items: flex-start; gap: 6px; }
+.ed-expr-item > :first-child { flex: 1 1 auto; }
+.ed-expr-item > .ed-rule { border-style: dashed; }
+.ed-expr-nested { flex: 1 1 100%; }
+.ed-expr-textwrap { position: relative; }
+.ed-expr-text { width: 100%; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.92rem; }
+.ed-expr-error { margin: 4px 0 0; color: var(--danger, #b42318); font-size: 0.9rem; }
+.ed-expr-error:empty { display: none; }
+.ed-chain .ed-chip + .ed-chip::before { content: "then"; margin: 0 6px 0 -2px; color: var(--muted, #667); font-size: 0.85rem; }
+.ed-facets { display: grid; gap: 6px; }
+.ed-facets > .ed-btn.link { justify-self: start; }
+.ed-facet { align-items: center; }
+.ed-form .ed-facet select { width: auto; flex: 0 0 auto; padding: 6px 8px; font: inherit; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); }
+.ed-facet .ed-input { flex: 1 1 auto; }
+.ed-range-limits { display: grid; gap: 6px; margin: -6px 0 14px; }
+.ed-range-limits:empty { display: none; }
+.ed-tag { font-size: 0.8rem; padding: 2px 8px; border-radius: 99px; background: var(--accent-soft); }
 /* Checks on data (SHACL): a rule-like row, with "More" below it. */
 .ed-checklist { display: grid; gap: 8px; margin: 8px 0 10px; }
 .ed-check-row { border: 1px solid var(--line); border-radius: 8px; }

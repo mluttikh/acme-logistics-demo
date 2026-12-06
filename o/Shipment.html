@@ -34,10 +34,10 @@
     <h2>Place in the ontology</h2>
     <div class="grid3">
       <div><h3>Is a kind of</h3><p class="muted">A top class</p></div>
-      <div><h3>Kinds of Shipment</h3><p class="muted">None</p></div>
+      <div><h3>Kinds of Shipment</h3><ul class="refs"><li><a href="../o/RoadShipment.html" title="A shipment that travels by road, such as by truck.">Road shipment</a></li></ul></div>
       <div><h3>Never also</h3><p class="muted">None</p></div>
     </div>
-    <h2>Rules</h2>
+<p><span class="label">Identified by</span> <a href="../o/trackingNumber.html" title="The number customers use to follow the shipment.">tracking number</a> <span class="muted small">(no two have the same)</span></p>    <h2>Rules</h2>
     <p class="muted small">Every Shipment …</p>
     <ul class="rules">
 <li><a href="../o/containsUnit.html" title="A shipping unit that is part of the shipment.">contains unit</a>: at least one <a href="../o/ShippingUnit.html" title="A physical unit in which goods are handled and transported as one piece.">Shipping unit</a></li><li><a href="../o/hasConsignee.html" title="The party that receives the shipment.">has consignee</a>: exactly 1 <a href="../o/Consignee.html" title="The party to whom a shipment is delivered.">Consignee</a></li><li><a href="../o/hasShipper.html" title="The party that sends the shipment.">has shipper</a>: exactly 1 <a href="../o/Shipper.html" title="The party that sends a shipment.">Shipper</a></li>    </ul>
@@ -80,6 +80,7 @@
 
     <h2>History</h2>
 <ol class="history">
+  <li><span class="muted small">6 December 2026</span> Sync with termloom: Road shipment&#39;s full definition, Shipment identified by its tracking number <span class="muted small">· mluttikh</span></li>
   <li><span class="muted small">5 December 2026</span> Shipping becomes an ontology: classes, properties and rules next to the terms <span class="muted small">· mluttikh</span></li>
 </ol>
 <p class="muted small">Contributors: mluttikh. <a href="https://github.com/mluttikh/acme-logistics-demo/commits/main/vocab/shipping/_ontology/Shipment.ttl">All changes</a></p>
@@ -124,6 +125,7 @@ acmeo:Shipment
         ] ;
     adms:status admsstatus:Completed ;
     dcterms:subject acme:shipment ;
+    owl:hasKey ( acmeo:trackingNumber ) ;
     rdfs:isDefinedBy acme:shipping .
 </code></pre>    </details>
   </article>
@@ -131,14 +133,14 @@ acmeo:Shipment
   <aside class="feedback" aria-labelledby="fb-title">
     <h2 id="fb-title">Is this right?</h2>
     <p>Your input goes straight to the people who maintain this class (@mluttikh).</p>
-    <a class="btn primary" href="https://github.com/mluttikh/acme-logistics-demo/issues/new?template=term-comment.yml&amp;title=%5Bcomment%5D+Shipment&amp;concept=Shipment+%28https%3A%2F%2Fexample.org%2Facme%2Fdef%2Fontology%2FShipment%29&amp;page=https%3A%2F%2Fmluttikh.github.io%2Facme-logistics-demo%2Fo%2FShipment.html&amp;version=081d40b&amp;current=A+collection+of+goods+transported+together+from+one+shipper+to+one+consignee+under+a+single+transport+contract." target="_blank" rel="noopener">Comment or ask a question</a>
-    <a class="btn" href="https://github.com/mluttikh/acme-logistics-demo/issues/new?template=suggest-change.yml&amp;title=%5Bchange%5D+Shipment&amp;concept=Shipment+%28https%3A%2F%2Fexample.org%2Facme%2Fdef%2Fontology%2FShipment%29&amp;page=https%3A%2F%2Fmluttikh.github.io%2Facme-logistics-demo%2Fo%2FShipment.html&amp;version=081d40b&amp;current=A+collection+of+goods+transported+together+from+one+shipper+to+one+consignee+under+a+single+transport+contract." target="_blank" rel="noopener">Suggest a change</a>
+    <a class="btn primary" href="https://github.com/mluttikh/acme-logistics-demo/issues/new?template=term-comment.yml&amp;title=%5Bcomment%5D+Shipment&amp;concept=Shipment+%28https%3A%2F%2Fexample.org%2Facme%2Fdef%2Fontology%2FShipment%29&amp;page=https%3A%2F%2Fmluttikh.github.io%2Facme-logistics-demo%2Fo%2FShipment.html&amp;version=0f8ceec&amp;current=A+collection+of+goods+transported+together+from+one+shipper+to+one+consignee+under+a+single+transport+contract." target="_blank" rel="noopener">Comment or ask a question</a>
+    <a class="btn" href="https://github.com/mluttikh/acme-logistics-demo/issues/new?template=suggest-change.yml&amp;title=%5Bchange%5D+Shipment&amp;concept=Shipment+%28https%3A%2F%2Fexample.org%2Facme%2Fdef%2Fontology%2FShipment%29&amp;page=https%3A%2F%2Fmluttikh.github.io%2Facme-logistics-demo%2Fo%2FShipment.html&amp;version=0f8ceec&amp;current=A+collection+of+goods+transported+together+from+one+shipper+to+one+consignee+under+a+single+transport+contract." target="_blank" rel="noopener">Suggest a change</a>
     <p class="muted small">Opens a short form on GitHub with this class already filled in. <a href="../feedback.html">More about feedback</a></p>
 <p class="muted small edit-link">Maintainer? <a href="../edit/#class=Shipment">Edit this class</a></p>  </aside>
 </div>
 </main>
 <footer class="wrap foot">
-  <span>Acme Logistics Vocabulary · version 081d40b · built 2026-12-06</span>
+  <span>Acme Logistics Vocabulary · version 0f8ceec · built 2026-12-06</span>
   <span><a href="../feedback.html">How to give feedback</a> · made with termloom 0.1.0</span>
 </footer>
 </body>
