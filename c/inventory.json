@@ -31,6 +31,7 @@
  "status": "approved",
  "deprecated": false,
  "replacedBy": null,
+ "why": "",
  "paths": [],
  "broader": [],
  "narrower": [],

@@ -35,6 +35,7 @@
  "status": "approved",
  "deprecated": false,
  "replacedBy": null,
+ "why": "",
  "paths": [
   [
    "https://example.org/acme/def/warehouse"
