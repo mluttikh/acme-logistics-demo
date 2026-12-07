@@ -1,0 +1,53 @@
+{
+ "@context": {
+  "acme": "https://example.org/acme/def/",
+  "adms": "http://www.w3.org/ns/adms#",
+  "admsstatus": "http://purl.org/adms/status/",
+  "dcterms": "http://purl.org/dc/terms/",
+  "owl": "http://www.w3.org/2002/07/owl#",
+  "skos": "http://www.w3.org/2004/02/skos/core#",
+  "xsd": "http://www.w3.org/2001/XMLSchema#"
+ },
+ "@graph": [
+  {
+   "@id": "acme:package-unit",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Package unit",
+     "@language": "en"
+    },
+    {
+     "@value": "Colli",
+     "@language": "nl"
+    }
+   ],
+   "skos:definition": [
+    {
+     "@value": "Former name for a shipping unit.",
+     "@language": "en"
+    },
+    {
+     "@value": "Voormalige naam voor een verzendeenheid.",
+     "@language": "nl"
+    }
+   ],
+   "skos:topConceptOf": {
+    "@id": "acme:shipping"
+   },
+   "skos:inScheme": {
+    "@id": "acme:shipping"
+   },
+   "adms:status": {
+    "@id": "admsstatus:Deprecated"
+   },
+   "owl:deprecated": {
+    "@value": "true",
+    "@type": "xsd:boolean"
+   },
+   "dcterms:isReplacedBy": {
+    "@id": "acme:shipping-unit"
+   }
+  }
+ ]
+}

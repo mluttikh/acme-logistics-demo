@@ -1,0 +1,1 @@
+TermloomShard("n/un",[[34,"Package unit","Colli"],[36,"contains unit"],[40,"Shipping unit","Verzendeenheid","handling unit","logistic unit","ladingdrager"],[41,"Shipping unit","Verzendeenheid"],[56,"Stock-keeping unit","Artikel","article","SKU","SKU"]]);

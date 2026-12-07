@@ -2,10 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.classList.add("js")</script><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Reviews · Acme Logistics Vocabulary</title>
 <link rel="stylesheet" href="assets/style.css">
-<script src="assets/search-index.js" defer></script>
+<script src="assets/search.js" defer></script>
 <script src="assets/app.js" defer></script>
 </head>
 <body data-root="">
@@ -13,8 +13,8 @@
   <div class="wrap top-inner">
     <a class="brand" href="index.html">Acme Logistics Vocabulary</a>
     <nav class="modules">
-<a href="m/shipping.html">Shipping</a><a href="m/warehousing.html">Warehousing</a><a href="reviews.html" class="nav-review">Reviews <span class="count">1</span></a>    </nav>
-    <div class="search">
+<a href="m/shipping.html">Shipping</a><a href="m/warehousing.html">Warehousing</a>      <a href="map.html" class="js-only">Map</a>      <a href="network.html" class="js-only">Network</a>      <a href="views.html">Pictures</a><a href="reviews.html" class="nav-review">Reviews <span class="count">2</span></a>    </nav>
+    <div class="search js-only">
       <input id="q" type="search" placeholder="Search terms and synonyms…" autocomplete="off" aria-label="Search terms">
       <ol id="results" class="results" hidden></ol>
     </div>
@@ -25,6 +25,10 @@
 <p class="lead">The maintainers ask experts to check sets of terms. Pick a review, read each term and say whether it looks good. It takes a few minutes, and every answer helps.</p>
 <h2>Open</h2>
 <div class="cards">
+  <a class="card" href="r/shipping-cards.html" data-until="2027-03-31">
+    <h3>Shipping in questions</h3>
+<p>Quick questions about the shipping terms, for people who plan and track shipments. Answer what you can; &#34;Not sure&#34; is a fine answer.</p>    <p class="muted">24 terms · until 31 March 2027</p>
+  </a>
   <a class="card" href="r/warehousing-2027.html" data-until="2027-01-31">
     <h3>Warehousing terms, first review</h3>
 <p>The warehousing module is new. Before we mark its terms as approved, we&#39;d like people who work in our warehouses to check that each term means what they&#39;d expect.</p>    <p class="muted">15 terms · until 31 January 2027</p>
@@ -32,7 +36,7 @@
 </div>
 </main>
 <footer class="wrap foot">
-  <span>Acme Logistics Vocabulary · version 0f8ceec · built 2026-12-06</span>
+  <span>Acme Logistics Vocabulary · version ccc45b7 · built 2026-12-07</span>
   <span><a href="feedback.html">How to give feedback</a> · made with termloom 0.1.0</span>
 </footer>
 </body>

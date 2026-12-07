@@ -1,0 +1,67 @@
+{
+ "iri": "https://example.org/acme/def/ontology/Carrier",
+ "page": "o/Carrier.html",
+ "name": "Carrier",
+ "kind": "class",
+ "id": "Carrier",
+ "path": "vocab/shipping/_ontology/Carrier.ttl",
+ "module": {
+  "id": "shipping",
+  "title": "Shipping"
+ },
+ "labels": {
+  "en": "Carrier",
+  "nl": "Vervoerder"
+ },
+ "definitions": {
+  "en": "A company that physically transports shipments on our behalf.",
+  "nl": "Een bedrijf dat namens ons zendingen fysiek vervoert."
+ },
+ "synonyms": {},
+ "examples": {
+  "texts": {},
+  "items": []
+ },
+ "scope": {},
+ "notes": [],
+ "status": "approved",
+ "deprecated": false,
+ "replacedBy": null,
+ "paths": [
+  [
+   "https://example.org/acme/def/ontology/Party"
+  ]
+ ],
+ "terms": [
+  "https://example.org/acme/def/carrier"
+ ],
+ "superclasses": [
+  "https://example.org/acme/def/ontology/Party"
+ ],
+ "subclasses": [],
+ "disjoint": [],
+ "disjointSiblings": [],
+ "rules": [],
+ "inheritedRules": [],
+ "equivalent": [],
+ "divisions": [],
+ "keys": [],
+ "properties": [],
+ "inheritedProperties": [],
+ "members": [],
+ "usedBy": [
+  {
+   "how": "The value of",
+   "keys": [
+    "https://example.org/acme/def/ontology/hasCarrier"
+   ]
+  }
+ ],
+ "nonExamples": [],
+ "summary": [
+  {
+   "aspect": "is",
+   "text": "Every Carrier is a Party."
+  }
+ ]
+}

@@ -1,0 +1,1 @@
+TermloomShard("n/in",[[12,"Packing","Inpakken"],[18,"Put-away","Wegzetten","putaway","inslag"],[23,"Container","Container","intermodal container","shipping container","zeecontainer"],[25,"Inventory","Voorraad","stock"],[26,"Receiving","Ontvangst","goods receipt","goods-in","goederenontvangst"],[49,"Inbound shipment","Inkomende zending"]]);

@@ -1,0 +1,77 @@
+{
+ "iri": "https://example.org/acme/def/ontology/TransportMode",
+ "page": "o/TransportMode.html",
+ "name": "Transport mode",
+ "kind": "class",
+ "id": "TransportMode",
+ "path": "vocab/shipping/_ontology/TransportMode.ttl",
+ "module": {
+  "id": "shipping",
+  "title": "Shipping"
+ },
+ "labels": {
+  "en": "Transport mode",
+  "nl": "Vervoerswijze"
+ },
+ "definitions": {
+  "en": "The means by which a shipment is moved from one place to another.",
+  "nl": "De manier waarop een zending van de ene naar de andere plaats wordt verplaatst."
+ },
+ "synonyms": {},
+ "examples": {
+  "texts": {},
+  "items": [
+   "https://example.org/acme/id/air",
+   "https://example.org/acme/id/rail",
+   "https://example.org/acme/id/road",
+   "https://example.org/acme/id/sea"
+  ]
+ },
+ "scope": {},
+ "notes": [],
+ "status": "draft",
+ "deprecated": false,
+ "replacedBy": null,
+ "paths": [],
+ "terms": [
+  "https://example.org/acme/def/transport-mode"
+ ],
+ "superclasses": [],
+ "subclasses": [],
+ "disjoint": [],
+ "disjointSiblings": [],
+ "rules": [],
+ "inheritedRules": [],
+ "equivalent": [],
+ "divisions": [],
+ "keys": [],
+ "properties": [],
+ "inheritedProperties": [],
+ "members": [
+  "https://example.org/acme/id/air",
+  "https://example.org/acme/id/rail",
+  "https://example.org/acme/id/road",
+  "https://example.org/acme/id/sea"
+ ],
+ "usedBy": [
+  {
+   "how": "Checked by the SHACL rules",
+   "keys": [
+    "https://example.org/acme/def/shapes/Shipment"
+   ]
+  },
+  {
+   "how": "The value of",
+   "keys": [
+    "https://example.org/acme/def/ontology/usesTransportMode"
+   ]
+  }
+ ],
+ "nonExamples": [],
+ "summary": [
+  {
+   "aspect": "is",
+   "text": "Transport mode is a top class: it is not a kind of another class."
+  }
+ ]
+}

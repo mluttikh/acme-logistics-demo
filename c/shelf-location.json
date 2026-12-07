@@ -1,0 +1,50 @@
+{
+ "iri": "https://example.org/acme/def/shelf-location",
+ "page": "c/shelf-location.html",
+ "name": "Shelf location",
+ "kind": "term",
+ "id": "shelf-location",
+ "path": "vocab/warehousing/shelf-location.ttl",
+ "module": {
+  "id": "warehousing",
+  "title": "Warehousing"
+ },
+ "labels": {
+  "en": "Shelf location",
+  "nl": "Legbordlocatie"
+ },
+ "definitions": {
+  "en": "A storage location on a shelf, used for small items or cartons.",
+  "nl": "Een opslaglocatie op een legbord, voor kleine artikelen of dozen."
+ },
+ "synonyms": {},
+ "examples": {
+  "texts": {},
+  "items": []
+ },
+ "scope": {},
+ "notes": [],
+ "status": "approved",
+ "deprecated": false,
+ "replacedBy": null,
+ "paths": [
+  [
+   "https://example.org/acme/def/storage-location"
+  ]
+ ],
+ "broader": [
+  "https://example.org/acme/def/storage-location"
+ ],
+ "narrower": [],
+ "related": [],
+ "mappings": [],
+ "classes": [],
+ "usedBy": [],
+ "nonExamples": [],
+ "summary": [
+  {
+   "aspect": "is",
+   "text": "Shelf location is a kind of Storage location."
+  }
+ ]
+}

@@ -1,0 +1,54 @@
+{
+ "iri": "https://example.org/acme/def/rail-transport",
+ "page": "c/rail-transport.html",
+ "name": "Rail transport",
+ "kind": "term",
+ "id": "rail-transport",
+ "path": "vocab/shipping/rail-transport.ttl",
+ "module": {
+  "id": "shipping",
+  "title": "Shipping"
+ },
+ "labels": {
+  "en": "Rail transport",
+  "nl": "Spoorvervoer"
+ },
+ "definitions": {
+  "en": "Moving shipments by train on a railway network.",
+  "nl": "Het vervoeren van zendingen per trein over het spoorwegnet."
+ },
+ "synonyms": {
+  "en": [
+   "rail freight"
+  ]
+ },
+ "examples": {
+  "texts": {},
+  "items": []
+ },
+ "scope": {},
+ "notes": [],
+ "status": "draft",
+ "deprecated": false,
+ "replacedBy": null,
+ "paths": [
+  [
+   "https://example.org/acme/def/transport-mode"
+  ]
+ ],
+ "broader": [
+  "https://example.org/acme/def/transport-mode"
+ ],
+ "narrower": [],
+ "related": [],
+ "mappings": [],
+ "classes": [],
+ "usedBy": [],
+ "nonExamples": [],
+ "summary": [
+  {
+   "aspect": "is",
+   "text": "Rail transport is a kind of Transport mode."
+  }
+ ]
+}

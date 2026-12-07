@@ -1,0 +1,79 @@
+{
+ "iri": "https://example.org/acme/def/shipping-unit",
+ "page": "c/shipping-unit.html",
+ "name": "Shipping unit",
+ "kind": "term",
+ "id": "shipping-unit",
+ "path": "vocab/shipping/shipping-unit.ttl",
+ "module": {
+  "id": "shipping",
+  "title": "Shipping"
+ },
+ "labels": {
+  "en": "Shipping unit",
+  "nl": "Verzendeenheid"
+ },
+ "definitions": {
+  "en": "A physical unit in which goods are handled and transported as one piece.",
+  "nl": "Een fysieke eenheid waarin goederen als één geheel worden behandeld en vervoerd."
+ },
+ "synonyms": {
+  "en": [
+   "handling unit",
+   "logistic unit"
+  ],
+  "nl": [
+   "ladingdrager"
+  ]
+ },
+ "examples": {
+  "texts": {},
+  "items": []
+ },
+ "scope": {},
+ "notes": [],
+ "status": "approved",
+ "deprecated": false,
+ "replacedBy": null,
+ "paths": [],
+ "broader": [],
+ "narrower": [
+  "https://example.org/acme/def/container",
+  "https://example.org/acme/def/pallet",
+  "https://example.org/acme/def/parcel"
+ ],
+ "related": [
+  "https://example.org/acme/def/packing"
+ ],
+ "mappings": [],
+ "classes": [
+  "https://example.org/acme/def/ontology/ShippingUnit"
+ ],
+ "usedBy": [
+  {
+   "how": "Replaces",
+   "keys": [
+    "https://example.org/acme/def/package-unit"
+   ]
+  }
+ ],
+ "nonExamples": [],
+ "summary": [
+  {
+   "aspect": "is",
+   "text": "Shipping unit is a top term of Shipping."
+  },
+  {
+   "aspect": "has",
+   "text": "It has 3 narrower terms: Container, Pallet and Parcel."
+  },
+  {
+   "aspect": "is",
+   "text": "It is related to Packing."
+  },
+  {
+   "aspect": "is",
+   "text": "In the ontology it is the class Shipping unit."
+  }
+ ]
+}

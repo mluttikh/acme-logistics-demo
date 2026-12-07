@@ -1,0 +1,59 @@
+{
+ "iri": "https://example.org/acme/def/cross-dock",
+ "page": "c/cross-dock.html",
+ "name": "Cross-dock",
+ "kind": "term",
+ "id": "cross-dock",
+ "path": "vocab/warehousing/cross-dock.ttl",
+ "module": {
+  "id": "warehousing",
+  "title": "Warehousing"
+ },
+ "labels": {
+  "en": "Cross-dock",
+  "nl": "Crossdock"
+ },
+ "definitions": {
+  "en": "A facility where incoming goods are moved directly to outbound vehicles with little or no storage.",
+  "nl": "Een locatie waar binnenkomende goederen zonder of met zeer korte opslag direct naar uitgaande voertuigen gaan."
+ },
+ "synonyms": {
+  "en": [
+   "cross-docking terminal"
+  ]
+ },
+ "examples": {
+  "texts": {},
+  "items": []
+ },
+ "scope": {},
+ "notes": [],
+ "status": "approved",
+ "deprecated": false,
+ "replacedBy": null,
+ "paths": [
+  [
+   "https://example.org/acme/def/warehouse"
+  ]
+ ],
+ "broader": [
+  "https://example.org/acme/def/warehouse"
+ ],
+ "narrower": [],
+ "related": [],
+ "mappings": [
+  {
+   "kind": "See also",
+   "url": "https://en.wikipedia.org/wiki/Cross-docking"
+  }
+ ],
+ "classes": [],
+ "usedBy": [],
+ "nonExamples": [],
+ "summary": [
+  {
+   "aspect": "is",
+   "text": "Cross-dock is a kind of Warehouse."
+  }
+ ]
+}

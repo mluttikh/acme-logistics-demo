@@ -1,0 +1,38 @@
+{
+ "@context": {
+  "acme": "https://example.org/acme/def/",
+  "acmeo": "https://example.org/acme/def/ontology/",
+  "adms": "http://www.w3.org/ns/adms#",
+  "admsstatus": "http://purl.org/adms/status/",
+  "owl": "http://www.w3.org/2002/07/owl#",
+  "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+  "skos": "http://www.w3.org/2004/02/skos/core#",
+  "xsd": "http://www.w3.org/2001/XMLSchema#"
+ },
+ "@graph": [
+  {
+   "@id": "acmeo:trackingNumber",
+   "@type": "owl:DatatypeProperty",
+   "rdfs:label": {
+    "@value": "tracking number",
+    "@language": "en"
+   },
+   "skos:definition": {
+    "@value": "The number customers use to follow the shipment.",
+    "@language": "en"
+   },
+   "adms:status": {
+    "@id": "admsstatus:Completed"
+   },
+   "rdfs:domain": {
+    "@id": "acmeo:Shipment"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "acme:shipping"
+   },
+   "rdfs:range": {
+    "@id": "xsd:string"
+   }
+  }
+ ]
+}

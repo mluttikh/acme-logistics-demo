@@ -1,0 +1,1 @@
+TermloomShard("n/on",[[21,"Consignee","Ontvanger","receiver","recipient","geadresseerde"],[22,"Consignee","Ontvanger"],[26,"Receiving","Ontvangst","goods receipt","goods-in","goederenontvangst"],[29,"shipped on"]]);

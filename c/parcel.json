@@ -1,0 +1,70 @@
+{
+ "iri": "https://example.org/acme/def/parcel",
+ "page": "c/parcel.html",
+ "name": "Parcel",
+ "kind": "term",
+ "id": "parcel",
+ "path": "vocab/shipping/parcel.ttl",
+ "module": {
+  "id": "shipping",
+  "title": "Shipping"
+ },
+ "labels": {
+  "en": "Parcel",
+  "nl": "Pakket"
+ },
+ "definitions": {
+  "en": "A shipping unit small enough for one person to lift, usually sent through a parcel carrier.",
+  "nl": "Een verzendeenheid die klein genoeg is om door één persoon te worden getild."
+ },
+ "synonyms": {
+  "en": [
+   "package"
+  ],
+  "nl": [
+   "pakje"
+  ]
+ },
+ "examples": {
+  "texts": {},
+  "items": []
+ },
+ "scope": {},
+ "notes": [],
+ "status": "approved",
+ "deprecated": false,
+ "replacedBy": null,
+ "paths": [
+  [
+   "https://example.org/acme/def/shipping-unit"
+  ]
+ ],
+ "broader": [
+  "https://example.org/acme/def/shipping-unit"
+ ],
+ "narrower": [],
+ "related": [
+  "https://example.org/acme/def/last-mile-delivery",
+  "https://example.org/acme/def/packing"
+ ],
+ "mappings": [],
+ "classes": [
+  "https://example.org/acme/def/ontology/Parcel"
+ ],
+ "usedBy": [],
+ "nonExamples": [],
+ "summary": [
+  {
+   "aspect": "is",
+   "text": "Parcel is a kind of Shipping unit."
+  },
+  {
+   "aspect": "is",
+   "text": "It is related to Last-mile delivery and Packing."
+  },
+  {
+   "aspect": "is",
+   "text": "In the ontology it is the class Parcel."
+  }
+ ]
+}

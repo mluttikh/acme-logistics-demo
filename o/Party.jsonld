@@ -1,0 +1,51 @@
+{
+ "@context": {
+  "acme": "https://example.org/acme/def/",
+  "acmeo": "https://example.org/acme/def/ontology/",
+  "adms": "http://www.w3.org/ns/adms#",
+  "admsstatus": "http://purl.org/adms/status/",
+  "dcterms": "http://purl.org/dc/terms/",
+  "owl": "http://www.w3.org/2002/07/owl#",
+  "prov": "http://www.w3.org/ns/prov#",
+  "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+  "skos": "http://www.w3.org/2004/02/skos/core#"
+ },
+ "@graph": [
+  {
+   "@id": "acmeo:Party",
+   "@type": "owl:Class",
+   "rdfs:label": [
+    {
+     "@value": "Party",
+     "@language": "en"
+    },
+    {
+     "@value": "Partij",
+     "@language": "nl"
+    }
+   ],
+   "skos:definition": [
+    {
+     "@value": "A person or organisation that plays a role in a shipment.",
+     "@language": "en"
+    },
+    {
+     "@value": "Een persoon of organisatie met een rol in een zending.",
+     "@language": "nl"
+    }
+   ],
+   "rdfs:subClassOf": {
+    "@id": "prov:Agent"
+   },
+   "adms:status": {
+    "@id": "admsstatus:Completed"
+   },
+   "dcterms:subject": {
+    "@id": "acme:party"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "acme:shipping"
+   }
+  }
+ ]
+}

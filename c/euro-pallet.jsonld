@@ -1,0 +1,53 @@
+{
+ "@context": {
+  "acme": "https://example.org/acme/def/",
+  "adms": "http://www.w3.org/ns/adms#",
+  "admsstatus": "http://purl.org/adms/status/",
+  "skos": "http://www.w3.org/2004/02/skos/core#"
+ },
+ "@graph": [
+  {
+   "@id": "acme:euro-pallet",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Euro pallet",
+     "@language": "en"
+    },
+    {
+     "@value": "Europallet",
+     "@language": "nl"
+    }
+   ],
+   "skos:altLabel": [
+    {
+     "@value": "EPAL pallet",
+     "@language": "en"
+    },
+    {
+     "@value": "EUR pallet",
+     "@language": "en"
+    }
+   ],
+   "skos:definition": [
+    {
+     "@value": "A pallet of 1200 by 800 millimetres that conforms to the EPAL standard.",
+     "@language": "en"
+    },
+    {
+     "@value": "Een pallet van 1200 bij 800 millimeter volgens de EPAL-norm.",
+     "@language": "nl"
+    }
+   ],
+   "skos:broader": {
+    "@id": "acme:pallet"
+   },
+   "skos:inScheme": {
+    "@id": "acme:shipping"
+   },
+   "adms:status": {
+    "@id": "admsstatus:Completed"
+   }
+  }
+ ]
+}

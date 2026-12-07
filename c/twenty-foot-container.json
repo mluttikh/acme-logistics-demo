@@ -1,0 +1,56 @@
+{
+ "iri": "https://example.org/acme/def/twenty-foot-container",
+ "page": "c/twenty-foot-container.html",
+ "name": "Twenty-foot container",
+ "kind": "term",
+ "id": "twenty-foot-container",
+ "path": "vocab/shipping/twenty-foot-container.ttl",
+ "module": {
+  "id": "shipping",
+  "title": "Shipping"
+ },
+ "labels": {
+  "en": "Twenty-foot container",
+  "nl": "Twintigvoetscontainer"
+ },
+ "definitions": {
+  "en": "A container 20 feet long, equal to one twenty-foot equivalent unit (TEU).",
+  "nl": "Een container van 20 voet lang, gelijk aan één TEU."
+ },
+ "synonyms": {
+  "en": [
+   "20ft container",
+   "TEU"
+  ]
+ },
+ "examples": {
+  "texts": {},
+  "items": []
+ },
+ "scope": {},
+ "notes": [],
+ "status": "approved",
+ "deprecated": false,
+ "replacedBy": null,
+ "paths": [
+  [
+   "https://example.org/acme/def/shipping-unit",
+   "https://example.org/acme/def/container"
+  ]
+ ],
+ "broader": [
+  "https://example.org/acme/def/container"
+ ],
+ "narrower": [],
+ "related": [],
+ "mappings": [],
+ "classes": [],
+ "usedBy": [],
+ "nonExamples": [],
+ "summary": [
+  {
+   "aspect": "is",
+   "text": "Twenty-foot container is a kind of Container."
+  }
+ ]
+}

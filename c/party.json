@@ -1,0 +1,57 @@
+{
+ "iri": "https://example.org/acme/def/party",
+ "page": "c/party.html",
+ "name": "Party",
+ "kind": "term",
+ "id": "party",
+ "path": "vocab/shipping/party.ttl",
+ "module": {
+  "id": "shipping",
+  "title": "Shipping"
+ },
+ "labels": {
+  "en": "Party",
+  "nl": "Partij"
+ },
+ "definitions": {
+  "en": "A person or organisation that plays a role in a shipment.",
+  "nl": "Een persoon of organisatie met een rol in een zending."
+ },
+ "synonyms": {},
+ "examples": {
+  "texts": {},
+  "items": []
+ },
+ "scope": {},
+ "notes": [],
+ "status": "approved",
+ "deprecated": false,
+ "replacedBy": null,
+ "paths": [],
+ "broader": [],
+ "narrower": [
+  "https://example.org/acme/def/consignee",
+  "https://example.org/acme/def/shipper"
+ ],
+ "related": [],
+ "mappings": [],
+ "classes": [
+  "https://example.org/acme/def/ontology/Party"
+ ],
+ "usedBy": [],
+ "nonExamples": [],
+ "summary": [
+  {
+   "aspect": "is",
+   "text": "Party is a top term of Shipping."
+  },
+  {
+   "aspect": "has",
+   "text": "It has 2 narrower terms: Consignee and Shipper."
+  },
+  {
+   "aspect": "is",
+   "text": "In the ontology it is the class Party."
+  }
+ ]
+}

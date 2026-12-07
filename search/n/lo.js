@@ -1,0 +1,1 @@
+TermloomShard("n/lo",[[40,"Shipping unit","Verzendeenheid","handling unit","logistic unit","ladingdrager"],[44,"Shelf location","Legbordlocatie"],[50,"Storage location","Opslaglocatie","bin location","slot","locatie"],[60,"Pallet rack location","Palletlocatie","pallet position"]]);

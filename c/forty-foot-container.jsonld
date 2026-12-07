@@ -1,0 +1,53 @@
+{
+ "@context": {
+  "acme": "https://example.org/acme/def/",
+  "adms": "http://www.w3.org/ns/adms#",
+  "admsstatus": "http://purl.org/adms/status/",
+  "skos": "http://www.w3.org/2004/02/skos/core#"
+ },
+ "@graph": [
+  {
+   "@id": "acme:forty-foot-container",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Forty-foot container",
+     "@language": "en"
+    },
+    {
+     "@value": "Veertigvoetscontainer",
+     "@language": "nl"
+    }
+   ],
+   "skos:altLabel": [
+    {
+     "@value": "40ft container",
+     "@language": "en"
+    },
+    {
+     "@value": "FEU",
+     "@language": "en"
+    }
+   ],
+   "skos:definition": [
+    {
+     "@value": "A container 40 feet long, equal to two twenty-foot equivalent units.",
+     "@language": "en"
+    },
+    {
+     "@value": "Een container van 40 voet lang, gelijk aan twee TEU.",
+     "@language": "nl"
+    }
+   ],
+   "skos:broader": {
+    "@id": "acme:container"
+   },
+   "skos:inScheme": {
+    "@id": "acme:shipping"
+   },
+   "adms:status": {
+    "@id": "admsstatus:Completed"
+   }
+  }
+ ]
+}

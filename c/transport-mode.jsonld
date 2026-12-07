@@ -1,0 +1,53 @@
+{
+ "@context": {
+  "acme": "https://example.org/acme/def/",
+  "adms": "http://www.w3.org/ns/adms#",
+  "admsstatus": "http://purl.org/adms/status/",
+  "skos": "http://www.w3.org/2004/02/skos/core#"
+ },
+ "@graph": [
+  {
+   "@id": "acme:transport-mode",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Transport mode",
+     "@language": "en"
+    },
+    {
+     "@value": "Vervoerswijze",
+     "@language": "nl"
+    }
+   ],
+   "skos:altLabel": [
+    {
+     "@value": "mode of transport",
+     "@language": "en"
+    },
+    {
+     "@value": "modaliteit",
+     "@language": "nl"
+    }
+   ],
+   "skos:definition": [
+    {
+     "@value": "The means by which a shipment is moved from one place to another.",
+     "@language": "en"
+    },
+    {
+     "@value": "De manier waarop een zending van de ene naar de andere plaats wordt verplaatst.",
+     "@language": "nl"
+    }
+   ],
+   "skos:topConceptOf": {
+    "@id": "acme:shipping"
+   },
+   "skos:inScheme": {
+    "@id": "acme:shipping"
+   },
+   "adms:status": {
+    "@id": "admsstatus:Completed"
+   }
+  }
+ ]
+}

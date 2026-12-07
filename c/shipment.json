@@ -1,0 +1,73 @@
+{
+ "iri": "https://example.org/acme/def/shipment",
+ "page": "c/shipment.html",
+ "name": "Shipment",
+ "kind": "term",
+ "id": "shipment",
+ "path": "vocab/shipping/shipment.ttl",
+ "module": {
+  "id": "shipping",
+  "title": "Shipping"
+ },
+ "labels": {
+  "en": "Shipment",
+  "nl": "Zending"
+ },
+ "definitions": {
+  "en": "A collection of goods transported together from one shipper to one consignee under a single transport contract.",
+  "nl": "Een verzameling goederen die samen worden vervoerd van één verzender naar één ontvanger onder één vervoerscontract."
+ },
+ "synonyms": {
+  "en": [
+   "consignment"
+  ]
+ },
+ "examples": {
+  "texts": {
+   "en": [
+    "Forty cartons of coffee sent from the Rotterdam warehouse to one café chain."
+   ]
+  },
+  "items": []
+ },
+ "scope": {},
+ "notes": [],
+ "status": "approved",
+ "deprecated": false,
+ "replacedBy": null,
+ "paths": [],
+ "broader": [],
+ "narrower": [
+  "https://example.org/acme/def/inbound-shipment",
+  "https://example.org/acme/def/outbound-shipment",
+  "https://example.org/acme/def/return-shipment"
+ ],
+ "related": [
+  "https://example.org/acme/def/carrier",
+  "https://example.org/acme/def/delivery"
+ ],
+ "mappings": [],
+ "classes": [
+  "https://example.org/acme/def/ontology/Shipment"
+ ],
+ "usedBy": [],
+ "nonExamples": [],
+ "summary": [
+  {
+   "aspect": "is",
+   "text": "Shipment is a top term of Shipping."
+  },
+  {
+   "aspect": "has",
+   "text": "It has 3 narrower terms: Inbound shipment, Outbound shipment and Return shipment."
+  },
+  {
+   "aspect": "is",
+   "text": "It is related to Carrier and Delivery."
+  },
+  {
+   "aspect": "is",
+   "text": "In the ontology it is the class Shipment."
+  }
+ ]
+}

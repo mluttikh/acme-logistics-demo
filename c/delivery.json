@@ -1,0 +1,62 @@
+{
+ "iri": "https://example.org/acme/def/delivery",
+ "page": "c/delivery.html",
+ "name": "Delivery",
+ "kind": "term",
+ "id": "delivery",
+ "path": "vocab/shipping/delivery.ttl",
+ "module": {
+  "id": "shipping",
+  "title": "Shipping"
+ },
+ "labels": {
+  "en": "Delivery",
+  "nl": "Aflevering"
+ },
+ "definitions": {
+  "en": "The handover of a shipment to the consignee at the agreed place and time.",
+  "nl": "De overdracht van een zending aan de ontvanger op de afgesproken plaats en tijd."
+ },
+ "synonyms": {
+  "nl": [
+   "levering"
+  ]
+ },
+ "examples": {
+  "texts": {},
+  "items": []
+ },
+ "scope": {},
+ "notes": [],
+ "status": "approved",
+ "deprecated": false,
+ "replacedBy": null,
+ "paths": [],
+ "broader": [],
+ "narrower": [
+  "https://example.org/acme/def/last-mile-delivery",
+  "https://example.org/acme/def/proof-of-delivery"
+ ],
+ "related": [
+  "https://example.org/acme/def/consignee",
+  "https://example.org/acme/def/shipment"
+ ],
+ "mappings": [],
+ "classes": [],
+ "usedBy": [],
+ "nonExamples": [],
+ "summary": [
+  {
+   "aspect": "is",
+   "text": "Delivery is a top term of Shipping."
+  },
+  {
+   "aspect": "has",
+   "text": "It has 2 narrower terms: Last-mile delivery and Proof of delivery."
+  },
+  {
+   "aspect": "is",
+   "text": "It is related to Consignee and Shipment."
+  }
+ ]
+}

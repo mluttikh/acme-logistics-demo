@@ -1,0 +1,37 @@
+{
+ "@context": {
+  "acme": "https://example.org/acme/def/",
+  "acmeo": "https://example.org/acme/def/ontology/",
+  "adms": "http://www.w3.org/ns/adms#",
+  "admsstatus": "http://purl.org/adms/status/",
+  "owl": "http://www.w3.org/2002/07/owl#",
+  "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+  "skos": "http://www.w3.org/2004/02/skos/core#"
+ },
+ "@graph": [
+  {
+   "@id": "acmeo:usesTransportMode",
+   "@type": "owl:ObjectProperty",
+   "rdfs:label": {
+    "@value": "uses transport mode",
+    "@language": "en"
+   },
+   "skos:definition": {
+    "@value": "How the shipment travels: by road, rail, sea or air.",
+    "@language": "en"
+   },
+   "adms:status": {
+    "@id": "admsstatus:UnderDevelopment"
+   },
+   "rdfs:domain": {
+    "@id": "acmeo:Shipment"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "acme:shipping"
+   },
+   "rdfs:range": {
+    "@id": "acmeo:TransportMode"
+   }
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+# Made by termloom build. On Apache (with mod_rewrite), a page's address without .html gives the
+# page or its data, as the client asks: c/pallet with "Accept: text/turtle" is c/pallet.ttl.
+AddType text/turtle .ttl
+AddType application/ld+json .jsonld
+AddType application/json .json
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteCond %{HTTP_ACCEPT} text/turtle
+RewriteRule ^([coi])/([^/.]+)$ $1/$2.ttl [L]
+RewriteCond %{HTTP_ACCEPT} application/ld\+json
+RewriteRule ^([coi])/([^/.]+)$ $1/$2.jsonld [L]
+RewriteCond %{HTTP_ACCEPT} application/json
+RewriteRule ^([coi])/([^/.]+)$ $1/$2.json [L]
+RewriteRule ^([coi])/([^/.]+)$ $1/$2.html [L]
+</IfModule>

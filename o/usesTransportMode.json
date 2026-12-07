@@ -1,0 +1,72 @@
+{
+ "iri": "https://example.org/acme/def/ontology/usesTransportMode",
+ "page": "o/usesTransportMode.html",
+ "name": "uses transport mode",
+ "kind": "object",
+ "id": "usesTransportMode",
+ "path": "vocab/shipping/_ontology/usesTransportMode.ttl",
+ "module": {
+  "id": "shipping",
+  "title": "Shipping"
+ },
+ "labels": {
+  "en": "uses transport mode"
+ },
+ "definitions": {
+  "en": "How the shipment travels: by road, rail, sea or air."
+ },
+ "synonyms": {},
+ "examples": {
+  "texts": {},
+  "items": []
+ },
+ "scope": {},
+ "notes": [],
+ "status": "draft",
+ "deprecated": false,
+ "replacedBy": null,
+ "paths": [],
+ "terms": [],
+ "domain": [
+  [
+   {
+    "key": "https://example.org/acme/def/ontology/Shipment"
+   }
+  ]
+ ],
+ "range": [
+  [
+   {
+    "key": "https://example.org/acme/def/ontology/TransportMode"
+   }
+  ]
+ ],
+ "superproperties": [],
+ "subproperties": [],
+ "inverse": [],
+ "characteristics": [],
+ "same": [],
+ "disjointProperties": [],
+ "chains": [],
+ "usedBy": [
+  {
+   "how": "Checked by the SHACL rules",
+   "keys": [
+    "https://example.org/acme/def/shapes/Shipment"
+   ]
+  },
+  {
+   "how": "In the rules of",
+   "keys": [
+    "https://example.org/acme/def/ontology/RoadShipment"
+   ]
+  }
+ ],
+ "nonExamples": [],
+ "summary": [
+  {
+   "aspect": "is",
+   "text": "uses transport mode links Shipment to Transport mode."
+  }
+ ]
+}

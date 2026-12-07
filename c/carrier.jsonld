@@ -1,0 +1,60 @@
+{
+ "@context": {
+  "acme": "https://example.org/acme/def/",
+  "adms": "http://www.w3.org/ns/adms#",
+  "admsstatus": "http://purl.org/adms/status/",
+  "skos": "http://www.w3.org/2004/02/skos/core#"
+ },
+ "@graph": [
+  {
+   "@id": "acme:carrier",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Carrier",
+     "@language": "en"
+    },
+    {
+     "@value": "Vervoerder",
+     "@language": "nl"
+    }
+   ],
+   "skos:altLabel": [
+    {
+     "@value": "haulier",
+     "@language": "en"
+    },
+    {
+     "@value": "transporter",
+     "@language": "en"
+    },
+    {
+     "@value": "transporteur",
+     "@language": "nl"
+    }
+   ],
+   "skos:definition": [
+    {
+     "@value": "A company that physically transports shipments on our behalf.",
+     "@language": "en"
+    },
+    {
+     "@value": "Een bedrijf dat namens ons zendingen fysiek vervoert.",
+     "@language": "nl"
+    }
+   ],
+   "skos:related": {
+    "@id": "acme:transport-mode"
+   },
+   "skos:topConceptOf": {
+    "@id": "acme:shipping"
+   },
+   "skos:inScheme": {
+    "@id": "acme:shipping"
+   },
+   "adms:status": {
+    "@id": "admsstatus:Completed"
+   }
+  }
+ ]
+}

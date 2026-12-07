@@ -1,0 +1,54 @@
+{
+ "iri": "https://example.org/acme/def/proof-of-delivery",
+ "page": "c/proof-of-delivery.html",
+ "name": "Proof of delivery",
+ "kind": "term",
+ "id": "proof-of-delivery",
+ "path": "vocab/shipping/proof-of-delivery.ttl",
+ "module": {
+  "id": "shipping",
+  "title": "Shipping"
+ },
+ "labels": {
+  "en": "Proof of delivery",
+  "nl": "Afleverbewijs"
+ },
+ "definitions": {
+  "en": "A record confirming that the consignee received the shipment, such as a signature or photo.",
+  "nl": "Een vastlegging die bevestigt dat de ontvanger de zending heeft ontvangen, zoals een handtekening of foto."
+ },
+ "synonyms": {
+  "en": [
+   "POD"
+  ]
+ },
+ "examples": {
+  "texts": {},
+  "items": []
+ },
+ "scope": {},
+ "notes": [],
+ "status": "approved",
+ "deprecated": false,
+ "replacedBy": null,
+ "paths": [
+  [
+   "https://example.org/acme/def/delivery"
+  ]
+ ],
+ "broader": [
+  "https://example.org/acme/def/delivery"
+ ],
+ "narrower": [],
+ "related": [],
+ "mappings": [],
+ "classes": [],
+ "usedBy": [],
+ "nonExamples": [],
+ "summary": [
+  {
+   "aspect": "is",
+   "text": "Proof of delivery is a kind of Delivery."
+  }
+ ]
+}

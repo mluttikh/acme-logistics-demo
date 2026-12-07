@@ -1,0 +1,66 @@
+{
+ "iri": "https://example.org/acme/def/warehouse",
+ "page": "c/warehouse.html",
+ "name": "Warehouse",
+ "kind": "term",
+ "id": "warehouse",
+ "path": "vocab/warehousing/warehouse.ttl",
+ "module": {
+  "id": "warehousing",
+  "title": "Warehousing"
+ },
+ "labels": {
+  "en": "Warehouse",
+  "nl": "Magazijn"
+ },
+ "definitions": {
+  "en": "A building where goods are stored and handled before they are shipped onward.",
+  "nl": "Een gebouw waar goederen worden opgeslagen en behandeld voordat ze verder worden verzonden."
+ },
+ "synonyms": {
+  "nl": [
+   "pakhuis"
+  ]
+ },
+ "examples": {
+  "texts": {},
+  "items": []
+ },
+ "scope": {},
+ "notes": [],
+ "status": "approved",
+ "deprecated": false,
+ "replacedBy": null,
+ "paths": [],
+ "broader": [],
+ "narrower": [
+  "https://example.org/acme/def/cross-dock",
+  "https://example.org/acme/def/distribution-centre"
+ ],
+ "related": [
+  "https://example.org/acme/def/inventory"
+ ],
+ "mappings": [
+  {
+   "kind": "See also",
+   "url": "https://en.wikipedia.org/wiki/Warehouse"
+  }
+ ],
+ "classes": [],
+ "usedBy": [],
+ "nonExamples": [],
+ "summary": [
+  {
+   "aspect": "is",
+   "text": "Warehouse is a top term of Warehousing."
+  },
+  {
+   "aspect": "has",
+   "text": "It has 2 narrower terms: Cross-dock and Distribution centre."
+  },
+  {
+   "aspect": "is",
+   "text": "It is related to Inventory."
+  }
+ ]
+}

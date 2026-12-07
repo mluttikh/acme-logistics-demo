@@ -1,0 +1,35 @@
+{
+ "title": "Acme Logistics Vocabulary",
+ "description": "Shared terms for shipping and warehousing at Acme Logistics, a fictional company used to demonstrate termloom.",
+ "version": null,
+ "site": "https://mluttikh.github.io/acme-logistics-demo/",
+ "modules": [
+  {
+   "id": "shipping",
+   "title": "Shipping",
+   "page": "m/shipping.html",
+   "json": "api/m/shipping.json",
+   "terms": 24,
+   "classes": 11,
+   "properties": 8,
+   "individuals": 4
+  },
+  {
+   "id": "warehousing",
+   "title": "Warehousing",
+   "page": "m/warehousing.html",
+   "json": "api/m/warehousing.json",
+   "terms": 15,
+   "classes": 0,
+   "properties": 0,
+   "individuals": 0
+  }
+ ],
+ "downloads": [
+  "downloads/acme.ttl",
+  "downloads/acme.jsonld",
+  "downloads/acme-shapes.ttl",
+  "downloads/acme.csv"
+ ],
+ "llms": "llms.txt"
+}

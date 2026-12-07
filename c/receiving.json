@@ -1,0 +1,64 @@
+{
+ "iri": "https://example.org/acme/def/receiving",
+ "page": "c/receiving.html",
+ "name": "Receiving",
+ "kind": "term",
+ "id": "receiving",
+ "path": "vocab/warehousing/receiving.ttl",
+ "module": {
+  "id": "warehousing",
+  "title": "Warehousing"
+ },
+ "labels": {
+  "en": "Receiving",
+  "nl": "Ontvangst"
+ },
+ "definitions": {
+  "en": "Accepting and checking goods that arrive at the warehouse.",
+  "nl": "Het in ontvangst nemen en controleren van goederen die bij het magazijn aankomen."
+ },
+ "synonyms": {
+  "en": [
+   "goods receipt",
+   "goods-in"
+  ],
+  "nl": [
+   "goederenontvangst"
+  ]
+ },
+ "examples": {
+  "texts": {},
+  "items": []
+ },
+ "scope": {},
+ "notes": [],
+ "status": "approved",
+ "deprecated": false,
+ "replacedBy": null,
+ "paths": [
+  [
+   "https://example.org/acme/def/warehouse-process"
+  ]
+ ],
+ "broader": [
+  "https://example.org/acme/def/warehouse-process"
+ ],
+ "narrower": [],
+ "related": [
+  "https://example.org/acme/def/inbound-shipment"
+ ],
+ "mappings": [],
+ "classes": [],
+ "usedBy": [],
+ "nonExamples": [],
+ "summary": [
+  {
+   "aspect": "is",
+   "text": "Receiving is a kind of Warehouse process."
+  },
+  {
+   "aspect": "is",
+   "text": "It is related to Inbound shipment."
+  }
+ ]
+}

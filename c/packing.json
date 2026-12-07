@@ -1,0 +1,57 @@
+{
+ "iri": "https://example.org/acme/def/packing",
+ "page": "c/packing.html",
+ "name": "Packing",
+ "kind": "term",
+ "id": "packing",
+ "path": "vocab/warehousing/packing.ttl",
+ "module": {
+  "id": "warehousing",
+  "title": "Warehousing"
+ },
+ "labels": {
+  "en": "Packing",
+  "nl": "Inpakken"
+ },
+ "definitions": {
+  "en": "Placing picked goods in shipping units and preparing them for dispatch.",
+  "nl": "Het plaatsen van verzamelde goederen in verzendeenheden en ze gereedmaken voor verzending."
+ },
+ "synonyms": {},
+ "examples": {
+  "texts": {},
+  "items": []
+ },
+ "scope": {},
+ "notes": [],
+ "status": "approved",
+ "deprecated": false,
+ "replacedBy": null,
+ "paths": [
+  [
+   "https://example.org/acme/def/warehouse-process"
+  ]
+ ],
+ "broader": [
+  "https://example.org/acme/def/warehouse-process"
+ ],
+ "narrower": [],
+ "related": [
+  "https://example.org/acme/def/parcel",
+  "https://example.org/acme/def/shipping-unit"
+ ],
+ "mappings": [],
+ "classes": [],
+ "usedBy": [],
+ "nonExamples": [],
+ "summary": [
+  {
+   "aspect": "is",
+   "text": "Packing is a kind of Warehouse process."
+  },
+  {
+   "aspect": "is",
+   "text": "It is related to Parcel and Shipping unit."
+  }
+ ]
+}

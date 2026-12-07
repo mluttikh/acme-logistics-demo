@@ -1,0 +1,64 @@
+{
+ "iri": "https://example.org/acme/def/shipper",
+ "page": "c/shipper.html",
+ "name": "Shipper",
+ "kind": "term",
+ "id": "shipper",
+ "path": "vocab/shipping/shipper.ttl",
+ "module": {
+  "id": "shipping",
+  "title": "Shipping"
+ },
+ "labels": {
+  "en": "Shipper",
+  "nl": "Verzender"
+ },
+ "definitions": {
+  "en": "The party that sends a shipment.",
+  "nl": "De partij die een zending verstuurt."
+ },
+ "synonyms": {
+  "en": [
+   "consignor",
+   "sender"
+  ],
+  "nl": [
+   "afzender"
+  ]
+ },
+ "examples": {
+  "texts": {},
+  "items": []
+ },
+ "scope": {},
+ "notes": [],
+ "status": "approved",
+ "deprecated": false,
+ "replacedBy": null,
+ "paths": [
+  [
+   "https://example.org/acme/def/party"
+  ]
+ ],
+ "broader": [
+  "https://example.org/acme/def/party"
+ ],
+ "narrower": [],
+ "related": [],
+ "mappings": [],
+ "classes": [
+  "https://example.org/acme/def/ontology/Shipper"
+ ],
+ "usedBy": [],
+ "nonExamples": [],
+ "summary": [
+  {
+   "aspect": "is",
+   "text": "Shipper is a kind of Party."
+  },
+  {
+   "aspect": "is",
+   "text": "In the ontology it is the class Shipper."
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+# Acme Logistics Vocabulary
+
+> Shared terms for shipping and warehousing at Acme Logistics, a fictional company used to demonstrate termloom.
+
+Every term, class, property and individual has a page (HTML) and the same as data next to it: <page>.json (what the page shows, with the summary in words), <page>.ttl (Turtle) and <page>.jsonld (JSON-LD). For example c/<id>.html, c/<id>.json.
+
+## Modules
+
+- [Shipping](https://mluttikh.github.io/acme-logistics-demo/m/shipping.html): 24 terms, 11 classes.
+- [Warehousing](https://mluttikh.github.io/acme-logistics-demo/m/warehousing.html): 15 terms.
+
+## Data
+
+- [Turtle (RDF)](https://mluttikh.github.io/acme-logistics-demo/downloads/acme.ttl): everything
+- [JSON-LD](https://mluttikh.github.io/acme-logistics-demo/downloads/acme.jsonld): everything
+- [SHACL rules](https://mluttikh.github.io/acme-logistics-demo/downloads/acme-shapes.ttl): everything
+- [Spreadsheet (CSV)](https://mluttikh.github.io/acme-logistics-demo/downloads/acme.csv): everything
+- [API](https://mluttikh.github.io/acme-logistics-demo/api/index.json): every module, with each term's page and data (JSON)
+- [Every term in words](https://mluttikh.github.io/acme-logistics-demo/llms-full.txt): names, definitions and how they connect, as text

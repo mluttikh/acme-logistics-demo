@@ -1,0 +1,196 @@
+{
+ "iri": "https://example.org/acme/def/ontology/RoadShipment",
+ "page": "o/RoadShipment.html",
+ "name": "Road shipment",
+ "kind": "class",
+ "id": "RoadShipment",
+ "path": "vocab/shipping/_ontology/RoadShipment.ttl",
+ "module": {
+  "id": "shipping",
+  "title": "Shipping"
+ },
+ "labels": {
+  "en": "Road shipment"
+ },
+ "definitions": {
+  "en": "A shipment that travels by road, such as by truck."
+ },
+ "synonyms": {},
+ "examples": {
+  "texts": {},
+  "items": []
+ },
+ "scope": {},
+ "notes": [],
+ "status": "draft",
+ "deprecated": false,
+ "replacedBy": null,
+ "paths": [
+  [
+   "https://example.org/acme/def/ontology/Shipment"
+  ]
+ ],
+ "terms": [],
+ "superclasses": [
+  "https://example.org/acme/def/ontology/Shipment"
+ ],
+ "subclasses": [],
+ "disjoint": [],
+ "disjointSiblings": [],
+ "rules": [],
+ "inheritedRules": [
+  {
+   "from": "https://example.org/acme/def/ontology/Shipment",
+   "rules": [
+    [
+     {
+      "key": "https://example.org/acme/def/ontology/containsUnit"
+     },
+     ": at least one ",
+     {
+      "key": "https://example.org/acme/def/ontology/ShippingUnit"
+     }
+    ],
+    [
+     {
+      "key": "https://example.org/acme/def/ontology/hasConsignee"
+     },
+     ": exactly 1 ",
+     {
+      "key": "https://example.org/acme/def/ontology/Consignee"
+     }
+    ],
+    [
+     {
+      "key": "https://example.org/acme/def/ontology/hasShipper"
+     },
+     ": exactly 1 ",
+     {
+      "key": "https://example.org/acme/def/ontology/Shipper"
+     }
+    ]
+   ]
+  }
+ ],
+ "equivalent": [
+  [
+   {
+    "key": "https://example.org/acme/def/ontology/Shipment"
+   },
+   " and (",
+   {
+    "key": "https://example.org/acme/def/ontology/usesTransportMode"
+   },
+   ": ",
+   {
+    "key": "https://example.org/acme/id/road"
+   },
+   ")"
+  ]
+ ],
+ "divisions": [],
+ "keys": [],
+ "properties": [],
+ "inheritedProperties": [
+  {
+   "from": "https://example.org/acme/def/ontology/Shipment",
+   "properties": [
+    {
+     "key": "https://example.org/acme/def/ontology/containsUnit",
+     "range": [
+      [
+       {
+        "key": "https://example.org/acme/def/ontology/ShippingUnit"
+       }
+      ]
+     ]
+    },
+    {
+     "key": "https://example.org/acme/def/ontology/hasCarrier",
+     "range": [
+      [
+       {
+        "key": "https://example.org/acme/def/ontology/Carrier"
+       }
+      ]
+     ]
+    },
+    {
+     "key": "https://example.org/acme/def/ontology/hasConsignee",
+     "range": [
+      [
+       {
+        "key": "https://example.org/acme/def/ontology/Consignee"
+       }
+      ]
+     ]
+    },
+    {
+     "key": "https://example.org/acme/def/ontology/hasShipper",
+     "range": [
+      [
+       {
+        "key": "https://example.org/acme/def/ontology/Shipper"
+       }
+      ]
+     ]
+    },
+    {
+     "key": "https://example.org/acme/def/ontology/shippedOn",
+     "range": [
+      [
+       {
+        "key": "http://www.w3.org/2001/XMLSchema#date"
+       }
+      ]
+     ]
+    },
+    {
+     "key": "https://example.org/acme/def/ontology/trackingNumber",
+     "range": [
+      [
+       {
+        "key": "http://www.w3.org/2001/XMLSchema#string"
+       }
+      ]
+     ]
+    },
+    {
+     "key": "https://example.org/acme/def/ontology/usesTransportMode",
+     "range": [
+      [
+       {
+        "key": "https://example.org/acme/def/ontology/TransportMode"
+       }
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "members": [],
+ "usedBy": [],
+ "nonExamples": [],
+ "summary": [
+  {
+   "aspect": "is",
+   "text": "Every Road shipment is a Shipment."
+  },
+  {
+   "aspect": "is",
+   "text": "Anything that is Shipment and (uses transport mode: Road) is a Road shipment, and the other way round."
+  },
+  {
+   "aspect": "has",
+   "text": "Every Road shipment contains unit: at least one Shipping unit (as every Shipment)."
+  },
+  {
+   "aspect": "has",
+   "text": "Every Road shipment has consignee: exactly 1 Consignee (as every Shipment)."
+  },
+  {
+   "aspect": "has",
+   "text": "Every Road shipment has shipper: exactly 1 Shipper (as every Shipment)."
+  }
+ ]
+}

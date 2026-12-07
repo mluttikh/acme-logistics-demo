@@ -1,0 +1,72 @@
+{
+ "iri": "https://example.org/acme/def/transport-mode",
+ "page": "c/transport-mode.html",
+ "name": "Transport mode",
+ "kind": "term",
+ "id": "transport-mode",
+ "path": "vocab/shipping/transport-mode.ttl",
+ "module": {
+  "id": "shipping",
+  "title": "Shipping"
+ },
+ "labels": {
+  "en": "Transport mode",
+  "nl": "Vervoerswijze"
+ },
+ "definitions": {
+  "en": "The means by which a shipment is moved from one place to another.",
+  "nl": "De manier waarop een zending van de ene naar de andere plaats wordt verplaatst."
+ },
+ "synonyms": {
+  "en": [
+   "mode of transport"
+  ],
+  "nl": [
+   "modaliteit"
+  ]
+ },
+ "examples": {
+  "texts": {},
+  "items": []
+ },
+ "scope": {},
+ "notes": [],
+ "status": "approved",
+ "deprecated": false,
+ "replacedBy": null,
+ "paths": [],
+ "broader": [],
+ "narrower": [
+  "https://example.org/acme/def/air-transport",
+  "https://example.org/acme/def/rail-transport",
+  "https://example.org/acme/def/road-transport",
+  "https://example.org/acme/def/sea-transport"
+ ],
+ "related": [
+  "https://example.org/acme/def/carrier"
+ ],
+ "mappings": [],
+ "classes": [
+  "https://example.org/acme/def/ontology/TransportMode"
+ ],
+ "usedBy": [],
+ "nonExamples": [],
+ "summary": [
+  {
+   "aspect": "is",
+   "text": "Transport mode is a top term of Shipping."
+  },
+  {
+   "aspect": "has",
+   "text": "It has 4 narrower terms: Air transport, Rail transport, Road transport and Sea transport."
+  },
+  {
+   "aspect": "is",
+   "text": "It is related to Carrier."
+  },
+  {
+   "aspect": "is",
+   "text": "In the ontology it is the class Transport mode."
+  }
+ ]
+}

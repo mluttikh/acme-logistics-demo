@@ -1,0 +1,77 @@
+{
+ "iri": "https://example.org/acme/def/pallet",
+ "page": "c/pallet.html",
+ "name": "Pallet",
+ "kind": "term",
+ "id": "pallet",
+ "path": "vocab/shipping/pallet.ttl",
+ "module": {
+  "id": "shipping",
+  "title": "Shipping"
+ },
+ "labels": {
+  "en": "Pallet",
+  "nl": "Pallet"
+ },
+ "definitions": {
+  "en": "A flat transport structure that supports goods so that they can be lifted by a forklift or pallet jack.",
+  "nl": "Een platte draagconstructie waarop goederen staan zodat ze met een heftruck of palletwagen kunnen worden opgetild."
+ },
+ "synonyms": {
+  "en": [
+   "skid"
+  ]
+ },
+ "examples": {
+  "texts": {},
+  "items": []
+ },
+ "scope": {},
+ "notes": [],
+ "status": "approved",
+ "deprecated": false,
+ "replacedBy": null,
+ "paths": [
+  [
+   "https://example.org/acme/def/shipping-unit"
+  ]
+ ],
+ "broader": [
+  "https://example.org/acme/def/shipping-unit"
+ ],
+ "narrower": [
+  "https://example.org/acme/def/euro-pallet"
+ ],
+ "related": [
+  "https://example.org/acme/def/pallet-rack-location"
+ ],
+ "mappings": [
+  {
+   "kind": "See also",
+   "url": "https://en.wikipedia.org/wiki/Pallet"
+  }
+ ],
+ "classes": [
+  "https://example.org/acme/def/ontology/Pallet"
+ ],
+ "usedBy": [],
+ "nonExamples": [],
+ "summary": [
+  {
+   "aspect": "is",
+   "text": "Pallet is a kind of Shipping unit."
+  },
+  {
+   "aspect": "has",
+   "text": "It has 1 narrower term: Euro pallet."
+  },
+  {
+   "aspect": "is",
+   "text": "It is related to Pallet rack location."
+  },
+  {
+   "aspect": "is",
+   "text": "In the ontology it is the class Pallet."
+  }
+ ]
+}

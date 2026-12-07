@@ -1,0 +1,86 @@
+{
+ "iri": "https://example.org/acme/def/ontology/ShippingUnit",
+ "page": "o/ShippingUnit.html",
+ "name": "Shipping unit",
+ "kind": "class",
+ "id": "ShippingUnit",
+ "path": "vocab/shipping/_ontology/ShippingUnit.ttl",
+ "module": {
+  "id": "shipping",
+  "title": "Shipping"
+ },
+ "labels": {
+  "en": "Shipping unit",
+  "nl": "Verzendeenheid"
+ },
+ "definitions": {
+  "en": "A physical unit in which goods are handled and transported as one piece.",
+  "nl": "Een fysieke eenheid waarin goederen als één geheel worden behandeld en vervoerd."
+ },
+ "synonyms": {},
+ "examples": {
+  "texts": {},
+  "items": []
+ },
+ "scope": {},
+ "notes": [],
+ "status": "approved",
+ "deprecated": false,
+ "replacedBy": null,
+ "paths": [],
+ "terms": [
+  "https://example.org/acme/def/shipping-unit"
+ ],
+ "superclasses": [],
+ "subclasses": [
+  "https://example.org/acme/def/ontology/Container",
+  "https://example.org/acme/def/ontology/Pallet",
+  "https://example.org/acme/def/ontology/Parcel"
+ ],
+ "disjoint": [],
+ "disjointSiblings": [],
+ "rules": [],
+ "inheritedRules": [],
+ "equivalent": [],
+ "divisions": [],
+ "keys": [],
+ "properties": [
+  {
+   "key": "https://example.org/acme/def/ontology/grossWeight",
+   "range": [
+    [
+     {
+      "key": "http://www.w3.org/2001/XMLSchema#decimal"
+     }
+    ]
+   ]
+  }
+ ],
+ "inheritedProperties": [],
+ "members": [],
+ "usedBy": [
+  {
+   "how": "In the rules of",
+   "keys": [
+    "https://example.org/acme/def/ontology/Shipment"
+   ]
+  },
+  {
+   "how": "The value of",
+   "keys": [
+    "https://example.org/acme/def/ontology/containsUnit"
+   ]
+  }
+ ],
+ "nonExamples": [],
+ "summary": [
+  {
+   "aspect": "is",
+   "text": "Shipping unit is a top class: it is not a kind of another class."
+  },
+  {
+   "aspect": "has",
+   "text": "It has 3 narrower classes: Container, Pallet and Parcel."
+  }
+ ]
+}

@@ -1,0 +1,57 @@
+{
+ "@context": {
+  "acme": "https://example.org/acme/def/",
+  "adms": "http://www.w3.org/ns/adms#",
+  "admsstatus": "http://purl.org/adms/status/",
+  "skos": "http://www.w3.org/2004/02/skos/core#"
+ },
+ "@graph": [
+  {
+   "@id": "acme:shipper",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Shipper",
+     "@language": "en"
+    },
+    {
+     "@value": "Verzender",
+     "@language": "nl"
+    }
+   ],
+   "skos:altLabel": [
+    {
+     "@value": "consignor",
+     "@language": "en"
+    },
+    {
+     "@value": "sender",
+     "@language": "en"
+    },
+    {
+     "@value": "afzender",
+     "@language": "nl"
+    }
+   ],
+   "skos:definition": [
+    {
+     "@value": "The party that sends a shipment.",
+     "@language": "en"
+    },
+    {
+     "@value": "De partij die een zending verstuurt.",
+     "@language": "nl"
+    }
+   ],
+   "skos:broader": {
+    "@id": "acme:party"
+   },
+   "skos:inScheme": {
+    "@id": "acme:shipping"
+   },
+   "adms:status": {
+    "@id": "admsstatus:Completed"
+   }
+  }
+ ]
+}

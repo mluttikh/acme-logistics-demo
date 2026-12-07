@@ -4,6 +4,8 @@
 // status as an ADMS status, owl:deprecated true for deprecated terms.
 
 import { NS, iri, lit, parse, serialize, prefixesFor, termKey, compareStrings } from "./turtle.js";
+import { Lookup } from "./store.js";
+import { rank } from "./find.js";
 
 const SKOS = (n) => NS.skos + n;
 const RDF_TYPE = NS.rdf + "type";
@@ -63,58 +65,117 @@ export class Vocabulary {
     this.s = settings;
     this.statusByIri = Object.fromEntries(Object.entries(settings.statuses).map(([k, v]) => [v, k]));
     this.files = new Map();
-    for (const [path, text] of Object.entries(files)) this.setFile(path, text, false);
+    this.order = new Map(); // path -> position, as in this.files: later files win
+    this.nextOrder = 0;
+    this.lowerPaths = new Lookup(); // lower-case path -> paths: files that would be one file on Windows and macOS
     this.reindex();
+    for (const [path, text] of Object.entries(files)) this.setFile(path, text);
   }
 
-  setFile(path, text, reindex = true) {
+  /** Set (or with null, delete) a file. The indexes are patched for what the file had and has: the work is
+   * proportional to the file, not to the vocabulary. */
+  setFile(path, text) {
+    this.version = (this.version || 0) + 1; // what is computed from all files can be kept until this changes
+    const old = this.files.get(path) || null;
+    let now = null;
     if (text === null) {
       this.files.delete(path);
+      this.order.delete(path);
+      this.lowerPaths.delete(path.toLowerCase(), path);
     } else {
+      this.lowerPaths.add(path.toLowerCase(), path);
       try {
         const { prefixes, triples } = parse(text);
-        this.files.set(path, { text, prefixes, triples, error: "" });
+        now = { text, prefixes, triples, error: "" };
       } catch (e) {
-        this.files.set(path, { text, prefixes: {}, triples: [], error: e.message });
+        now = { text, prefixes: {}, triples: [], error: e.message };
       }
+      if (!this.order.has(path)) this.order.set(path, this.nextOrder++);
+      this.files.set(path, now);
     }
-    if (reindex) this.reindex();
+    this.patch(path, old ? old.triples : [], now ? now.triples : []);
+    if (this.ontology) this.ontology.patch(path, old ? old.triples : [], now ? now.triples : []);
   }
 
   moduleOfPath(path) {
     return this.s.modules.find((m) => path.startsWith(m.path + "/")) || null;
   }
 
+  /** Rebuild every index from the files (patch does it file by file). */
   reindex() {
     this.terms = new Map(); // iri -> {iri, id, path, module, labels, broader, status, definition, synonyms}
-    for (const [path, f] of this.files) {
-      const module = this.moduleOfPath(path);
-      const subjects = new Set(f.triples.filter(([, p, o]) => p.v === RDF_TYPE && o.v === SKOS("Concept")).map(([s]) => s.v));
-      for (const s of subjects) {
-        const mine = f.triples.filter(([x]) => x.v === s);
-        const texts = (p) => mine.filter(([, q, o]) => q.v === p && o.t === "lit");
-        const iris = (p) => mine.filter(([, q, o]) => q.v === p && o.t === "iri").map(([, , o]) => o.v);
-        this.terms.set(s, {
-          iri: s,
-          id: s.startsWith(this.s.baseIri) ? s.slice(this.s.baseIri.length) : s,
-          path,
-          module: module ? module.id : "",
-          labels: Object.fromEntries(texts(SKOS("prefLabel")).map(([, , o]) => [o.lang || "", o.v])),
-          synonyms: texts(SKOS("altLabel")).map(([, , o]) => o.v),
-          definition: (texts(SKOS("definition")).find(([, , o]) => (o.lang || "") === this.s.defaultLanguage) || [, , { v: "" }])[2].v,
-          broader: iris(SKOS("broader")),
-          status: this.statusByIri[iris(STATUS)[0]] || "",
-          editable: !f.error,
-        });
-      }
-    }
+    this.children = new Map(); // iri -> narrower iris
+    this.conceptFiles = new Map(); // iri -> paths of the files that say it is a concept
+    this.termIds = new Lookup(); // lower-case id -> iris
+    this.termNames = new Lookup(); // module, language and lower-case name -> iris
+    this.sortedKids = new Map(); // iri -> narrower iris by name, kept until one of them changes
+    this.rootsOf = new Map(); // module -> top terms, kept until a term changes
+    for (const [path, f] of this.files) this.patch(path, [], f.triples);
     if (this.ontology) this.ontology.reindex();
-    this.children = new Map();
-    for (const t of this.terms.values()) {
-      for (const b of t.broader) {
-        if (!this.children.has(b)) this.children.set(b, []);
-        this.children.get(b).push(t.iri);
-      }
+  }
+
+  /** Update the indexes for a file whose triples were `before` and are `after`. */
+  patch(path, before, after) {
+    const concepts = (triples) => new Set(triples.filter(([s, p, o]) => s.t === "iri" && p.v === RDF_TYPE && o.v === SKOS("Concept")).map(([s]) => s.v));
+    const was = concepts(before), is = concepts(after);
+    for (const s of was) {
+      if (is.has(s)) continue;
+      const paths = this.conceptFiles.get(s);
+      paths.delete(path);
+      if (!paths.size) this.conceptFiles.delete(s);
+    }
+    for (const s of is) {
+      if (!this.conceptFiles.has(s)) this.conceptFiles.set(s, new Set());
+      this.conceptFiles.get(s).add(path);
+    }
+    for (const s of new Set([...was, ...is])) this.refreshTerm(s);
+  }
+
+  /** The key of a term's name in a module and a language, for finding terms with the same name. */
+  nameKey(module, lang, label) { return `${module}\u0000${lang}\u0000${label.trim().toLowerCase()}`; }
+
+  /** Describe concept `s` again from the last file that says it is one (or forget it). */
+  refreshTerm(s) {
+    const old = this.terms.get(s);
+    this.rootsOf.clear();
+    if (old) for (const b of old.broader) this.sortedKids.delete(b);
+    if (old) {
+      this.termIds.delete(old.id.toLowerCase(), s);
+      for (const [l, label] of Object.entries(old.labels)) this.termNames.delete(this.nameKey(old.module, l, label), s);
+    }
+    if (old) for (const b of old.broader) {
+      const kids = this.children.get(b);
+      const k = kids ? kids.indexOf(s) : -1;
+      if (k >= 0) kids.splice(k, 1);
+      if (kids && !kids.length) this.children.delete(b);
+    }
+    const paths = [...(this.conceptFiles.get(s) || [])];
+    if (!paths.length) { this.terms.delete(s); return; }
+    const path = paths.reduce((a, b) => (this.order.get(b) > this.order.get(a) ? b : a));
+    const f = this.files.get(path);
+    const module = this.moduleOfPath(path);
+    const mine = f.triples.filter(([x]) => x.v === s && x.t === "iri");
+    const texts = (p) => mine.filter(([, q, o]) => q.v === p && o.t === "lit");
+    const iris = (p) => mine.filter(([, q, o]) => q.v === p && o.t === "iri").map(([, , o]) => o.v);
+    const t = {
+      iri: s,
+      id: s.startsWith(this.s.baseIri) ? s.slice(this.s.baseIri.length) : s,
+      path,
+      module: module ? module.id : "",
+      labels: Object.fromEntries(texts(SKOS("prefLabel")).map(([, , o]) => [o.lang || "", o.v])),
+      synonyms: texts(SKOS("altLabel")).map(([, , o]) => o.v),
+      definition: (texts(SKOS("definition")).find(([, , o]) => (o.lang || "") === this.s.defaultLanguage) || [, , { v: "" }])[2].v,
+      broader: iris(SKOS("broader")),
+      status: this.statusByIri[iris(STATUS)[0]] || "",
+      editable: !f.error,
+    };
+    this.terms.set(s, t);
+    this.termIds.add(t.id.toLowerCase(), s);
+    for (const [l, label] of Object.entries(t.labels)) this.termNames.add(this.nameKey(t.module, l, label), s);
+    for (const b of t.broader) {
+      this.sortedKids.delete(b);
+      if (!this.children.has(b)) this.children.set(b, []);
+      this.children.get(b).push(s);
     }
   }
 
@@ -125,17 +186,26 @@ export class Vocabulary {
   }
 
   sortByLabel(iris) {
-    return [...iris].sort((a, b) => compareStrings(this.label(a).toLowerCase(), this.label(b).toLowerCase()));
+    const keyed = [];
+    for (const v of iris) keyed.push([this.label(v).toLowerCase(), v]);
+    if (keyed.length < 2) return keyed.map((k) => k[1]);
+    return keyed.sort((a, b) => compareStrings(a[0], b[0])).map((k) => k[1]);
   }
 
   /** Top terms of a module: terms without a broader term in the same module (as on the website). */
   roots(moduleId) {
-    const inModule = [...this.terms.values()].filter((t) => t.module === moduleId);
-    return this.sortByLabel(inModule.filter((t) => !t.broader.some((b) => this.terms.get(b)?.module === moduleId)).map((t) => t.iri));
+    if (!this.rootsOf.has(moduleId)) {
+      const inModule = [...this.terms.values()].filter((t) => t.module === moduleId);
+      this.rootsOf.set(moduleId, Object.freeze(this.sortByLabel(inModule.filter((t) => !t.broader.some((b) => this.terms.get(b)?.module === moduleId)).map((t) => t.iri))));
+    }
+    return this.rootsOf.get(moduleId);
   }
 
+  /** The narrower terms of a term, by name (kept: don't change the list). */
   childrenOf(iriValue) {
-    return this.sortByLabel(this.children.get(iriValue) || []);
+    let kids = this.sortedKids.get(iriValue);
+    if (!kids) this.sortedKids.set(iriValue, (kids = Object.freeze(this.sortByLabel(this.children.get(iriValue) || []))));
+    return kids;
   }
 
   ancestors(iriValue, broaderOverride = null) {
@@ -150,20 +220,19 @@ export class Vocabulary {
     return seen;
   }
 
+  /** Terms matching `query` (see find.js): [{key: iri, tier, via}], the best first. */
+  find(query, limit = 30) {
+    const describe = (t) => {
+      const own = this.label(t.iri);
+      return [[own, ...Object.values(t.labels).filter((l) => l !== own), ...t.synonyms], t.id, t.definition];
+    };
+    const self = this;
+    function* candidates() { for (const t of self.terms.values()) yield [t.iri, t, describe]; }
+    return rank(query, candidates(), (v) => this.label(v), limit);
+  }
+
   search(query, limit = 30) {
-    const q = query.trim().toLowerCase();
-    if (!q) return [];
-    const hits = [];
-    for (const t of this.terms.values()) {
-      const names = [...Object.values(t.labels), ...t.synonyms];
-      const best = Math.min(...names.map((n) => {
-        const s = n.toLowerCase();
-        return s === q ? 0 : s.startsWith(q) ? 1 : s.includes(q) ? 2 : 9;
-      }), t.id.includes(q) ? 3 : 9);
-      if (best < 9) hits.push([best, t.iri]);
-    }
-    hits.sort((a, b) => a[0] - b[0] || compareStrings(this.label(a[1]), this.label(b[1])));
-    return hits.slice(0, limit).map((h) => h[1]);
+    return this.find(query, limit).map((x) => x.key);
   }
 
   /** Path for a new term file. */
@@ -348,25 +417,23 @@ export class Vocabulary {
     const warn = (field, message) => problems.push({ level: "warning", field, message });
     if (!name) err("label", "Give the term a name.");
     if (!form.isNew && form.home && form.module !== form.home) {
-      const path = this.pathFor(form.module, id).toLowerCase();
-      const taken = [...this.files.keys()].find((p) => p.toLowerCase() === path);
+      const taken = [...this.lowerPaths.get(this.pathFor(form.module, id).toLowerCase())][0];
       if (taken) err("module", `The file ${taken} already exists in that module. Ask an engineer to look at it before moving this term.`);
     }
     if (form.isNew) {
       if ((id || "").startsWith("_")) err("id", "The identifier can't start with an underscore: names starting with _ are reserved for module files such as _scheme.ttl.");
       else if (!/^[A-Za-z0-9][A-Za-z0-9_.-]*$/.test(id || "")) err("id", "The identifier may only contain letters, digits, dashes, dots and underscores.");
       else {
-        const clash = [...this.terms.values()].find((t) => t.id.toLowerCase() === id.toLowerCase());
-        const path = this.pathFor(form.module, id).toLowerCase();
-        const taken = [...this.files.keys()].find((p) => p.toLowerCase() === path);
+        const ids = [...this.termIds.get(id.toLowerCase())].map((v) => this.terms.get(v));
+        const clash = ids.find((t) => t.id === id) || ids[0];
+        const taken = [...this.lowerPaths.get(this.pathFor(form.module, id).toLowerCase())][0];
         if (clash && clash.id === id) err("id", `There is already a term with the identifier "${id}".`);
         else if (clash) err("id", `There is already a term "${clash.id}" (${this.label(clash.iri)}). Identifiers that differ only in upper/lower case are not allowed: on Windows and macOS their files would be the same file.`);
         else if (taken) err("id", `The file ${taken} already exists and holds other terms. Choose another identifier, or ask an engineer to run 'termloom tidy'.`);
       }
     }
     for (const [l, label] of Object.entries(form.labels)) {
-      const clash = [...this.terms.values()].find((t) => t.iri !== form.iri && t.module === form.module &&
-        (t.labels[l] || "").trim().toLowerCase() === label.trim().toLowerCase() && label.trim());
+      const clash = label.trim() && [...this.termNames.get(this.nameKey(form.module, l, label))].some((v) => v !== form.iri);
       if (clash) err("label", `"${label}" is already the name of another term in this module.`);
     }
     if (!(form.definitions[lang] || "").trim()) warn("definition", "Add a definition: one or two sentences saying what it is.");

@@ -1,0 +1,66 @@
+{
+ "iri": "https://example.org/acme/def/carrier",
+ "page": "c/carrier.html",
+ "name": "Carrier",
+ "kind": "term",
+ "id": "carrier",
+ "path": "vocab/shipping/carrier.ttl",
+ "module": {
+  "id": "shipping",
+  "title": "Shipping"
+ },
+ "labels": {
+  "en": "Carrier",
+  "nl": "Vervoerder"
+ },
+ "definitions": {
+  "en": "A company that physically transports shipments on our behalf.",
+  "nl": "Een bedrijf dat namens ons zendingen fysiek vervoert."
+ },
+ "synonyms": {
+  "en": [
+   "haulier",
+   "transporter"
+  ],
+  "nl": [
+   "transporteur"
+  ]
+ },
+ "examples": {
+  "texts": {},
+  "items": []
+ },
+ "scope": {},
+ "notes": [],
+ "status": "approved",
+ "deprecated": false,
+ "replacedBy": null,
+ "paths": [],
+ "broader": [],
+ "narrower": [],
+ "related": [
+  "https://example.org/acme/def/dispatch",
+  "https://example.org/acme/def/shipment",
+  "https://example.org/acme/def/transport-mode"
+ ],
+ "mappings": [],
+ "classes": [
+  "https://example.org/acme/def/ontology/Carrier"
+ ],
+ "usedBy": [],
+ "nonExamples": [],
+ "summary": [
+  {
+   "aspect": "is",
+   "text": "Carrier is a top term of Shipping."
+  },
+  {
+   "aspect": "is",
+   "text": "It is related to Dispatch, Shipment and Transport mode."
+  },
+  {
+   "aspect": "is",
+   "text": "In the ontology it is the class Carrier."
+  }
+ ]
+}

@@ -2,67 +2,42 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.classList.add("js")</script><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Last-mile delivery · Acme Logistics Vocabulary</title>
 <link rel="stylesheet" href="../assets/style.css">
-<script src="../assets/search-index.js" defer></script>
+<script src="../assets/search.js" defer></script>
 <script src="../assets/app.js" defer></script>
+<link rel="alternate" type="text/turtle" href="last-mile-delivery.ttl">
+<link rel="alternate" type="application/ld+json" href="last-mile-delivery.jsonld">
+<link rel="alternate" type="application/json" href="last-mile-delivery.json">
 </head>
 <body data-root="../">
 <header class="top">
   <div class="wrap top-inner">
     <a class="brand" href="../index.html">Acme Logistics Vocabulary</a>
     <nav class="modules">
-<a href="../m/shipping.html">Shipping</a><a href="../m/warehousing.html">Warehousing</a><a href="../reviews.html" class="nav-review">Reviews <span class="count">1</span></a>    </nav>
-    <div class="search">
+<a href="../m/shipping.html">Shipping</a><a href="../m/warehousing.html">Warehousing</a>      <a href="../map.html" class="js-only">Map</a>      <a href="../network.html" class="js-only">Network</a>      <a href="../views.html">Pictures</a><a href="../reviews.html" class="nav-review">Reviews <span class="count">2</span></a>    </nav>
+    <div class="search js-only">
       <input id="q" type="search" placeholder="Search terms and synonyms…" autocomplete="off" aria-label="Search terms">
       <ol id="results" class="results" hidden></ol>
     </div>
   </div>
 </header>
 <main class="wrap">
-<nav class="crumbs">
-  <a href="../index.html">Home</a>
- › <a href="../m/shipping.html">Shipping</a> › <a href="../c/delivery.html">Delivery</a></nav>
-
 <div class="concept">
-  <article>
-    <h1>Last-mile delivery <span class="badge s-draft">draft</span></h1>
-<p class="definition">The final stage of delivery, from a local hub to the consignee&#39;s address.</p>
-    <p><span class="label">Also called</span> <span class="chip">final-mile delivery</span></p>
-
-    <h2>Connections</h2>
-    <figure class="graph-wrap"><svg class="graph" viewBox="0 0 760 180" role="img" aria-label="How Last-mile delivery relates to other terms"><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="arrowhead"/></marker></defs><text x="24" y="22" class="col">Broader</text><path d="M224 58.0 C 250 58.0, 254 58.0, 280 58.0" class="edge" marker-end="url(#arr)"/><a href="../c/delivery.html"><title>Delivery: The handover of a shipment to the consignee at the agreed place and time.</title><rect x="24" y="40.0" width="200" height="36" rx="8" class="n"/><text x="124.0" y="62.5" text-anchor="middle" class="n-t">Delivery</text></a><text x="388.0" y="102" class="col">Related</text><path d="M380.0 76.0 V 116" class="edge rel"/><a href="../c/parcel.html"><title>Parcel: A shipping unit small enough for one person to lift, usually sent through a parcel carrier.</title><rect x="280" y="116" width="200" height="36" rx="8" class="n rel"/><text x="380.0" y="138.5" text-anchor="middle" class="n-t">Parcel</text></a><rect x="280" y="40.0" width="200" height="36" rx="8" class="me"/><text x="380.0" y="62.5" text-anchor="middle" class="me-t">Last-mile delivery</text></svg></figure>
-    <div class="grid3">
-      <div><h3>Broader</h3><ul class="refs"><li><a href="../c/delivery.html" title="The handover of a shipment to the consignee at the agreed place and time.">Delivery</a></li></ul></div>
-      <div><h3>Narrower</h3><p class="muted">None</p></div>
-      <div><h3>Related</h3><ul class="refs"><li><a href="../c/parcel.html" title="A shipping unit small enough for one person to lift, usually sent through a parcel carrier.">Parcel</a></li></ul></div>
-    </div>
-
-    <h2>Other languages</h2>
-    <table class="langs">
-      <thead><tr><th>Language</th><th>Name</th><th>Synonyms</th><th>Definition</th></tr></thead>
-      <tbody>
-        <tr><td>English</td><td>Last-mile delivery</td><td>final-mile delivery</td><td>The final stage of delivery, from a local hub to the consignee&#39;s address.</td></tr>
-        <tr><td>Dutch</td><td>Laatste-kilometerlevering</td><td></td><td>De laatste stap van de aflevering, van een lokale hub naar het adres van de ontvanger.</td></tr>
-      </tbody>
-    </table>
-
-    <h2>Links to other vocabularies</h2>
-    <ul class="plain"><li><span class="label">See also</span> <a href="https://en.wikipedia.org/wiki/Last_mile_(transportation)" rel="noopener">en.wikipedia.org/wiki/Last_mile_(transportation)</a></li></ul>
-
-    <h2>History</h2>
-<ol class="history">
-  <li><span class="muted small">5 December 2026</span> Acme Logistics demo vocabulary <span class="muted small">· mluttikh</span></li>
-</ol>
-<p class="muted small">Contributors: mluttikh. <a href="https://github.com/mluttikh/acme-logistics-demo/commits/main/vocab/shipping/last-mile-delivery.ttl">All changes</a></p>
-
-
-    <details class="expert">
-      <summary>Technical details</summary>
-      <p><span class="label">Identifier</span> <code id="iri">https://example.org/acme/def/last-mile-delivery</code> <button type="button" class="copy" data-copy="https://example.org/acme/def/last-mile-delivery">Copy</button></p>
-      <p><span class="label">Short form</span> <code>acme:last-mile-delivery</code> · <span class="label">File</span> <code>vocab/shipping/last-mile-delivery.ttl</code></p>
-<p><a href="https://github.com/mluttikh/acme-logistics-demo/blob/main/vocab/shipping/last-mile-delivery.ttl">View on GitHub</a> · <a href="https://github.com/mluttikh/acme-logistics-demo/commits/main/vocab/shipping/last-mile-delivery.ttl">Change history</a> · <a href="https://github.com/mluttikh/acme-logistics-demo/edit/main/vocab/shipping/last-mile-delivery.ttl">Edit file</a></p><pre class="source"><code>@prefix acme: &lt;https://example.org/acme/def/&gt; .
+  <article class="entity entity-term" data-key="https://example.org/acme/def/last-mile-delivery"><nav class="crumbs" aria-label="Where it sits"><div><a href="../index.html">Home</a> › <a href="../m/shipping.html">Shipping</a> › <a href="../c/delivery.html" title="The handover of a shipment to the consignee at the agreed place and time.">Delivery</a></div></nav>
+<p class="kind">Term</p>
+<h1 lang="en">Last-mile delivery <span class="badge s-draft">draft</span></h1>
+<p class="definition" lang="en">The final stage of delivery, from a local hub to the consignee&#39;s address.</p>
+<section class="summary" aria-label="In short"><ul><li class="aspect-is" title="What it is"><strong>Last-mile delivery</strong> is a kind of <a href="../c/delivery.html" title="The handover of a shipment to the consignee at the agreed place and time.">Delivery</a>.</li><li class="aspect-is" title="What it is">It is related to <a href="../c/parcel.html" title="A shipping unit small enough for one person to lift, usually sent through a parcel carrier.">Parcel</a>.</li></ul></section>
+<p lang="en"><span class="label">Also called</span> <span class="chip">final-mile delivery</span></p>
+<h2>Connections</h2>
+<figure class="graph-wrap lens-wrap"><svg class="lens" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 328 188" width="328" height="188" aria-hidden="true" data-focus="https://example.org/acme/def/last-mile-delivery"><defs><marker id="lens-up" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11 Z" class="lens-head-open"/></marker><marker id="lens-to" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" class="lens-head"/></marker></defs><path d="M87,122 C87,93 87,93 87,64" class="lens-e lens-broader" marker-end="url(#lens-up)"/><path d="M162,139 C197,139 197,139 232,139" class="lens-e lens-related"/><a href="../c/last-mile-delivery.html" tabindex="-1"><g class="lens-n lens-term lens-focus" transform="translate(12,122)" data-key="https://example.org/acme/def/last-mile-delivery"><title>Last-mile delivery (term)</title><rect x="0" y="0" width="150" height="34" rx="7"/><text x="75" y="17" text-anchor="middle" dominant-baseline="central">Last-mile delivery</text></g></a><a href="../c/delivery.html" tabindex="-1"><g class="lens-n lens-term" transform="translate(45,30)" data-key="https://example.org/acme/def/delivery"><title>Delivery (term)</title><rect x="0" y="0" width="84" height="34" rx="7"/><text x="42" y="17" text-anchor="middle" dominant-baseline="central">Delivery</text></g></a><a href="../c/parcel.html" tabindex="-1"><g class="lens-n lens-term" transform="translate(232,122)" data-key="https://example.org/acme/def/parcel"><title>Parcel (term)</title><rect x="0" y="0" width="84" height="34" rx="7"/><text x="42" y="17" text-anchor="middle" dominant-baseline="central">Parcel</text></g></a></svg><figcaption><details class="lens-words"><summary>The picture in words</summary><ul class="lens-list"><li><a href="../c/last-mile-delivery.html">Last-mile delivery</a> is narrower than <a href="../c/delivery.html">Delivery</a></li><li><a href="../c/last-mile-delivery.html">Last-mile delivery</a> is related to <a href="../c/parcel.html">Parcel</a></li></ul></details></figcaption></figure>
+<div class="grid3"><div><h3>Broader</h3><ul class="refs"><li><a href="../c/delivery.html" title="The handover of a shipment to the consignee at the agreed place and time.">Delivery</a></li></ul></div><div><h3>Narrower</h3><p class="muted">None</p></div><div><h3>Related</h3><ul class="refs"><li><a href="../c/parcel.html" title="A shipping unit small enough for one person to lift, usually sent through a parcel carrier.">Parcel</a></li></ul></div></div>
+<h2>Other languages</h2><table class="langs"><thead><tr><th>Language</th><th>Name</th><th>Synonyms</th><th>Definition</th></tr></thead><tbody><tr><td>English</td><td lang="en">Last-mile delivery</td><td lang="en">final-mile delivery</td><td lang="en">The final stage of delivery, from a local hub to the consignee&#39;s address.</td></tr><tr><td>Dutch</td><td lang="nl">Laatste-kilometerlevering</td><td lang="nl"></td><td lang="nl">De laatste stap van de aflevering, van een lokale hub naar het adres van de ontvanger.</td></tr></tbody></table>
+<h2>Links to other vocabularies</h2><ul class="plain"><li><span class="label">See also</span> <a href="https://en.wikipedia.org/wiki/Last_mile_(transportation)" rel="noopener">en.wikipedia.org/wiki/Last_mile_(transportation)</a></li></ul>
+<section class="history"><h2>History</h2><ol class="history"><li><span class="muted small">5 December 2026</span> Acme Logistics demo vocabulary <span class="muted small">· mluttikh</span></li></ol><p class="muted small">Contributors: mluttikh. <a href="https://github.com/mluttikh/acme-logistics-demo/commits/main/vocab/shipping/last-mile-delivery.ttl">All changes</a></p></section>
+<details class="expert"><summary>Technical details</summary><p><span class="label">Identifier</span> <code class="iri">https://example.org/acme/def/last-mile-delivery</code> <button type="button" class="copy js-only" data-copy="https://example.org/acme/def/last-mile-delivery">Copy</button></p><p><span class="label">Short form</span> <code>acme:last-mile-delivery</code> · <span class="label">File</span> <code>vocab/shipping/last-mile-delivery.ttl</code></p><p><a href="https://github.com/mluttikh/acme-logistics-demo/blob/main/vocab/shipping/last-mile-delivery.ttl">View on GitHub</a> · <a href="https://github.com/mluttikh/acme-logistics-demo/commits/main/vocab/shipping/last-mile-delivery.ttl">Change history</a> · <a href="https://github.com/mluttikh/acme-logistics-demo/edit/main/vocab/shipping/last-mile-delivery.ttl">Edit file</a></p><pre class="source"><code>@prefix acme: &lt;https://example.org/acme/def/&gt; .
 @prefix adms: &lt;http://www.w3.org/ns/adms#&gt; .
 @prefix admsstatus: &lt;http://purl.org/adms/status/&gt; .
 @prefix rdfs: &lt;http://www.w3.org/2000/01/rdf-schema#&gt; .
@@ -70,31 +45,39 @@
 
 acme:last-mile-delivery
     a skos:Concept ;
-    skos:prefLabel &#34;Last-mile delivery&#34;@en,
-        &#34;Laatste-kilometerlevering&#34;@nl ;
-    skos:altLabel &#34;final-mile delivery&#34;@en ;
-    skos:definition &#34;The final stage of delivery, from a local hub to the consignee&#39;s address.&#34;@en,
-        &#34;De laatste stap van de aflevering, van een lokale hub naar het adres van de ontvanger.&#34;@nl ;
+    skos:prefLabel &quot;Last-mile delivery&quot;@en,
+        &quot;Laatste-kilometerlevering&quot;@nl ;
+    skos:altLabel &quot;final-mile delivery&quot;@en ;
+    skos:definition &quot;The final stage of delivery, from a local hub to the consignee&#39;s address.&quot;@en,
+        &quot;De laatste stap van de aflevering, van een lokale hub naar het adres van de ontvanger.&quot;@nl ;
     skos:broader acme:delivery ;
     skos:related acme:parcel ;
     skos:inScheme acme:shipping ;
     rdfs:seeAlso &lt;https://en.wikipedia.org/wiki/Last_mile_(transportation)&gt; ;
     adms:status admsstatus:UnderDevelopment .
-</code></pre>    </details>
-  </article>
+</code></pre></details></article>
 
   <aside class="feedback" aria-labelledby="fb-title">
+    <div class="rv-banner" data-until="2027-03-31">
+      <h2>Under review</h2>
+      <p>This term is part of <a href="../r/shipping-cards.html">Shipping in questions</a>, until 31 March. Does it look good to you?</p>
+      <div class="rv-buttons" data-rv-mark="shipping-cards|https://example.org/acme/def/last-mile-delivery">
+  <a class="btn primary" href="https://github.com/mluttikh/acme-logistics-demo/issues/new?template=review.yml&amp;title=%5Breview%5D+Last-mile+delivery&amp;review=shipping-cards&amp;concept=Last-mile+delivery+%28https%3A%2F%2Fexample.org%2Facme%2Fdef%2Flast-mile-delivery%29&amp;page=https%3A%2F%2Fmluttikh.github.io%2Facme-logistics-demo%2Fc%2Flast-mile-delivery.html&amp;version=ccc45b7&amp;verdict=Looks+good" target="_blank" rel="noopener" data-rv-link="Looks good">Looks good</a>
+  <a class="btn" href="https://github.com/mluttikh/acme-logistics-demo/issues/new?template=review.yml&amp;title=%5Breview%5D+Last-mile+delivery&amp;review=shipping-cards&amp;concept=Last-mile+delivery+%28https%3A%2F%2Fexample.org%2Facme%2Fdef%2Flast-mile-delivery%29&amp;page=https%3A%2F%2Fmluttikh.github.io%2Facme-logistics-demo%2Fc%2Flast-mile-delivery.html&amp;version=ccc45b7&amp;verdict=Needs+a+change" target="_blank" rel="noopener" data-rv-link="Needs a change">Needs a change</a>
+  <span class="rv-mine muted small" hidden></span>
+</div>
+
+    </div>
     <h2 id="fb-title">Is this right?</h2>
     <p>Your input goes straight to the people who maintain this term (@mluttikh).</p>
-    <a class="btn primary" href="https://github.com/mluttikh/acme-logistics-demo/issues/new?template=term-comment.yml&amp;title=%5Bcomment%5D+Last-mile+delivery&amp;concept=Last-mile+delivery+%28https%3A%2F%2Fexample.org%2Facme%2Fdef%2Flast-mile-delivery%29&amp;page=https%3A%2F%2Fmluttikh.github.io%2Facme-logistics-demo%2Fc%2Flast-mile-delivery.html&amp;version=0f8ceec&amp;current=The+final+stage+of+delivery%2C+from+a+local+hub+to+the+consignee%27s+address." target="_blank" rel="noopener">Comment or ask a question</a>
-    <a class="btn" href="https://github.com/mluttikh/acme-logistics-demo/issues/new?template=suggest-change.yml&amp;title=%5Bchange%5D+Last-mile+delivery&amp;concept=Last-mile+delivery+%28https%3A%2F%2Fexample.org%2Facme%2Fdef%2Flast-mile-delivery%29&amp;page=https%3A%2F%2Fmluttikh.github.io%2Facme-logistics-demo%2Fc%2Flast-mile-delivery.html&amp;version=0f8ceec&amp;current=The+final+stage+of+delivery%2C+from+a+local+hub+to+the+consignee%27s+address." target="_blank" rel="noopener">Suggest a change</a>
-    <a class="btn" href="https://github.com/mluttikh/acme-logistics-demo/issues/new?template=new-term.yml&amp;title=%5Bnew+term%5D+under+Last-mile+delivery&amp;concept=Last-mile+delivery+%28https%3A%2F%2Fexample.org%2Facme%2Fdef%2Flast-mile-delivery%29&amp;page=https%3A%2F%2Fmluttikh.github.io%2Facme-logistics-demo%2Fc%2Flast-mile-delivery.html&amp;version=0f8ceec&amp;parent=Last-mile+delivery+%28https%3A%2F%2Fexample.org%2Facme%2Fdef%2Flast-mile-delivery%29" target="_blank" rel="noopener">Propose a narrower term</a>
-    <p class="muted small">Opens a short form on GitHub with this term already filled in. <a href="../feedback.html">More about feedback</a></p>
+    <a class="btn primary" href="https://github.com/mluttikh/acme-logistics-demo/issues/new?template=term-comment.yml&amp;title=%5Bcomment%5D+Last-mile+delivery&amp;concept=Last-mile+delivery+%28https%3A%2F%2Fexample.org%2Facme%2Fdef%2Flast-mile-delivery%29&amp;page=https%3A%2F%2Fmluttikh.github.io%2Facme-logistics-demo%2Fc%2Flast-mile-delivery.html&amp;version=a8f32a1&amp;current=The+final+stage+of+delivery%2C+from+a+local+hub+to+the+consignee%27s+address." target="_blank" rel="noopener">Comment or ask a question</a>
+    <a class="btn" href="https://github.com/mluttikh/acme-logistics-demo/issues/new?template=suggest-change.yml&amp;title=%5Bchange%5D+Last-mile+delivery&amp;concept=Last-mile+delivery+%28https%3A%2F%2Fexample.org%2Facme%2Fdef%2Flast-mile-delivery%29&amp;page=https%3A%2F%2Fmluttikh.github.io%2Facme-logistics-demo%2Fc%2Flast-mile-delivery.html&amp;version=a8f32a1&amp;current=The+final+stage+of+delivery%2C+from+a+local+hub+to+the+consignee%27s+address." target="_blank" rel="noopener">Suggest a change</a>
+<a class="btn" href="https://github.com/mluttikh/acme-logistics-demo/issues/new?template=new-term.yml&amp;title=%5Bnew+term%5D+under+Last-mile+delivery&amp;concept=Last-mile+delivery+%28https%3A%2F%2Fexample.org%2Facme%2Fdef%2Flast-mile-delivery%29&amp;page=https%3A%2F%2Fmluttikh.github.io%2Facme-logistics-demo%2Fc%2Flast-mile-delivery.html&amp;version=a8f32a1&amp;parent=Last-mile+delivery+%28https%3A%2F%2Fexample.org%2Facme%2Fdef%2Flast-mile-delivery%29" target="_blank" rel="noopener">Propose a narrower term</a>    <p class="muted small">Opens a short form on GitHub with this term already filled in. <a href="../feedback.html">More about feedback</a></p>
 <p class="muted small edit-link">Maintainer? <a href="../edit/#term=last-mile-delivery">Edit this term</a></p>  </aside>
 </div>
 </main>
 <footer class="wrap foot">
-  <span>Acme Logistics Vocabulary · version 0f8ceec · built 2026-12-06</span>
+  <span>Acme Logistics Vocabulary · this page: a8f32a1, changed 5 December 2026</span>
   <span><a href="../feedback.html">How to give feedback</a> · made with termloom 0.1.0</span>
 </footer>
 </body>

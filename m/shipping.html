@@ -2,10 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.classList.add("js")</script><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Shipping · Acme Logistics Vocabulary</title>
 <link rel="stylesheet" href="../assets/style.css">
-<script src="../assets/search-index.js" defer></script>
+<script src="../assets/search.js" defer></script>
 <script src="../assets/app.js" defer></script>
 </head>
 <body data-root="../">
@@ -13,8 +13,8 @@
   <div class="wrap top-inner">
     <a class="brand" href="../index.html">Acme Logistics Vocabulary</a>
     <nav class="modules">
-<a href="../m/shipping.html">Shipping</a><a href="../m/warehousing.html">Warehousing</a><a href="../reviews.html" class="nav-review">Reviews <span class="count">1</span></a>    </nav>
-    <div class="search">
+<a href="../m/shipping.html">Shipping</a><a href="../m/warehousing.html">Warehousing</a>      <a href="../map.html" class="js-only">Map</a>      <a href="../network.html" class="js-only">Network</a>      <a href="../views.html">Pictures</a><a href="../reviews.html" class="nav-review">Reviews <span class="count">2</span></a>    </nav>
+    <div class="search js-only">
       <input id="q" type="search" placeholder="Search terms and synonyms…" autocomplete="off" aria-label="Search terms">
       <ol id="results" class="results" hidden></ol>
     </div>
@@ -34,16 +34,16 @@
 </ol>
 
 <details class="readiness panel" open>
-  <summary>Before the next stage, <strong>Knowledge graph</strong>: 1 to do</summary>
-  <h3>Taxonomy <span class="muted small">still open</span></h3>
+  <summary>Before the next stage, <strong>Knowledge graph</strong>: 2 to do</summary>
+  <h2>Taxonomy <span class="muted small">still open</span></h2>
   <ul class="checks">
     <li class="advice"><span class="mark" aria-hidden="true">·</span>
       No term with only one narrower term <span class="muted small">(1 found)</span> <span class="muted small">advice</span><span class="muted small"> · Pallet (acme:pallet)</span></li>
   </ul>
-  <h3>Ontology <span class="muted small">this stage</span></h3>
+  <h2>Ontology <span class="muted small">this stage</span></h2>
   <ul class="checks">
     <li class="ok"><span class="mark" aria-hidden="true">✓</span>
-      Competency questions are written down <span class="muted small">(8 in questions/shipping.yaml)</span></li>
+      Competency questions are written down <span class="muted small">(9 in questions/shipping.yaml)</span></li>
     <li class="ok"><span class="mark" aria-hidden="true">✓</span>
       The ontology has classes <span class="muted small">(11 classes)</span></li>
     <li class="ok"><span class="mark" aria-hidden="true">✓</span>
@@ -52,19 +52,22 @@
       Every property says what it is used for and what its value is</li>
     <li class="ok"><span class="mark" aria-hidden="true">✓</span>
       No class that can never have members</li>
+    <li class="todo"><span class="mark" aria-hidden="true">✗</span>
+      Every test card holds <span class="muted small">(5 of 6 hold)</span><span class="muted small"> · Every Shipment has carrier a Carrier</span></li>
   </ul>
-  <h3>Knowledge graph <span class="muted small">next stage</span></h3>
+  <h2>Knowledge graph <span class="muted small">next stage</span></h2>
   <ul class="checks">
     <li class="todo"><span class="mark" aria-hidden="true">✗</span>
-      Every competency question has a query that answers it <span class="muted small">(7 of 8 answered)</span></li>
+      Every competency question has a query that answers it <span class="muted small">(8 of 9 answered)</span></li>
     <li class="ok"><span class="mark" aria-hidden="true">✓</span>
       Example data shows the ontology in use <span class="muted small">(example data files in the questions)</span></li>
   </ul>
 </details>
 
-<div class="toolbar">
+<div class="toolbar js-only">
   <button type="button" data-tree="open">Expand all</button>
   <button type="button" data-tree="close">Collapse all</button>
+  <a href="../map.html#terms&amp;m=shipping">See it on the map</a>
 </div>
 <ul class="tree root">
   <li>
@@ -227,7 +230,7 @@
     <span class="leaf"><a href="../o/TransportMode.html" title="The means by which a shipment is moved from one place to another.">Transport mode</a><span class="badge s-draft">draft</span></span>
   </li>
 </ul>
-<h3>Properties</h3>
+<p class="small js-only"><a href="../map.html#classes&amp;m=shipping">See the classes on the map</a></p><h3>Properties</h3>
 <table class="props">
   <thead><tr><th>Property</th><th>Used on</th><th>Value</th></tr></thead>
   <tbody>
@@ -265,16 +268,45 @@
   <li class="ok"><span class="mark" aria-hidden="true">✓</span>
     Which shipments weigh more than 100 kg? <span class="muted small">answered</span></li>
   <li class="advice"><span class="mark" aria-hidden="true">–</span>
-    Which shipments contain dangerous goods? <span class="muted small">no query yet</span></li>
+    Which shipments contain dangerous goods? <span class="muted small">There is no property in &#34;contain dangerous goods&#34; in the ontology yet.</span></li>
+  <li class="ok"><span class="mark" aria-hidden="true">✓</span>
+    Which kinds of party are there? <span class="muted small">answered</span></li>
   <li class="ok"><span class="mark" aria-hidden="true">✓</span>
     Which transport modes can a shipment use? <span class="muted small">answered</span></li>
   <li class="ok"><span class="mark" aria-hidden="true">✓</span>
     Which shipments go by road? <span class="muted small">answered</span></li>
 </ul>
+<h2 id="tests">Test cards</h2>
+<p class="muted">What the ontology must say, in plain sentences, checked on every change. A test that doesn't follow yet is what to model next.</p>
+<ul class="checks tests">
+  <li class="ok"><span class="mark" aria-hidden="true">✓</span>
+    Every Pallet is a Shipping unit <span class="muted small">holds</span>
+<details class="why"><summary>Why</summary><ol><li><a href="../o/Pallet.html">Pallet is a kind of Shipping unit.</a></li></ol></details>
+</li>
+  <li class="ok"><span class="mark" aria-hidden="true">✓</span>
+    No Pallet is a Container <span class="muted small">holds</span>
+<details class="why"><summary>Why</summary><ol><li><a href="../o/Pallet.html">Pallet and Container never overlap.</a></li></ol></details>
+</li>
+  <li class="ok"><span class="mark" aria-hidden="true">✓</span>
+    Every Shipment has shipper exactly 1 Shipper <span class="muted small">holds</span>
+<details class="why"><summary>Why</summary><ol><li><a href="../o/Shipment.html">Shipment has shipper exactly 1 Shipper.</a></li></ol></details>
+</li>
+  <li class="ok"><span class="mark" aria-hidden="true">✓</span>
+    Every Shipment contains unit a Shipping unit <span class="muted small">holds</span>
+<details class="why"><summary>Why</summary><ol><li><a href="../o/Shipment.html">Shipment contains unit some Shipping unit.</a></li></ol></details>
+</li>
+  <li class="ok"><span class="mark" aria-hidden="true">✓</span>
+    Road is a Transport mode <span class="muted small">holds</span>
+<details class="why"><summary>Why</summary><ol><li><a href="../i/road.html">Road is a Transport mode.</a></li></ol></details>
+</li>
+  <li class="advice"><span class="mark" aria-hidden="true">–</span>
+    Every Shipment has carrier a Carrier <span class="muted small">doesn&#39;t follow yet</span>
+<span class="muted small"> · Nothing says every Shipment has carrier a Carrier yet.</span></li>
+</ul>
 
 </main>
 <footer class="wrap foot">
-  <span>Acme Logistics Vocabulary · version 0f8ceec · built 2026-12-06</span>
+  <span>Acme Logistics Vocabulary · version ccc45b7 · built 2026-12-07</span>
   <span><a href="../feedback.html">How to give feedback</a> · made with termloom 0.1.0</span>
 </footer>
 </body>

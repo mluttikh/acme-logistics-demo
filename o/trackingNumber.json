@@ -1,0 +1,72 @@
+{
+ "iri": "https://example.org/acme/def/ontology/trackingNumber",
+ "page": "o/trackingNumber.html",
+ "name": "tracking number",
+ "kind": "datatype",
+ "id": "trackingNumber",
+ "path": "vocab/shipping/_ontology/trackingNumber.ttl",
+ "module": {
+  "id": "shipping",
+  "title": "Shipping"
+ },
+ "labels": {
+  "en": "tracking number"
+ },
+ "definitions": {
+  "en": "The number customers use to follow the shipment."
+ },
+ "synonyms": {},
+ "examples": {
+  "texts": {},
+  "items": []
+ },
+ "scope": {},
+ "notes": [],
+ "status": "approved",
+ "deprecated": false,
+ "replacedBy": null,
+ "paths": [],
+ "terms": [],
+ "domain": [
+  [
+   {
+    "key": "https://example.org/acme/def/ontology/Shipment"
+   }
+  ]
+ ],
+ "range": [
+  [
+   {
+    "key": "http://www.w3.org/2001/XMLSchema#string"
+   }
+  ]
+ ],
+ "superproperties": [],
+ "subproperties": [],
+ "inverse": [],
+ "characteristics": [],
+ "same": [],
+ "disjointProperties": [],
+ "chains": [],
+ "usedBy": [
+  {
+   "how": "Checked by the SHACL rules",
+   "keys": [
+    "https://example.org/acme/def/shapes/Shipment"
+   ]
+  },
+  {
+   "how": "In the rules of",
+   "keys": [
+    "https://example.org/acme/def/ontology/Shipment"
+   ]
+  }
+ ],
+ "nonExamples": [],
+ "summary": [
+  {
+   "aspect": "is",
+   "text": "tracking number gives Shipment a value: text."
+  }
+ ]
+}

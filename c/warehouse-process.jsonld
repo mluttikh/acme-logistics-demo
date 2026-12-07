@@ -1,0 +1,43 @@
+{
+ "@context": {
+  "acme": "https://example.org/acme/def/",
+  "adms": "http://www.w3.org/ns/adms#",
+  "admsstatus": "http://purl.org/adms/status/",
+  "skos": "http://www.w3.org/2004/02/skos/core#"
+ },
+ "@graph": [
+  {
+   "@id": "acme:warehouse-process",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Warehouse process",
+     "@language": "en"
+    },
+    {
+     "@value": "Magazijnproces",
+     "@language": "nl"
+    }
+   ],
+   "skos:definition": [
+    {
+     "@value": "An activity performed on goods inside a warehouse.",
+     "@language": "en"
+    },
+    {
+     "@value": "Een handeling die in een magazijn met goederen wordt uitgevoerd.",
+     "@language": "nl"
+    }
+   ],
+   "skos:topConceptOf": {
+    "@id": "acme:warehousing"
+   },
+   "skos:inScheme": {
+    "@id": "acme:warehousing"
+   },
+   "adms:status": {
+    "@id": "admsstatus:Completed"
+   }
+  }
+ ]
+}

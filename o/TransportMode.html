@@ -2,67 +2,47 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.classList.add("js")</script><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Transport mode · Acme Logistics Vocabulary</title>
 <link rel="stylesheet" href="../assets/style.css">
-<script src="../assets/search-index.js" defer></script>
+<script src="../assets/search.js" defer></script>
 <script src="../assets/app.js" defer></script>
+<link rel="alternate" type="text/turtle" href="TransportMode.ttl">
+<link rel="alternate" type="application/ld+json" href="TransportMode.jsonld">
+<link rel="alternate" type="application/json" href="TransportMode.json">
 </head>
 <body data-root="../">
 <header class="top">
   <div class="wrap top-inner">
     <a class="brand" href="../index.html">Acme Logistics Vocabulary</a>
     <nav class="modules">
-<a href="../m/shipping.html">Shipping</a><a href="../m/warehousing.html">Warehousing</a><a href="../reviews.html" class="nav-review">Reviews <span class="count">1</span></a>    </nav>
-    <div class="search">
+<a href="../m/shipping.html">Shipping</a><a href="../m/warehousing.html">Warehousing</a>      <a href="../map.html" class="js-only">Map</a>      <a href="../network.html" class="js-only">Network</a>      <a href="../views.html">Pictures</a><a href="../reviews.html" class="nav-review">Reviews <span class="count">2</span></a>    </nav>
+    <div class="search js-only">
       <input id="q" type="search" placeholder="Search terms and synonyms…" autocomplete="off" aria-label="Search terms">
       <ol id="results" class="results" hidden></ol>
     </div>
   </div>
 </header>
 <main class="wrap">
-<nav class="crumbs">
-  <a href="../index.html">Home</a>
- › <a href="../m/shipping.html#classes">Shipping</a></nav>
-
 <div class="concept">
-  <article>
-    <p class="kind">Class</p>
-    <h1>Transport mode <span class="badge s-draft">draft</span></h1>
-<p class="definition">The means by which a shipment is moved from one place to another.</p>    <p><span class="label">Models the term</span> <a href="../c/transport-mode.html" title="The means by which a shipment is moved from one place to another.">Transport mode</a></p>
-
-    <h2>Place in the ontology</h2>
-    <div class="grid3">
-      <div><h3>Is a kind of</h3><p class="muted">A top class</p></div>
-      <div><h3>Kinds of Transport mode</h3><p class="muted">None</p></div>
-      <div><h3>Never also</h3><p class="muted">None</p></div>
-    </div>
-    <h2>Properties</h2>
-<p class="muted">No properties have this class as their domain.</p>    <h2>Individuals</h2>
-    <p class="muted small">Named members of this class.</p>
-    <ul class="columns"><li><a href="../i/air.html" title="Transport by aircraft.">Air</a></li><li><a href="../i/rail.html" title="Transport by train over the rail network.">Rail</a></li><li><a href="../i/road.html" title="Transport by truck or van over public roads.">Road</a></li><li><a href="../i/sea.html" title="Transport by ship.">Sea</a></li></ul>
-<p><span class="label">Used as value of</span> <a href="../o/usesTransportMode.html">uses transport mode</a></p>
-    <h2>Other languages</h2>
-    <table class="langs">
-      <thead><tr><th>Language</th><th>Name</th><th>Definition</th></tr></thead>
-      <tbody>
-        <tr><td>English</td><td>Transport mode</td><td>The means by which a shipment is moved from one place to another.</td></tr>
-        <tr><td>Dutch</td><td>Vervoerswijze</td><td>De manier waarop een zending van de ene naar de andere plaats wordt verplaatst.</td></tr>
-      </tbody>
-    </table>
-
-    <h2>History</h2>
-<ol class="history">
-  <li><span class="muted small">5 December 2026</span> Shipping becomes an ontology: classes, properties and rules next to the terms <span class="muted small">· mluttikh</span></li>
-</ol>
-<p class="muted small">Contributors: mluttikh. <a href="https://github.com/mluttikh/acme-logistics-demo/commits/main/vocab/shipping/_ontology/TransportMode.ttl">All changes</a></p>
-
-
-    <details class="expert">
-      <summary>Technical details</summary>
-      <p><span class="label">Identifier</span> <code id="iri">https://example.org/acme/def/ontology/TransportMode</code> <button type="button" class="copy" data-copy="https://example.org/acme/def/ontology/TransportMode">Copy</button></p>
-      <p><span class="label">Short form</span> <code>acmeo:TransportMode</code> · <span class="label">File</span> <code>vocab/shipping/_ontology/TransportMode.ttl</code></p>
-<p><a href="https://github.com/mluttikh/acme-logistics-demo/blob/main/vocab/shipping/_ontology/TransportMode.ttl">View on GitHub</a> · <a href="https://github.com/mluttikh/acme-logistics-demo/commits/main/vocab/shipping/_ontology/TransportMode.ttl">Change history</a> · <a href="https://github.com/mluttikh/acme-logistics-demo/edit/main/vocab/shipping/_ontology/TransportMode.ttl">Edit file</a></p><pre class="source"><code>@prefix acme: &lt;https://example.org/acme/def/&gt; .
+  <article class="entity entity-class" data-key="https://example.org/acme/def/ontology/TransportMode"><nav class="crumbs" aria-label="Where it sits"><div><a href="../index.html">Home</a> › <a href="../m/shipping.html#classes">Shipping</a></div></nav>
+<p class="kind">Class</p>
+<h1 lang="en">Transport mode <span class="badge s-draft">draft</span></h1>
+<p class="definition" lang="en">The means by which a shipment is moved from one place to another.</p>
+<section class="summary" aria-label="In short"><ul><li class="aspect-is" title="What it is"><strong>Transport mode</strong> is a top class: it is not a kind of another class.</li></ul></section>
+<section class="examples"><h2>Examples</h2>
+<p><span class="label">For instance</span> <a href="../i/air.html" title="Transport by aircraft.">Air</a>, <a href="../i/rail.html" title="Transport by train over the rail network.">Rail</a>, <a href="../i/road.html" title="Transport by truck or van over public roads.">Road</a>, <a href="../i/sea.html" title="Transport by ship.">Sea</a></p>
+</section>
+<h2>Connections</h2><figure class="graph-wrap lens-wrap"><svg class="lens" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 878 188" width="878" height="188" aria-hidden="true" data-focus="https://example.org/acme/def/ontology/TransportMode"><defs><marker id="lens-up" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11 Z" class="lens-head-open"/></marker><marker id="lens-to" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" class="lens-head"/></marker></defs><path d="M521,47 C632,47 632,47 743,47" class="lens-e lens-term" marker-end="url(#lens-to)"/><path d="M300,122 C300,93 459.5,93 459.5,64" class="lens-e lens-type" marker-end="url(#lens-up)"/><path d="M406,122 C406,93 459.5,93 459.5,64" class="lens-e lens-type" marker-end="url(#lens-up)"/><path d="M512,122 C512,93 459.5,93 459.5,64" class="lens-e lens-type" marker-end="url(#lens-up)"/><path d="M618,122 C618,93 459.5,93 459.5,64" class="lens-e lens-type" marker-end="url(#lens-up)"/><path d="M96,47 C247,47 247,47 398,47" class="lens-e lens-property" marker-end="url(#lens-to)"/><text x="735" y="40" class="lens-el" text-anchor="end">models</text><text x="104" y="40" class="lens-el" text-anchor="start">uses transport mode</text><a href="../o/TransportMode.html" tabindex="-1"><g class="lens-n lens-class lens-focus" transform="translate(398,30)" data-key="https://example.org/acme/def/ontology/TransportMode"><title>Transport mode (class)</title><rect x="0" y="0" width="123" height="34" rx="17"/><text x="61.5" y="17" text-anchor="middle" dominant-baseline="central">Transport mode</text></g></a><a href="../c/transport-mode.html" tabindex="-1"><g class="lens-n lens-term" transform="translate(743,30)" data-key="https://example.org/acme/def/transport-mode"><title>Transport mode (term)</title><rect x="0" y="0" width="123" height="34" rx="7"/><text x="61.5" y="17" text-anchor="middle" dominant-baseline="central">Transport mode</text></g></a><a href="../i/air.html" tabindex="-1"><g class="lens-n lens-individual" transform="translate(258,122)" data-key="https://example.org/acme/id/air"><title>Air (individual)</title><rect x="0" y="0" width="84" height="34" rx="3" class="lens-ind"/><text x="42" y="17" text-anchor="middle" dominant-baseline="central">Air</text></g></a><a href="../i/rail.html" tabindex="-1"><g class="lens-n lens-individual" transform="translate(364,122)" data-key="https://example.org/acme/id/rail"><title>Rail (individual)</title><rect x="0" y="0" width="84" height="34" rx="3" class="lens-ind"/><text x="42" y="17" text-anchor="middle" dominant-baseline="central">Rail</text></g></a><a href="../i/road.html" tabindex="-1"><g class="lens-n lens-individual" transform="translate(470,122)" data-key="https://example.org/acme/id/road"><title>Road (individual)</title><rect x="0" y="0" width="84" height="34" rx="3" class="lens-ind"/><text x="42" y="17" text-anchor="middle" dominant-baseline="central">Road</text></g></a><a href="../i/sea.html" tabindex="-1"><g class="lens-n lens-individual" transform="translate(576,122)" data-key="https://example.org/acme/id/sea"><title>Sea (individual)</title><rect x="0" y="0" width="84" height="34" rx="3" class="lens-ind"/><text x="42" y="17" text-anchor="middle" dominant-baseline="central">Sea</text></g></a><a href="../o/Shipment.html" tabindex="-1"><g class="lens-n lens-class" transform="translate(12,30)" data-key="https://example.org/acme/def/ontology/Shipment"><title>Shipment (class)</title><rect x="0" y="0" width="84" height="34" rx="17"/><text x="42" y="17" text-anchor="middle" dominant-baseline="central">Shipment</text></g></a></svg><figcaption><details class="lens-words"><summary>The picture in words</summary><ul class="lens-list"><li><a href="../o/TransportMode.html">Transport mode</a> models the term <a href="../c/transport-mode.html">Transport mode</a></li><li><a href="../i/air.html">Air</a> is a <a href="../o/TransportMode.html">Transport mode</a></li><li><a href="../i/rail.html">Rail</a> is a <a href="../o/TransportMode.html">Transport mode</a></li><li><a href="../i/road.html">Road</a> is a <a href="../o/TransportMode.html">Transport mode</a></li><li><a href="../i/sea.html">Sea</a> is a <a href="../o/TransportMode.html">Transport mode</a></li><li><a href="../o/Shipment.html">Shipment</a> uses transport mode <a href="../o/TransportMode.html">Transport mode</a></li></ul></details></figcaption></figure>
+<p><span class="label">Models the term</span> <a href="../c/transport-mode.html" title="The means by which a shipment is moved from one place to another.">Transport mode</a></p>
+<h2>Place in the ontology</h2><div class="grid3"><div><h3>Is a kind of</h3><p class="muted">A top class</p></div><div><h3>Kinds of Transport mode</h3><p class="muted">None</p></div><div><h3>Never also</h3><p class="muted">None</p></div></div>
+<h2>Properties</h2>
+<p class="muted">No properties have this class as their domain.</p>
+<h2>Individuals</h2><p class="muted small">Named members of this class.</p><ul class="columns"><li><a href="../i/air.html" title="Transport by aircraft.">Air</a></li><li><a href="../i/rail.html" title="Transport by train over the rail network.">Rail</a></li><li><a href="../i/road.html" title="Transport by truck or van over public roads.">Road</a></li><li><a href="../i/sea.html" title="Transport by ship.">Sea</a></li></ul>
+<h2>Used by</h2><dl class="facts used-by"><dt>Checked by the SHACL rules</dt><dd>acme:shapes/Shipment</dd><dt>The value of</dt><dd><a href="../o/usesTransportMode.html" title="How the shipment travels: by road, rail, sea or air.">uses transport mode</a></dd></dl>
+<h2>Other languages</h2><table class="langs"><thead><tr><th>Language</th><th>Name</th><th>Definition</th></tr></thead><tbody><tr><td>English</td><td lang="en">Transport mode</td><td lang="en">The means by which a shipment is moved from one place to another.</td></tr><tr><td>Dutch</td><td lang="nl">Vervoerswijze</td><td lang="nl">De manier waarop een zending van de ene naar de andere plaats wordt verplaatst.</td></tr></tbody></table>
+<section class="history"><h2>History</h2><ol class="history"><li><span class="muted small">5 December 2026</span> Shipping becomes an ontology: classes, properties and rules next to the terms <span class="muted small">· mluttikh</span></li></ol><p class="muted small">Contributors: mluttikh. <a href="https://github.com/mluttikh/acme-logistics-demo/commits/main/vocab/shipping/_ontology/TransportMode.ttl">All changes</a></p></section>
+<details class="expert"><summary>Technical details</summary><p><span class="label">Identifier</span> <code class="iri">https://example.org/acme/def/ontology/TransportMode</code> <button type="button" class="copy js-only" data-copy="https://example.org/acme/def/ontology/TransportMode">Copy</button></p><p><span class="label">Short form</span> <code>acmeo:TransportMode</code> · <span class="label">File</span> <code>vocab/shipping/_ontology/TransportMode.ttl</code></p><p><a href="https://github.com/mluttikh/acme-logistics-demo/blob/main/vocab/shipping/_ontology/TransportMode.ttl">View on GitHub</a> · <a href="https://github.com/mluttikh/acme-logistics-demo/commits/main/vocab/shipping/_ontology/TransportMode.ttl">Change history</a> · <a href="https://github.com/mluttikh/acme-logistics-demo/edit/main/vocab/shipping/_ontology/TransportMode.ttl">Edit file</a></p><pre class="source"><code>@prefix acme: &lt;https://example.org/acme/def/&gt; .
 @prefix acmeo: &lt;https://example.org/acme/def/ontology/&gt; .
 @prefix adms: &lt;http://www.w3.org/ns/adms#&gt; .
 @prefix admsstatus: &lt;http://purl.org/adms/status/&gt; .
@@ -73,27 +53,26 @@
 
 acmeo:TransportMode
     a owl:Class ;
-    rdfs:label &#34;Transport mode&#34;@en,
-        &#34;Vervoerswijze&#34;@nl ;
-    skos:definition &#34;The means by which a shipment is moved from one place to another.&#34;@en,
-        &#34;De manier waarop een zending van de ene naar de andere plaats wordt verplaatst.&#34;@nl ;
+    rdfs:label &quot;Transport mode&quot;@en,
+        &quot;Vervoerswijze&quot;@nl ;
+    skos:definition &quot;The means by which a shipment is moved from one place to another.&quot;@en,
+        &quot;De manier waarop een zending van de ene naar de andere plaats wordt verplaatst.&quot;@nl ;
     adms:status admsstatus:UnderDevelopment ;
     dcterms:subject acme:transport-mode ;
     rdfs:isDefinedBy acme:shipping .
-</code></pre>    </details>
-  </article>
+</code></pre></details></article>
 
   <aside class="feedback" aria-labelledby="fb-title">
     <h2 id="fb-title">Is this right?</h2>
     <p>Your input goes straight to the people who maintain this class (@mluttikh).</p>
-    <a class="btn primary" href="https://github.com/mluttikh/acme-logistics-demo/issues/new?template=term-comment.yml&amp;title=%5Bcomment%5D+Transport+mode&amp;concept=Transport+mode+%28https%3A%2F%2Fexample.org%2Facme%2Fdef%2Fontology%2FTransportMode%29&amp;page=https%3A%2F%2Fmluttikh.github.io%2Facme-logistics-demo%2Fo%2FTransportMode.html&amp;version=0f8ceec&amp;current=The+means+by+which+a+shipment+is+moved+from+one+place+to+another." target="_blank" rel="noopener">Comment or ask a question</a>
-    <a class="btn" href="https://github.com/mluttikh/acme-logistics-demo/issues/new?template=suggest-change.yml&amp;title=%5Bchange%5D+Transport+mode&amp;concept=Transport+mode+%28https%3A%2F%2Fexample.org%2Facme%2Fdef%2Fontology%2FTransportMode%29&amp;page=https%3A%2F%2Fmluttikh.github.io%2Facme-logistics-demo%2Fo%2FTransportMode.html&amp;version=0f8ceec&amp;current=The+means+by+which+a+shipment+is+moved+from+one+place+to+another." target="_blank" rel="noopener">Suggest a change</a>
+    <a class="btn primary" href="https://github.com/mluttikh/acme-logistics-demo/issues/new?template=term-comment.yml&amp;title=%5Bcomment%5D+Transport+mode&amp;concept=Transport+mode+%28https%3A%2F%2Fexample.org%2Facme%2Fdef%2Fontology%2FTransportMode%29&amp;page=https%3A%2F%2Fmluttikh.github.io%2Facme-logistics-demo%2Fo%2FTransportMode.html&amp;version=b6ef487&amp;current=The+means+by+which+a+shipment+is+moved+from+one+place+to+another." target="_blank" rel="noopener">Comment or ask a question</a>
+    <a class="btn" href="https://github.com/mluttikh/acme-logistics-demo/issues/new?template=suggest-change.yml&amp;title=%5Bchange%5D+Transport+mode&amp;concept=Transport+mode+%28https%3A%2F%2Fexample.org%2Facme%2Fdef%2Fontology%2FTransportMode%29&amp;page=https%3A%2F%2Fmluttikh.github.io%2Facme-logistics-demo%2Fo%2FTransportMode.html&amp;version=b6ef487&amp;current=The+means+by+which+a+shipment+is+moved+from+one+place+to+another." target="_blank" rel="noopener">Suggest a change</a>
     <p class="muted small">Opens a short form on GitHub with this class already filled in. <a href="../feedback.html">More about feedback</a></p>
 <p class="muted small edit-link">Maintainer? <a href="../edit/#class=TransportMode">Edit this class</a></p>  </aside>
 </div>
 </main>
 <footer class="wrap foot">
-  <span>Acme Logistics Vocabulary · version 0f8ceec · built 2026-12-06</span>
+  <span>Acme Logistics Vocabulary · this page: b6ef487, changed 5 December 2026</span>
   <span><a href="../feedback.html">How to give feedback</a> · made with termloom 0.1.0</span>
 </footer>
 </body>
