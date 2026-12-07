@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.classList.add("js")</script><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Use these terms in your own forms · Acme Logistics Vocabulary</title>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/search.js" defer></script>
+<script src="assets/app.js" defer></script>
+<script src="assets/picker.js" defer></script></head>
+<body data-root="">
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="index.html">Acme Logistics Vocabulary</a>
+    <nav class="modules">
+<a href="m/shipping.html">Shipping</a><a href="m/warehousing.html">Warehousing</a>      <a href="map.html" class="js-only">Map</a>      <a href="network.html" class="js-only">Network</a>      <a href="views.html">Pictures</a><a href="reviews.html" class="nav-review">Reviews <span class="count">2</span></a>    </nav>
+    <div class="search js-only">
+      <input id="q" type="search" placeholder="Search terms and synonyms…" autocomplete="off" aria-label="Search terms">
+      <ol id="results" class="results" hidden></ol>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+<nav class="crumbs"><a href="index.html">Home</a> › Term picker</nav>
+<h1>Use these terms in your own forms</h1>
+<p class="lead">Let people choose a term of Acme Logistics Vocabulary in any web form, such as a data-entry tool or an intranet page: they type a few letters, as in the search here, and the form records the term's identifier, not words that may be spelled differently each time.</p>
+
+<h2>Try it</h2>
+<form class="picker-demo" onsubmit="return false">
+  <label for="picker-try">A term</label>
+  <input id="picker-try" name="term" data-termloom-picker>
+  <p class="small muted">The form sends: <code id="picker-sent">(nothing yet)</code></p>
+</form>
+<script>
+  document.addEventListener("termloom-pick", (e) => {
+    document.getElementById("picker-sent").textContent = e.detail ? `term=${e.detail.iri}` : "(nothing)";
+  });
+</script>
+
+<h2>Add it to a page</h2>
+<p>Put this script on the page, once:</p>
+<pre><code>&lt;script src="https://mluttikh.github.io/acme-logistics-demo/assets/picker.js" defer&gt;&lt;/script&gt;</code></pre>
+<p>and add <code>data-termloom-picker</code> to each field that should be a term:</p>
+<pre><code>&lt;input name="unit" data-termloom-picker="shipping"&gt;</code></pre>
+<p>The form then sends the chosen term's address (IRI) as <code>unit</code>. The script loads the terms from this website the first time someone types, so the page stays fast.</p>
+
+<h2>Options</h2>
+<table class="plain">
+  <tr><th>On the field</th><th>What it does</th></tr>
+  <tr><td><code>data-termloom-picker="shipping,warehousing"</code></td><td>The modules to choose from, by identifier (<code>shipping</code> Shipping, <code>warehousing</code> Warehousing). Leave it empty for all.</td></tr>
+  <tr><td><code>data-under="…"</code></td><td>Only terms below this one: its identifier, as in its page's address.</td></tr>
+  <tr><td><code>data-lang="nl"</code></td><td>The language of the names shown (en, nl). Without it, the page's language.</td></tr>
+  <tr><td><code>data-store="id"</code></td><td>Send the identifier (<code>id</code>) or the name (<code>name</code>) instead of the IRI.</td></tr>
+  <tr><td><code>data-retired</code></td><td>Offer deprecated and withdrawn terms too. Without it, typing one offers the term that replaces it.</td></tr>
+  <tr><td><code>value="…"</code></td><td>A term chosen already (its IRI or identifier): shown by its name.</td></tr>
+</table>
+<p>When someone chooses a term, the field fires a <code>termloom-pick</code> event with the term (its <code>iri</code>, <code>id</code>, <code>name</code>, <code>definition</code> and <code>page</code>). From a script, <code>termloom.picker(input, options)</code> makes a field a picker, and <code>termloom.find(text, options)</code> gives the terms for a text.</p>
+<p>The terms are also plain JSON, for other tools: <a href="api/index.json">api/index.json</a> lists each module's file.</p>
+</main>
+<footer class="wrap foot">
+  <span>Acme Logistics Vocabulary · version 13e12e3 · built 2026-12-07</span>
+  <span><a href="feedback.html">How to give feedback</a> · <a href="picker.html">Use these terms in your forms</a> · made with termloom 0.1.0</span>
+</footer>
+</body>
+</html>

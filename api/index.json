@@ -31,5 +31,13 @@
   "downloads/acme-shapes.ttl",
   "downloads/acme.csv"
  ],
- "llms": "llms.txt"
+ "llms": "llms.txt",
+ "picker": {
+  "script": "assets/picker.js",
+  "page": "picker.html",
+  "modules": {
+   "shipping": "api/picker/shipping.json",
+   "warehousing": "api/picker/warehousing.json"
+  }
+ }
 }
