@@ -32,6 +32,7 @@
  "status": "draft",
  "deprecated": false,
  "replacedBy": null,
+ "why": "",
  "paths": [],
  "terms": [
   "https://example.org/acme/def/transport-mode"
