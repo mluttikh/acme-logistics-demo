@@ -1,0 +1,64 @@
+{
+ "iri": "https://example.org/acme/def/ontology/Party",
+ "page": "o/Party.html",
+ "name": "Party",
+ "kind": "class",
+ "id": "Party",
+ "path": "vocab/shipping/_ontology/Party.ttl",
+ "module": {
+  "id": "shipping",
+  "title": "Shipping"
+ },
+ "labels": {
+  "en": "Party",
+  "nl": "Partij"
+ },
+ "definitions": {
+  "en": "A person or organisation that plays a role in a shipment.",
+  "nl": "Een persoon of organisatie met een rol in een zending."
+ },
+ "synonyms": {},
+ "examples": {
+  "texts": {},
+  "items": []
+ },
+ "scope": {},
+ "notes": [],
+ "status": "approved",
+ "deprecated": false,
+ "replacedBy": null,
+ "paths": [],
+ "terms": [
+  "https://example.org/acme/def/party"
+ ],
+ "superclasses": [
+  "http://www.w3.org/ns/prov#Agent"
+ ],
+ "subclasses": [
+  "https://example.org/acme/def/ontology/Carrier",
+  "https://example.org/acme/def/ontology/Consignee",
+  "https://example.org/acme/def/ontology/Shipper"
+ ],
+ "disjoint": [],
+ "disjointSiblings": [],
+ "rules": [],
+ "inheritedRules": [],
+ "equivalent": [],
+ "divisions": [],
+ "keys": [],
+ "properties": [],
+ "inheritedProperties": [],
+ "members": [],
+ "usedBy": [],
+ "nonExamples": [],
+ "summary": [
+  {
+   "aspect": "is",
+   "text": "Every Party is a Agent."
+  },
+  {
+   "aspect": "has",
+   "text": "It has 3 narrower classes: Carrier, Consignee and Shipper."
+  }
+ ]
+}

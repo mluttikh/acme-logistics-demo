@@ -1,0 +1,55 @@
+{
+ "iri": "https://example.org/acme/def/inventory",
+ "page": "c/inventory.html",
+ "name": "Inventory",
+ "kind": "term",
+ "id": "inventory",
+ "path": "vocab/warehousing/inventory.ttl",
+ "module": {
+  "id": "warehousing",
+  "title": "Warehousing"
+ },
+ "labels": {
+  "en": "Inventory",
+  "nl": "Voorraad"
+ },
+ "definitions": {
+  "en": "The quantity of goods held in stock at a given moment.",
+  "nl": "De hoeveelheid goederen die op een bepaald moment op voorraad is."
+ },
+ "synonyms": {
+  "en": [
+   "stock"
+  ]
+ },
+ "examples": {
+  "texts": {},
+  "items": []
+ },
+ "scope": {},
+ "notes": [],
+ "status": "approved",
+ "deprecated": false,
+ "replacedBy": null,
+ "paths": [],
+ "broader": [],
+ "narrower": [],
+ "related": [
+  "https://example.org/acme/def/stock-keeping-unit",
+  "https://example.org/acme/def/warehouse"
+ ],
+ "mappings": [],
+ "classes": [],
+ "usedBy": [],
+ "nonExamples": [],
+ "summary": [
+  {
+   "aspect": "is",
+   "text": "Inventory is a top term of Warehousing."
+  },
+  {
+   "aspect": "is",
+   "text": "It is related to Stock-keeping unit and Warehouse."
+  }
+ ]
+}

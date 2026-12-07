@@ -1,0 +1,66 @@
+{
+ "iri": "https://example.org/acme/def/ontology/hasShipper",
+ "page": "o/hasShipper.html",
+ "name": "has shipper",
+ "kind": "object",
+ "id": "hasShipper",
+ "path": "vocab/shipping/_ontology/hasShipper.ttl",
+ "module": {
+  "id": "shipping",
+  "title": "Shipping"
+ },
+ "labels": {
+  "en": "has shipper"
+ },
+ "definitions": {
+  "en": "The party that sends the shipment."
+ },
+ "synonyms": {},
+ "examples": {
+  "texts": {},
+  "items": []
+ },
+ "scope": {},
+ "notes": [],
+ "status": "approved",
+ "deprecated": false,
+ "replacedBy": null,
+ "paths": [],
+ "terms": [],
+ "domain": [
+  [
+   {
+    "key": "https://example.org/acme/def/ontology/Shipment"
+   }
+  ]
+ ],
+ "range": [
+  [
+   {
+    "key": "https://example.org/acme/def/ontology/Shipper"
+   }
+  ]
+ ],
+ "superproperties": [],
+ "subproperties": [],
+ "inverse": [],
+ "characteristics": [],
+ "same": [],
+ "disjointProperties": [],
+ "chains": [],
+ "usedBy": [
+  {
+   "how": "In the rules of",
+   "keys": [
+    "https://example.org/acme/def/ontology/Shipment"
+   ]
+  }
+ ],
+ "nonExamples": [],
+ "summary": [
+  {
+   "aspect": "is",
+   "text": "has shipper links Shipment to Shipper."
+  }
+ ]
+}

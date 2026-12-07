@@ -1,0 +1,61 @@
+{
+ "iri": "https://example.org/acme/def/sea-transport",
+ "page": "c/sea-transport.html",
+ "name": "Sea transport",
+ "kind": "term",
+ "id": "sea-transport",
+ "path": "vocab/shipping/sea-transport.ttl",
+ "module": {
+  "id": "shipping",
+  "title": "Shipping"
+ },
+ "labels": {
+  "en": "Sea transport",
+  "nl": "Zeevervoer"
+ },
+ "definitions": {
+  "en": "Moving shipments by ship across seas and oceans.",
+  "nl": "Het vervoeren van zendingen per schip over zeeën en oceanen."
+ },
+ "synonyms": {
+  "en": [
+   "maritime transport",
+   "ocean freight"
+  ]
+ },
+ "examples": {
+  "texts": {},
+  "items": []
+ },
+ "scope": {},
+ "notes": [],
+ "status": "approved",
+ "deprecated": false,
+ "replacedBy": null,
+ "paths": [
+  [
+   "https://example.org/acme/def/transport-mode"
+  ]
+ ],
+ "broader": [
+  "https://example.org/acme/def/transport-mode"
+ ],
+ "narrower": [],
+ "related": [
+  "https://example.org/acme/def/container"
+ ],
+ "mappings": [],
+ "classes": [],
+ "usedBy": [],
+ "nonExamples": [],
+ "summary": [
+  {
+   "aspect": "is",
+   "text": "Sea transport is a kind of Transport mode."
+  },
+  {
+   "aspect": "is",
+   "text": "It is related to Container."
+  }
+ ]
+}

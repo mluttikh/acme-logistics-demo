@@ -1,0 +1,82 @@
+{
+ "iri": "https://example.org/acme/def/container",
+ "page": "c/container.html",
+ "name": "Container",
+ "kind": "term",
+ "id": "container",
+ "path": "vocab/shipping/container.ttl",
+ "module": {
+  "id": "shipping",
+  "title": "Shipping"
+ },
+ "labels": {
+  "en": "Container",
+  "nl": "Container"
+ },
+ "definitions": {
+  "en": "A standardised, reusable steel box used to move goods between ships, trains and trucks without unpacking them.",
+  "nl": "Een gestandaardiseerde, herbruikbare stalen doos waarmee goederen zonder uitpakken tussen schip, trein en vrachtwagen worden overgezet."
+ },
+ "synonyms": {
+  "en": [
+   "intermodal container",
+   "shipping container"
+  ],
+  "nl": [
+   "zeecontainer"
+  ]
+ },
+ "examples": {
+  "texts": {},
+  "items": []
+ },
+ "scope": {},
+ "notes": [],
+ "status": "approved",
+ "deprecated": false,
+ "replacedBy": null,
+ "paths": [
+  [
+   "https://example.org/acme/def/shipping-unit"
+  ]
+ ],
+ "broader": [
+  "https://example.org/acme/def/shipping-unit"
+ ],
+ "narrower": [
+  "https://example.org/acme/def/forty-foot-container",
+  "https://example.org/acme/def/twenty-foot-container"
+ ],
+ "related": [
+  "https://example.org/acme/def/sea-transport"
+ ],
+ "mappings": [
+  {
+   "kind": "See also",
+   "url": "https://en.wikipedia.org/wiki/Intermodal_container"
+  }
+ ],
+ "classes": [
+  "https://example.org/acme/def/ontology/Container"
+ ],
+ "usedBy": [],
+ "nonExamples": [],
+ "summary": [
+  {
+   "aspect": "is",
+   "text": "Container is a kind of Shipping unit."
+  },
+  {
+   "aspect": "has",
+   "text": "It has 2 narrower terms: Forty-foot container and Twenty-foot container."
+  },
+  {
+   "aspect": "is",
+   "text": "It is related to Sea transport."
+  },
+  {
+   "aspect": "is",
+   "text": "In the ontology it is the class Container."
+  }
+ ]
+}

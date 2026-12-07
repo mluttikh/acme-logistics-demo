@@ -2,10 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.classList.add("js")</script><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Warehousing · Acme Logistics Vocabulary</title>
 <link rel="stylesheet" href="../assets/style.css">
-<script src="../assets/search-index.js" defer></script>
+<script src="../assets/search.js" defer></script>
 <script src="../assets/app.js" defer></script>
 </head>
 <body data-root="../">
@@ -13,8 +13,8 @@
   <div class="wrap top-inner">
     <a class="brand" href="../index.html">Acme Logistics Vocabulary</a>
     <nav class="modules">
-<a href="../m/shipping.html">Shipping</a><a href="../m/warehousing.html">Warehousing</a><a href="../reviews.html" class="nav-review">Reviews <span class="count">1</span></a>    </nav>
-    <div class="search">
+<a href="../m/shipping.html">Shipping</a><a href="../m/warehousing.html">Warehousing</a>      <a href="../map.html" class="js-only">Map</a>      <a href="../network.html" class="js-only">Network</a>      <a href="../views.html">Pictures</a><a href="../reviews.html" class="nav-review">Reviews <span class="count">2</span></a>    </nav>
+    <div class="search js-only">
       <input id="q" type="search" placeholder="Search terms and synonyms…" autocomplete="off" aria-label="Search terms">
       <ol id="results" class="results" hidden></ol>
     </div>
@@ -35,7 +35,7 @@
 
 <details class="readiness panel">
   <summary>Ready for the next stage: <strong>Thesaurus</strong></summary>
-  <h3>Taxonomy <span class="muted small">this stage</span></h3>
+  <h2>Taxonomy <span class="muted small">this stage</span></h2>
   <ul class="checks">
     <li class="ok"><span class="mark" aria-hidden="true">✓</span>
       Every term has a broader term, or is a top term <span class="muted small">(15 of 15 terms)</span></li>
@@ -44,7 +44,7 @@
     <li class="advice"><span class="mark" aria-hidden="true">·</span>
       No term with only one narrower term <span class="muted small">(1 found)</span> <span class="muted small">advice</span><span class="muted small"> · Distribution centre (acme:distribution-centre)</span></li>
   </ul>
-  <h3>Thesaurus <span class="muted small">next stage</span></h3>
+  <h2>Thesaurus <span class="muted small">next stage</span></h2>
   <ul class="checks">
     <li class="ok"><span class="mark" aria-hidden="true">✓</span>
       Synonyms are recorded <span class="muted small">(12 of 15 terms have synonyms)</span></li>
@@ -57,9 +57,10 @@
   </ul>
 <p class="muted small">A maintainer moves the module up by changing its <code>stage</code> in <code>ontology.yaml</code>.</p></details>
 
-<div class="toolbar">
+<div class="toolbar js-only">
   <button type="button" data-tree="open">Expand all</button>
   <button type="button" data-tree="close">Collapse all</button>
+  <a href="../map.html#terms&amp;m=warehousing">See it on the map</a>
 </div>
 <ul class="tree root">
   <li>
@@ -131,7 +132,7 @@
 <p class="muted small">Easier in a spreadsheet? <a href="../downloads/warehousing.xlsx" download>Download the terms for Excel</a>, change them or add new ones, and send the file to @mluttikh. Changed cells are imported as one proposed change.</p>
 </main>
 <footer class="wrap foot">
-  <span>Acme Logistics Vocabulary · version 0f8ceec · built 2026-12-06</span>
+  <span>Acme Logistics Vocabulary · version ccc45b7 · built 2026-12-07</span>
   <span><a href="../feedback.html">How to give feedback</a> · made with termloom 0.1.0</span>
 </footer>
 </body>

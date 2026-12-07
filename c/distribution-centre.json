@@ -1,0 +1,64 @@
+{
+ "iri": "https://example.org/acme/def/distribution-centre",
+ "page": "c/distribution-centre.html",
+ "name": "Distribution centre",
+ "kind": "term",
+ "id": "distribution-centre",
+ "path": "vocab/warehousing/distribution-centre.ttl",
+ "module": {
+  "id": "warehousing",
+  "title": "Warehousing"
+ },
+ "labels": {
+  "en": "Distribution centre",
+  "nl": "Distributiecentrum"
+ },
+ "definitions": {
+  "en": "A warehouse designed for fast throughput of goods to customers or stores rather than long-term storage.",
+  "nl": "Een magazijn dat is ingericht op snelle doorstroom van goederen naar klanten of winkels in plaats van langdurige opslag."
+ },
+ "synonyms": {
+  "en": [
+   "DC",
+   "distribution center"
+  ],
+  "nl": [
+   "DC"
+  ]
+ },
+ "examples": {
+  "texts": {},
+  "items": []
+ },
+ "scope": {},
+ "notes": [],
+ "status": "approved",
+ "deprecated": false,
+ "replacedBy": null,
+ "paths": [
+  [
+   "https://example.org/acme/def/warehouse"
+  ]
+ ],
+ "broader": [
+  "https://example.org/acme/def/warehouse"
+ ],
+ "narrower": [
+  "https://example.org/acme/def/fulfilment-centre"
+ ],
+ "related": [],
+ "mappings": [],
+ "classes": [],
+ "usedBy": [],
+ "nonExamples": [],
+ "summary": [
+  {
+   "aspect": "is",
+   "text": "Distribution centre is a kind of Warehouse."
+  },
+  {
+   "aspect": "has",
+   "text": "It has 1 narrower term: Fulfilment centre."
+  }
+ ]
+}

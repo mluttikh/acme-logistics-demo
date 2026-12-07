@@ -1,0 +1,54 @@
+{
+ "iri": "https://example.org/acme/def/road-transport",
+ "page": "c/road-transport.html",
+ "name": "Road transport",
+ "kind": "term",
+ "id": "road-transport",
+ "path": "vocab/shipping/road-transport.ttl",
+ "module": {
+  "id": "shipping",
+  "title": "Shipping"
+ },
+ "labels": {
+  "en": "Road transport",
+  "nl": "Wegvervoer"
+ },
+ "definitions": {
+  "en": "Moving shipments by truck or van over public roads.",
+  "nl": "Het vervoeren van zendingen per vrachtwagen of bestelbus over de openbare weg."
+ },
+ "synonyms": {
+  "en": [
+   "trucking"
+  ]
+ },
+ "examples": {
+  "texts": {},
+  "items": []
+ },
+ "scope": {},
+ "notes": [],
+ "status": "approved",
+ "deprecated": false,
+ "replacedBy": null,
+ "paths": [
+  [
+   "https://example.org/acme/def/transport-mode"
+  ]
+ ],
+ "broader": [
+  "https://example.org/acme/def/transport-mode"
+ ],
+ "narrower": [],
+ "related": [],
+ "mappings": [],
+ "classes": [],
+ "usedBy": [],
+ "nonExamples": [],
+ "summary": [
+  {
+   "aspect": "is",
+   "text": "Road transport is a kind of Transport mode."
+  }
+ ]
+}

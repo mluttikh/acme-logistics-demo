@@ -1,0 +1,175 @@
+{
+ "id": "warehousing",
+ "title": "Warehousing",
+ "page": "m/warehousing.html",
+ "terms": [
+  {
+   "iri": "https://example.org/acme/def/cross-dock",
+   "id": "cross-dock",
+   "name": "Cross-dock",
+   "kind": "term",
+   "status": "approved",
+   "page": "c/cross-dock.html",
+   "json": "c/cross-dock.json",
+   "ttl": "c/cross-dock.ttl",
+   "jsonld": "c/cross-dock.jsonld"
+  },
+  {
+   "iri": "https://example.org/acme/def/dispatch",
+   "id": "dispatch",
+   "name": "Dispatch",
+   "kind": "term",
+   "status": "approved",
+   "page": "c/dispatch.html",
+   "json": "c/dispatch.json",
+   "ttl": "c/dispatch.ttl",
+   "jsonld": "c/dispatch.jsonld"
+  },
+  {
+   "iri": "https://example.org/acme/def/distribution-centre",
+   "id": "distribution-centre",
+   "name": "Distribution centre",
+   "kind": "term",
+   "status": "approved",
+   "page": "c/distribution-centre.html",
+   "json": "c/distribution-centre.json",
+   "ttl": "c/distribution-centre.ttl",
+   "jsonld": "c/distribution-centre.jsonld"
+  },
+  {
+   "iri": "https://example.org/acme/def/fulfilment-centre",
+   "id": "fulfilment-centre",
+   "name": "Fulfilment centre",
+   "kind": "term",
+   "status": "draft",
+   "page": "c/fulfilment-centre.html",
+   "json": "c/fulfilment-centre.json",
+   "ttl": "c/fulfilment-centre.ttl",
+   "jsonld": "c/fulfilment-centre.jsonld"
+  },
+  {
+   "iri": "https://example.org/acme/def/inventory",
+   "id": "inventory",
+   "name": "Inventory",
+   "kind": "term",
+   "status": "approved",
+   "page": "c/inventory.html",
+   "json": "c/inventory.json",
+   "ttl": "c/inventory.ttl",
+   "jsonld": "c/inventory.jsonld"
+  },
+  {
+   "iri": "https://example.org/acme/def/packing",
+   "id": "packing",
+   "name": "Packing",
+   "kind": "term",
+   "status": "approved",
+   "page": "c/packing.html",
+   "json": "c/packing.json",
+   "ttl": "c/packing.ttl",
+   "jsonld": "c/packing.jsonld"
+  },
+  {
+   "iri": "https://example.org/acme/def/pallet-rack-location",
+   "id": "pallet-rack-location",
+   "name": "Pallet rack location",
+   "kind": "term",
+   "status": "approved",
+   "page": "c/pallet-rack-location.html",
+   "json": "c/pallet-rack-location.json",
+   "ttl": "c/pallet-rack-location.ttl",
+   "jsonld": "c/pallet-rack-location.jsonld"
+  },
+  {
+   "iri": "https://example.org/acme/def/picking",
+   "id": "picking",
+   "name": "Picking",
+   "kind": "term",
+   "status": "approved",
+   "page": "c/picking.html",
+   "json": "c/picking.json",
+   "ttl": "c/picking.ttl",
+   "jsonld": "c/picking.jsonld"
+  },
+  {
+   "iri": "https://example.org/acme/def/put-away",
+   "id": "put-away",
+   "name": "Put-away",
+   "kind": "term",
+   "status": "approved",
+   "page": "c/put-away.html",
+   "json": "c/put-away.json",
+   "ttl": "c/put-away.ttl",
+   "jsonld": "c/put-away.jsonld"
+  },
+  {
+   "iri": "https://example.org/acme/def/receiving",
+   "id": "receiving",
+   "name": "Receiving",
+   "kind": "term",
+   "status": "approved",
+   "page": "c/receiving.html",
+   "json": "c/receiving.json",
+   "ttl": "c/receiving.ttl",
+   "jsonld": "c/receiving.jsonld"
+  },
+  {
+   "iri": "https://example.org/acme/def/shelf-location",
+   "id": "shelf-location",
+   "name": "Shelf location",
+   "kind": "term",
+   "status": "approved",
+   "page": "c/shelf-location.html",
+   "json": "c/shelf-location.json",
+   "ttl": "c/shelf-location.ttl",
+   "jsonld": "c/shelf-location.jsonld"
+  },
+  {
+   "iri": "https://example.org/acme/def/stock-keeping-unit",
+   "id": "stock-keeping-unit",
+   "name": "Stock-keeping unit",
+   "kind": "term",
+   "status": "approved",
+   "page": "c/stock-keeping-unit.html",
+   "json": "c/stock-keeping-unit.json",
+   "ttl": "c/stock-keeping-unit.ttl",
+   "jsonld": "c/stock-keeping-unit.jsonld"
+  },
+  {
+   "iri": "https://example.org/acme/def/storage-location",
+   "id": "storage-location",
+   "name": "Storage location",
+   "kind": "term",
+   "status": "approved",
+   "page": "c/storage-location.html",
+   "json": "c/storage-location.json",
+   "ttl": "c/storage-location.ttl",
+   "jsonld": "c/storage-location.jsonld"
+  },
+  {
+   "iri": "https://example.org/acme/def/warehouse",
+   "id": "warehouse",
+   "name": "Warehouse",
+   "kind": "term",
+   "status": "approved",
+   "page": "c/warehouse.html",
+   "json": "c/warehouse.json",
+   "ttl": "c/warehouse.ttl",
+   "jsonld": "c/warehouse.jsonld"
+  },
+  {
+   "iri": "https://example.org/acme/def/warehouse-process",
+   "id": "warehouse-process",
+   "name": "Warehouse process",
+   "kind": "term",
+   "status": "approved",
+   "page": "c/warehouse-process.html",
+   "json": "c/warehouse-process.json",
+   "ttl": "c/warehouse-process.ttl",
+   "jsonld": "c/warehouse-process.jsonld"
+  }
+ ],
+ "classes": [],
+ "properties": [],
+ "individuals": []
+}

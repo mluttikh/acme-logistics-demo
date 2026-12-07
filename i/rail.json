@@ -1,0 +1,44 @@
+{
+ "iri": "https://example.org/acme/id/rail",
+ "page": "i/rail.html",
+ "name": "Rail",
+ "kind": "individual",
+ "id": "rail",
+ "path": "vocab/shipping/_individuals/rail.ttl",
+ "module": {
+  "id": "shipping",
+  "title": "Shipping"
+ },
+ "labels": {
+  "en": "Rail"
+ },
+ "definitions": {
+  "en": "Transport by train over the rail network."
+ },
+ "synonyms": {},
+ "examples": {
+  "texts": {},
+  "items": []
+ },
+ "scope": {},
+ "notes": [],
+ "status": "approved",
+ "deprecated": false,
+ "replacedBy": null,
+ "paths": [],
+ "terms": [],
+ "types": [
+  "https://example.org/acme/def/ontology/TransportMode"
+ ],
+ "values": [],
+ "sameAs": [],
+ "differentFrom": [],
+ "usedBy": [],
+ "nonExamples": [],
+ "summary": [
+  {
+   "aspect": "is",
+   "text": "Rail is a Transport mode."
+  }
+ ]
+}

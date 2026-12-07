@@ -1,0 +1,61 @@
+{
+ "iri": "https://example.org/acme/def/fulfilment-centre",
+ "page": "c/fulfilment-centre.html",
+ "name": "Fulfilment centre",
+ "kind": "term",
+ "id": "fulfilment-centre",
+ "path": "vocab/warehousing/fulfilment-centre.ttl",
+ "module": {
+  "id": "warehousing",
+  "title": "Warehousing"
+ },
+ "labels": {
+  "en": "Fulfilment centre",
+  "nl": "Fulfilmentcentrum"
+ },
+ "definitions": {
+  "en": "A distribution centre that picks and packs individual customer orders, typically for online shops.",
+  "nl": "Een distributiecentrum dat individuele klantorders verzamelt en verpakt, meestal voor webwinkels."
+ },
+ "synonyms": {
+  "en": [
+   "fulfillment center"
+  ]
+ },
+ "examples": {
+  "texts": {},
+  "items": []
+ },
+ "scope": {},
+ "notes": [],
+ "status": "draft",
+ "deprecated": false,
+ "replacedBy": null,
+ "paths": [
+  [
+   "https://example.org/acme/def/warehouse",
+   "https://example.org/acme/def/distribution-centre"
+  ]
+ ],
+ "broader": [
+  "https://example.org/acme/def/distribution-centre"
+ ],
+ "narrower": [],
+ "related": [
+  "https://example.org/acme/def/picking"
+ ],
+ "mappings": [],
+ "classes": [],
+ "usedBy": [],
+ "nonExamples": [],
+ "summary": [
+  {
+   "aspect": "is",
+   "text": "Fulfilment centre is a kind of Distribution centre."
+  },
+  {
+   "aspect": "is",
+   "text": "It is related to Picking."
+  }
+ ]
+}

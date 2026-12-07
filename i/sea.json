@@ -1,0 +1,44 @@
+{
+ "iri": "https://example.org/acme/id/sea",
+ "page": "i/sea.html",
+ "name": "Sea",
+ "kind": "individual",
+ "id": "sea",
+ "path": "vocab/shipping/_individuals/sea.ttl",
+ "module": {
+  "id": "shipping",
+  "title": "Shipping"
+ },
+ "labels": {
+  "en": "Sea"
+ },
+ "definitions": {
+  "en": "Transport by ship."
+ },
+ "synonyms": {},
+ "examples": {
+  "texts": {},
+  "items": []
+ },
+ "scope": {},
+ "notes": [],
+ "status": "approved",
+ "deprecated": false,
+ "replacedBy": null,
+ "paths": [],
+ "terms": [],
+ "types": [
+  "https://example.org/acme/def/ontology/TransportMode"
+ ],
+ "values": [],
+ "sameAs": [],
+ "differentFrom": [],
+ "usedBy": [],
+ "nonExamples": [],
+ "summary": [
+  {
+   "aspect": "is",
+   "text": "Sea is a Transport mode."
+  }
+ ]
+}

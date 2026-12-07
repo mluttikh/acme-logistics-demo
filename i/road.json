@@ -1,0 +1,51 @@
+{
+ "iri": "https://example.org/acme/id/road",
+ "page": "i/road.html",
+ "name": "Road",
+ "kind": "individual",
+ "id": "road",
+ "path": "vocab/shipping/_individuals/road.ttl",
+ "module": {
+  "id": "shipping",
+  "title": "Shipping"
+ },
+ "labels": {
+  "en": "Road"
+ },
+ "definitions": {
+  "en": "Transport by truck or van over public roads."
+ },
+ "synonyms": {},
+ "examples": {
+  "texts": {},
+  "items": []
+ },
+ "scope": {},
+ "notes": [],
+ "status": "approved",
+ "deprecated": false,
+ "replacedBy": null,
+ "paths": [],
+ "terms": [],
+ "types": [
+  "https://example.org/acme/def/ontology/TransportMode"
+ ],
+ "values": [],
+ "sameAs": [],
+ "differentFrom": [],
+ "usedBy": [
+  {
+   "how": "In the rules of",
+   "keys": [
+    "https://example.org/acme/def/ontology/RoadShipment"
+   ]
+  }
+ ],
+ "nonExamples": [],
+ "summary": [
+  {
+   "aspect": "is",
+   "text": "Road is a Transport mode."
+  }
+ ]
+}

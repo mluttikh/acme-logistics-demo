@@ -1,0 +1,192 @@
+{
+ "iri": "https://example.org/acme/def/ontology/Shipment",
+ "page": "o/Shipment.html",
+ "name": "Shipment",
+ "kind": "class",
+ "id": "Shipment",
+ "path": "vocab/shipping/_ontology/Shipment.ttl",
+ "module": {
+  "id": "shipping",
+  "title": "Shipping"
+ },
+ "labels": {
+  "en": "Shipment",
+  "nl": "Zending"
+ },
+ "definitions": {
+  "en": "A collection of goods transported together from one shipper to one consignee under a single transport contract.",
+  "nl": "Een verzameling goederen die samen worden vervoerd van één verzender naar één ontvanger onder één vervoerscontract."
+ },
+ "synonyms": {},
+ "examples": {
+  "texts": {},
+  "items": []
+ },
+ "scope": {},
+ "notes": [],
+ "status": "approved",
+ "deprecated": false,
+ "replacedBy": null,
+ "paths": [],
+ "terms": [
+  "https://example.org/acme/def/shipment"
+ ],
+ "superclasses": [],
+ "subclasses": [
+  "https://example.org/acme/def/ontology/RoadShipment"
+ ],
+ "disjoint": [],
+ "disjointSiblings": [],
+ "rules": [
+  [
+   {
+    "key": "https://example.org/acme/def/ontology/containsUnit"
+   },
+   ": at least one ",
+   {
+    "key": "https://example.org/acme/def/ontology/ShippingUnit"
+   }
+  ],
+  [
+   {
+    "key": "https://example.org/acme/def/ontology/hasConsignee"
+   },
+   ": exactly 1 ",
+   {
+    "key": "https://example.org/acme/def/ontology/Consignee"
+   }
+  ],
+  [
+   {
+    "key": "https://example.org/acme/def/ontology/hasShipper"
+   },
+   ": exactly 1 ",
+   {
+    "key": "https://example.org/acme/def/ontology/Shipper"
+   }
+  ]
+ ],
+ "inheritedRules": [],
+ "equivalent": [],
+ "divisions": [],
+ "keys": [
+  [
+   "https://example.org/acme/def/ontology/trackingNumber"
+  ]
+ ],
+ "properties": [
+  {
+   "key": "https://example.org/acme/def/ontology/containsUnit",
+   "range": [
+    [
+     {
+      "key": "https://example.org/acme/def/ontology/ShippingUnit"
+     }
+    ]
+   ]
+  },
+  {
+   "key": "https://example.org/acme/def/ontology/hasCarrier",
+   "range": [
+    [
+     {
+      "key": "https://example.org/acme/def/ontology/Carrier"
+     }
+    ]
+   ]
+  },
+  {
+   "key": "https://example.org/acme/def/ontology/hasConsignee",
+   "range": [
+    [
+     {
+      "key": "https://example.org/acme/def/ontology/Consignee"
+     }
+    ]
+   ]
+  },
+  {
+   "key": "https://example.org/acme/def/ontology/hasShipper",
+   "range": [
+    [
+     {
+      "key": "https://example.org/acme/def/ontology/Shipper"
+     }
+    ]
+   ]
+  },
+  {
+   "key": "https://example.org/acme/def/ontology/shippedOn",
+   "range": [
+    [
+     {
+      "key": "http://www.w3.org/2001/XMLSchema#date"
+     }
+    ]
+   ]
+  },
+  {
+   "key": "https://example.org/acme/def/ontology/trackingNumber",
+   "range": [
+    [
+     {
+      "key": "http://www.w3.org/2001/XMLSchema#string"
+     }
+    ]
+   ]
+  },
+  {
+   "key": "https://example.org/acme/def/ontology/usesTransportMode",
+   "range": [
+    [
+     {
+      "key": "https://example.org/acme/def/ontology/TransportMode"
+     }
+    ]
+   ]
+  }
+ ],
+ "inheritedProperties": [],
+ "members": [],
+ "usedBy": [
+  {
+   "how": "Checked by the SHACL rules",
+   "keys": [
+    "https://example.org/acme/def/shapes/Shipment"
+   ]
+  },
+  {
+   "how": "In the rules of",
+   "keys": [
+    "https://example.org/acme/def/ontology/RoadShipment"
+   ]
+  }
+ ],
+ "nonExamples": [],
+ "summary": [
+  {
+   "aspect": "is",
+   "text": "Shipment is a top class: it is not a kind of another class."
+  },
+  {
+   "aspect": "has",
+   "text": "Every Shipment contains unit: at least one Shipping unit."
+  },
+  {
+   "aspect": "has",
+   "text": "Every Shipment has consignee: exactly 1 Consignee."
+  },
+  {
+   "aspect": "has",
+   "text": "Every Shipment has shipper: exactly 1 Shipper."
+  },
+  {
+   "aspect": "has",
+   "text": "No two have the same tracking number."
+  },
+  {
+   "aspect": "has",
+   "text": "It has 1 narrower class: Road shipment."
+  }
+ ]
+}

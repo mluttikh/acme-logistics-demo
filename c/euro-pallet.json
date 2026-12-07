@@ -1,0 +1,56 @@
+{
+ "iri": "https://example.org/acme/def/euro-pallet",
+ "page": "c/euro-pallet.html",
+ "name": "Euro pallet",
+ "kind": "term",
+ "id": "euro-pallet",
+ "path": "vocab/shipping/euro-pallet.ttl",
+ "module": {
+  "id": "shipping",
+  "title": "Shipping"
+ },
+ "labels": {
+  "en": "Euro pallet",
+  "nl": "Europallet"
+ },
+ "definitions": {
+  "en": "A pallet of 1200 by 800 millimetres that conforms to the EPAL standard.",
+  "nl": "Een pallet van 1200 bij 800 millimeter volgens de EPAL-norm."
+ },
+ "synonyms": {
+  "en": [
+   "EPAL pallet",
+   "EUR pallet"
+  ]
+ },
+ "examples": {
+  "texts": {},
+  "items": []
+ },
+ "scope": {},
+ "notes": [],
+ "status": "approved",
+ "deprecated": false,
+ "replacedBy": null,
+ "paths": [
+  [
+   "https://example.org/acme/def/shipping-unit",
+   "https://example.org/acme/def/pallet"
+  ]
+ ],
+ "broader": [
+  "https://example.org/acme/def/pallet"
+ ],
+ "narrower": [],
+ "related": [],
+ "mappings": [],
+ "classes": [],
+ "usedBy": [],
+ "nonExamples": [],
+ "summary": [
+  {
+   "aspect": "is",
+   "text": "Euro pallet is a kind of Pallet."
+  }
+ ]
+}

@@ -1,0 +1,73 @@
+{
+ "iri": "https://example.org/acme/def/ontology/Consignee",
+ "page": "o/Consignee.html",
+ "name": "Consignee",
+ "kind": "class",
+ "id": "Consignee",
+ "path": "vocab/shipping/_ontology/Consignee.ttl",
+ "module": {
+  "id": "shipping",
+  "title": "Shipping"
+ },
+ "labels": {
+  "en": "Consignee",
+  "nl": "Ontvanger"
+ },
+ "definitions": {
+  "en": "The party to whom a shipment is delivered.",
+  "nl": "De partij aan wie een zending wordt afgeleverd."
+ },
+ "synonyms": {},
+ "examples": {
+  "texts": {},
+  "items": []
+ },
+ "scope": {},
+ "notes": [],
+ "status": "approved",
+ "deprecated": false,
+ "replacedBy": null,
+ "paths": [
+  [
+   "https://example.org/acme/def/ontology/Party"
+  ]
+ ],
+ "terms": [
+  "https://example.org/acme/def/consignee"
+ ],
+ "superclasses": [
+  "https://example.org/acme/def/ontology/Party"
+ ],
+ "subclasses": [],
+ "disjoint": [],
+ "disjointSiblings": [],
+ "rules": [],
+ "inheritedRules": [],
+ "equivalent": [],
+ "divisions": [],
+ "keys": [],
+ "properties": [],
+ "inheritedProperties": [],
+ "members": [],
+ "usedBy": [
+  {
+   "how": "In the rules of",
+   "keys": [
+    "https://example.org/acme/def/ontology/Shipment"
+   ]
+  },
+  {
+   "how": "The value of",
+   "keys": [
+    "https://example.org/acme/def/ontology/hasConsignee"
+   ]
+  }
+ ],
+ "nonExamples": [],
+ "summary": [
+  {
+   "aspect": "is",
+   "text": "Every Consignee is a Party."
+  }
+ ]
+}

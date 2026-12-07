@@ -1,0 +1,1 @@
+TermloomShard("n/ha",[[10,"Carrier","Vervoerder","haulier","transporter","transporteur"],[31,"has carrier"],[32,"has shipper"],[37,"has consignee"],[40,"Shipping unit","Verzendeenheid","handling unit","logistic unit","ladingdrager"]]);

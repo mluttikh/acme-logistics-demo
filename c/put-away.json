@@ -1,0 +1,63 @@
+{
+ "iri": "https://example.org/acme/def/put-away",
+ "page": "c/put-away.html",
+ "name": "Put-away",
+ "kind": "term",
+ "id": "put-away",
+ "path": "vocab/warehousing/put-away.ttl",
+ "module": {
+  "id": "warehousing",
+  "title": "Warehousing"
+ },
+ "labels": {
+  "en": "Put-away",
+  "nl": "Wegzetten"
+ },
+ "definitions": {
+  "en": "Moving received goods to the storage location where they will be kept.",
+  "nl": "Het verplaatsen van ontvangen goederen naar de opslaglocatie waar ze worden bewaard."
+ },
+ "synonyms": {
+  "en": [
+   "putaway"
+  ],
+  "nl": [
+   "inslag"
+  ]
+ },
+ "examples": {
+  "texts": {},
+  "items": []
+ },
+ "scope": {},
+ "notes": [],
+ "status": "approved",
+ "deprecated": false,
+ "replacedBy": null,
+ "paths": [
+  [
+   "https://example.org/acme/def/warehouse-process"
+  ]
+ ],
+ "broader": [
+  "https://example.org/acme/def/warehouse-process"
+ ],
+ "narrower": [],
+ "related": [
+  "https://example.org/acme/def/storage-location"
+ ],
+ "mappings": [],
+ "classes": [],
+ "usedBy": [],
+ "nonExamples": [],
+ "summary": [
+  {
+   "aspect": "is",
+   "text": "Put-away is a kind of Warehouse process."
+  },
+  {
+   "aspect": "is",
+   "text": "It is related to Storage location."
+  }
+ ]
+}

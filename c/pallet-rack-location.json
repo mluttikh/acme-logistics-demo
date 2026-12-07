@@ -1,0 +1,60 @@
+{
+ "iri": "https://example.org/acme/def/pallet-rack-location",
+ "page": "c/pallet-rack-location.html",
+ "name": "Pallet rack location",
+ "kind": "term",
+ "id": "pallet-rack-location",
+ "path": "vocab/warehousing/pallet-rack-location.ttl",
+ "module": {
+  "id": "warehousing",
+  "title": "Warehousing"
+ },
+ "labels": {
+  "en": "Pallet rack location",
+  "nl": "Palletlocatie"
+ },
+ "definitions": {
+  "en": "A storage location in a pallet racking system that holds one pallet.",
+  "nl": "Een opslaglocatie in een palletstelling waarin één pallet past."
+ },
+ "synonyms": {
+  "en": [
+   "pallet position"
+  ]
+ },
+ "examples": {
+  "texts": {},
+  "items": []
+ },
+ "scope": {},
+ "notes": [],
+ "status": "approved",
+ "deprecated": false,
+ "replacedBy": null,
+ "paths": [
+  [
+   "https://example.org/acme/def/storage-location"
+  ]
+ ],
+ "broader": [
+  "https://example.org/acme/def/storage-location"
+ ],
+ "narrower": [],
+ "related": [
+  "https://example.org/acme/def/pallet"
+ ],
+ "mappings": [],
+ "classes": [],
+ "usedBy": [],
+ "nonExamples": [],
+ "summary": [
+  {
+   "aspect": "is",
+   "text": "Pallet rack location is a kind of Storage location."
+  },
+  {
+   "aspect": "is",
+   "text": "It is related to Pallet."
+  }
+ ]
+}

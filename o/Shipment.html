@@ -2,95 +2,45 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.classList.add("js")</script><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Shipment · Acme Logistics Vocabulary</title>
 <link rel="stylesheet" href="../assets/style.css">
-<script src="../assets/search-index.js" defer></script>
+<script src="../assets/search.js" defer></script>
 <script src="../assets/app.js" defer></script>
+<link rel="alternate" type="text/turtle" href="Shipment.ttl">
+<link rel="alternate" type="application/ld+json" href="Shipment.jsonld">
+<link rel="alternate" type="application/json" href="Shipment.json">
 </head>
 <body data-root="../">
 <header class="top">
   <div class="wrap top-inner">
     <a class="brand" href="../index.html">Acme Logistics Vocabulary</a>
     <nav class="modules">
-<a href="../m/shipping.html">Shipping</a><a href="../m/warehousing.html">Warehousing</a><a href="../reviews.html" class="nav-review">Reviews <span class="count">1</span></a>    </nav>
-    <div class="search">
+<a href="../m/shipping.html">Shipping</a><a href="../m/warehousing.html">Warehousing</a>      <a href="../map.html" class="js-only">Map</a>      <a href="../network.html" class="js-only">Network</a>      <a href="../views.html">Pictures</a><a href="../reviews.html" class="nav-review">Reviews <span class="count">2</span></a>    </nav>
+    <div class="search js-only">
       <input id="q" type="search" placeholder="Search terms and synonyms…" autocomplete="off" aria-label="Search terms">
       <ol id="results" class="results" hidden></ol>
     </div>
   </div>
 </header>
 <main class="wrap">
-<nav class="crumbs">
-  <a href="../index.html">Home</a>
- › <a href="../m/shipping.html#classes">Shipping</a></nav>
-
 <div class="concept">
-  <article>
-    <p class="kind">Class</p>
-    <h1>Shipment <span class="badge s-approved">approved</span></h1>
-<p class="definition">A collection of goods transported together from one shipper to one consignee under a single transport contract.</p>    <p><span class="label">Models the term</span> <a href="../c/shipment.html" title="A collection of goods transported together from one shipper to one consignee under a single transport contract.">Shipment</a></p>
-
-    <h2>Place in the ontology</h2>
-    <div class="grid3">
-      <div><h3>Is a kind of</h3><p class="muted">A top class</p></div>
-      <div><h3>Kinds of Shipment</h3><ul class="refs"><li><a href="../o/RoadShipment.html" title="A shipment that travels by road, such as by truck.">Road shipment</a></li></ul></div>
-      <div><h3>Never also</h3><p class="muted">None</p></div>
-    </div>
-<p><span class="label">Identified by</span> <a href="../o/trackingNumber.html" title="The number customers use to follow the shipment.">tracking number</a> <span class="muted small">(no two have the same)</span></p>    <h2>Rules</h2>
-    <p class="muted small">Every Shipment …</p>
-    <ul class="rules">
-<li><a href="../o/containsUnit.html" title="A shipping unit that is part of the shipment.">contains unit</a>: at least one <a href="../o/ShippingUnit.html" title="A physical unit in which goods are handled and transported as one piece.">Shipping unit</a></li><li><a href="../o/hasConsignee.html" title="The party that receives the shipment.">has consignee</a>: exactly 1 <a href="../o/Consignee.html" title="The party to whom a shipment is delivered.">Consignee</a></li><li><a href="../o/hasShipper.html" title="The party that sends the shipment.">has shipper</a>: exactly 1 <a href="../o/Shipper.html" title="The party that sends a shipment.">Shipper</a></li>    </ul>
-    <h2>Properties</h2>
-    <table class="props">
-      <thead><tr><th>Property</th><th>Value</th><th></th></tr></thead>
-      <tbody>
-        <tr><td><a href="../o/containsUnit.html" title="A shipping unit that is part of the shipment.">contains unit</a></td>
-            <td><a href="../o/ShippingUnit.html" title="A physical unit in which goods are handled and transported as one piece.">Shipping unit</a></td>
-            <td class="muted small"></td></tr>
-        <tr><td><a href="../o/hasCarrier.html" title="The party that transports the shipment.">has carrier</a></td>
-            <td><a href="../o/Carrier.html" title="A company that physically transports shipments on our behalf.">Carrier</a></td>
-            <td class="muted small"></td></tr>
-        <tr><td><a href="../o/hasConsignee.html" title="The party that receives the shipment.">has consignee</a></td>
-            <td><a href="../o/Consignee.html" title="The party to whom a shipment is delivered.">Consignee</a></td>
-            <td class="muted small"></td></tr>
-        <tr><td><a href="../o/hasShipper.html" title="The party that sends the shipment.">has shipper</a></td>
-            <td><a href="../o/Shipper.html" title="The party that sends a shipment.">Shipper</a></td>
-            <td class="muted small"></td></tr>
-        <tr><td><a href="../o/shippedOn.html" title="The date the shipment left the shipper.">shipped on</a></td>
-            <td>date</td>
-            <td class="muted small"></td></tr>
-        <tr><td><a href="../o/trackingNumber.html" title="The number customers use to follow the shipment.">tracking number</a></td>
-            <td>text</td>
-            <td class="muted small"></td></tr>
-        <tr><td><a href="../o/usesTransportMode.html" title="How the shipment travels: by road, rail, sea or air.">uses transport mode</a></td>
-            <td><a href="../o/TransportMode.html" title="The means by which a shipment is moved from one place to another.">Transport mode</a></td>
-            <td class="muted small"></td></tr>
-      </tbody>
-    </table>
-
-    <h2>Other languages</h2>
-    <table class="langs">
-      <thead><tr><th>Language</th><th>Name</th><th>Definition</th></tr></thead>
-      <tbody>
-        <tr><td>English</td><td>Shipment</td><td>A collection of goods transported together from one shipper to one consignee under a single transport contract.</td></tr>
-        <tr><td>Dutch</td><td>Zending</td><td>Een verzameling goederen die samen worden vervoerd van één verzender naar één ontvanger onder één vervoerscontract.</td></tr>
-      </tbody>
-    </table>
-
-    <h2>History</h2>
-<ol class="history">
-  <li><span class="muted small">6 December 2026</span> Sync with termloom: Road shipment&#39;s full definition, Shipment identified by its tracking number <span class="muted small">· mluttikh</span></li>
-  <li><span class="muted small">5 December 2026</span> Shipping becomes an ontology: classes, properties and rules next to the terms <span class="muted small">· mluttikh</span></li>
-</ol>
-<p class="muted small">Contributors: mluttikh. <a href="https://github.com/mluttikh/acme-logistics-demo/commits/main/vocab/shipping/_ontology/Shipment.ttl">All changes</a></p>
-
-
-    <details class="expert">
-      <summary>Technical details</summary>
-      <p><span class="label">Identifier</span> <code id="iri">https://example.org/acme/def/ontology/Shipment</code> <button type="button" class="copy" data-copy="https://example.org/acme/def/ontology/Shipment">Copy</button></p>
-      <p><span class="label">Short form</span> <code>acmeo:Shipment</code> · <span class="label">File</span> <code>vocab/shipping/_ontology/Shipment.ttl</code></p>
-<p><a href="https://github.com/mluttikh/acme-logistics-demo/blob/main/vocab/shipping/_ontology/Shipment.ttl">View on GitHub</a> · <a href="https://github.com/mluttikh/acme-logistics-demo/commits/main/vocab/shipping/_ontology/Shipment.ttl">Change history</a> · <a href="https://github.com/mluttikh/acme-logistics-demo/edit/main/vocab/shipping/_ontology/Shipment.ttl">Edit file</a></p><pre class="source"><code>@prefix acme: &lt;https://example.org/acme/def/&gt; .
+  <article class="entity entity-class" data-key="https://example.org/acme/def/ontology/Shipment"><nav class="crumbs" aria-label="Where it sits"><div><a href="../index.html">Home</a> › <a href="../m/shipping.html#classes">Shipping</a></div></nav>
+<p class="kind">Class</p>
+<h1 lang="en">Shipment <span class="badge s-approved">approved</span></h1>
+<p class="definition" lang="en">A collection of goods transported together from one shipper to one consignee under a single transport contract.</p>
+<section class="summary" aria-label="In short"><ul><li class="aspect-is" title="What it is"><strong>Shipment</strong> is a top class: it is not a kind of another class.</li><li class="aspect-has" title="What it has">Every <strong>Shipment</strong> <a href="../o/containsUnit.html" title="A shipping unit that is part of the shipment.">contains unit</a>: at least one <a href="../o/ShippingUnit.html" title="A physical unit in which goods are handled and transported as one piece.">Shipping unit</a>.</li><li class="aspect-has" title="What it has">Every <strong>Shipment</strong> <a href="../o/hasConsignee.html" title="The party that receives the shipment.">has consignee</a>: exactly 1 <a href="../o/Consignee.html" title="The party to whom a shipment is delivered.">Consignee</a>.</li><li class="aspect-has" title="What it has">Every <strong>Shipment</strong> <a href="../o/hasShipper.html" title="The party that sends the shipment.">has shipper</a>: exactly 1 <a href="../o/Shipper.html" title="The party that sends a shipment.">Shipper</a>.</li><li class="aspect-has" title="What it has">No two have the same <a href="../o/trackingNumber.html" title="The number customers use to follow the shipment.">tracking number</a>.</li><li class="aspect-has" title="What it has">It has 1 narrower class: <a href="../o/RoadShipment.html" title="A shipment that travels by road, such as by truck.">Road shipment</a>.</li></ul></section>
+<h2>Connections</h2><figure class="graph-wrap lens-wrap"><svg class="lens" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 474 326" width="474" height="326" aria-hidden="true" data-focus="https://example.org/acme/def/ontology/Shipment"><defs><marker id="lens-up" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11 Z" class="lens-head-open"/></marker><marker id="lens-to" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" class="lens-head"/></marker></defs><path d="M70,237 C70,208 70,208 70,179" class="lens-e lens-subclass" marker-end="url(#lens-up)"/><path d="M112,159.8 C225.5,159.8 225.5,139 339,139" class="lens-e lens-term" marker-end="url(#lens-to)"/><path d="M112,155.4 C225.5,155.4 225.5,93 339,93" class="lens-e lens-rule" marker-end="url(#lens-to)"/><path d="M112,164.2 C225.5,164.2 225.5,185 339,185" class="lens-e lens-rule" marker-end="url(#lens-to)"/><path d="M112,168.6 C225.5,168.6 225.5,231 339,231" class="lens-e lens-rule" marker-end="url(#lens-to)"/><path d="M112,151 C225.5,151 225.5,47 339,47" class="lens-e lens-property" marker-end="url(#lens-to)"/><path d="M70,145 C70,119 400.5,119 400.5,260" class="lens-e lens-property" marker-end="url(#lens-to)"/><text x="331" y="132" class="lens-el" text-anchor="end">models</text><text x="331" y="86" class="lens-el" text-anchor="end">has consignee: exactly 1</text><text x="331" y="178" class="lens-el" text-anchor="end">has shipper: exactly 1</text><text x="331" y="224" class="lens-el" text-anchor="end">contains unit: at least one</text><text x="331" y="40" class="lens-el" text-anchor="end">has carrier</text><text x="235" y="110" class="lens-el" text-anchor="middle">uses transport mode</text><a href="../o/Shipment.html" tabindex="-1"><g class="lens-n lens-class lens-focus" transform="translate(28,145)" data-key="https://example.org/acme/def/ontology/Shipment"><title>Shipment (class)</title><rect x="0" y="0" width="84" height="34" rx="17"/><text x="42" y="17" text-anchor="middle" dominant-baseline="central">Shipment</text></g></a><a href="../o/RoadShipment.html" tabindex="-1"><g class="lens-n lens-class" transform="translate(12,237)" data-key="https://example.org/acme/def/ontology/RoadShipment"><title>Road shipment (class)</title><rect x="0" y="0" width="116" height="34" rx="17"/><text x="58" y="17" text-anchor="middle" dominant-baseline="central">Road shipment</text></g></a><a href="../c/shipment.html" tabindex="-1"><g class="lens-n lens-term" transform="translate(339,122)" data-key="https://example.org/acme/def/shipment"><title>Shipment (term)</title><rect x="0" y="0" width="84" height="34" rx="7"/><text x="42" y="17" text-anchor="middle" dominant-baseline="central">Shipment</text></g></a><a href="../o/Consignee.html" tabindex="-1"><g class="lens-n lens-class" transform="translate(339,76)" data-key="https://example.org/acme/def/ontology/Consignee"><title>Consignee (class)</title><rect x="0" y="0" width="88" height="34" rx="17"/><text x="44" y="17" text-anchor="middle" dominant-baseline="central">Consignee</text></g></a><a href="../o/Shipper.html" tabindex="-1"><g class="lens-n lens-class" transform="translate(339,168)" data-key="https://example.org/acme/def/ontology/Shipper"><title>Shipper (class)</title><rect x="0" y="0" width="84" height="34" rx="17"/><text x="42" y="17" text-anchor="middle" dominant-baseline="central">Shipper</text></g></a><a href="../o/ShippingUnit.html" tabindex="-1"><g class="lens-n lens-class" transform="translate(339,214)" data-key="https://example.org/acme/def/ontology/ShippingUnit"><title>Shipping unit (class)</title><rect x="0" y="0" width="116" height="34" rx="17"/><text x="58" y="17" text-anchor="middle" dominant-baseline="central">Shipping unit</text></g></a><a href="../o/Carrier.html" tabindex="-1"><g class="lens-n lens-class" transform="translate(339,30)" data-key="https://example.org/acme/def/ontology/Carrier"><title>Carrier (class)</title><rect x="0" y="0" width="84" height="34" rx="17"/><text x="42" y="17" text-anchor="middle" dominant-baseline="central">Carrier</text></g></a><a href="../o/TransportMode.html" tabindex="-1"><g class="lens-n lens-class" transform="translate(339,260)" data-key="https://example.org/acme/def/ontology/TransportMode"><title>Transport mode (class)</title><rect x="0" y="0" width="123" height="34" rx="17"/><text x="61.5" y="17" text-anchor="middle" dominant-baseline="central">Transport mode</text></g></a></svg><figcaption><details class="lens-words"><summary>The picture in words</summary><ul class="lens-list"><li><a href="../o/RoadShipment.html">Road shipment</a> is a kind of <a href="../o/Shipment.html">Shipment</a></li><li><a href="../o/Shipment.html">Shipment</a> models the term <a href="../c/shipment.html">Shipment</a></li><li><a href="../o/Shipment.html">Shipment</a> has consignee: exactly 1 <a href="../o/Consignee.html">Consignee</a></li><li><a href="../o/Shipment.html">Shipment</a> has shipper: exactly 1 <a href="../o/Shipper.html">Shipper</a></li><li><a href="../o/Shipment.html">Shipment</a> contains unit: at least one <a href="../o/ShippingUnit.html">Shipping unit</a></li><li><a href="../o/Shipment.html">Shipment</a> has carrier <a href="../o/Carrier.html">Carrier</a></li><li><a href="../o/Shipment.html">Shipment</a> uses transport mode <a href="../o/TransportMode.html">Transport mode</a></li></ul></details></figcaption></figure>
+<p><span class="label">Models the term</span> <a href="../c/shipment.html" title="A collection of goods transported together from one shipper to one consignee under a single transport contract.">Shipment</a></p>
+<h2>Place in the ontology</h2><div class="grid3"><div><h3>Is a kind of</h3><p class="muted">A top class</p></div><div><h3>Kinds of Shipment</h3><ul class="refs"><li><a href="../o/RoadShipment.html" title="A shipment that travels by road, such as by truck.">Road shipment</a></li></ul></div><div><h3>Never also</h3><p class="muted">None</p></div></div>
+<p><span class="label">Identified by</span> <a href="../o/trackingNumber.html" title="The number customers use to follow the shipment.">tracking number</a> <span class="muted small">(no two have the same)</span></p>
+<h2>Rules</h2><p class="muted small">Every Shipment …</p><ul class="rules"><li><a href="../o/containsUnit.html" title="A shipping unit that is part of the shipment.">contains unit</a>: at least one <a href="../o/ShippingUnit.html" title="A physical unit in which goods are handled and transported as one piece.">Shipping unit</a></li><li><a href="../o/hasConsignee.html" title="The party that receives the shipment.">has consignee</a>: exactly 1 <a href="../o/Consignee.html" title="The party to whom a shipment is delivered.">Consignee</a></li><li><a href="../o/hasShipper.html" title="The party that sends the shipment.">has shipper</a>: exactly 1 <a href="../o/Shipper.html" title="The party that sends a shipment.">Shipper</a></li></ul>
+<h2>Properties</h2>
+<table class="props"><thead><tr><th>Property</th><th>Value</th></tr></thead><tbody><tr><td><a href="../o/containsUnit.html" title="A shipping unit that is part of the shipment.">contains unit</a></td><td><a href="../o/ShippingUnit.html" title="A physical unit in which goods are handled and transported as one piece.">Shipping unit</a></td></tr><tr><td><a href="../o/hasCarrier.html" title="The party that transports the shipment.">has carrier</a></td><td><a href="../o/Carrier.html" title="A company that physically transports shipments on our behalf.">Carrier</a></td></tr><tr><td><a href="../o/hasConsignee.html" title="The party that receives the shipment.">has consignee</a></td><td><a href="../o/Consignee.html" title="The party to whom a shipment is delivered.">Consignee</a></td></tr><tr><td><a href="../o/hasShipper.html" title="The party that sends the shipment.">has shipper</a></td><td><a href="../o/Shipper.html" title="The party that sends a shipment.">Shipper</a></td></tr><tr><td><a href="../o/shippedOn.html" title="The date the shipment left the shipper.">shipped on</a></td><td>date</td></tr><tr><td><a href="../o/trackingNumber.html" title="The number customers use to follow the shipment.">tracking number</a></td><td>text</td></tr><tr><td><a href="../o/usesTransportMode.html" title="How the shipment travels: by road, rail, sea or air.">uses transport mode</a></td><td><a href="../o/TransportMode.html" title="The means by which a shipment is moved from one place to another.">Transport mode</a></td></tr></tbody></table>
+<h2>Used by</h2><dl class="facts used-by"><dt>Checked by the SHACL rules</dt><dd>acme:shapes/Shipment</dd><dt>In the rules of</dt><dd><a href="../o/RoadShipment.html" title="A shipment that travels by road, such as by truck.">Road shipment</a></dd></dl>
+<h2>Other languages</h2><table class="langs"><thead><tr><th>Language</th><th>Name</th><th>Definition</th></tr></thead><tbody><tr><td>English</td><td lang="en">Shipment</td><td lang="en">A collection of goods transported together from one shipper to one consignee under a single transport contract.</td></tr><tr><td>Dutch</td><td lang="nl">Zending</td><td lang="nl">Een verzameling goederen die samen worden vervoerd van één verzender naar één ontvanger onder één vervoerscontract.</td></tr></tbody></table>
+<section class="history"><h2>History</h2><ol class="history"><li><span class="muted small">6 December 2026</span> Sync with termloom: Road shipment&#39;s full definition, Shipment identified by its tracking number <span class="muted small">· mluttikh</span></li><li><span class="muted small">5 December 2026</span> Shipping becomes an ontology: classes, properties and rules next to the terms <span class="muted small">· mluttikh</span></li></ol><p class="muted small">Contributors: mluttikh. <a href="https://github.com/mluttikh/acme-logistics-demo/commits/main/vocab/shipping/_ontology/Shipment.ttl">All changes</a></p></section>
+<details class="expert"><summary>Technical details</summary><p><span class="label">Identifier</span> <code class="iri">https://example.org/acme/def/ontology/Shipment</code> <button type="button" class="copy js-only" data-copy="https://example.org/acme/def/ontology/Shipment">Copy</button></p><p><span class="label">Short form</span> <code>acmeo:Shipment</code> · <span class="label">File</span> <code>vocab/shipping/_ontology/Shipment.ttl</code></p><p><a href="https://github.com/mluttikh/acme-logistics-demo/blob/main/vocab/shipping/_ontology/Shipment.ttl">View on GitHub</a> · <a href="https://github.com/mluttikh/acme-logistics-demo/commits/main/vocab/shipping/_ontology/Shipment.ttl">Change history</a> · <a href="https://github.com/mluttikh/acme-logistics-demo/edit/main/vocab/shipping/_ontology/Shipment.ttl">Edit file</a></p><pre class="source"><code>@prefix acme: &lt;https://example.org/acme/def/&gt; .
 @prefix acmeo: &lt;https://example.org/acme/def/ontology/&gt; .
 @prefix adms: &lt;http://www.w3.org/ns/adms#&gt; .
 @prefix admsstatus: &lt;http://purl.org/adms/status/&gt; .
@@ -102,21 +52,21 @@
 
 acmeo:Shipment
     a owl:Class ;
-    rdfs:label &#34;Shipment&#34;@en,
-        &#34;Zending&#34;@nl ;
-    skos:definition &#34;A collection of goods transported together from one shipper to one consignee under a single transport contract.&#34;@en,
-        &#34;Een verzameling goederen die samen worden vervoerd van één verzender naar één ontvanger onder één vervoerscontract.&#34;@nl ;
+    rdfs:label &quot;Shipment&quot;@en,
+        &quot;Zending&quot;@nl ;
+    skos:definition &quot;A collection of goods transported together from one shipper to one consignee under a single transport contract.&quot;@en,
+        &quot;Een verzameling goederen die samen worden vervoerd van één verzender naar één ontvanger onder één vervoerscontract.&quot;@nl ;
     rdfs:subClassOf [
         a owl:Restriction ;
         owl:onClass acmeo:Consignee ;
         owl:onProperty acmeo:hasConsignee ;
-        owl:qualifiedCardinality &#34;1&#34;^^xsd:nonNegativeInteger
+        owl:qualifiedCardinality &quot;1&quot;^^xsd:nonNegativeInteger
     ],
         [
             a owl:Restriction ;
             owl:onClass acmeo:Shipper ;
             owl:onProperty acmeo:hasShipper ;
-            owl:qualifiedCardinality &#34;1&#34;^^xsd:nonNegativeInteger
+            owl:qualifiedCardinality &quot;1&quot;^^xsd:nonNegativeInteger
         ],
         [
             a owl:Restriction ;
@@ -127,8 +77,7 @@ acmeo:Shipment
     dcterms:subject acme:shipment ;
     owl:hasKey ( acmeo:trackingNumber ) ;
     rdfs:isDefinedBy acme:shipping .
-</code></pre>    </details>
-  </article>
+</code></pre></details></article>
 
   <aside class="feedback" aria-labelledby="fb-title">
     <h2 id="fb-title">Is this right?</h2>
@@ -140,7 +89,7 @@ acmeo:Shipment
 </div>
 </main>
 <footer class="wrap foot">
-  <span>Acme Logistics Vocabulary · version 0f8ceec · built 2026-12-06</span>
+  <span>Acme Logistics Vocabulary · this page: 0f8ceec, changed 6 December 2026</span>
   <span><a href="../feedback.html">How to give feedback</a> · made with termloom 0.1.0</span>
 </footer>
 </body>

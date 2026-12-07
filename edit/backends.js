@@ -1,8 +1,9 @@
+import { waitingItems } from "./waiting.js";
 // Where the editor reads and writes files. Both backends offer the same calls:
 //   start()                 -> { user, canWrite, note }
 //   read(path)              -> { text, sha } or null if the file doesn't exist
-//   write(path, text, sha, message) -> { sha, issues? }   (sha null: create; a stale sha is refused)
-//   commit(changes, message) -> { issues? }  several files in one commit (a move, a deletion, an undo);
+//   write(path, text, sha, message) -> { sha }   (sha null: create; a stale sha is refused)
+//   commit(changes, message) -> {}  several files in one commit (a move, a deletion, an undo);
 //                              changes: [{ path, text (null: delete), sha (what the file must be now) }]
 //   original(path)          -> { text } or null: the file in the official version (before this session)
 //   changes()               -> [{ path, status }]           files changed in this editing session
@@ -10,6 +11,8 @@
 //   history(path)           -> [{ date, author, message, url, draft }]  the file's changes, newest first
 //   feedback()              -> [{ number, title, url, kind, iri, created, comments }]  open feedback issues,
 //                              or null when they can't be read (no GitHub, or no access)
+//   waiting()               -> [{ number, kind, title, url, created, days, module, labels }]  open suggestions and
+//                              pull requests, longest waiting first (waiting.js), or null as for feedback()
 // GitHub only: submit(title, body); after start(), `pull` (the open pull request) and `published` (a
 // pull request of this person's that was merged in the last two weeks).
 
@@ -87,6 +90,11 @@ export class LocalBackend {
     return {}; // the snapshot is read live from disk
   }
 
+  /** The competency questions' results per module, for readiness (only on this computer). */
+  async questions() {
+    return this.call("GET", "questions");
+  }
+
   async history(path) {
     return (await this.call("GET", "history?path=" + encodeURIComponent(path))).commits;
   }
@@ -94,6 +102,11 @@ export class LocalBackend {
   async feedback() {
     const r = await this.call("GET", "feedback");
     return r.available ? r.issues.map(feedbackItem) : null;
+  }
+
+  async waiting() {
+    const r = await this.call("GET", "waiting");
+    return r.available ? r.items : null;
   }
 }
 
@@ -316,13 +329,28 @@ export class GitHubBackend {
   }
 
   async feedback() {
+    return (await this.feedbackIssues()).map(feedbackItem);
+  }
+
+  async feedbackIssues() {
+    if (this._issues) return this._issues;
     const out = [];
     for (let page = 1; page <= 5; page++) {
       const r = await this.api("GET", `issues?state=open&labels=feedback&per_page=100&page=${page}`);
-      out.push(...r.filter((i) => !i.pull_request).map(feedbackItem));
+      out.push(...r.filter((i) => !i.pull_request));
       if (r.length < 100) break;
     }
-    return out;
+    return (this._issues = out);
+  }
+
+  async waiting(modules) {
+    const pulls = [];
+    for (let page = 1; page <= 3; page++) {
+      const r = await this.api("GET", `pulls?state=open&per_page=100&page=${page}`);
+      pulls.push(...r);
+      if (r.length < 100) break;
+    }
+    return waitingItems(await this.feedbackIssues(), pulls, modules || [], new Date().toISOString().slice(0, 10));
   }
 
   async submit(title, body) {

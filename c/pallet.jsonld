@@ -1,0 +1,54 @@
+{
+ "@context": {
+  "acme": "https://example.org/acme/def/",
+  "adms": "http://www.w3.org/ns/adms#",
+  "admsstatus": "http://purl.org/adms/status/",
+  "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+  "skos": "http://www.w3.org/2004/02/skos/core#"
+ },
+ "@graph": [
+  {
+   "@id": "acme:pallet",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Pallet",
+     "@language": "en"
+    },
+    {
+     "@value": "Pallet",
+     "@language": "nl"
+    }
+   ],
+   "skos:altLabel": {
+    "@value": "skid",
+    "@language": "en"
+   },
+   "skos:definition": [
+    {
+     "@value": "A flat transport structure that supports goods so that they can be lifted by a forklift or pallet jack.",
+     "@language": "en"
+    },
+    {
+     "@value": "Een platte draagconstructie waarop goederen staan zodat ze met een heftruck of palletwagen kunnen worden opgetild.",
+     "@language": "nl"
+    }
+   ],
+   "skos:broader": {
+    "@id": "acme:shipping-unit"
+   },
+   "skos:related": {
+    "@id": "acme:pallet-rack-location"
+   },
+   "skos:inScheme": {
+    "@id": "acme:shipping"
+   },
+   "rdfs:seeAlso": {
+    "@id": "https://en.wikipedia.org/wiki/Pallet"
+   },
+   "adms:status": {
+    "@id": "admsstatus:Completed"
+   }
+  }
+ ]
+}

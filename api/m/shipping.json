@@ -1,0 +1,530 @@
+{
+ "id": "shipping",
+ "title": "Shipping",
+ "page": "m/shipping.html",
+ "terms": [
+  {
+   "iri": "https://example.org/acme/def/air-transport",
+   "id": "air-transport",
+   "name": "Air transport",
+   "kind": "term",
+   "status": "approved",
+   "page": "c/air-transport.html",
+   "json": "c/air-transport.json",
+   "ttl": "c/air-transport.ttl",
+   "jsonld": "c/air-transport.jsonld"
+  },
+  {
+   "iri": "https://example.org/acme/def/carrier",
+   "id": "carrier",
+   "name": "Carrier",
+   "kind": "term",
+   "status": "approved",
+   "page": "c/carrier.html",
+   "json": "c/carrier.json",
+   "ttl": "c/carrier.ttl",
+   "jsonld": "c/carrier.jsonld"
+  },
+  {
+   "iri": "https://example.org/acme/def/consignee",
+   "id": "consignee",
+   "name": "Consignee",
+   "kind": "term",
+   "status": "approved",
+   "page": "c/consignee.html",
+   "json": "c/consignee.json",
+   "ttl": "c/consignee.ttl",
+   "jsonld": "c/consignee.jsonld"
+  },
+  {
+   "iri": "https://example.org/acme/def/container",
+   "id": "container",
+   "name": "Container",
+   "kind": "term",
+   "status": "approved",
+   "page": "c/container.html",
+   "json": "c/container.json",
+   "ttl": "c/container.ttl",
+   "jsonld": "c/container.jsonld"
+  },
+  {
+   "iri": "https://example.org/acme/def/delivery",
+   "id": "delivery",
+   "name": "Delivery",
+   "kind": "term",
+   "status": "approved",
+   "page": "c/delivery.html",
+   "json": "c/delivery.json",
+   "ttl": "c/delivery.ttl",
+   "jsonld": "c/delivery.jsonld"
+  },
+  {
+   "iri": "https://example.org/acme/def/euro-pallet",
+   "id": "euro-pallet",
+   "name": "Euro pallet",
+   "kind": "term",
+   "status": "approved",
+   "page": "c/euro-pallet.html",
+   "json": "c/euro-pallet.json",
+   "ttl": "c/euro-pallet.ttl",
+   "jsonld": "c/euro-pallet.jsonld"
+  },
+  {
+   "iri": "https://example.org/acme/def/forty-foot-container",
+   "id": "forty-foot-container",
+   "name": "Forty-foot container",
+   "kind": "term",
+   "status": "approved",
+   "page": "c/forty-foot-container.html",
+   "json": "c/forty-foot-container.json",
+   "ttl": "c/forty-foot-container.ttl",
+   "jsonld": "c/forty-foot-container.jsonld"
+  },
+  {
+   "iri": "https://example.org/acme/def/inbound-shipment",
+   "id": "inbound-shipment",
+   "name": "Inbound shipment",
+   "kind": "term",
+   "status": "approved",
+   "page": "c/inbound-shipment.html",
+   "json": "c/inbound-shipment.json",
+   "ttl": "c/inbound-shipment.ttl",
+   "jsonld": "c/inbound-shipment.jsonld"
+  },
+  {
+   "iri": "https://example.org/acme/def/last-mile-delivery",
+   "id": "last-mile-delivery",
+   "name": "Last-mile delivery",
+   "kind": "term",
+   "status": "draft",
+   "page": "c/last-mile-delivery.html",
+   "json": "c/last-mile-delivery.json",
+   "ttl": "c/last-mile-delivery.ttl",
+   "jsonld": "c/last-mile-delivery.jsonld"
+  },
+  {
+   "iri": "https://example.org/acme/def/outbound-shipment",
+   "id": "outbound-shipment",
+   "name": "Outbound shipment",
+   "kind": "term",
+   "status": "approved",
+   "page": "c/outbound-shipment.html",
+   "json": "c/outbound-shipment.json",
+   "ttl": "c/outbound-shipment.ttl",
+   "jsonld": "c/outbound-shipment.jsonld"
+  },
+  {
+   "iri": "https://example.org/acme/def/package-unit",
+   "id": "package-unit",
+   "name": "Package unit",
+   "kind": "term",
+   "status": "deprecated",
+   "page": "c/package-unit.html",
+   "json": "c/package-unit.json",
+   "ttl": "c/package-unit.ttl",
+   "jsonld": "c/package-unit.jsonld"
+  },
+  {
+   "iri": "https://example.org/acme/def/pallet",
+   "id": "pallet",
+   "name": "Pallet",
+   "kind": "term",
+   "status": "approved",
+   "page": "c/pallet.html",
+   "json": "c/pallet.json",
+   "ttl": "c/pallet.ttl",
+   "jsonld": "c/pallet.jsonld"
+  },
+  {
+   "iri": "https://example.org/acme/def/parcel",
+   "id": "parcel",
+   "name": "Parcel",
+   "kind": "term",
+   "status": "approved",
+   "page": "c/parcel.html",
+   "json": "c/parcel.json",
+   "ttl": "c/parcel.ttl",
+   "jsonld": "c/parcel.jsonld"
+  },
+  {
+   "iri": "https://example.org/acme/def/party",
+   "id": "party",
+   "name": "Party",
+   "kind": "term",
+   "status": "approved",
+   "page": "c/party.html",
+   "json": "c/party.json",
+   "ttl": "c/party.ttl",
+   "jsonld": "c/party.jsonld"
+  },
+  {
+   "iri": "https://example.org/acme/def/proof-of-delivery",
+   "id": "proof-of-delivery",
+   "name": "Proof of delivery",
+   "kind": "term",
+   "status": "approved",
+   "page": "c/proof-of-delivery.html",
+   "json": "c/proof-of-delivery.json",
+   "ttl": "c/proof-of-delivery.ttl",
+   "jsonld": "c/proof-of-delivery.jsonld"
+  },
+  {
+   "iri": "https://example.org/acme/def/rail-transport",
+   "id": "rail-transport",
+   "name": "Rail transport",
+   "kind": "term",
+   "status": "draft",
+   "page": "c/rail-transport.html",
+   "json": "c/rail-transport.json",
+   "ttl": "c/rail-transport.ttl",
+   "jsonld": "c/rail-transport.jsonld"
+  },
+  {
+   "iri": "https://example.org/acme/def/return-shipment",
+   "id": "return-shipment",
+   "name": "Return shipment",
+   "kind": "term",
+   "status": "approved",
+   "page": "c/return-shipment.html",
+   "json": "c/return-shipment.json",
+   "ttl": "c/return-shipment.ttl",
+   "jsonld": "c/return-shipment.jsonld"
+  },
+  {
+   "iri": "https://example.org/acme/def/road-transport",
+   "id": "road-transport",
+   "name": "Road transport",
+   "kind": "term",
+   "status": "approved",
+   "page": "c/road-transport.html",
+   "json": "c/road-transport.json",
+   "ttl": "c/road-transport.ttl",
+   "jsonld": "c/road-transport.jsonld"
+  },
+  {
+   "iri": "https://example.org/acme/def/sea-transport",
+   "id": "sea-transport",
+   "name": "Sea transport",
+   "kind": "term",
+   "status": "approved",
+   "page": "c/sea-transport.html",
+   "json": "c/sea-transport.json",
+   "ttl": "c/sea-transport.ttl",
+   "jsonld": "c/sea-transport.jsonld"
+  },
+  {
+   "iri": "https://example.org/acme/def/shipment",
+   "id": "shipment",
+   "name": "Shipment",
+   "kind": "term",
+   "status": "approved",
+   "page": "c/shipment.html",
+   "json": "c/shipment.json",
+   "ttl": "c/shipment.ttl",
+   "jsonld": "c/shipment.jsonld"
+  },
+  {
+   "iri": "https://example.org/acme/def/shipper",
+   "id": "shipper",
+   "name": "Shipper",
+   "kind": "term",
+   "status": "approved",
+   "page": "c/shipper.html",
+   "json": "c/shipper.json",
+   "ttl": "c/shipper.ttl",
+   "jsonld": "c/shipper.jsonld"
+  },
+  {
+   "iri": "https://example.org/acme/def/shipping-unit",
+   "id": "shipping-unit",
+   "name": "Shipping unit",
+   "kind": "term",
+   "status": "approved",
+   "page": "c/shipping-unit.html",
+   "json": "c/shipping-unit.json",
+   "ttl": "c/shipping-unit.ttl",
+   "jsonld": "c/shipping-unit.jsonld"
+  },
+  {
+   "iri": "https://example.org/acme/def/transport-mode",
+   "id": "transport-mode",
+   "name": "Transport mode",
+   "kind": "term",
+   "status": "approved",
+   "page": "c/transport-mode.html",
+   "json": "c/transport-mode.json",
+   "ttl": "c/transport-mode.ttl",
+   "jsonld": "c/transport-mode.jsonld"
+  },
+  {
+   "iri": "https://example.org/acme/def/twenty-foot-container",
+   "id": "twenty-foot-container",
+   "name": "Twenty-foot container",
+   "kind": "term",
+   "status": "approved",
+   "page": "c/twenty-foot-container.html",
+   "json": "c/twenty-foot-container.json",
+   "ttl": "c/twenty-foot-container.ttl",
+   "jsonld": "c/twenty-foot-container.jsonld"
+  }
+ ],
+ "classes": [
+  {
+   "iri": "https://example.org/acme/def/ontology/Carrier",
+   "id": "Carrier",
+   "name": "Carrier",
+   "kind": "class",
+   "status": "approved",
+   "page": "o/Carrier.html",
+   "json": "o/Carrier.json",
+   "ttl": "o/Carrier.ttl",
+   "jsonld": "o/Carrier.jsonld"
+  },
+  {
+   "iri": "https://example.org/acme/def/ontology/Consignee",
+   "id": "Consignee",
+   "name": "Consignee",
+   "kind": "class",
+   "status": "approved",
+   "page": "o/Consignee.html",
+   "json": "o/Consignee.json",
+   "ttl": "o/Consignee.ttl",
+   "jsonld": "o/Consignee.jsonld"
+  },
+  {
+   "iri": "https://example.org/acme/def/ontology/Container",
+   "id": "Container",
+   "name": "Container",
+   "kind": "class",
+   "status": "approved",
+   "page": "o/Container.html",
+   "json": "o/Container.json",
+   "ttl": "o/Container.ttl",
+   "jsonld": "o/Container.jsonld"
+  },
+  {
+   "iri": "https://example.org/acme/def/ontology/Pallet",
+   "id": "Pallet",
+   "name": "Pallet",
+   "kind": "class",
+   "status": "approved",
+   "page": "o/Pallet.html",
+   "json": "o/Pallet.json",
+   "ttl": "o/Pallet.ttl",
+   "jsonld": "o/Pallet.jsonld"
+  },
+  {
+   "iri": "https://example.org/acme/def/ontology/Parcel",
+   "id": "Parcel",
+   "name": "Parcel",
+   "kind": "class",
+   "status": "approved",
+   "page": "o/Parcel.html",
+   "json": "o/Parcel.json",
+   "ttl": "o/Parcel.ttl",
+   "jsonld": "o/Parcel.jsonld"
+  },
+  {
+   "iri": "https://example.org/acme/def/ontology/Party",
+   "id": "Party",
+   "name": "Party",
+   "kind": "class",
+   "status": "approved",
+   "page": "o/Party.html",
+   "json": "o/Party.json",
+   "ttl": "o/Party.ttl",
+   "jsonld": "o/Party.jsonld"
+  },
+  {
+   "iri": "https://example.org/acme/def/ontology/RoadShipment",
+   "id": "RoadShipment",
+   "name": "Road shipment",
+   "kind": "class",
+   "status": "draft",
+   "page": "o/RoadShipment.html",
+   "json": "o/RoadShipment.json",
+   "ttl": "o/RoadShipment.ttl",
+   "jsonld": "o/RoadShipment.jsonld"
+  },
+  {
+   "iri": "https://example.org/acme/def/ontology/Shipment",
+   "id": "Shipment",
+   "name": "Shipment",
+   "kind": "class",
+   "status": "approved",
+   "page": "o/Shipment.html",
+   "json": "o/Shipment.json",
+   "ttl": "o/Shipment.ttl",
+   "jsonld": "o/Shipment.jsonld"
+  },
+  {
+   "iri": "https://example.org/acme/def/ontology/Shipper",
+   "id": "Shipper",
+   "name": "Shipper",
+   "kind": "class",
+   "status": "approved",
+   "page": "o/Shipper.html",
+   "json": "o/Shipper.json",
+   "ttl": "o/Shipper.ttl",
+   "jsonld": "o/Shipper.jsonld"
+  },
+  {
+   "iri": "https://example.org/acme/def/ontology/ShippingUnit",
+   "id": "ShippingUnit",
+   "name": "Shipping unit",
+   "kind": "class",
+   "status": "approved",
+   "page": "o/ShippingUnit.html",
+   "json": "o/ShippingUnit.json",
+   "ttl": "o/ShippingUnit.ttl",
+   "jsonld": "o/ShippingUnit.jsonld"
+  },
+  {
+   "iri": "https://example.org/acme/def/ontology/TransportMode",
+   "id": "TransportMode",
+   "name": "Transport mode",
+   "kind": "class",
+   "status": "draft",
+   "page": "o/TransportMode.html",
+   "json": "o/TransportMode.json",
+   "ttl": "o/TransportMode.ttl",
+   "jsonld": "o/TransportMode.jsonld"
+  }
+ ],
+ "properties": [
+  {
+   "iri": "https://example.org/acme/def/ontology/containsUnit",
+   "id": "containsUnit",
+   "name": "contains unit",
+   "kind": "object",
+   "status": "approved",
+   "page": "o/containsUnit.html",
+   "json": "o/containsUnit.json",
+   "ttl": "o/containsUnit.ttl",
+   "jsonld": "o/containsUnit.jsonld"
+  },
+  {
+   "iri": "https://example.org/acme/def/ontology/grossWeight",
+   "id": "grossWeight",
+   "name": "gross weight",
+   "kind": "datatype",
+   "status": "approved",
+   "page": "o/grossWeight.html",
+   "json": "o/grossWeight.json",
+   "ttl": "o/grossWeight.ttl",
+   "jsonld": "o/grossWeight.jsonld"
+  },
+  {
+   "iri": "https://example.org/acme/def/ontology/hasCarrier",
+   "id": "hasCarrier",
+   "name": "has carrier",
+   "kind": "object",
+   "status": "draft",
+   "page": "o/hasCarrier.html",
+   "json": "o/hasCarrier.json",
+   "ttl": "o/hasCarrier.ttl",
+   "jsonld": "o/hasCarrier.jsonld"
+  },
+  {
+   "iri": "https://example.org/acme/def/ontology/hasConsignee",
+   "id": "hasConsignee",
+   "name": "has consignee",
+   "kind": "object",
+   "status": "approved",
+   "page": "o/hasConsignee.html",
+   "json": "o/hasConsignee.json",
+   "ttl": "o/hasConsignee.ttl",
+   "jsonld": "o/hasConsignee.jsonld"
+  },
+  {
+   "iri": "https://example.org/acme/def/ontology/hasShipper",
+   "id": "hasShipper",
+   "name": "has shipper",
+   "kind": "object",
+   "status": "approved",
+   "page": "o/hasShipper.html",
+   "json": "o/hasShipper.json",
+   "ttl": "o/hasShipper.ttl",
+   "jsonld": "o/hasShipper.jsonld"
+  },
+  {
+   "iri": "https://example.org/acme/def/ontology/shippedOn",
+   "id": "shippedOn",
+   "name": "shipped on",
+   "kind": "datatype",
+   "status": "draft",
+   "page": "o/shippedOn.html",
+   "json": "o/shippedOn.json",
+   "ttl": "o/shippedOn.ttl",
+   "jsonld": "o/shippedOn.jsonld"
+  },
+  {
+   "iri": "https://example.org/acme/def/ontology/trackingNumber",
+   "id": "trackingNumber",
+   "name": "tracking number",
+   "kind": "datatype",
+   "status": "approved",
+   "page": "o/trackingNumber.html",
+   "json": "o/trackingNumber.json",
+   "ttl": "o/trackingNumber.ttl",
+   "jsonld": "o/trackingNumber.jsonld"
+  },
+  {
+   "iri": "https://example.org/acme/def/ontology/usesTransportMode",
+   "id": "usesTransportMode",
+   "name": "uses transport mode",
+   "kind": "object",
+   "status": "draft",
+   "page": "o/usesTransportMode.html",
+   "json": "o/usesTransportMode.json",
+   "ttl": "o/usesTransportMode.ttl",
+   "jsonld": "o/usesTransportMode.jsonld"
+  }
+ ],
+ "individuals": [
+  {
+   "iri": "https://example.org/acme/id/air",
+   "id": "air",
+   "name": "Air",
+   "kind": "individual",
+   "status": "approved",
+   "page": "i/air.html",
+   "json": "i/air.json",
+   "ttl": "i/air.ttl",
+   "jsonld": "i/air.jsonld"
+  },
+  {
+   "iri": "https://example.org/acme/id/rail",
+   "id": "rail",
+   "name": "Rail",
+   "kind": "individual",
+   "status": "approved",
+   "page": "i/rail.html",
+   "json": "i/rail.json",
+   "ttl": "i/rail.ttl",
+   "jsonld": "i/rail.jsonld"
+  },
+  {
+   "iri": "https://example.org/acme/id/road",
+   "id": "road",
+   "name": "Road",
+   "kind": "individual",
+   "status": "approved",
+   "page": "i/road.html",
+   "json": "i/road.json",
+   "ttl": "i/road.ttl",
+   "jsonld": "i/road.jsonld"
+  },
+  {
+   "iri": "https://example.org/acme/id/sea",
+   "id": "sea",
+   "name": "Sea",
+   "kind": "individual",
+   "status": "approved",
+   "page": "i/sea.html",
+   "json": "i/sea.json",
+   "ttl": "i/sea.ttl",
+   "jsonld": "i/sea.jsonld"
+  }
+ ]
+}

@@ -1,0 +1,59 @@
+{
+ "@context": {
+  "acme": "https://example.org/acme/def/",
+  "adms": "http://www.w3.org/ns/adms#",
+  "admsstatus": "http://purl.org/adms/status/",
+  "skos": "http://www.w3.org/2004/02/skos/core#"
+ },
+ "@graph": [
+  {
+   "@id": "acme:shipment",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Shipment",
+     "@language": "en"
+    },
+    {
+     "@value": "Zending",
+     "@language": "nl"
+    }
+   ],
+   "skos:altLabel": {
+    "@value": "consignment",
+    "@language": "en"
+   },
+   "skos:definition": [
+    {
+     "@value": "A collection of goods transported together from one shipper to one consignee under a single transport contract.",
+     "@language": "en"
+    },
+    {
+     "@value": "Een verzameling goederen die samen worden vervoerd van één verzender naar één ontvanger onder één vervoerscontract.",
+     "@language": "nl"
+    }
+   ],
+   "skos:example": {
+    "@value": "Forty cartons of coffee sent from the Rotterdam warehouse to one café chain.",
+    "@language": "en"
+   },
+   "skos:related": [
+    {
+     "@id": "acme:carrier"
+    },
+    {
+     "@id": "acme:delivery"
+    }
+   ],
+   "skos:topConceptOf": {
+    "@id": "acme:shipping"
+   },
+   "skos:inScheme": {
+    "@id": "acme:shipping"
+   },
+   "adms:status": {
+    "@id": "admsstatus:Completed"
+   }
+  }
+ ]
+}

@@ -1,0 +1,44 @@
+{
+ "iri": "https://example.org/acme/def/package-unit",
+ "page": "c/package-unit.html",
+ "name": "Package unit",
+ "kind": "term",
+ "id": "package-unit",
+ "path": "vocab/shipping/package-unit.ttl",
+ "module": {
+  "id": "shipping",
+  "title": "Shipping"
+ },
+ "labels": {
+  "en": "Package unit",
+  "nl": "Colli"
+ },
+ "definitions": {
+  "en": "Former name for a shipping unit.",
+  "nl": "Voormalige naam voor een verzendeenheid."
+ },
+ "synonyms": {},
+ "examples": {
+  "texts": {},
+  "items": []
+ },
+ "scope": {},
+ "notes": [],
+ "status": "deprecated",
+ "deprecated": true,
+ "replacedBy": "https://example.org/acme/def/shipping-unit",
+ "paths": [],
+ "broader": [],
+ "narrower": [],
+ "related": [],
+ "mappings": [],
+ "classes": [],
+ "usedBy": [],
+ "nonExamples": [],
+ "summary": [
+  {
+   "aspect": "is",
+   "text": "Package unit is a top term of Shipping."
+  }
+ ]
+}

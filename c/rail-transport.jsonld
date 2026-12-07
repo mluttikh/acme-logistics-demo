@@ -1,0 +1,47 @@
+{
+ "@context": {
+  "acme": "https://example.org/acme/def/",
+  "adms": "http://www.w3.org/ns/adms#",
+  "admsstatus": "http://purl.org/adms/status/",
+  "skos": "http://www.w3.org/2004/02/skos/core#"
+ },
+ "@graph": [
+  {
+   "@id": "acme:rail-transport",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Rail transport",
+     "@language": "en"
+    },
+    {
+     "@value": "Spoorvervoer",
+     "@language": "nl"
+    }
+   ],
+   "skos:altLabel": {
+    "@value": "rail freight",
+    "@language": "en"
+   },
+   "skos:definition": [
+    {
+     "@value": "Moving shipments by train on a railway network.",
+     "@language": "en"
+    },
+    {
+     "@value": "Het vervoeren van zendingen per trein over het spoorwegnet.",
+     "@language": "nl"
+    }
+   ],
+   "skos:broader": {
+    "@id": "acme:transport-mode"
+   },
+   "skos:inScheme": {
+    "@id": "acme:shipping"
+   },
+   "adms:status": {
+    "@id": "admsstatus:UnderDevelopment"
+   }
+  }
+ ]
+}

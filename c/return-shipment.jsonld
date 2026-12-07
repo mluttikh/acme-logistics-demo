@@ -1,0 +1,57 @@
+{
+ "@context": {
+  "acme": "https://example.org/acme/def/",
+  "adms": "http://www.w3.org/ns/adms#",
+  "admsstatus": "http://purl.org/adms/status/",
+  "skos": "http://www.w3.org/2004/02/skos/core#"
+ },
+ "@graph": [
+  {
+   "@id": "acme:return-shipment",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Return shipment",
+     "@language": "en"
+    },
+    {
+     "@value": "Retourzending",
+     "@language": "nl"
+    }
+   ],
+   "skos:altLabel": [
+    {
+     "@value": "return",
+     "@language": "en"
+    },
+    {
+     "@value": "reverse shipment",
+     "@language": "en"
+    },
+    {
+     "@value": "retour",
+     "@language": "nl"
+    }
+   ],
+   "skos:definition": [
+    {
+     "@value": "A shipment sent back by a customer to one of our facilities.",
+     "@language": "en"
+    },
+    {
+     "@value": "Een zending die een klant terugstuurt naar een van onze locaties.",
+     "@language": "nl"
+    }
+   ],
+   "skos:broader": {
+    "@id": "acme:shipment"
+   },
+   "skos:inScheme": {
+    "@id": "acme:shipping"
+   },
+   "adms:status": {
+    "@id": "admsstatus:Completed"
+   }
+  }
+ ]
+}

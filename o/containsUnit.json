@@ -1,0 +1,66 @@
+{
+ "iri": "https://example.org/acme/def/ontology/containsUnit",
+ "page": "o/containsUnit.html",
+ "name": "contains unit",
+ "kind": "object",
+ "id": "containsUnit",
+ "path": "vocab/shipping/_ontology/containsUnit.ttl",
+ "module": {
+  "id": "shipping",
+  "title": "Shipping"
+ },
+ "labels": {
+  "en": "contains unit"
+ },
+ "definitions": {
+  "en": "A shipping unit that is part of the shipment."
+ },
+ "synonyms": {},
+ "examples": {
+  "texts": {},
+  "items": []
+ },
+ "scope": {},
+ "notes": [],
+ "status": "approved",
+ "deprecated": false,
+ "replacedBy": null,
+ "paths": [],
+ "terms": [],
+ "domain": [
+  [
+   {
+    "key": "https://example.org/acme/def/ontology/Shipment"
+   }
+  ]
+ ],
+ "range": [
+  [
+   {
+    "key": "https://example.org/acme/def/ontology/ShippingUnit"
+   }
+  ]
+ ],
+ "superproperties": [],
+ "subproperties": [],
+ "inverse": [],
+ "characteristics": [],
+ "same": [],
+ "disjointProperties": [],
+ "chains": [],
+ "usedBy": [
+  {
+   "how": "In the rules of",
+   "keys": [
+    "https://example.org/acme/def/ontology/Shipment"
+   ]
+  }
+ ],
+ "nonExamples": [],
+ "summary": [
+  {
+   "aspect": "is",
+   "text": "contains unit links Shipment to Shipping unit."
+  }
+ ]
+}

@@ -1,0 +1,89 @@
+{
+ "iri": "https://example.org/acme/def/ontology/Pallet",
+ "page": "o/Pallet.html",
+ "name": "Pallet",
+ "kind": "class",
+ "id": "Pallet",
+ "path": "vocab/shipping/_ontology/Pallet.ttl",
+ "module": {
+  "id": "shipping",
+  "title": "Shipping"
+ },
+ "labels": {
+  "en": "Pallet",
+  "nl": "Pallet"
+ },
+ "definitions": {
+  "en": "A flat transport structure that supports goods so that they can be lifted by a forklift or pallet jack.",
+  "nl": "Een platte draagconstructie waarop goederen staan zodat ze met een heftruck of palletwagen kunnen worden opgetild."
+ },
+ "synonyms": {},
+ "examples": {
+  "texts": {},
+  "items": []
+ },
+ "scope": {},
+ "notes": [],
+ "status": "approved",
+ "deprecated": false,
+ "replacedBy": null,
+ "paths": [
+  [
+   "https://example.org/acme/def/ontology/ShippingUnit"
+  ]
+ ],
+ "terms": [
+  "https://example.org/acme/def/pallet"
+ ],
+ "superclasses": [
+  "https://example.org/acme/def/ontology/ShippingUnit"
+ ],
+ "subclasses": [],
+ "disjoint": [
+  "https://example.org/acme/def/ontology/Container",
+  "https://example.org/acme/def/ontology/Parcel"
+ ],
+ "disjointSiblings": [
+  "https://example.org/acme/def/ontology/Container",
+  "https://example.org/acme/def/ontology/Parcel"
+ ],
+ "rules": [],
+ "inheritedRules": [],
+ "equivalent": [],
+ "divisions": [],
+ "keys": [],
+ "properties": [],
+ "inheritedProperties": [
+  {
+   "from": "https://example.org/acme/def/ontology/ShippingUnit",
+   "properties": [
+    {
+     "key": "https://example.org/acme/def/ontology/grossWeight",
+     "range": [
+      [
+       {
+        "key": "http://www.w3.org/2001/XMLSchema#decimal"
+       }
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "members": [],
+ "usedBy": [],
+ "nonExamples": [
+  "https://example.org/acme/def/ontology/Container",
+  "https://example.org/acme/def/ontology/Parcel"
+ ],
+ "summary": [
+  {
+   "aspect": "is",
+   "text": "Every Pallet is a Shipping unit."
+  },
+  {
+   "aspect": "not",
+   "text": "A Pallet is never also a Container or Parcel."
+  }
+ ]
+}
