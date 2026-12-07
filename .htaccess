@@ -13,3 +13,9 @@ RewriteCond %{HTTP_ACCEPT} application/json
 RewriteRule ^([coi])/([^/.]+)$ $1/$2.json [L]
 RewriteRule ^([coi])/([^/.]+)$ $1/$2.html [L]
 </IfModule>
+# The term picker on other sites reads the data (api/): let it.
+<IfModule mod_headers.c>
+<FilesMatch "\.json$">
+Header set Access-Control-Allow-Origin "*"
+</FilesMatch>
+</IfModule>
