@@ -32,6 +32,7 @@
   "downloads/acme.csv"
  ],
  "llms": "llms.txt",
+ "digest": "api/digest.json",
  "picker": {
   "script": "assets/picker.js",
   "page": "picker.html",
