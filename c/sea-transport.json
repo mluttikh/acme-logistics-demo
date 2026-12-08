@@ -45,6 +45,12 @@
  "related": [
   "https://example.org/acme/def/container"
  ],
+ "codes": [
+  {
+   "code": "SEA",
+   "system": "https://example.org/acme/def/transport-codes"
+  }
+ ],
  "mappings": [],
  "classes": [],
  "usedBy": [],

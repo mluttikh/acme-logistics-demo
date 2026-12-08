@@ -42,6 +42,7 @@
  "related": [
   "https://example.org/acme/def/inventory"
  ],
+ "codes": [],
  "mappings": [
   {
    "kind": "See also",

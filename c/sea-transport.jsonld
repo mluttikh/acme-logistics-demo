@@ -47,6 +47,10 @@
    },
    "adms:status": {
     "@id": "admsstatus:Completed"
+   },
+   "skos:notation": {
+    "@value": "SEA",
+    "@type": "acme:transport-codes"
    }
   }
  ]

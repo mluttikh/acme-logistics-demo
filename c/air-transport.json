@@ -42,6 +42,12 @@
  ],
  "narrower": [],
  "related": [],
+ "codes": [
+  {
+   "code": "AIR",
+   "system": "https://example.org/acme/def/transport-codes"
+  }
+ ],
  "mappings": [],
  "classes": [],
  "usedBy": [],

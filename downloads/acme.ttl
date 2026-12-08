@@ -44,7 +44,8 @@ acme:air-transport
         "Het vervoeren van zendingen per vliegtuig."@nl ;
     skos:broader acme:transport-mode ;
     skos:inScheme acme:shipping ;
-    adms:status admsstatus:Completed .
+    adms:status admsstatus:Completed ;
+    skos:notation "AIR"^^acme:transport-codes .
 
 acme:carrier
     a skos:Concept ;
@@ -562,7 +563,8 @@ acme:rail-transport
         "Het vervoeren van zendingen per trein over het spoorwegnet."@nl ;
     skos:broader acme:transport-mode ;
     skos:inScheme acme:shipping ;
-    adms:status admsstatus:UnderDevelopment .
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "RAIL"^^acme:transport-codes .
 
 acme:receiving
     a skos:Concept ;
@@ -599,7 +601,8 @@ acme:road-transport
         "Het vervoeren van zendingen per vrachtwagen of bestelbus over de openbare weg."@nl ;
     skos:broader acme:transport-mode ;
     skos:inScheme acme:shipping ;
-    adms:status admsstatus:Completed .
+    adms:status admsstatus:Completed ;
+    skos:notation "ROAD"^^acme:transport-codes .
 
 acme:sea-transport
     a skos:Concept ;
@@ -611,7 +614,8 @@ acme:sea-transport
         "Het vervoeren van zendingen per schip over zeeën en oceanen."@nl ;
     skos:broader acme:transport-mode ;
     skos:inScheme acme:shipping ;
-    adms:status admsstatus:Completed .
+    adms:status admsstatus:Completed ;
+    skos:notation "SEA"^^acme:transport-codes .
 
 acme:shelf-location
     a skos:Concept ;
@@ -698,6 +702,13 @@ acme:storage-location
     skos:topConceptOf acme:warehousing ;
     skos:inScheme acme:warehousing ;
     adms:status admsstatus:Completed .
+
+acme:transport-codes
+    a rdfs:Datatype ;
+    rdfs:label "Transport codes"@en,
+        "Vervoerscodes"@nl ;
+    skos:definition "The codes Acme's systems store for a transport mode."@en ;
+    rdfs:isDefinedBy acme:shipping .
 
 acme:transport-mode
     a skos:Concept ;

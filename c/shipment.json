@@ -47,6 +47,7 @@
   "https://example.org/acme/def/carrier",
   "https://example.org/acme/def/delivery"
  ],
+ "codes": [],
  "mappings": [],
  "classes": [
   "https://example.org/acme/def/ontology/Shipment"

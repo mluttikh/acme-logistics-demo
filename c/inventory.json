@@ -39,6 +39,7 @@
   "https://example.org/acme/def/stock-keeping-unit",
   "https://example.org/acme/def/warehouse"
  ],
+ "codes": [],
  "mappings": [],
  "classes": [],
  "usedBy": [],

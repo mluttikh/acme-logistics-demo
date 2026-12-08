@@ -49,6 +49,7 @@
   "https://example.org/acme/def/carrier",
   "https://example.org/acme/def/outbound-shipment"
  ],
+ "codes": [],
  "mappings": [],
  "classes": [],
  "usedBy": [],

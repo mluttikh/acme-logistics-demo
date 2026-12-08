@@ -46,6 +46,7 @@
  "related": [
   "https://example.org/acme/def/carrier"
  ],
+ "codes": [],
  "mappings": [],
  "classes": [
   "https://example.org/acme/def/ontology/TransportMode"
