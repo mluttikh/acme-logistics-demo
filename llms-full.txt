@@ -10,6 +10,7 @@ Moving shipments by aircraft.
 
 - Air transport is a kind of Transport mode.
 - Also called: air freight.
+- Code: AIR (Transport codes).
 
 ## Carrier
 
@@ -248,6 +249,7 @@ Moving shipments by train on a railway network.
 
 - Rail transport is a kind of Transport mode.
 - Also called: rail freight.
+- Code: RAIL (Transport codes).
 
 ## Receiving
 
@@ -276,6 +278,7 @@ Moving shipments by truck or van over public roads.
 
 - Road transport is a kind of Transport mode.
 - Also called: trucking.
+- Code: ROAD (Transport codes).
 
 ## Sea transport
 
@@ -286,6 +289,7 @@ Moving shipments by ship across seas and oceans.
 - Sea transport is a kind of Transport mode.
 - It is related to Container.
 - Also called: maritime transport, ocean freight.
+- Code: SEA (Transport codes).
 
 ## Shelf location
 

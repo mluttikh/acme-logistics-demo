@@ -48,6 +48,7 @@
  "related": [
   "https://example.org/acme/def/inbound-shipment"
  ],
+ "codes": [],
  "mappings": [],
  "classes": [],
  "usedBy": [],

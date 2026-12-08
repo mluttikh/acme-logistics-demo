@@ -41,6 +41,7 @@
   "https://example.org/acme/def/parcel",
   "https://example.org/acme/def/shipping-unit"
  ],
+ "codes": [],
  "mappings": [],
  "classes": [],
  "usedBy": [],

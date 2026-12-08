@@ -48,6 +48,7 @@
   "https://example.org/acme/def/last-mile-delivery",
   "https://example.org/acme/def/packing"
  ],
+ "codes": [],
  "mappings": [],
  "classes": [
   "https://example.org/acme/def/ontology/Parcel"

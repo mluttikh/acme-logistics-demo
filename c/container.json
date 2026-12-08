@@ -51,6 +51,7 @@
  "related": [
   "https://example.org/acme/def/sea-transport"
  ],
+ "codes": [],
  "mappings": [
   {
    "kind": "See also",

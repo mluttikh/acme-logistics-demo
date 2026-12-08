@@ -48,6 +48,7 @@
  "related": [
   "https://example.org/acme/def/delivery"
  ],
+ "codes": [],
  "mappings": [],
  "classes": [
   "https://example.org/acme/def/ontology/Consignee"

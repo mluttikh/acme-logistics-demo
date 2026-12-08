@@ -41,6 +41,10 @@
    },
    "adms:status": {
     "@id": "admsstatus:UnderDevelopment"
+   },
+   "skos:notation": {
+    "@value": "RAIL",
+    "@type": "acme:transport-codes"
    }
   }
  ]

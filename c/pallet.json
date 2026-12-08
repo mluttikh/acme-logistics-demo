@@ -46,6 +46,7 @@
  "related": [
   "https://example.org/acme/def/pallet-rack-location"
  ],
+ "codes": [],
  "mappings": [
   {
    "kind": "See also",

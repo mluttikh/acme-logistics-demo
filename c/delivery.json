@@ -42,6 +42,7 @@
   "https://example.org/acme/def/consignee",
   "https://example.org/acme/def/shipment"
  ],
+ "codes": [],
  "mappings": [],
  "classes": [],
  "usedBy": [],

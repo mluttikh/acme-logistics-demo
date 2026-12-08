@@ -48,6 +48,7 @@
   "https://example.org/acme/def/fulfilment-centre",
   "https://example.org/acme/def/storage-location"
  ],
+ "codes": [],
  "mappings": [
   {
    "kind": "See also",

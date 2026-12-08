@@ -41,6 +41,10 @@
    },
    "adms:status": {
     "@id": "admsstatus:Completed"
+   },
+   "skos:notation": {
+    "@value": "ROAD",
+    "@type": "acme:transport-codes"
    }
   }
  ]

@@ -35,6 +35,7 @@
   "https://example.org/acme/def/shipper"
  ],
  "related": [],
+ "codes": [],
  "mappings": [],
  "classes": [
   "https://example.org/acme/def/ontology/Party"

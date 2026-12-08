@@ -46,6 +46,7 @@
   "https://example.org/acme/def/picking",
   "https://example.org/acme/def/put-away"
  ],
+ "codes": [],
  "mappings": [],
  "classes": [],
  "usedBy": [],
