@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.classList.add("js")</script><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mart.fct_shipment_unit · Logistics data mart · Acme Logistics Vocabulary</title>
+<link rel="stylesheet" href="../../assets/style.css">
+<script src="../../assets/search.js" defer></script>
+<script src="../../assets/app.js" defer></script>
+</head>
+<body data-root="../../">
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="../../index.html">Acme Logistics Vocabulary</a>
+    <nav class="modules">
+<a href="../../m/shipping.html">Shipping</a><a href="../../m/warehousing.html">Warehousing</a>      <a href="../../map.html" class="js-only">Map</a>      <a href="../../network.html" class="js-only">Network</a>      <a href="../../views.html">Pictures</a>      <a href="../../data/index.html">Data</a><a href="../../reviews.html" class="nav-review">Reviews <span class="count">2</span></a>    </nav>
+    <div class="search js-only">
+      <input id="q" type="search" placeholder="Search terms and synonyms…" autocomplete="off" aria-label="Search terms">
+      <ol id="results" class="results" hidden></ol>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+<nav class="crumbs"><a href="../../index.html">Home</a> › <a href="../../data/index.html">Data</a> › <a href="../../data/logistics-mart.html">Logistics data mart</a> › mart.fct_shipment_unit</nav>
+<h1><code>mart.fct_shipment_unit</code></h1>
+<p>A physical unit (pallet, container, parcel) in a shipment.</p><p class="muted">Fact table · each row is <a href="../../o/ShippingUnit.html">Shipping unit</a> · one row per shipment_number, unit_sequence (one row per shipping unit in a shipment)</p>
+<table class="plain data-columns">
+  <thead><tr><th>Column</th><th>Holds</th><th>Means</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr id="shipment_number">
+      <td><code>shipment_number</code> <span class="muted small">required</span></td>
+      <td>string<br><span class="muted small">degenerate dimension</span></td>
+      <td>related to <a href="../../o/containsUnit.html">contains unit</a>
+</td>
+<td>The shipment this unit travels in.</td>    </tr>
+    <tr id="unit_sequence">
+      <td><code>unit_sequence</code> <span class="muted small">required</span></td>
+      <td>integer<br><span class="muted small">degenerate dimension</span></td>
+      <td>
+</td>
+<td>The unit&#39;s number within its shipment, from 1.</td>    </tr>
+    <tr id="shipping_unit_type_key">
+      <td><code>shipping_unit_type_key</code> <span class="muted small">required</span></td>
+      <td>integer<br><span class="muted small">foreign key</span></td>
+      <td>
+joins <a href="../../data/logistics-mart/mart.dim_shipping_unit_type.html"><code>mart.dim_shipping_unit_type</code></a> on <code>shipping_unit_type_key</code></td>
+<td></td>    </tr>
+    <tr id="gross_weight_kg">
+      <td><code>gross_weight_kg</code> <span class="muted small">required</span></td>
+      <td>decimal, in kg<br><span class="muted small">measure</span></td>
+      <td>is <a href="../../o/grossWeight.html">gross weight</a>
+</td>
+<td>The unit&#39;s weight with its goods and packaging.</td>    </tr>
+  </tbody>
+</table>
+</main>
+<footer class="wrap foot">
+  <span>Acme Logistics Vocabulary · version 043c32d · built 2026-12-09</span>
+  <span><a href="../../feedback.html">How to give feedback</a> · <a href="../../picker.html">Use these terms in your forms</a> · made with termloom 0.1.0</span>
+</footer>
+</body>
+</html>

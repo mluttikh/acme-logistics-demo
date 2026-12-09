@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.classList.add("js")</script><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Logistics data mart · Data · Acme Logistics Vocabulary</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+<script src="../assets/app.js" defer></script>
+</head>
+<body data-root="../">
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="../index.html">Acme Logistics Vocabulary</a>
+    <nav class="modules">
+<a href="../m/shipping.html">Shipping</a><a href="../m/warehousing.html">Warehousing</a>      <a href="../map.html" class="js-only">Map</a>      <a href="../network.html" class="js-only">Network</a>      <a href="../views.html">Pictures</a>      <a href="../data/index.html">Data</a><a href="../reviews.html" class="nav-review">Reviews <span class="count">2</span></a>    </nav>
+    <div class="search js-only">
+      <input id="q" type="search" placeholder="Search terms and synonyms…" autocomplete="off" aria-label="Search terms">
+      <ol id="results" class="results" hidden></ol>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+<nav class="crumbs"><a href="../index.html">Home</a> › <a href="../data/index.html">Data</a> › Logistics data mart</nav>
+<h1>Logistics data mart</h1>
+<p class="muted">logistics-mart 1.0.0 · duckdb · schema <code>mart</code> · 11 tables, 47 columns</p>
+<table class="plain">
+  <thead><tr><th>Table</th><th>Kind</th><th>Each row is</th><th>What it holds</th></tr></thead>
+  <tbody>
+    <tr><td><a href="../data/logistics-mart/mart.dim_carrier.html"><code>mart.dim_carrier</code></a></td><td>Dimension</td><td><a href="../o/Carrier.html">Carrier</a></td>
+<td>A transport company that moves shipments for Acme.</td></tr>
+    <tr><td><a href="../data/logistics-mart/mart.dim_date.html"><code>mart.dim_date</code></a></td><td>Dimension</td><td></td>
+<td>The calendar, one row per day.</td></tr>
+    <tr><td><a href="../data/logistics-mart/mart.dim_party.html"><code>mart.dim_party</code></a></td><td>Dimension</td><td><a href="../o/Party.html">Party</a></td>
+<td>A person or organisation that sends or receives shipments.</td></tr>
+    <tr><td><a href="../data/logistics-mart/mart.dim_shipping_unit_type.html"><code>mart.dim_shipping_unit_type</code></a></td><td>Dimension</td><td></td>
+<td>The kind of physical unit goods travel in.</td></tr>
+    <tr><td><a href="../data/logistics-mart/mart.dim_sku.html"><code>mart.dim_sku</code></a></td><td>Dimension</td><td></td>
+<td>A product as Acme stocks it.</td></tr>
+    <tr><td><a href="../data/logistics-mart/mart.dim_storage_location.html"><code>mart.dim_storage_location</code></a></td><td>Dimension</td><td></td>
+<td>A place in a warehouse where stock is kept.</td></tr>
+    <tr><td><a href="../data/logistics-mart/mart.dim_transport_mode.html"><code>mart.dim_transport_mode</code></a></td><td>Dimension</td><td><a href="../o/TransportMode.html">Transport mode</a></td>
+<td>The means by which a shipment is moved.</td></tr>
+    <tr><td><a href="../data/logistics-mart/mart.dim_warehouse.html"><code>mart.dim_warehouse</code></a></td><td>Dimension</td><td></td>
+<td>A building where Acme stores and handles goods.</td></tr>
+    <tr><td><a href="../data/logistics-mart/mart.fct_inventory_snapshot.html"><code>mart.fct_inventory_snapshot</code></a></td><td>Fact table</td><td></td>
+<td>Stock of each SKU in each storage location, at the close of each day.</td></tr>
+    <tr><td><a href="../data/logistics-mart/mart.fct_shipment.html"><code>mart.fct_shipment</code></a></td><td>Fact table</td><td><a href="../o/Shipment.html">Shipment</a></td>
+<td>A shipment handed to a carrier.</td></tr>
+    <tr><td><a href="../data/logistics-mart/mart.fct_shipment_unit.html"><code>mart.fct_shipment_unit</code></a></td><td>Fact table</td><td><a href="../o/ShippingUnit.html">Shipping unit</a></td>
+<td>A physical unit (pallet, container, parcel) in a shipment.</td></tr>
+  </tbody>
+</table>
+<h2>Asked for</h2>
+<p class="muted">The data team marked these as needing a term the vocabulary doesn't have yet.</p>
+<ul><li><code>mart.fct_inventory_snapshot.quantity_on_hand</code>: Units in stock at close of business.</li></ul>
+</main>
+<footer class="wrap foot">
+  <span>Acme Logistics Vocabulary · version 043c32d · built 2026-12-09</span>
+  <span><a href="../feedback.html">How to give feedback</a> · <a href="../picker.html">Use these terms in your forms</a> · made with termloom 0.1.0</span>
+</footer>
+</body>
+</html>

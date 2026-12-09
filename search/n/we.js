@@ -1,1 +1,1 @@
-TermloomShard("n/we",[[18,"Put-away","Wegzetten","putaway","inslag"],[33,"gross weight"],[43,"Road transport","Wegvervoer","trucking","ROAD"]]);
+TermloomShard("n/we",[[18,"Put-away","Wegzetten","putaway","inslag"],[33,"gross weight"],[46,"Road transport","Wegvervoer","trucking","ROAD"],[75,"mart.dim_date.day_of_week","day_of_week"],[103,"mart.fct_shipment_unit.gross_weight_kg","gross_weight_kg","gross weight"],[107,"mart.fct_shipment.total_gross_weight_kg","total_gross_weight_kg","gross weight"],[116,"mart.dim_shipping_unit_type.max_gross_weight_kg","max_gross_weight_kg"]]);

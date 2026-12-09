@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.classList.add("js")</script><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mart.fct_inventory_snapshot · Logistics data mart · Acme Logistics Vocabulary</title>
+<link rel="stylesheet" href="../../assets/style.css">
+<script src="../../assets/search.js" defer></script>
+<script src="../../assets/app.js" defer></script>
+</head>
+<body data-root="../../">
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="../../index.html">Acme Logistics Vocabulary</a>
+    <nav class="modules">
+<a href="../../m/shipping.html">Shipping</a><a href="../../m/warehousing.html">Warehousing</a>      <a href="../../map.html" class="js-only">Map</a>      <a href="../../network.html" class="js-only">Network</a>      <a href="../../views.html">Pictures</a>      <a href="../../data/index.html">Data</a><a href="../../reviews.html" class="nav-review">Reviews <span class="count">2</span></a>    </nav>
+    <div class="search js-only">
+      <input id="q" type="search" placeholder="Search terms and synonyms…" autocomplete="off" aria-label="Search terms">
+      <ol id="results" class="results" hidden></ol>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+<nav class="crumbs"><a href="../../index.html">Home</a> › <a href="../../data/index.html">Data</a> › <a href="../../data/logistics-mart.html">Logistics data mart</a> › mart.fct_inventory_snapshot</nav>
+<h1><code>mart.fct_inventory_snapshot</code></h1>
+<p>Stock of each SKU in each storage location, at the close of each day.</p><p class="muted">Fact table · each row close to <a href="../../c/inventory.html">Inventory</a> · one row per snapshot_date_key, warehouse_key, storage_location_key, sku_key (one row per SKU per storage location per day)</p>
+<table class="plain data-columns">
+  <thead><tr><th>Column</th><th>Holds</th><th>Means</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr id="snapshot_date_key">
+      <td><code>snapshot_date_key</code> <span class="muted small">required</span></td>
+      <td>integer<br><span class="muted small">foreign key</span></td>
+      <td>
+joins <a href="../../data/logistics-mart/mart.dim_date.html"><code>mart.dim_date</code></a> on <code>date_key</code></td>
+<td></td>    </tr>
+    <tr id="warehouse_key">
+      <td><code>warehouse_key</code> <span class="muted small">required</span></td>
+      <td>integer<br><span class="muted small">foreign key</span></td>
+      <td>
+joins <a href="../../data/logistics-mart/mart.dim_warehouse.html"><code>mart.dim_warehouse</code></a> on <code>warehouse_key</code></td>
+<td></td>    </tr>
+    <tr id="storage_location_key">
+      <td><code>storage_location_key</code> <span class="muted small">required</span></td>
+      <td>integer<br><span class="muted small">foreign key</span></td>
+      <td>
+joins <a href="../../data/logistics-mart/mart.dim_storage_location.html"><code>mart.dim_storage_location</code></a> on <code>storage_location_key</code></td>
+<td></td>    </tr>
+    <tr id="sku_key">
+      <td><code>sku_key</code> <span class="muted small">required</span></td>
+      <td>integer<br><span class="muted small">foreign key</span></td>
+      <td>
+joins <a href="../../data/logistics-mart/mart.dim_sku.html"><code>mart.dim_sku</code></a> on <code>sku_key</code></td>
+<td></td>    </tr>
+    <tr id="quantity_on_hand">
+      <td><code>quantity_on_hand</code> <span class="muted small">required</span></td>
+      <td>integer, in {each}<br><span class="muted small">measure</span></td>
+      <td>
+<br><strong>Don't sum across snapshot_date_key</strong>; take the last value.<br><span class="muted">Needs a term the vocabulary doesn't have yet.</span></td>
+<td>Units in stock at close of business.</td>    </tr>
+  </tbody>
+</table>
+</main>
+<footer class="wrap foot">
+  <span>Acme Logistics Vocabulary · version 043c32d · built 2026-12-09</span>
+  <span><a href="../../feedback.html">How to give feedback</a> · <a href="../../picker.html">Use these terms in your forms</a> · made with termloom 0.1.0</span>
+</footer>
+</body>
+</html>

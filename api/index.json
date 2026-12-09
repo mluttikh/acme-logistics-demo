@@ -40,5 +40,6 @@
    "shipping": "api/picker/shipping.json",
    "warehousing": "api/picker/warehousing.json"
   }
- }
+ },
+ "data": "api/data.json"
 }

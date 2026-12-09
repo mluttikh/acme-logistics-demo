@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.classList.add("js")</script><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mart.fct_shipment · Logistics data mart · Acme Logistics Vocabulary</title>
+<link rel="stylesheet" href="../../assets/style.css">
+<script src="../../assets/search.js" defer></script>
+<script src="../../assets/app.js" defer></script>
+</head>
+<body data-root="../../">
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="../../index.html">Acme Logistics Vocabulary</a>
+    <nav class="modules">
+<a href="../../m/shipping.html">Shipping</a><a href="../../m/warehousing.html">Warehousing</a>      <a href="../../map.html" class="js-only">Map</a>      <a href="../../network.html" class="js-only">Network</a>      <a href="../../views.html">Pictures</a>      <a href="../../data/index.html">Data</a><a href="../../reviews.html" class="nav-review">Reviews <span class="count">2</span></a>    </nav>
+    <div class="search js-only">
+      <input id="q" type="search" placeholder="Search terms and synonyms…" autocomplete="off" aria-label="Search terms">
+      <ol id="results" class="results" hidden></ol>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+<nav class="crumbs"><a href="../../index.html">Home</a> › <a href="../../data/index.html">Data</a> › <a href="../../data/logistics-mart.html">Logistics data mart</a> › mart.fct_shipment</nav>
+<h1><code>mart.fct_shipment</code></h1>
+<p>A shipment handed to a carrier.</p><p class="muted">Fact table · each row is <a href="../../o/Shipment.html">Shipment</a> · one row per shipment_number (one row per shipment)</p>
+<table class="plain data-columns">
+  <thead><tr><th>Column</th><th>Holds</th><th>Means</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr id="shipment_number">
+      <td><code>shipment_number</code> <span class="muted small">required</span></td>
+      <td>string<br><span class="muted small">degenerate dimension</span></td>
+      <td>is <code title="http://purl.org/dc/terms/identifier">dcterms:identifier</code>
+</td>
+<td>Acme&#39;s number for the shipment.</td>    </tr>
+    <tr id="tracking_number">
+      <td><code>tracking_number</code> <span class="muted small">required</span></td>
+      <td>string<br><span class="muted small">degenerate dimension</span></td>
+      <td>is <a href="../../o/trackingNumber.html">tracking number</a>
+</td>
+<td></td>    </tr>
+    <tr id="shipped_date_key">
+      <td><code>shipped_date_key</code> <span class="muted small">required</span></td>
+      <td>integer<br><span class="muted small">foreign key</span></td>
+      <td>is <a href="../../o/shippedOn.html">shipped on</a>
+<br>joins <a href="../../data/logistics-mart/mart.dim_date.html"><code>mart.dim_date</code></a> on <code>date_key</code></td>
+<td></td>    </tr>
+    <tr id="shipper_key">
+      <td><code>shipper_key</code> <span class="muted small">required</span></td>
+      <td>integer<br><span class="muted small">foreign key</span></td>
+      <td>is <a href="../../o/hasShipper.html">has shipper</a>
+<br>joins <a href="../../data/logistics-mart/mart.dim_party.html"><code>mart.dim_party</code></a> on <code>party_key</code></td>
+<td></td>    </tr>
+    <tr id="consignee_key">
+      <td><code>consignee_key</code> <span class="muted small">required</span></td>
+      <td>integer<br><span class="muted small">foreign key</span></td>
+      <td>is <a href="../../o/hasConsignee.html">has consignee</a>
+<br>joins <a href="../../data/logistics-mart/mart.dim_party.html"><code>mart.dim_party</code></a> on <code>party_key</code></td>
+<td></td>    </tr>
+    <tr id="carrier_key">
+      <td><code>carrier_key</code> <span class="muted small">required</span></td>
+      <td>integer<br><span class="muted small">foreign key</span></td>
+      <td>is <a href="../../o/hasCarrier.html">has carrier</a>
+<br>joins <a href="../../data/logistics-mart/mart.dim_carrier.html"><code>mart.dim_carrier</code></a> on <code>carrier_key</code></td>
+<td></td>    </tr>
+    <tr id="transport_mode_key">
+      <td><code>transport_mode_key</code> <span class="muted small">required</span></td>
+      <td>integer<br><span class="muted small">foreign key</span></td>
+      <td>is <a href="../../o/usesTransportMode.html">uses transport mode</a>
+<br>joins <a href="../../data/logistics-mart/mart.dim_transport_mode.html"><code>mart.dim_transport_mode</code></a> on <code>transport_mode_key</code></td>
+<td></td>    </tr>
+    <tr id="direction">
+      <td><code>direction</code> <span class="muted small">required</span></td>
+      <td>string<br><span class="muted small">degenerate dimension</span></td>
+      <td>
+<br>codes, each a kind of <a href="../../c/shipment.html">Shipment</a>:
+          <ul class="codes"><li><code>IN</code> <a href="../../c/inbound-shipment.html">Inbound shipment</a></li><li><code>OUT</code> <a href="../../c/outbound-shipment.html">Outbound shipment</a></li><li><code>RET</code> <a href="../../c/return-shipment.html">Return shipment</a></li></ul></td>
+<td>Whether the shipment comes in, goes out, or comes back.</td>    </tr>
+    <tr id="unit_count">
+      <td><code>unit_count</code> <span class="muted small">required</span></td>
+      <td>integer, in {unit}<br><span class="muted small">measure</span></td>
+      <td>related to <a href="../../o/containsUnit.html">contains unit</a>
+</td>
+<td>How many shipping units the shipment contains.</td>    </tr>
+    <tr id="total_gross_weight_kg">
+      <td><code>total_gross_weight_kg</code> <span class="muted small">required</span></td>
+      <td>decimal, in kg<br><span class="muted small">measure</span></td>
+      <td>close to <a href="../../o/grossWeight.html">gross weight</a>
+</td>
+<td>The gross weight of all the shipment&#39;s units together.</td>    </tr>
+  </tbody>
+</table>
+</main>
+<footer class="wrap foot">
+  <span>Acme Logistics Vocabulary · version 043c32d · built 2026-12-09</span>
+  <span><a href="../../feedback.html">How to give feedback</a> · <a href="../../picker.html">Use these terms in your forms</a> · made with termloom 0.1.0</span>
+</footer>
+</body>
+</html>

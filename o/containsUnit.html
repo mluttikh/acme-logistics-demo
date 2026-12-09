@@ -16,7 +16,7 @@
   <div class="wrap top-inner">
     <a class="brand" href="../index.html">Acme Logistics Vocabulary</a>
     <nav class="modules">
-<a href="../m/shipping.html">Shipping</a><a href="../m/warehousing.html">Warehousing</a>      <a href="../map.html" class="js-only">Map</a>      <a href="../network.html" class="js-only">Network</a>      <a href="../views.html">Pictures</a><a href="../reviews.html" class="nav-review">Reviews <span class="count">2</span></a>    </nav>
+<a href="../m/shipping.html">Shipping</a><a href="../m/warehousing.html">Warehousing</a>      <a href="../map.html" class="js-only">Map</a>      <a href="../network.html" class="js-only">Network</a>      <a href="../views.html">Pictures</a>      <a href="../data/index.html">Data</a><a href="../reviews.html" class="nav-review">Reviews <span class="count">2</span></a>    </nav>
     <div class="search js-only">
       <input id="q" type="search" placeholder="Search terms and synonyms…" autocomplete="off" aria-label="Search terms">
       <ol id="results" class="results" hidden></ol>
@@ -25,6 +25,7 @@
 </header>
 <main class="wrap">
 <div class="concept">
+  <div>
   <article class="entity entity-object" data-key="https://example.org/acme/def/ontology/containsUnit"><nav class="crumbs" aria-label="Where it sits"><div><a href="../index.html">Home</a> › <a href="../m/shipping.html#classes">Shipping</a></div></nav>
 <p class="kind">Relationship (object property)</p>
 <h1 lang="en">contains unit <span class="badge s-approved">approved</span></h1>
@@ -51,6 +52,12 @@ acmeo:containsUnit
     rdfs:isDefinedBy acme:shipping ;
     rdfs:range acmeo:ShippingUnit .
 </code></pre></details></article>
+  <section class="in-data" aria-labelledby="data-title">
+    <h2 id="data-title">In the data</h2>
+    <p><a href="../data/logistics-mart.html">Logistics data mart</a> 1.0.0: 2 places</p>
+<ul class="data-uses">
+<li><a href="../data/logistics-mart/mart.fct_shipment.html#unit_count"><code>mart.fct_shipment.unit_count</code></a> is related to it</li><li><a href="../data/logistics-mart/mart.fct_shipment_unit.html#shipment_number"><code>mart.fct_shipment_unit.shipment_number</code></a> is related to it</li>    </ul>  </section>
+  </div>
 
   <aside class="feedback" aria-labelledby="fb-title">
     <h2 id="fb-title">Is this right?</h2>
