@@ -16,7 +16,7 @@
   <div class="wrap top-inner">
     <a class="brand" href="../index.html">Acme Logistics Vocabulary</a>
     <nav class="modules">
-<a href="../m/shipping.html">Shipping</a><a href="../m/warehousing.html">Warehousing</a>      <a href="../map.html" class="js-only">Map</a>      <a href="../network.html" class="js-only">Network</a>      <a href="../views.html">Pictures</a><a href="../reviews.html" class="nav-review">Reviews <span class="count">2</span></a>    </nav>
+<a href="../m/shipping.html">Shipping</a><a href="../m/warehousing.html">Warehousing</a>      <a href="../map.html" class="js-only">Map</a>      <a href="../network.html" class="js-only">Network</a>      <a href="../views.html">Pictures</a>      <a href="../data/index.html">Data</a><a href="../reviews.html" class="nav-review">Reviews <span class="count">2</span></a>    </nav>
     <div class="search js-only">
       <input id="q" type="search" placeholder="Search terms and synonyms…" autocomplete="off" aria-label="Search terms">
       <ol id="results" class="results" hidden></ol>
@@ -25,6 +25,7 @@
 </header>
 <main class="wrap">
 <div class="concept">
+  <div>
   <article class="entity entity-class" data-key="https://example.org/acme/def/ontology/Pallet"><nav class="crumbs" aria-label="Where it sits"><div><a href="../index.html">Home</a> › <a href="../m/shipping.html#classes">Shipping</a> › <a href="../o/ShippingUnit.html" title="A physical unit in which goods are handled and transported as one piece.">Shipping unit</a></div></nav>
 <p class="kind">Class</p>
 <h1 lang="en">Pallet <span class="badge s-approved">approved</span></h1>
@@ -60,6 +61,12 @@ acmeo:Pallet
     dcterms:subject acme:pallet ;
     rdfs:isDefinedBy acme:shipping .
 </code></pre></details></article>
+  <section class="in-data" aria-labelledby="data-title">
+    <h2 id="data-title">In the data</h2>
+    <p><a href="../data/logistics-mart.html">Logistics data mart</a> 1.0.0: 1 place</p>
+<ul class="data-uses">
+<li><a href="../data/logistics-mart/mart.dim_shipping_unit_type.html#shipping_unit_type_code"><code>mart.dim_shipping_unit_type.shipping_unit_type_code</code></a> holds the code <code>PAL</code> for it (through <a href="../c/pallet.html">Pallet</a>)</li>    </ul>  </section>
+  </div>
 
   <aside class="feedback" aria-labelledby="fb-title">
     <h2 id="fb-title">Is this right?</h2>

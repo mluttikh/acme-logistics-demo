@@ -1,1 +1,1 @@
-TermloomShard("n/sk",[[6,"Pallet","Pallet","skid"],[56,"Stock-keeping unit","Artikel","article","SKU","SKU"]]);
+TermloomShard("n/sk",[[6,"Pallet","Pallet","skid"],[34,"mart.dim_sku","Stock-keeping unit"],[62,"Stock-keeping unit","Artikel","article","SKU","SKU"],[66,"mart.dim_sku.sku_key","sku_key"],[69,"mart.dim_sku.sku_code","sku_code","dcterms:identifier"],[87,"mart.dim_sku.sku_description","sku_description","dcterms:description"],[100,"mart.fct_inventory_snapshot.sku_key","sku_key"]]);

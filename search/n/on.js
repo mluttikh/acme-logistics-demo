@@ -1,1 +1,1 @@
-TermloomShard("n/on",[[21,"Consignee","Ontvanger","receiver","recipient","geadresseerde"],[22,"Consignee","Ontvanger"],[26,"Receiving","Ontvangst","goods receipt","goods-in","goederenontvangst"],[29,"shipped on"]]);
+TermloomShard("n/on",[[21,"Consignee","Ontvanger","receiver","recipient","geadresseerde"],[22,"Consignee","Ontvanger"],[26,"Receiving","Ontvangst","goods receipt","goods-in","goederenontvangst"],[29,"shipped on"],[99,"mart.fct_shipment.shipped_date_key","shipped_date_key","shipped on"],[112,"mart.fct_inventory_snapshot.quantity_on_hand","quantity_on_hand"]]);

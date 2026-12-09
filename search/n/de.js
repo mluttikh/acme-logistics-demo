@@ -1,1 +1,1 @@
-TermloomShard("n/de",[[16,"Delivery","Aflevering","levering"],[53,"Proof of delivery","Afleverbewijs","POD"],[55,"Last-mile delivery","Laatste-kilometerlevering","final-mile delivery"]]);
+TermloomShard("n/de",[[16,"Delivery","Aflevering","levering"],[58,"Proof of delivery","Afleverbewijs","POD"],[60,"Last-mile delivery","Laatste-kilometerlevering","final-mile delivery"],[87,"mart.dim_sku.sku_description","sku_description","dcterms:description"]]);

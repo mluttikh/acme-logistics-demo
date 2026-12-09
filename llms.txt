@@ -17,3 +17,8 @@ Every term, class, property and individual has a page (HTML) and the same as dat
 - [Spreadsheet (CSV)](https://mluttikh.github.io/acme-logistics-demo/downloads/acme.csv): everything
 - [API](https://mluttikh.github.io/acme-logistics-demo/api/index.json): every module, with each term's page and data (JSON)
 - [Every term in words](https://mluttikh.github.io/acme-logistics-demo/llms-full.txt): names, definitions and how they connect, as text
+
+## Data that uses the vocabulary
+
+- [Logistics data mart](https://mluttikh.github.io/acme-logistics-demo/data/logistics-mart.html): logistics-mart 1.0.0, 11 tables, 47 columns
+- [Where data uses each entity](https://mluttikh.github.io/acme-logistics-demo/api/data.json): for each IRI, the tables, columns and codes that use it (JSON)

@@ -1,1 +1,1 @@
-TermloomShard("n/wa",[[27,"Warehouse","Magazijn","pakhuis"],[54,"Warehouse process","Magazijnproces"]]);
+TermloomShard("n/wa",[[27,"Warehouse","Magazijn","pakhuis"],[59,"Warehouse process","Magazijnproces"],[61,"mart.dim_warehouse","Warehouse"],[93,"mart.dim_warehouse.warehouse_key","warehouse_key"],[94,"mart.dim_warehouse.warehouse_code","warehouse_code","dcterms:identifier"],[95,"mart.dim_warehouse.warehouse_name","warehouse_name","rdfs:label"],[96,"mart.dim_warehouse.warehouse_type","warehouse_type"],[108,"mart.fct_inventory_snapshot.warehouse_key","warehouse_key"]]);

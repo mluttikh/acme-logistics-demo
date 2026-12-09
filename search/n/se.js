@@ -1,1 +1,1 @@
-TermloomShard("n/se",[[1,"Sea"],[14,"Shipper","Verzender","consignor","sender","afzender"],[39,"Sea transport","Zeevervoer","maritime transport","ocean freight","SEA"]]);
+TermloomShard("n/se",[[1,"Sea"],[14,"Shipper","Verzender","consignor","sender","afzender"],[41,"Sea transport","Zeevervoer","maritime transport","ocean freight","SEA"],[102,"mart.fct_shipment_unit.unit_sequence","unit_sequence"]]);

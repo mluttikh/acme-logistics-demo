@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.classList.add("js")</script><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mart.dim_storage_location · Logistics data mart · Acme Logistics Vocabulary</title>
+<link rel="stylesheet" href="../../assets/style.css">
+<script src="../../assets/search.js" defer></script>
+<script src="../../assets/app.js" defer></script>
+</head>
+<body data-root="../../">
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="../../index.html">Acme Logistics Vocabulary</a>
+    <nav class="modules">
+<a href="../../m/shipping.html">Shipping</a><a href="../../m/warehousing.html">Warehousing</a>      <a href="../../map.html" class="js-only">Map</a>      <a href="../../network.html" class="js-only">Network</a>      <a href="../../views.html">Pictures</a>      <a href="../../data/index.html">Data</a><a href="../../reviews.html" class="nav-review">Reviews <span class="count">2</span></a>    </nav>
+    <div class="search js-only">
+      <input id="q" type="search" placeholder="Search terms and synonyms…" autocomplete="off" aria-label="Search terms">
+      <ol id="results" class="results" hidden></ol>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+<nav class="crumbs"><a href="../../index.html">Home</a> › <a href="../../data/index.html">Data</a> › <a href="../../data/logistics-mart.html">Logistics data mart</a> › mart.dim_storage_location</nav>
+<h1><code>mart.dim_storage_location</code></h1>
+<p>A place in a warehouse where stock is kept.</p><p class="muted">Dimension · each row the same as <a href="../../c/storage-location.html">Storage location</a></p>
+<table class="plain data-columns">
+  <thead><tr><th>Column</th><th>Holds</th><th>Means</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr id="storage_location_key">
+      <td><code>storage_location_key</code> <span class="muted small">required</span></td>
+      <td>integer<br><span class="muted small">surrogate key</span></td>
+      <td>
+</td>
+<td></td>    </tr>
+    <tr id="location_code">
+      <td><code>location_code</code> <span class="muted small">required</span></td>
+      <td>string<br><span class="muted small">natural key</span></td>
+      <td>is <code title="http://purl.org/dc/terms/identifier">dcterms:identifier</code>
+</td>
+<td>The warehouse, aisle, bay and level, as AMS1-A12-03-2.</td>    </tr>
+    <tr id="location_type">
+      <td><code>location_type</code> <span class="muted small">required</span></td>
+      <td>string<br><span class="muted small">attribute</span></td>
+      <td>
+<br>codes, each a kind of <a href="../../c/storage-location.html">Storage location</a>:
+          <ul class="codes"><li><code>SHLF</code> <a href="../../c/shelf-location.html">Shelf location</a></li><li><code>RACK</code> <a href="../../c/pallet-rack-location.html">Pallet rack location</a></li></ul></td>
+<td></td>    </tr>
+  </tbody>
+</table>
+</main>
+<footer class="wrap foot">
+  <span>Acme Logistics Vocabulary · version 043c32d · built 2026-12-09</span>
+  <span><a href="../../feedback.html">How to give feedback</a> · <a href="../../picker.html">Use these terms in your forms</a> · made with termloom 0.1.0</span>
+</footer>
+</body>
+</html>
