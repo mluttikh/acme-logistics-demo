@@ -9,13 +9,15 @@ import { lensFigure, lensModel, lensLayout, lensSvgFile, lensMermaid, edgesOf } 
 import { mapTree, mapData } from "./map.js";
 import { beforeModel, changesBetween } from "./compare.js";
 import { networkGraph, networkLayout, networkData } from "./network.js";
+import { search as agentSearch, neighbours as agentNeighbours } from "./agent.js";
 
-let V = null, O = null, urls = {}, site = "", diff = null;
+let V = null, O = null, urls = {}, site = "", diff = null, provenance = [];
 
 /** Load the project: the editor's settings, its files {path: text}, the external ontologies (external.json)
  * each entity's page {key: "c/pallet.html"} and the site's address (site_url), if known. Returns the files the editor's parser can't read. */
-export function load({ settings, files, external, urls: pageUrls, site: siteUrl = "", before = {} }) {
+export function load({ settings, files, external, urls: pageUrls, site: siteUrl = "", before = {}, provenance: records = [] }) {
   V = new Vocabulary(settings, files);
+  provenance = records; // what AI drafted (provenance.py): marked on the pages while it holds
   O = new Ontology(V);
   O.setExternal(external);
   urls = pageUrls;
@@ -74,9 +76,58 @@ function removedOf({ before, changes }) {
   return [...changes].filter(([, d]) => d === "removed").map(([key]) => ({ key, name: before.O.name(key), kind: before.V.terms.has(key) ? "term" : before.O.items.get(key)?.kind }));
 }
 
+// -- for termloom mcp (agent.js): the same entities and pages, asked for one at a time ---------------
+
+/** The entities matching `text` (agent.js search), each with its name and its definition in the main language. */
+export function search({ text, kinds, statuses, module, limit }) {
+  return agentSearch(V, O, text, { kinds, statuses, module, limit }).map((hit) => {
+    const d = entity(V, O, hit.key);
+    const lang = V.s.defaultLanguage;
+    return { ...hit, name: nameOfKey(hit.key), page: urls[hit.key] || "", definition: d ? (d.definitions[lang] || Object.values(d.definitions)[0] || "") : "" };
+  });
+}
+
+/** Each entity's page data, as <page>.json has it (page.js entityJson), with its text (entityText) and the
+ * entities it names, with the relation: [{json, text, neighbours}] or null for a key that isn't one. */
+export function describe({ keys }) {
+  return keys.map((key) => {
+    const d = entity(V, O, key, { provenance });
+    if (!d) return null;
+    const page = urls[key] || "";
+    return { json: entityJson(d, { V, O, page }), text: entityText(d, { V, O, page: page && site + page }), neighbours: agentNeighbours(d) };
+  });
+}
+
+/** The names of entities, as the pages show them: {key: name}; an entity the project doesn't have is left out. */
+export function names({ keys }) {
+  const out = {};
+  for (const k of keys) { const n = nameOfKey(k); if (n) out[k] = n; }
+  return out;
+}
+
+/** An entity by its identifier, its IRI or its exact name (any language), or null. */
+export function resolve({ text }) {
+  const t = String(text || "").trim();
+  if (!t) return null;
+  if (V.terms.has(t) || O.items.has(t)) return t;
+  if (V.terms.has(V.s.baseIri + t)) return V.s.baseIri + t;
+  for (const i of O.items.values()) if (i.id === t) return i.iri;
+  const low = t.toLowerCase();
+  for (const x of V.terms.values()) if (x.id === t || Object.values(x.labels).some((l) => l.toLowerCase() === low)) return x.iri;
+  for (const i of O.items.values()) if (Object.values(i.labels).some((l) => l.toLowerCase() === low)) return i.iri;
+  return null;
+}
+
+function nameOfKey(k) {
+  if (V.terms.has(k)) return V.label(k);
+  if (O.items.has(k) || (O.external && O.external.has(k))) return O.name(k);
+  return "";
+}
+
 /** Forget the project (after the last render), so its memory can be given back. */
 export function unload() {
   V = O = diff = null;
+  provenance = [];
   urls = {};
 }
 
@@ -104,7 +155,7 @@ function dependencies(d) {
 export function render({ pages }) {
   const href = (k) => (urls[k] ? `../${urls[k]}` : null);
   return pages.map((p) => {
-    const d = entity(V, O, p.key);
+    const d = entity(V, O, p.key, { provenance });
     if (!d) return null;
     const file = V.files.get(d.path);
     const html = pageHtml(d, {
