@@ -34,6 +34,10 @@
  "llms": "llms.txt",
  "digest": "api/digest.json",
  "readiness": "api/readiness.json",
+ "packs": [
+  "packs/shipping.json",
+  "packs/warehousing.json"
+ ],
  "picker": {
   "script": "assets/picker.js",
   "page": "picker.html",
