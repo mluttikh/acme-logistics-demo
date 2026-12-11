@@ -33,6 +33,7 @@
  ],
  "llms": "llms.txt",
  "digest": "api/digest.json",
+ "readiness": "api/readiness.json",
  "picker": {
   "script": "assets/picker.js",
   "page": "picker.html",

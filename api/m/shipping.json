@@ -526,5 +526,69 @@
    "ttl": "i/sea.ttl",
    "jsonld": "i/sea.jsonld"
   }
+ ],
+ "questions": [
+  {
+   "question": "Which kinds of shipping unit are there?",
+   "phrasings": [
+    "What can goods be shipped in?",
+    "Which shipping units do we use?"
+   ],
+   "onboarding": true,
+   "answered": true
+  },
+  {
+   "question": "Which parties can be involved in a shipment?",
+   "phrasings": [],
+   "onboarding": false,
+   "answered": true
+  },
+  {
+   "question": "Which carrier handles shipment ACME-1001?",
+   "phrasings": [
+    "Who transports shipment ACME-1001?",
+    "Which company carries ACME-1001?"
+   ],
+   "onboarding": true,
+   "answered": true
+  },
+  {
+   "question": "Which shipments go to Contoso?",
+   "phrasings": [],
+   "onboarding": false,
+   "answered": true
+  },
+  {
+   "question": "Which shipments weigh more than 100 kg?",
+   "phrasings": [
+    "Which shipments are heavier than 100 kilograms?"
+   ],
+   "onboarding": false,
+   "answered": true
+  },
+  {
+   "question": "Which shipments contain dangerous goods?",
+   "phrasings": [],
+   "onboarding": false,
+   "answered": false
+  },
+  {
+   "question": "Which kinds of party are there?",
+   "phrasings": [],
+   "onboarding": false,
+   "answered": true
+  },
+  {
+   "question": "Which transport modes can a shipment use?",
+   "phrasings": [],
+   "onboarding": false,
+   "answered": true
+  },
+  {
+   "question": "Which shipments go by road?",
+   "phrasings": [],
+   "onboarding": false,
+   "answered": true
+  }
  ]
 }

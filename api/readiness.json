@@ -1,0 +1,198 @@
+{
+ "checks": [
+  {
+   "key": "definition",
+   "text": "Has a definition",
+   "gap": "no definition"
+  },
+  {
+   "key": "names",
+   "text": "Its name spells words out (no abbreviations)",
+   "gap": "abbreviation in the name"
+  },
+  {
+   "key": "synonyms",
+   "text": "Its other names belong to it alone",
+   "gap": "other name used elsewhere"
+  },
+  {
+   "key": "datatype",
+   "text": "A value says what type it is (a datatype)",
+   "gap": "no datatype"
+  },
+  {
+   "key": "owner",
+   "text": "Has an owner (its module's steward)",
+   "gap": "no owner"
+  },
+  {
+   "key": "approved",
+   "text": "Is approved",
+   "gap": "not approved"
+  },
+  {
+   "key": "ai-checked",
+   "text": "AI-drafted text has been checked by a person",
+   "gap": "AI text not checked"
+  }
+ ],
+ "project": [
+  {
+   "key": "prefixes",
+   "text": "One prefix for each namespace",
+   "ok": true,
+   "items": [],
+   "count": 0
+  }
+ ],
+ "minimum": null,
+ "score": 0.975,
+ "passed": 318,
+ "applicable": 326,
+ "ready": 49,
+ "total": 57,
+ "modules": {
+  "shipping": {
+   "score": 0.97,
+   "passed": 229,
+   "applicable": 236,
+   "ready": 35,
+   "total": 42,
+   "complete": false,
+   "gaps": {
+    "definition": 0,
+    "names": 0,
+    "synonyms": 0,
+    "datatype": 0,
+    "owner": 0,
+    "approved": 7,
+    "ai-checked": 0
+   },
+   "items": {
+    "definition": [],
+    "names": [],
+    "synonyms": [],
+    "datatype": [],
+    "owner": [],
+    "approved": [
+     "Last-mile delivery (acme:last-mile-delivery)",
+     "Rail transport (acme:rail-transport)",
+     "Road shipment (acmeo:RoadShipment)",
+     "Transport mode (acmeo:TransportMode)",
+     "has carrier (acmeo:hasCarrier)"
+    ],
+    "ai-checked": []
+   }
+  },
+  "warehousing": {
+   "score": 0.989,
+   "passed": 89,
+   "applicable": 90,
+   "ready": 14,
+   "total": 15,
+   "complete": false,
+   "gaps": {
+    "definition": 0,
+    "names": 0,
+    "synonyms": 0,
+    "datatype": 0,
+    "owner": 0,
+    "approved": 1,
+    "ai-checked": 0
+   },
+   "items": {
+    "definition": [],
+    "names": [],
+    "synonyms": [],
+    "datatype": [],
+    "owner": [],
+    "approved": [
+     "Fulfilment centre (acme:fulfilment-centre)"
+    ],
+    "ai-checked": []
+   }
+  }
+ },
+ "met": null,
+ "entities": {
+  "https://example.org/acme/def/air-transport": [],
+  "https://example.org/acme/def/carrier": [],
+  "https://example.org/acme/def/consignee": [],
+  "https://example.org/acme/def/container": [],
+  "https://example.org/acme/def/cross-dock": [],
+  "https://example.org/acme/def/delivery": [],
+  "https://example.org/acme/def/dispatch": [],
+  "https://example.org/acme/def/distribution-centre": [],
+  "https://example.org/acme/def/euro-pallet": [],
+  "https://example.org/acme/def/forty-foot-container": [],
+  "https://example.org/acme/def/fulfilment-centre": [
+   "approved"
+  ],
+  "https://example.org/acme/def/inbound-shipment": [],
+  "https://example.org/acme/def/inventory": [],
+  "https://example.org/acme/def/last-mile-delivery": [
+   "approved"
+  ],
+  "https://example.org/acme/def/ontology/Carrier": [],
+  "https://example.org/acme/def/ontology/Consignee": [],
+  "https://example.org/acme/def/ontology/Container": [],
+  "https://example.org/acme/def/ontology/Pallet": [],
+  "https://example.org/acme/def/ontology/Parcel": [],
+  "https://example.org/acme/def/ontology/Party": [],
+  "https://example.org/acme/def/ontology/RoadShipment": [
+   "approved"
+  ],
+  "https://example.org/acme/def/ontology/Shipment": [],
+  "https://example.org/acme/def/ontology/Shipper": [],
+  "https://example.org/acme/def/ontology/ShippingUnit": [],
+  "https://example.org/acme/def/ontology/TransportMode": [
+   "approved"
+  ],
+  "https://example.org/acme/def/ontology/containsUnit": [],
+  "https://example.org/acme/def/ontology/grossWeight": [],
+  "https://example.org/acme/def/ontology/hasCarrier": [
+   "approved"
+  ],
+  "https://example.org/acme/def/ontology/hasConsignee": [],
+  "https://example.org/acme/def/ontology/hasShipper": [],
+  "https://example.org/acme/def/ontology/shippedOn": [
+   "approved"
+  ],
+  "https://example.org/acme/def/ontology/trackingNumber": [],
+  "https://example.org/acme/def/ontology/usesTransportMode": [
+   "approved"
+  ],
+  "https://example.org/acme/def/outbound-shipment": [],
+  "https://example.org/acme/def/packing": [],
+  "https://example.org/acme/def/pallet": [],
+  "https://example.org/acme/def/pallet-rack-location": [],
+  "https://example.org/acme/def/parcel": [],
+  "https://example.org/acme/def/party": [],
+  "https://example.org/acme/def/picking": [],
+  "https://example.org/acme/def/proof-of-delivery": [],
+  "https://example.org/acme/def/put-away": [],
+  "https://example.org/acme/def/rail-transport": [
+   "approved"
+  ],
+  "https://example.org/acme/def/receiving": [],
+  "https://example.org/acme/def/return-shipment": [],
+  "https://example.org/acme/def/road-transport": [],
+  "https://example.org/acme/def/sea-transport": [],
+  "https://example.org/acme/def/shelf-location": [],
+  "https://example.org/acme/def/shipment": [],
+  "https://example.org/acme/def/shipper": [],
+  "https://example.org/acme/def/shipping-unit": [],
+  "https://example.org/acme/def/stock-keeping-unit": [],
+  "https://example.org/acme/def/storage-location": [],
+  "https://example.org/acme/def/transport-mode": [],
+  "https://example.org/acme/def/twenty-foot-container": [],
+  "https://example.org/acme/def/warehouse": [],
+  "https://example.org/acme/def/warehouse-process": []
+ },
+ "branches": {
+  "https://example.org/acme/def/delivery": 1,
+  "https://example.org/acme/def/transport-mode": 1,
+  "https://example.org/acme/def/distribution-centre": 1,
+  "https://example.org/acme/def/warehouse": 1
+ }
+}
