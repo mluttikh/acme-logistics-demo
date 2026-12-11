@@ -64,6 +64,43 @@
   </ul>
 </details>
 
+<details class="readiness panel" id="ready-for-ai">
+  <summary>Ready for data and AI: <strong>97%</strong> · 35 of 42 terms, classes and properties pass every check</summary>
+  <ul class="checks">
+    <li class="ok"><span class="mark" aria-hidden="true">✓</span>
+      Has a definition</li>
+    <li class="ok"><span class="mark" aria-hidden="true">✓</span>
+      Its name spells words out (no abbreviations)</li>
+    <li class="ok"><span class="mark" aria-hidden="true">✓</span>
+      Its other names belong to it alone</li>
+    <li class="ok"><span class="mark" aria-hidden="true">✓</span>
+      A value says what type it is (a datatype)</li>
+    <li class="ok"><span class="mark" aria-hidden="true">✓</span>
+      Has an owner (its module&#39;s steward)</li>
+    <li class="todo"><span class="mark" aria-hidden="true">✗</span>
+      Is approved <span class="muted small">· <a href="../edit/#facets=%7B%22title%22%3A%22Shipping%3A%20not%20approved%22%2C%22filters%22%3A%7B%22module%22%3A%5B%22shipping%22%5D%2C%22ready%22%3A%5B%22approved%22%5D%7D%7D">7</a> not approved: Last-mile delivery (acme:last-mile-delivery), Rail transport (acme:rail-transport), Road shipment (acmeo:RoadShipment), Transport mode (acmeo:TransportMode), has carrier (acmeo:hasCarrier) and 2 more</span></li>
+    <li class="ok"><span class="mark" aria-hidden="true">✓</span>
+      AI-drafted text has been checked by a person</li>
+  </ul>
+  <h2>Branches</h2>
+  <p class="muted small">A branch is ready when its top term and every term below it are.</p>
+  <ul class="checks">
+    <li class="ok"><span class="mark" aria-hidden="true">✓</span>
+      <a href="../c/carrier.html">Carrier</a></li>
+    <li class="todo"><span class="mark" aria-hidden="true">✗</span>
+      <a href="../c/delivery.html">Delivery</a> <span class="muted small">1 not ready</span></li>
+    <li class="ok"><span class="mark" aria-hidden="true">✓</span>
+      <a href="../c/party.html">Party</a></li>
+    <li class="ok"><span class="mark" aria-hidden="true">✓</span>
+      <a href="../c/shipment.html">Shipment</a></li>
+    <li class="ok"><span class="mark" aria-hidden="true">✓</span>
+      <a href="../c/shipping-unit.html">Shipping unit</a></li>
+    <li class="todo"><span class="mark" aria-hidden="true">✗</span>
+      <a href="../c/transport-mode.html">Transport mode</a> <span class="muted small">1 not ready</span></li>
+  </ul>
+  <p class="muted small"><a href="../edit/#facets=%7B%22title%22%3A%22Shipping%3A%20not%20ready%20for%20AI%22%2C%22filters%22%3A%7B%22module%22%3A%5B%22shipping%22%5D%2C%22ready%22%3A%5B%22definition%22%2C%22names%22%2C%22synonyms%22%2C%22datatype%22%2C%22owner%22%2C%22approved%22%2C%22ai-checked%22%5D%7D%7D">Find what isn't ready</a> in the editor. The checks are explained in termloom's guide <em>Ready for data and AI</em>.</p>
+</details>
+
 <div class="toolbar js-only">
   <button type="button" data-tree="open">Expand all</button>
   <button type="button" data-tree="close">Collapse all</button>
@@ -178,7 +215,18 @@
     </details>
   </li>
 </ul>
-<p class="muted small">Easier in a spreadsheet? <a href="../downloads/shipping.xlsx" download>Download the terms for Excel</a>, change them or add new ones, and send the file to @mluttikh. Changed cells are imported as one proposed change.</p><h2 id="classes">Ontology</h2>
+<p class="muted small">Easier in a spreadsheet? <a href="../downloads/shipping.xlsx" download>Download the terms for Excel</a>, change them or add new ones, and send the file to @mluttikh. Changed cells are imported as one proposed change.</p><h2 id="answers">Questions this module answers</h2>
+<ul class="answers">
+  <li><span class="chip">start here</span> Which kinds of shipping unit are there?<br><span class="muted small">Also asked as: “What can goods be shipped in?” · “Which shipping units do we use?”</span></li>
+  <li><span class="chip">start here</span> Which carrier handles shipment ACME-1001?<br><span class="muted small">Also asked as: “Who transports shipment ACME-1001?” · “Which company carries ACME-1001?”</span></li>
+  <li>Which parties can be involved in a shipment?</li>
+  <li>Which shipments go to Contoso?</li>
+  <li>Which shipments weigh more than 100 kg?<br><span class="muted small">Also asked as: “Which shipments are heavier than 100 kilograms?”</span></li>
+  <li>Which kinds of party are there?</li>
+  <li>Which transport modes can a shipment use?</li>
+  <li>Which shipments go by road?</li>
+</ul>
+<h2 id="classes">Ontology</h2>
 <p class="muted">11 classes · 8 properties. Classes say what things are and what they have; they model the terms above.</p>
 <h3>Classes</h3><ul class="tree root">
   <li>
@@ -306,7 +354,7 @@
 
 </main>
 <footer class="wrap foot">
-  <span>Acme Logistics Vocabulary · version cb14369 · built 2026-12-11</span>
+  <span>Acme Logistics Vocabulary · version d6d91dd · built 2026-12-11</span>
   <span><a href="../feedback.html">How to give feedback</a> · <a href="../picker.html">Use these terms in your forms</a> · made with termloom 0.1.0</span>
 </footer>
 </body>
