@@ -29,6 +29,7 @@
   ]
  },
  "scope": {},
+ "usage": {},
  "notes": [],
  "status": "draft",
  "deprecated": false,
@@ -70,6 +71,9 @@
   }
  ],
  "nonExamples": [],
+ "stewards": [
+  "@mluttikh"
+ ],
  "summary": [
   {
    "aspect": "is",

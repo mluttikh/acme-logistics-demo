@@ -31,6 +31,7 @@
   "items": []
  },
  "scope": {},
+ "usage": {},
  "notes": [],
  "status": "approved",
  "deprecated": false,
@@ -57,8 +58,13 @@
   }
  ],
  "classes": [],
+ "notConfusedWith": [],
+ "mentionedIn": [],
  "usedBy": [],
  "nonExamples": [],
+ "stewards": [
+  "@mluttikh"
+ ],
  "summary": [
   {
    "aspect": "is",

@@ -12,6 +12,9 @@ import { Reasoner } from "./el.js";
 import { reviewCards } from "./reviewcards.js";
 import { NOTATION, codesOf, codeSystems, systemOf } from "./codes.js";
 import { aiReadiness } from "./aiready.js";
+import { LIMITS, length, injection } from "./usage.js";
+import { graphIndex, oneSided, whereWords } from "./contrasts.js";
+import { MAX_EXPERTS, handle as expertHandle } from "./experts.js";
 
 const RDF_TYPE = NS.rdf + "type";
 const SKOS = (n) => NS.skos + n;
@@ -191,6 +194,9 @@ export function checkProject({ settings, files, external = {}, paths = [], prefi
   individualChecks(P, add);
   reasonerChecks(P, add, issues);
   stageChecks(P, add);
+  textChecks(P, add);
+  contrastChecks(P, add);
+  expertChecks(P, add);
   caseChecks(P, issues, paths);
   // Test cards (testcards.js): one that contradicts the ontology is a warning, as a competency question it
   // doesn't answer; one that can't be checked (a name that doesn't exist, a sentence termloom doesn't
@@ -763,6 +769,103 @@ function stageChecks(P, add) {
     }
     if (P.atLeast(m, "ontology")) {
       for (const [s, missing] of f.propertiesWithoutDomainOrRange(m)) add(WARNING, "property-domain-range", s, `doesn't say its ${missing.join(" or ")}.`);
+    }
+  }
+}
+
+// -- the texts AI assistants read: usage rules, scope, examples (usage.js) ----------------------------
+
+const USAGE = NS.cmnsav + "usageNote";
+const GUIDANCE_HEADINGS = ["covers", "defaults", "ask first", "common mistakes"];
+const AGENT_TEXTS = [[SKOS("definition"), "definition"], [SKOS("scopeNote"), "scope note"], [USAGE, "usage rule"],
+  [SKOS("example"), "example"], [SKOS("altLabel"), "synonym"], [SKOS("note"), "note"], [RDFS("comment"), "description"],
+  [SKOS("prefLabel"), "name"], [RDFS("label"), "name"]];
+const thousands = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+const quoted = (s) => { const one = s.replace(/\s+/g, " ").trim(); return `"${length(one) > 80 ? [...one].slice(0, 77).join("") + "…" : one}"`; };
+
+function textChecks(P, add) {
+  const g = P.data;
+  for (const [pred, word] of AGENT_TEXTS) {
+    for (const [s, , o] of g.withPredicate(pred)) {
+      if (!isIri(s) || !isLit(o)) continue;
+      const why = injection(o.v);
+      if (why) add(ERROR, "instruction-in-text", s, `has a ${word} that reads like an instruction to an AI assistant (${why}): ${quoted(o.v)}. Write about the business, not to the assistant.`);
+    }
+  }
+  const isScheme = (s) => P.isA(s, SKOS("ConceptScheme"));
+  const subjects = new Set([...g.withPredicate(USAGE), ...g.withPredicate(SKOS("example"))].map(([s]) => s).filter((s) => isIri(s) && !isScheme(s)));
+  // A module's guidance: one text per language on its scheme, with the four headings, short (guidance.py).
+  const schemes = new Set(g.withPredicate(USAGE).map(([s]) => s).filter((s) => isIri(s) && isScheme(s)));
+  for (const s of [...schemes].sort((a, b) => compareStrings(a.v, b.v))) {
+    for (const [lang, texts] of textsOf(g, s, USAGE)) {
+      const where = lang ? ` in '${lang}'` : "";
+      if (texts.length > 1) add(WARNING, "guidance-twice", s, `has ${texts.length} texts of guidance${where}. Keep one, with the headings ## Covers, ## Defaults, ## Ask first and ## Common mistakes.`);
+      for (const text of texts) {
+        if (length(text) > LIMITS.aiText) add(WARNING, "long-guidance", s, `has guidance of ${thousands(length(text))} characters${where} (aim for about ${thousands(LIMITS.guidance)}, at most ${thousands(LIMITS.aiText)}). It goes at the head of every context pack of the module; keep what holds across its terms, and move what is about one term to that term's usage rules.`);
+        const odd = [...text.matchAll(/^#{1,6}\s+(.+?)\s*#*\s*$/gm)].map((m) => m[1]).filter((h) => !GUIDANCE_HEADINGS.includes(h.toLowerCase()));
+        if (odd.length) add(INFO, "guidance-heading", s, `has guidance with the heading${odd.length > 1 ? "s" : ""} ${odd.map((h) => `"${h}"`).join(", ")}. The usual ones are Covers, Defaults, Ask first and Common mistakes; tools that read guidance by heading know those.`);
+      }
+    }
+  }
+  for (const s of [...subjects].sort((a, b) => compareStrings(a.v, b.v))) {
+    const rules = textsOf(g, s, USAGE), examples = textsOf(g, s, SKOS("example")), scope = textsOf(g, s, SKOS("scopeNote"));
+    for (const [lang, texts] of rules) {
+      const where = lang ? ` in '${lang}'` : "";
+      for (const r of texts) if (length(r) > LIMITS.usageRule) add(WARNING, "long-usage-rule", s, `has a usage rule of ${length(r)} characters (aim for about 150, at most ${LIMITS.usageRule}): ${quoted(r)}. Keep the rule and its reason; leave out the background.`);
+      if (texts.length > LIMITS.usageRules) add(WARNING, "many-usage-rules", s, `has ${texts.length} usage rules${where}. Keep at most ${LIMITS.usageRules}: the ones that prevent mistakes people actually make.`);
+      const total = texts.reduce((n, r) => n + length(r), 0) + (scope.get(lang) || []).reduce((n, x) => n + length(x), 0);
+      if (total > LIMITS.aiText) add(WARNING, "long-ai-text", s, `has ${thousands(total)} characters of scope note and usage rules${where}; tools such as Cube cut what AI assistants read after about ${thousands(LIMITS.aiText)}. Keep the rules that prevent real mistakes.`);
+    }
+    for (const [lang, texts] of examples) {
+      const long = texts.filter((x) => length(x) > LIMITS.example);
+      if (long.length) add(WARNING, "long-example", s, `has an example of ${length(long[0])} characters (at most ${LIMITS.example}): ${quoted(long[0])}. Keep examples short and concrete.`);
+      if (texts.length > LIMITS.examples) add(WARNING, "long-example", s, `has ${texts.length} examples${lang ? ` in '${lang}'` : ""}. Keep a few (at most ${LIMITS.examples}), the clearest ones.`);
+    }
+  }
+}
+
+// -- "Not to be confused with" (contrasts.js): from both sides, and where two terms share a name ---------------
+
+/** Experts (dcat:contactPoint, experts.js): a few people who know the term best, as GitHub users or teams. */
+function expertChecks(P, add) {
+  const g = P.data;
+  const by = new Map();
+  for (const [s, , o] of g.withPredicate(NS.dcat + "contactPoint")) if (isIri(s)) (by.get(s.v) || by.set(s.v, []).get(s.v)).push(o);
+  for (const k of [...by.keys()].sort(compareStrings)) {
+    const os = by.get(k);
+    const handles = os.filter(isIri).map((o) => expertHandle(o.v, P.s.githubWeb));
+    if (handles.length > MAX_EXPERTS) add(WARNING, "many-experts", iri(k), `has ${handles.length} experts (${handles.join(", ")}). Name at most ${MAX_EXPERTS}, the people who know it best: with more, nobody feels asked.`);
+    if (os.some((o) => !isIri(o))) add(WARNING, "expert-not-a-link", iri(k), "has an expert that is text, not a link. Write the expert as their GitHub page, <https://github.com/name>, or <mailto:name@example.org>.");
+  }
+}
+
+function contrastChecks(P, add) {
+  const g = P.data;
+  const concepts = P.concepts();
+  const { index } = graphIndex(g, P.lang);
+  const retired = (v) => g.objects(iri(v), OWL("deprecated")).some((o) => o.v === "true");
+  for (const x of oneSided(index)) {
+    if (retired(x.to) || retired(x.from)) continue;
+    const other = P.label(iri(x.from));
+    const where = whereWords(x.field, other);
+    add(WARNING, "one-sided-contrast", iri(x.to), `${where[0].toUpperCase()}${where.slice(1)} sets ${other} apart from it, but its own scope note and usage rules don't name ${other}. Add the matching note here, so that people and AI assistants reading this term see it too.`);
+  }
+  const apart = (a, b) => (index.out.get(a) || []).some((m) => m.iri === b && m.contrast) || (index.out.get(b) || []).some((m) => m.iri === a && m.contrast);
+  const bySynonym = new Map();
+  for (const c of concepts) {
+    if (retired(c.v)) continue;
+    for (const o of g.objects(c, SKOS("altLabel"))) if (isLit(o)) {
+      const k = `${o.lang || ""}\u0000${o.v.trim().toLowerCase()}`;
+      const list = bySynonym.get(k) || bySynonym.set(k, []).get(k);
+      if (!list.some((x) => x.c.v === c.v)) list.push({ c, text: o.v });
+    }
+  }
+  for (const list of bySynonym.values()) {
+    for (let i = 0; i < list.length; i++) for (let j = i + 1; j < list.length; j++) {
+      const [a, b] = [list[i], list[j]];
+      if (apart(a.c.v, b.c.v)) continue;
+      const nb = P.label(b.c);
+      add(WARNING, "shared-synonym", a.c, `shares the synonym "${a.text}" with ${nb}, and neither's scope note or usage rules say when to use which. Add a usage rule to each, such as "Use ${P.label(a.c)}, not ${nb}, for …, because …".`);
     }
   }
 }

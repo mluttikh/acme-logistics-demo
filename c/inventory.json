@@ -28,6 +28,11 @@
   "items": []
  },
  "scope": {},
+ "usage": {
+  "en": [
+   "Inventory must not be summed across dates; for a period, use the quantity on its last day, because inventory is a stock, not a flow."
+  ]
+ },
  "notes": [],
  "status": "approved",
  "deprecated": false,
@@ -43,8 +48,13 @@
  "codes": [],
  "mappings": [],
  "classes": [],
+ "notConfusedWith": [],
+ "mentionedIn": [],
  "usedBy": [],
  "nonExamples": [],
+ "stewards": [
+  "@mluttikh"
+ ],
  "summary": [
   {
    "aspect": "is",

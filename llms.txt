@@ -20,7 +20,7 @@ Every term, class, property and individual has a page (HTML) and the same as dat
 
 ## Context packs
 
-Each module's approved vocabulary, compact (at most 8,000 bytes each): read the one for the domain at hand first.
+Each module's approved vocabulary, compact (at most 10,000 bytes each): read the one for the domain at hand first.
 
 - [Shipping](https://mluttikh.github.io/acme-logistics-demo/packs/shipping.md) (JSON: https://mluttikh.github.io/acme-logistics-demo/packs/shipping.json)
 - [Warehousing](https://mluttikh.github.io/acme-logistics-demo/packs/warehousing.md) (JSON: https://mluttikh.github.io/acme-logistics-demo/packs/warehousing.json)

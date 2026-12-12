@@ -32,6 +32,7 @@
   "items": []
  },
  "scope": {},
+ "usage": {},
  "notes": [],
  "status": "approved",
  "deprecated": false,
@@ -54,8 +55,29 @@
  "classes": [
   "https://example.org/acme/def/ontology/Consignee"
  ],
+ "notConfusedWith": [],
+ "mentionedIn": [
+  {
+   "iri": "https://example.org/acme/def/delivery",
+   "name": "Delivery",
+   "field": "usage"
+  },
+  {
+   "iri": "https://example.org/acme/def/dispatch",
+   "name": "Dispatch",
+   "field": "scope"
+  },
+  {
+   "iri": "https://example.org/acme/def/parcel",
+   "name": "Parcel",
+   "field": "scope"
+  }
+ ],
  "usedBy": [],
  "nonExamples": [],
+ "stewards": [
+  "@mluttikh"
+ ],
  "summary": [
   {
    "aspect": "is",

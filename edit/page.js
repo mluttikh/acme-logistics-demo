@@ -10,7 +10,9 @@
 // HTML. Both are pure: no document, no fetch, so they run in the browser, in V8 and in Node.js alike.
 
 import { mentionsIn, linkMentions } from "./mentions.js";
-import { NS } from "./turtle.js";
+import { contrastIndex, notConfusedWith, whereWords } from "./contrasts.js";
+import { NS, compareStrings } from "./turtle.js";
+import { handle as expertHandle, stewardHref } from "./experts.js";
 import { LINK_KINDS } from "./model.js";
 import { CHARACTERISTICS, KIND_NAMES, classIndex } from "./ontology.js";
 import { pathsTo } from "./tree.js";
@@ -20,6 +22,7 @@ const RDF_TYPE = NS.rdf + "type";
 const SKOS = (x) => NS.skos + x;
 const RDFS = (x) => NS.rdfs + x;
 const OWL = (x) => NS.owl + x;
+const USAGE_NOTE = NS.cmnsav + "usageNote"; // a usage rule: how the term is used, and what to use instead
 const CONCEPT_LINK = NS.dcterms + "subject";
 const REPLACED_BY = NS.dcterms + "isReplacedBy";
 const DEPRECATED = OWL("deprecated");
@@ -106,6 +109,8 @@ export function entity(V, O, key, { lang = V.s.defaultLanguage, provenance = nul
     ai: provenance ? aiDrafted(O, key, provenance) : [],
     examples: texts(SKOS("example")),
     scope: first(texts(SKOS("scopeNote"))),
+    // Usage rules, one per literal, by language; sorted, as the file has them (they have no order).
+    usage: Object.fromEntries(Object.entries(texts(USAGE_NOTE)).map(([l, xs]) => [l, [...xs].sort((a, b) => a.localeCompare(b))])),
     notes: [...(texts(SKOS("note"))[lang] || []), ...Object.values(texts(SKOS("changeNote"))).flat(), ...(term ? [] : Object.values(texts(SKOS("scopeNote"))).flat())],
     status: term ? term.status : item.status,
     deprecated: g.objects(s, DEPRECATED).some((o) => o.v === "true"),
@@ -113,6 +118,8 @@ export function entity(V, O, key, { lang = V.s.defaultLanguage, provenance = nul
     // why it was deprecated or withdrawn (the editor's Deprecate writes it as a history note)
     why: (Object.values(texts(SKOS("historyNote"))).flat().filter((t) => /^(Deprecated|Withdrawn)\b/.test(t)).pop() || ""),
     paths: [],
+    // The people to ask about it (dcat:contactPoint): not inherited from broader terms.
+    experts: iris(NS.dcat + "contactPoint").map((v) => ({ iri: v, handle: expertHandle(v, V.s.githubWeb) })).sort((a, b) => compareStrings(a.handle, b.handle)),
   };
   const order = (xs) => sortedKeys(V, O, xs, lang);
   if (term) {
@@ -127,6 +134,16 @@ export function entity(V, O, key, { lang = V.s.defaultLanguage, provenance = nul
     d.narrowerCodes = Object.fromEntries(coded.map((k) => [k, V.terms.get(k).codes]));
     d.mappings = Object.keys(LINK_KINDS).flatMap((p) => g.objects(s, p).filter(named).map((o) => ({ kind: LINK_KINDS[p], url: o.v })));
     d.classes = order(g.subjects(CONCEPT_LINK, s).filter((x) => named(x) && O.items.get(x.v)?.kind === "class").map((x) => x.v));
+    // Not to be confused with: the terms its scope note and usage rules set it apart from, and those whose
+    // texts set themselves apart from it (contrasts.js); "Mentioned in": other terms' texts that name it.
+    const index = termTexts(V, O);
+    const apart = notConfusedWith(index, key).filter((x) => V.terms.has(x.key));
+    const rank = new Map(order(apart.map((x) => x.key)).map((k, i) => [k, i]));
+    d.notConfusedWith = apart.sort((a, b) => rank.get(a.key) - rank.get(b.key));
+    const mentioned = new Map();
+    for (const m of index.into.get(key) || []) if (!mentioned.has(m.iri + " " + m.field)) mentioned.set(m.iri + " " + m.field, { iri: m.iri, field: m.field });
+    const by = new Map(order([...new Set([...mentioned.values()].map((m) => m.iri))]).map((k, i) => [k, i]));
+    d.mentionedIn = [...mentioned.values()].sort((a, b) => by.get(a.iri) - by.get(b.iri) || (a.field < b.field ? -1 : 1));
   } else {
     d.terms = order(iris(CONCEPT_LINK));
     if (kind === "class") Object.assign(d, classFacts(V, O, key, order));
@@ -138,6 +155,17 @@ export function entity(V, O, key, { lang = V.s.defaultLanguage, provenance = nul
   d.examples = { texts: d.examples, items: kind === "class" ? d.members.slice(0, 8) : NONE };
   d.nonExamples = kind === "class" ? d.disjointSiblings : NONE;
   return d;
+}
+
+/** The contrast index of the vocabulary: every term's scope notes and usage rules, by language. */
+export function termTexts(V, O) {
+  return contrastIndex(V, O, (iri) => {
+    const out = [];
+    for (const [p, field] of [[SKOS("scopeNote"), "scope"], [USAGE_NOTE, "usage"]]) {
+      for (const o of O.g.objects(node(iri), p)) if (o.t === "lit" && !o.dt) out.push({ field, lang: o.lang || "", text: o.v });
+    }
+    return out;
+  });
 }
 
 function classFacts(V, O, key, order) {
@@ -198,7 +226,7 @@ function individualFacts(V, O, key, order) {
   const g = O.g, s = node(key);
   const both = (p) => order(uniq([...g.objects(s, p), ...g.subjects(p, s)].filter((x) => named(x) && x.v !== key).map((x) => x.v)));
   const own = new Set([RDF_TYPE, RDFS("label"), SKOS("prefLabel"), SKOS("altLabel"), SKOS("definition"), RDFS("comment"), NS.adms + "status",
-    DEPRECATED, REPLACED_BY, RDFS("isDefinedBy"), SKOS("note"), SKOS("changeNote"), SKOS("historyNote"), SKOS("scopeNote"), SKOS("example"), OWL("sameAs"), OWL("differentFrom")]);
+    DEPRECATED, REPLACED_BY, RDFS("isDefinedBy"), SKOS("note"), SKOS("changeNote"), SKOS("historyNote"), SKOS("scopeNote"), USAGE_NOTE, SKOS("example"), OWL("sameAs"), OWL("differentFrom")]);
   const values = g.about(s).filter(([, p, o]) => !own.has(p.v) && o.t !== "bnode")
     .map(([, p, o]) => ({ prop: p.v, value: o.t === "iri" ? { key: o.v } : { text: o.v + (o.dt && V.s.datatypeNames?.[o.dt] && o.dt !== NS.xsd + "string" ? ` (${V.s.datatypeNames[o.dt]})` : "") } }));
   values.sort((a, b) => byName(O, a.prop, b.prop) || (a.value.key || a.value.text).localeCompare(b.value.key || b.value.text));
@@ -449,12 +477,28 @@ export function pageHtml(d, ctx) {
     for (const s of aiSentences(d.ai, { name: nm, langName, lang })) out.push(`<p class="ai-mark small"><span class="chip ai" title="Drafted by AI and accepted by a person; it stays marked until a person edits the text">AI</span> ${esc(s)}</p>`);
   }
 
+  if (d.notConfusedWith && d.notConfusedWith.length) { // a hatnote: where nobody misses it, kept short
+    const names = d.notConfusedWith.map((x) => link(x.key));
+    const others = d.notConfusedWith.flatMap((x) => x.from.filter((f) => f.iri !== d.key).map((f) => whereWords(f.field, name(f.iri))));
+    const mine = d.notConfusedWith.some((x) => x.from.some((f) => f.iri === d.key));
+    const where = [...(mine ? ["How to use, below"] : []), ...new Set(others)];
+    out.push(`<p class="hatnote">Not to be confused with ${names.length > 1 ? `${names.slice(0, -1).join(", ")} or ${names[names.length - 1]}` : names[0]}. <span class="muted small">See ${esc(where.join("; "))}.</span></p>`);
+  }
   if (d.summary.length) out.push(summaryHtml(d, ctx));
   const [syns, synLang] = pick(d.synonyms);
   if (syns && syns.length) out.push(`<p${langAttr(synLang)}>${label("Also called", [...syns].sort((a, b) => a.toLowerCase().localeCompare(b.toLowerCase())).map((x) => `<span class="chip">${esc(x)}</span>`).join(""))}</p>`);
   if (d.codes && d.codes.length) out.push(`<p>${label(d.codes.length === 1 ? "Code" : "Codes", codesHtml(d.codes, (v) => V.systemName(v, lang)))}</p>`);
+  // How to use it: what it covers (scope) and the usage rules, with the names of other terms in them linked.
   const [scope, scopeLang] = pick(d.scope);
-  if (scope) out.push(`<p${langAttr(scopeLang)}>${label("Scope", esc(scope))}</p>`);
+  const [rules, rulesLang] = pick(d.usage);
+  if (scope || (rules && rules.length)) {
+    const kind = d.kind === "term" ? "term" : "class";
+    const linked = (text, l) => linkMentions(text, mentionsIn(V, O, text, { lang: l || V.s.defaultLanguage, kind, self: d.key }), (k) => ctx.href(k), esc);
+    out.push('<section class="usage"><h2>How to use</h2>');
+    if (scope) out.push(`<p${langAttr(scopeLang)}>${label("Scope", linked(scope, scopeLang))}</p>`);
+    if (rules && rules.length) out.push(`<h3>Usage rules</h3><ul class="usage-rules"${langAttr(rulesLang)}>${rules.map((r) => `<li>${linked(r, rulesLang)}</li>`).join("")}</ul>`);
+    out.push("</section>");
+  }
 
   // Examples: what the item gives as examples and, for a class, its individuals; non-examples: classes
   // beside it that nothing can be at the same time.
@@ -475,6 +519,9 @@ export function pageHtml(d, ctx) {
       : list(d.narrower);
     out.push(`<div class="grid3"><div><h3>Broader</h3>${list(d.broader, "Top term of its module")}</div><div><h3>Narrower</h3>${narrower}</div><div><h3>Related</h3>${list(d.related)}</div></div>`);
     if (d.classes.length) out.push(`<p>${label("Modelled as class", links(d.classes))}</p>`);
+    const apart = new Set((d.notConfusedWith || []).map((x) => x.key)); // already said in the hatnote
+    const plain = d.mentionedIn.filter((m) => !apart.has(m.iri));
+    if (plain.length) out.push(`<p>${label("Mentioned in", plain.map((m) => (m.field === "scope" ? "the scope note of " : "a usage rule of ") + link(m.iri)).join(", "))}</p>`);
   } else {
     if (ctx.slots?.connections) out.push(`<h2>Connections</h2>${ctx.slots.connections}`);
     if (d.terms.length) out.push(`<p>${label("Models the term", links(d.terms))}</p>`);
@@ -496,6 +543,10 @@ export function pageHtml(d, ctx) {
     out.push(`<h2>Links to other vocabularies</h2><ul class="plain">${d.mappings.map((m) => `<li><span class="label">${esc(m.kind)}</span> <a href="${esc(m.url)}" rel="noopener">${esc(m.url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, ""))}</a></li>`).join("")}</ul>`);
   }
   if (d.notes.length) out.push(`<h2>Notes</h2><ul>${d.notes.map((n) => `<li>${esc(n)}</li>`).join("")}</ul>`);
+  const ask = [...d.experts.map((x) => `<a href="${esc(x.iri)}" rel="noopener">${esc(x.handle)}</a> (expert)`),
+    ...(d.module && d.module.steward ? [`${stewardHref(d.module.steward, V.s.githubWeb) ? `<a href="${esc(stewardHref(d.module.steward, V.s.githubWeb))}" rel="noopener">${esc(d.module.steward)}</a>` : esc(d.module.steward)} (steward of ${esc(d.module.title)})`] : [])];
+  if (d.experts.length) out.push(`<p class="ask">${label(`Ask about this ${w}`, ask.join(" · "))}</p>`);
+  else if (ask.length) out.push(`<p class="ask muted small">${label(`Ask about this ${w}`, ask.join(" · "))}</p>`);
   if (ctx.history) out.push(historyHtml(ctx.history, ctx.historyMore));
 
   out.push('<details class="expert"><summary>Technical details</summary>'
@@ -598,6 +649,12 @@ const sentence = (V, O, parts, lang) => parts.map((p) => (typeof p === "string" 
 export function entityJson(d, { V, O, page = "" }) {
   const { key, summary, lang, narrowerCodes, ...rest } = d;
   const module = rest.module ? { id: rest.module.id, title: rest.module.title } : null;
+  const names = (k) => nameOf(V, O, k, lang);
+  if (rest.notConfusedWith) rest.notConfusedWith = rest.notConfusedWith.map((x) => ({ iri: x.key, name: names(x.key), from: x.from.map((f) => whereWords(f.field, names(f.iri))) }));
+  if (rest.mentionedIn) rest.mentionedIn = rest.mentionedIn.map((m) => ({ iri: m.iri, name: names(m.iri), field: m.field }));
+  rest.experts = rest.experts.map((x) => x.handle);
+  if (!rest.experts.length) delete rest.experts;
+  if (d.module && d.module.steward) rest.stewards = [d.module.steward];
   return { iri: key, page, name: nameOf(V, O, key, lang), ...rest, module, summary: summary.map((s) => ({ aspect: s.aspect, text: sentence(V, O, s.parts, lang) })) };
 }
 
@@ -616,10 +673,12 @@ export function entityText(d, { V, O, page = "" }) {
   const syns = d.synonyms[lang] || d.synonyms[V.s.defaultLanguage] || [];
   if (syns.length) lines.push(`Also called: ${syns.join(", ")}.`);
   if (d.codes && d.codes.length) lines.push(`${d.codes.length === 1 ? "Code" : "Codes"}: ${d.codes.map((c) => (c.system ? `${c.code} (${V.systemName(c.system, lang)})` : c.code)).join("; ")}.`);
+  for (const x of d.usage[lang] || d.usage[V.s.defaultLanguage] || []) lines.push(`Usage: ${x.replace(/\s*\n\s*/g, " ")}`);
   const scope = pick(d.scope);
   if (scope) lines.push(`Scope: ${scope}`);
   for (const x of d.examples.texts[lang] || d.examples.texts[V.s.defaultLanguage] || []) lines.push(`Example: ${x}`);
-  if (d.nonExamples.length) lines.push(`Not to be confused with: ${d.nonExamples.map(name).join(", ")}.`);
+  const apart = [...d.nonExamples, ...(d.notConfusedWith || []).map((x) => x.key)];
+  if (apart.length) lines.push(`Not to be confused with: ${apart.map(name).join(", ")}.`);
   if (d.deprecated) lines.push(`Deprecated${d.replacedBy ? `; use ${name(d.replacedBy)} instead` : ""}.`);
   if (d.ai && d.ai.length) lines.push(...aiSentences(d.ai, { name, lang }));
   if (lines.length) out.push("", ...lines.map((x) => `- ${x}`));

@@ -30,7 +30,10 @@
   "texts": {},
   "items": []
  },
- "scope": {},
+ "scope": {
+  "en": "Covers one packed piece. For everything sent to one consignee at one time, which can travel as several parcels, see Shipment."
+ },
+ "usage": {},
  "notes": [],
  "status": "approved",
  "deprecated": false,
@@ -54,8 +57,28 @@
  "classes": [
   "https://example.org/acme/def/ontology/Parcel"
  ],
+ "notConfusedWith": [
+  {
+   "iri": "https://example.org/acme/def/shipment",
+   "name": "Shipment",
+   "from": [
+    "the scope note of Parcel",
+    "a usage rule of Shipment"
+   ]
+  }
+ ],
+ "mentionedIn": [
+  {
+   "iri": "https://example.org/acme/def/shipment",
+   "name": "Shipment",
+   "field": "usage"
+  }
+ ],
  "usedBy": [],
  "nonExamples": [],
+ "stewards": [
+  "@mluttikh"
+ ],
  "summary": [
   {
    "aspect": "is",

@@ -24,6 +24,7 @@
   "items": []
  },
  "scope": {},
+ "usage": {},
  "notes": [],
  "status": "approved",
  "deprecated": false,
@@ -77,6 +78,9 @@
  "nonExamples": [
   "https://example.org/acme/def/ontology/Container",
   "https://example.org/acme/def/ontology/Parcel"
+ ],
+ "stewards": [
+  "@mluttikh"
  ],
  "summary": [
   {
