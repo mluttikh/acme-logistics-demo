@@ -11,9 +11,14 @@
 <body data-root="../">
 <header class="top">
   <div class="wrap top-inner">
-    <a class="brand" href="../index.html">Acme Logistics Vocabulary</a>
-    <nav class="modules">
-<a href="../m/shipping.html">Shipping</a><a href="../m/warehousing.html">Warehousing</a>      <a href="../map.html" class="js-only">Map</a>      <a href="../network.html" class="js-only">Network</a>      <a href="../views.html">Pictures</a>      <a href="../data/index.html">Data</a><a href="../reviews.html" class="nav-review">Reviews <span class="count">2</span></a>    </nav>
+    <a class="brand" href="../index.html">Acme Logistics Vocabulary</a>    <nav class="site-nav" aria-label="Modules and pages">
+      <ul class="nav-list">
+<li><a href="../m/shipping.html">Shipping</a></li><li><a href="../m/warehousing.html" aria-current="page">Warehousing</a></li>        <li class="js-only"><a href="../map.html">Map</a></li>        <li class="js-only"><a href="../network.html">Network</a></li>        <li><a href="../views.html">Pictures</a></li>        <li><a href="../data/index.html">Data</a></li>        <li class="nav-keep"><a href="../reviews.html" class="nav-review">Reviews <span class="count">2</span></a></li>      </ul>
+      <details class="nav-menu nav-more js-only" hidden>
+        <summary>More</summary>
+        <ul class="nav-menu-list nav-more-list"></ul>
+      </details>
+    </nav>
     <div class="search js-only">
       <input id="q" type="search" placeholder="Search terms and synonyms…" autocomplete="off" aria-label="Search terms">
       <ol id="results" class="results" hidden></ol>
@@ -23,7 +28,7 @@
 <main class="wrap">
 <nav class="crumbs"><a href="../index.html">Home</a> › Warehousing</nav>
 <h1>Warehousing</h1>
-<p class="muted">15 terms · 14 approved · 1 draft · steward @mluttikh</p>
+<p class="muted">15 terms · 14 approved · 1 draft · steward @mluttikh · stage <a href="#progress">Taxonomy</a></p>
 <section class="guidance" id="guidance">
 <h2>Guidance for this module</h2>
 <p class="muted small">What holds across its terms, for people and AI assistants. A term's usage rule comes before it where the two differ.</p>
@@ -33,7 +38,83 @@
 <ul><li>Stock quantities are in units of the article, not in cartons or pallets.</li><li>A day ends at midnight in the warehouse&#x27;s time zone.</li></ul>
 <h3>Common mistakes</h3>
 <ul><li>Adding up inventory over several days: inventory is a stock, so use the quantity on the last day.</li></ul>
-</section><ol class="ladder" aria-label="Maturity: Taxonomy">
+</section><h2 id="terms">Terms</h2>
+<div class="toolbar js-only">
+  <button type="button" data-tree="open">Expand all</button>
+  <button type="button" data-tree="close">Collapse all</button>
+  <a href="../map.html#terms&amp;m=warehousing">See it on the map</a>
+</div>
+<ul class="tree root">
+  <li>
+    <span class="leaf"><a href="../c/inventory.html" title="The quantity of goods held in stock at a given moment.">Inventory</a></span>
+  </li>
+  <li>
+    <span class="leaf"><a href="../c/stock-keeping-unit.html" title="A distinct type of item tracked in inventory and identified by a unique code.">Stock-keeping unit</a></span>
+  </li>
+  <li>
+    <details open>
+      <summary><a href="../c/storage-location.html" title="An addressable place in a warehouse where goods can be stored.">Storage location</a><span class="count">2</span></summary>
+      <ul class="tree">
+  <li>
+    <span class="leaf"><a href="../c/pallet-rack-location.html" title="A storage location in a pallet racking system that holds one pallet.">Pallet rack location</a></span>
+  </li>
+  <li>
+    <span class="leaf"><a href="../c/shelf-location.html" title="A storage location on a shelf, used for small items or cartons.">Shelf location</a></span>
+  </li>
+</ul>
+
+    </details>
+  </li>
+  <li>
+    <details open>
+      <summary><a href="../c/warehouse.html" title="A building where goods are stored and handled before they are shipped onward.">Warehouse</a><span class="count">2</span></summary>
+      <ul class="tree">
+  <li>
+    <span class="leaf"><a href="../c/cross-dock.html" title="A facility where incoming goods are moved directly to outbound vehicles with little or no storage.">Cross-dock</a></span>
+  </li>
+  <li>
+    <details>
+      <summary><a href="../c/distribution-centre.html" title="A warehouse designed for fast throughput of goods to customers or stores rather than long-term storage.">Distribution centre</a><span class="count">1</span></summary>
+      <ul class="tree">
+  <li>
+    <span class="leaf"><a href="../c/fulfilment-centre.html" title="A distribution centre that picks and packs individual customer orders, typically for online shops.">Fulfilment centre</a><span class="badge s-draft">draft</span></span>
+  </li>
+</ul>
+
+    </details>
+  </li>
+</ul>
+
+    </details>
+  </li>
+  <li>
+    <details open>
+      <summary><a href="../c/warehouse-process.html" title="An activity performed on goods inside a warehouse.">Warehouse process</a><span class="count">5</span></summary>
+      <ul class="tree">
+  <li>
+    <span class="leaf"><a href="../c/dispatch.html" title="Handing over packed shipping units to a carrier.">Dispatch</a></span>
+  </li>
+  <li>
+    <span class="leaf"><a href="../c/packing.html" title="Placing picked goods in shipping units and preparing them for dispatch.">Packing</a></span>
+  </li>
+  <li>
+    <span class="leaf"><a href="../c/picking.html" title="Collecting goods from storage locations to fulfil an order.">Picking</a></span>
+  </li>
+  <li>
+    <span class="leaf"><a href="../c/put-away.html" title="Moving received goods to the storage location where they will be kept.">Put-away</a></span>
+  </li>
+  <li>
+    <span class="leaf"><a href="../c/receiving.html" title="Accepting and checking goods that arrive at the warehouse.">Receiving</a></span>
+  </li>
+</ul>
+
+    </details>
+  </li>
+</ul>
+<p class="muted small">Easier in a spreadsheet? <a href="../downloads/warehousing.xlsx" download>Download the terms for Excel</a>, change them or add new ones, and send the file to @mluttikh. Changed cells are imported as one proposed change.</p><section class="progress" id="progress">
+<h2>Progress</h2>
+<p class="muted">Stage: <strong>Taxonomy</strong>. What the module has, and what it still needs; for its steward and the people who help.</p>
+<ol class="ladder" aria-label="Maturity: Taxonomy">
   <li class="done" title="Controlled vocabulary">Controlled vocabulary</li>
   <li class="done" title="Metadata standard">Metadata standard</li>
   <li class="current" title="Taxonomy">Taxonomy</li>
@@ -107,83 +188,12 @@
   <p class="muted small"><a href="../edit/#facets=%7B%22title%22%3A%22Warehousing%3A%20not%20ready%20for%20AI%22%2C%22filters%22%3A%7B%22module%22%3A%5B%22warehousing%22%5D%2C%22ready%22%3A%5B%22definition%22%2C%22names%22%2C%22synonyms%22%2C%22datatype%22%2C%22owner%22%2C%22approved%22%2C%22ai-checked%22%2C%22disambiguated%22%2C%22clean-text%22%5D%7D%7D">Find what isn't ready</a> in the editor. The checks are explained in termloom's guide <em>Ready for data and AI</em>.</p>
 </details>
 
-<div class="toolbar js-only">
-  <button type="button" data-tree="open">Expand all</button>
-  <button type="button" data-tree="close">Collapse all</button>
-  <a href="../map.html#terms&amp;m=warehousing">See it on the map</a>
-</div>
-<ul class="tree root">
-  <li>
-    <span class="leaf"><a href="../c/inventory.html" title="The quantity of goods held in stock at a given moment.">Inventory</a></span>
-  </li>
-  <li>
-    <span class="leaf"><a href="../c/stock-keeping-unit.html" title="A distinct type of item tracked in inventory and identified by a unique code.">Stock-keeping unit</a></span>
-  </li>
-  <li>
-    <details open>
-      <summary><a href="../c/storage-location.html" title="An addressable place in a warehouse where goods can be stored.">Storage location</a><span class="count">2</span></summary>
-      <ul class="tree">
-  <li>
-    <span class="leaf"><a href="../c/pallet-rack-location.html" title="A storage location in a pallet racking system that holds one pallet.">Pallet rack location</a></span>
-  </li>
-  <li>
-    <span class="leaf"><a href="../c/shelf-location.html" title="A storage location on a shelf, used for small items or cartons.">Shelf location</a></span>
-  </li>
-</ul>
 
-    </details>
-  </li>
-  <li>
-    <details open>
-      <summary><a href="../c/warehouse.html" title="A building where goods are stored and handled before they are shipped onward.">Warehouse</a><span class="count">2</span></summary>
-      <ul class="tree">
-  <li>
-    <span class="leaf"><a href="../c/cross-dock.html" title="A facility where incoming goods are moved directly to outbound vehicles with little or no storage.">Cross-dock</a></span>
-  </li>
-  <li>
-    <details>
-      <summary><a href="../c/distribution-centre.html" title="A warehouse designed for fast throughput of goods to customers or stores rather than long-term storage.">Distribution centre</a><span class="count">1</span></summary>
-      <ul class="tree">
-  <li>
-    <span class="leaf"><a href="../c/fulfilment-centre.html" title="A distribution centre that picks and packs individual customer orders, typically for online shops.">Fulfilment centre</a><span class="badge s-draft">draft</span></span>
-  </li>
-</ul>
-
-    </details>
-  </li>
-</ul>
-
-    </details>
-  </li>
-  <li>
-    <details open>
-      <summary><a href="../c/warehouse-process.html" title="An activity performed on goods inside a warehouse.">Warehouse process</a><span class="count">5</span></summary>
-      <ul class="tree">
-  <li>
-    <span class="leaf"><a href="../c/dispatch.html" title="Handing over packed shipping units to a carrier.">Dispatch</a></span>
-  </li>
-  <li>
-    <span class="leaf"><a href="../c/packing.html" title="Placing picked goods in shipping units and preparing them for dispatch.">Packing</a></span>
-  </li>
-  <li>
-    <span class="leaf"><a href="../c/picking.html" title="Collecting goods from storage locations to fulfil an order.">Picking</a></span>
-  </li>
-  <li>
-    <span class="leaf"><a href="../c/put-away.html" title="Moving received goods to the storage location where they will be kept.">Put-away</a></span>
-  </li>
-  <li>
-    <span class="leaf"><a href="../c/receiving.html" title="Accepting and checking goods that arrive at the warehouse.">Receiving</a></span>
-  </li>
-</ul>
-
-    </details>
-  </li>
-</ul>
-<p class="muted small">Easier in a spreadsheet? <a href="../downloads/warehousing.xlsx" download>Download the terms for Excel</a>, change them or add new ones, and send the file to @mluttikh. Changed cells are imported as one proposed change.</p>
+</section>
 </main>
 <footer class="wrap foot">
   <span>Acme Logistics Vocabulary · version 1acb026 · built 2026-12-12</span>
-  <span><a href="../feedback.html">How to give feedback</a> · <a href="../picker.html">Use these terms in your forms</a> · made with termloom 0.1.0</span>
+  <span><a href="../feedback.html">How to give feedback</a> · <a href="../picker.html">Use these terms in your forms</a> · made with termloom 0.2.0</span>
 </footer>
 </body>
 </html>

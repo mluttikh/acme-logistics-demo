@@ -176,6 +176,52 @@
   }
 })();
 
+// ---- the menu: one line, the rest under More ------------------------------------------------
+(function () {
+  const nav = document.querySelector(".site-nav");
+  if (!nav) return;
+  const list = nav.querySelector(".nav-list");
+  const more = nav.querySelector(".nav-more");
+  const extra = nav.querySelector(".nav-more-list");
+  const items = [...list.children];
+  // The page you are on and the reviews stay in view; the others go, last first.
+  const stays = (li) => li.classList.contains("nav-keep") || li.querySelector("[aria-current]");
+  function fit() {
+    for (const li of items) list.appendChild(li);
+    more.hidden = true;
+    if (list.scrollWidth <= list.clientWidth + 1) return;
+    more.hidden = false;
+    const movable = items.filter((li) => !stays(li));
+    while (list.scrollWidth > list.clientWidth + 1 && movable.length) extra.prepend(movable.pop());
+    if (!extra.children.length) more.hidden = true;
+  }
+  let queued = false;
+  const later = () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; fit(); }); } };
+  if (window.ResizeObserver) new ResizeObserver(later).observe(nav.parentElement);
+  else window.addEventListener("resize", later);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(later);
+  fit();
+  // The menus (Modules, More): one open at a time; a click elsewhere or Escape closes them.
+  const menus = [...nav.querySelectorAll(".nav-menu")];
+  for (const m of menus) m.addEventListener("toggle", () => { if (m.open) for (const o of menus) if (o !== m) o.open = false; });
+  document.addEventListener("click", (e) => { for (const m of menus) if (m.open && !m.contains(e.target)) m.open = false; });
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape") return;
+    for (const m of menus) if (m.open) { m.open = false; m.querySelector("summary").focus(); }
+  });
+})();
+
+// ---- the home page: filter the modules -------------------------------------------------------
+(function () {
+  const box = document.querySelector(".module-filter");
+  if (!box) return;
+  const cards = [...document.querySelectorAll("#modules .card")];
+  box.addEventListener("input", () => {
+    const q = box.value.trim().toLowerCase();
+    for (const c of cards) c.hidden = !!q && !c.textContent.toLowerCase().includes(q);
+  });
+})();
+
 // ---- review campaigns ---------------------------------------------------------------
 (function () {
   const today = new Date().toISOString().slice(0, 10);

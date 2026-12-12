@@ -11,9 +11,14 @@
 <body data-root="">
 <header class="top">
   <div class="wrap top-inner">
-    <a class="brand" href="index.html">Acme Logistics Vocabulary</a>
-    <nav class="modules">
-<a href="m/shipping.html">Shipping</a><a href="m/warehousing.html">Warehousing</a>      <a href="map.html" class="js-only">Map</a>      <a href="network.html" class="js-only">Network</a>      <a href="views.html">Pictures</a>      <a href="data/index.html">Data</a><a href="reviews.html" class="nav-review">Reviews <span class="count">2</span></a>    </nav>
+    <a class="brand" href="index.html">Acme Logistics Vocabulary</a>    <nav class="site-nav" aria-label="Modules and pages">
+      <ul class="nav-list">
+<li><a href="m/shipping.html">Shipping</a></li><li><a href="m/warehousing.html">Warehousing</a></li>        <li class="js-only"><a href="map.html">Map</a></li>        <li class="js-only"><a href="network.html">Network</a></li>        <li><a href="views.html">Pictures</a></li>        <li><a href="data/index.html">Data</a></li>        <li class="nav-keep"><a href="reviews.html" class="nav-review">Reviews <span class="count">2</span></a></li>      </ul>
+      <details class="nav-menu nav-more js-only" hidden>
+        <summary>More</summary>
+        <ul class="nav-menu-list nav-more-list"></ul>
+      </details>
+    </nav>
     <div class="search js-only">
       <input id="q" type="search" placeholder="Search terms and synonyms…" autocomplete="off" aria-label="Search terms">
       <ol id="results" class="results" hidden></ol>
@@ -47,7 +52,9 @@
 <h2>Options</h2>
 <table class="plain">
   <tr><th>On the field</th><th>What it does</th></tr>
-  <tr><td><code>data-termloom-picker="shipping,warehousing"</code></td><td>The modules to choose from, by identifier (<code>shipping</code> Shipping, <code>warehousing</code> Warehousing). Leave it empty for all.</td></tr>
+  <tr><td><code>data-termloom-picker="shipping,warehousing"</code></td><td>The modules to choose from, by identifier, separated by commas. Leave it empty for all.
+    <ul class="plain small"><li><code>shipping</code> Shipping</li><li><code>warehousing</code> Warehousing</li></ul>
+</td></tr>
   <tr><td><code>data-under="…"</code></td><td>Only terms below this one: its identifier, as in its page's address.</td></tr>
   <tr><td><code>data-lang="nl"</code></td><td>The language of the names shown (en, nl). Without it, the page's language.</td></tr>
   <tr><td><code>data-store="id"</code></td><td>Send the identifier (<code>id</code>) or the name (<code>name</code>) instead of the IRI.</td></tr>
@@ -59,7 +66,7 @@
 </main>
 <footer class="wrap foot">
   <span>Acme Logistics Vocabulary · version 1acb026 · built 2026-12-12</span>
-  <span><a href="feedback.html">How to give feedback</a> · <a href="picker.html">Use these terms in your forms</a> · made with termloom 0.1.0</span>
+  <span><a href="feedback.html">How to give feedback</a> · <a href="picker.html">Use these terms in your forms</a> · made with termloom 0.2.0</span>
 </footer>
 </body>
 </html>

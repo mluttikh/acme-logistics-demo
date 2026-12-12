@@ -14,9 +14,14 @@
 <body data-root="../">
 <header class="top">
   <div class="wrap top-inner">
-    <a class="brand" href="../index.html">Acme Logistics Vocabulary</a>
-    <nav class="modules">
-<a href="../m/shipping.html">Shipping</a><a href="../m/warehousing.html">Warehousing</a>      <a href="../map.html" class="js-only">Map</a>      <a href="../network.html" class="js-only">Network</a>      <a href="../views.html">Pictures</a>      <a href="../data/index.html">Data</a><a href="../reviews.html" class="nav-review">Reviews <span class="count">2</span></a>    </nav>
+    <a class="brand" href="../index.html">Acme Logistics Vocabulary</a>    <nav class="site-nav" aria-label="Modules and pages">
+      <ul class="nav-list">
+<li><a href="../m/shipping.html" aria-current="page">Shipping</a></li><li><a href="../m/warehousing.html">Warehousing</a></li>        <li class="js-only"><a href="../map.html">Map</a></li>        <li class="js-only"><a href="../network.html">Network</a></li>        <li><a href="../views.html">Pictures</a></li>        <li><a href="../data/index.html">Data</a></li>        <li class="nav-keep"><a href="../reviews.html" class="nav-review">Reviews <span class="count">2</span></a></li>      </ul>
+      <details class="nav-menu nav-more js-only" hidden>
+        <summary>More</summary>
+        <ul class="nav-menu-list nav-more-list"></ul>
+      </details>
+    </nav>
     <div class="search js-only">
       <input id="q" type="search" placeholder="Search terms and synonyms…" autocomplete="off" aria-label="Search terms">
       <ol id="results" class="results" hidden></ol>
@@ -65,7 +70,7 @@ acmeid:sea
 </main>
 <footer class="wrap foot">
   <span>Acme Logistics Vocabulary · this page: 081d40b, changed 6 December 2026</span>
-  <span><a href="../feedback.html">How to give feedback</a> · <a href="../picker.html">Use these terms in your forms</a> · made with termloom 0.1.0</span>
+  <span><a href="../feedback.html">How to give feedback</a> · <a href="../picker.html">Use these terms in your forms</a> · made with termloom 0.2.0</span>
 </footer>
 </body>
 </html>
