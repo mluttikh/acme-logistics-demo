@@ -1,4 +1,4 @@
-import { waitingItems } from "./waiting.js";
+import { waitingItems } from "./waiting.js?v=2da1565378";
 // Where the editor reads and writes files. Both backends offer the same calls:
 //   start()                 -> { user, canWrite, note }
 //   read(path)              -> { text, sha } or null if the file doesn't exist
@@ -362,6 +362,12 @@ export class GitHubBackend {
   // -- the Review room --------------------------------------------------------------------------------
 
   /** The open proposals (pull requests), with the vocabulary files each changes. */
+  /** How many proposals (pull requests, not drafts) are open: for the top bar's Reviews. One request. */
+  async proposalCount() {
+    const r = await this.api("GET", "pulls?state=open&per_page=100");
+    return r.filter((p) => !p.draft).length;
+  }
+
   async proposals() {
     const pulls = [];
     for (let page = 1; page <= 3; page++) {

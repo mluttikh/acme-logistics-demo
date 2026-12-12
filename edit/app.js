@@ -3,36 +3,36 @@
 // Locally (`termloom edit`) saves go to the project's files; on the website they become commits on a
 // personal branch, and "Submit for review" opens a pull request.
 
-import { Vocabulary, LINK_KINDS, slugify } from "./model.js";
-import { Ontology, KIND_NAMES, CHARACTERISTICS, classId, propertyId, classIndex } from "./ontology.js";
-import { NS } from "./turtle.js";
-import { expressionWords, ExpressionError, facetDatatype } from "./expressions.js";
-import { Shapes, SEVERITIES } from "./shapes.js";
-import { LocalBackend, GitHubBackend, ConflictError, blobSha } from "./backends.js";
-import { exportSheet, columnHelp, writeXlsx, toCsv, readTable, planImport, sentence } from "./sheet.js";
-import { mergePlan, deprecatePlan, moveBranchPlan, replacePlan, renamePlan, branchOf } from "./bulk.js";
-import { lensView } from "./lensview.js";
-import { kindOf } from "./lens.js";
-import { mapTree } from "./map.js";
-import { mapView } from "./mapview.js";
-import { beforeModel, changesBetween } from "./compare.js";
-import { consequences, proposalEffects } from "./consequences.js";
-import { usesOf, usedBy, dataEffects, requests } from "./datause.js";
-import { proposalChanges, leaveOut, overlaps, aboutComment, threads, reviewBody } from "./reviewroom.js";
-import { Graph } from "./store.js";
-import { readPattern, fillPattern } from "./patterns.js";
-import { similarNames } from "./duplicates.js";
-import { mentionsIn } from "./mentions.js";
-import { LIMITS, length, injection } from "./usage.js";
-import { MAX_EXPERTS, parse as parseExperts } from "./experts.js";
-import { MATCH_KINDS, lookupSources, suggestLocal, lookupOutside, matchesOf, mappingPlan } from "./lookup.js";
-import { $, h, clone, toast, notice, day } from "./ui.js";
-import { VirtualList, treeRows, pathsTo } from "./tree.js";
-import { rank, reason } from "./find.js";
-import { entity, pageHtml, historyHtml, summaryHtml, usedByHtml, PAGE_KINDS, termTexts } from "./page.js";
-import { oneSided, whereWords } from "./contrasts.js";
-import { definitionHelp } from "./define.js";
-import { FACETS, VALUE_NAMES, facetRows as tableRows, filterRows, facetCounts, queryOrder, queues, viewText, readView, viewPath, viewKind } from "./facets.js";
+import { Vocabulary, LINK_KINDS, slugify } from "./model.js?v=2da1565378";
+import { Ontology, KIND_NAMES, CHARACTERISTICS, classId, propertyId, classIndex } from "./ontology.js?v=2da1565378";
+import { NS } from "./turtle.js?v=2da1565378";
+import { expressionWords, ExpressionError, facetDatatype } from "./expressions.js?v=2da1565378";
+import { Shapes, SEVERITIES } from "./shapes.js?v=2da1565378";
+import { LocalBackend, GitHubBackend, ConflictError, blobSha } from "./backends.js?v=2da1565378";
+import { exportSheet, columnHelp, writeXlsx, toCsv, readTable, planImport, sentence } from "./sheet.js?v=2da1565378";
+import { mergePlan, deprecatePlan, moveBranchPlan, replacePlan, renamePlan, branchOf } from "./bulk.js?v=2da1565378";
+import { lensView } from "./lensview.js?v=2da1565378";
+import { kindOf } from "./lens.js?v=2da1565378";
+import { mapTree } from "./map.js?v=2da1565378";
+import { mapView } from "./mapview.js?v=2da1565378";
+import { beforeModel, changesBetween } from "./compare.js?v=2da1565378";
+import { consequences, proposalEffects } from "./consequences.js?v=2da1565378";
+import { usesOf, usedBy, dataEffects, requests } from "./datause.js?v=2da1565378";
+import { proposalChanges, leaveOut, overlaps, aboutComment, threads, reviewBody } from "./reviewroom.js?v=2da1565378";
+import { Graph } from "./store.js?v=2da1565378";
+import { readPattern, fillPattern } from "./patterns.js?v=2da1565378";
+import { similarNames } from "./duplicates.js?v=2da1565378";
+import { mentionsIn } from "./mentions.js?v=2da1565378";
+import { LIMITS, length, injection } from "./usage.js?v=2da1565378";
+import { MAX_EXPERTS, parse as parseExperts } from "./experts.js?v=2da1565378";
+import { MATCH_KINDS, lookupSources, suggestLocal, lookupOutside, matchesOf, mappingPlan } from "./lookup.js?v=2da1565378";
+import { $, h, clone, toast, notice, failed, plainError, day, markActive } from "./ui.js?v=2da1565378";
+import { VirtualList, treeRows, pathsTo } from "./tree.js?v=2da1565378";
+import { rank, reason } from "./find.js?v=2da1565378";
+import { entity, pageHtml, historyHtml, summaryHtml, usedByHtml, PAGE_KINDS, termTexts } from "./page.js?v=2da1565378";
+import { oneSided, whereWords } from "./contrasts.js?v=2da1565378";
+import { definitionHelp } from "./define.js?v=2da1565378";
+import { FACETS, VALUE_NAMES, facetRows as tableRows, filterRows, facetCounts, queryOrder, queues, viewText, readView, viewPath, viewKind } from "./facets.js?v=2da1565378";
 
 const TOKEN_KEY = "termloom-editor-token";
 
@@ -66,6 +66,13 @@ const hasOntology = (id) => atStage(id, "ontology") || O.classes(id).length > 0 
 
 function termUrl(id) {
   return S.siteUrl ? `${S.siteUrl}c/${id}.html` : `../c/${id}.html`;
+}
+
+/** A note that something couldn't be worked out in the browser: what to try, and the command that gives the
+ * same answer folded away for maintainers. */
+function cantCheck(what, command) {
+  return h("p", { class: "muted small" }, `${what} couldn't be worked out in this browser. Reload the page to try again. `,
+    h("details", { class: "ed-details" }, h("summary", {}, "For maintainers"), "The same answer on the command line: ", h("code", {}, command)));
 }
 
 // -- a long form's sections, as links beside it ---------------------------------------------------
@@ -188,6 +195,7 @@ async function connect() {
     }
     notice(baseNotice.text, baseNotice.error);
     loadFeedback();
+    renderReviewsButton();
   } catch (e) {
     if (B.kind === "github" && (e.status === 401 || e.status === 403)) {
       sessionStorage.removeItem(TOKEN_KEY);
@@ -196,7 +204,7 @@ async function connect() {
       await connect();
       return;
     }
-    notice(`Could not connect: ${e.message}`, true);
+    failed("Could not connect", e);
     canWrite = false;
   }
 }
@@ -263,6 +271,33 @@ function renderState() {
   }
   pill.replaceChildren(text);
   pill.title = title;
+  // A second signal besides the pill: the top bar tinted while there are changes not yet published (as the
+  // website's preview bar), with the way back to the published version beside it.
+  const state = B.kind === "local" ? "" : B.pull ? "review" : B.branch && n ? "draft" : "";
+  document.body.dataset.state = state;
+  if (state) pill.append(h("span", { class: "ed-pill-link" }, " · ", h("a", { href: "../index.html", target: "_blank", rel: "noopener" }, "See the published version")));
+}
+
+/** When a term, class or property was last saved in this session (key -> Date): "Saved 14:02" beside the
+ * Save button stays, where a message would go. */
+const savedAt = new Map();
+function savedNote(key) {
+  const at = key && savedAt.get(key);
+  return at ? `Saved ${at.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}` : "";
+}
+
+/** The top bar's Reviews: how many proposals wait for a review (on GitHub), a way into the Review room. */
+async function renderReviewsButton() {
+  const btn = $("#ed-reviews");
+  if (!B || !B.proposalCount) { btn.hidden = true; return; }
+  try {
+    const n = await B.proposalCount();
+    btn.querySelector(".ed-count").textContent = String(n);
+    btn.title = n ? `${n} proposed change${n === 1 ? "" : "s"} waiting for a review` : "No proposed changes are waiting";
+    btn.hidden = false;
+  } catch (e) {
+    btn.hidden = true; // not important enough to bother anyone
+  }
 }
 
 // -- open feedback ------------------------------------------------------------------------------------
@@ -327,7 +362,7 @@ function historySection(path) {
       if (commits.length) list.innerHTML = historyHtml(commits).replace("<h2>History</h2>", ""); // as on the website
       else list.replaceChildren(h("p", { class: "muted small" }, "No earlier changes."));
     } catch (err) {
-      list.replaceChildren(h("p", { class: "muted small" }, `Could not read the history: ${err.message}`));
+      list.replaceChildren(h("p", { class: "muted small" }, `Could not read the history. ${plainError(err)}`));
     }
   } }, h("summary", {}, "History"), list);
   return box;
@@ -461,6 +496,18 @@ function route() {
 // -- Read mode: the entity page, as on the website ---------------------------------------------------
 
 const MODE_KEY = "termloom.editor.mode";
+
+/** The terms, classes and individuals opened last (at most 8, newest first), kept in this browser per
+ * vocabulary: the Workspace and the palette offer them, to go back to without searching. */
+const RECENT = 8;
+const recentKey = () => `termloom.editor.recent.${S.baseIri}`;
+function recentlyOpened() {
+  try { return (JSON.parse(localStorage.getItem(recentKey())) || []).filter((v) => V.terms.has(v) || O.items.has(v)); } catch { return []; }
+}
+function remember(v) {
+  try { localStorage.setItem(recentKey(), JSON.stringify([v, ...recentlyOpened().filter((x) => x !== v)].slice(0, RECENT))); } catch { /* private mode */ }
+}
+const recentName = (v) => (V.terms.has(v) ? V.label(v) : O.name(v));
 /** Read or Edit: as the address says (&read, &edit), else as the person last chose (Read at first). Viewers
  * who can't change anything always read. */
 function modeOf(params) {
@@ -480,6 +527,7 @@ function pageHash(v) {
  * with this editor's own additions: Edit, the open feedback and the history of the file. */
 function renderPage(v) {
   editor = null;
+  remember(v);
   renderTree();
   const d = entity(V, O, v, { provenance });
   const kind = d.kind;
@@ -499,6 +547,7 @@ function renderPage(v) {
   const site = kind === "term" ? termUrl(d.id) : `${S.siteUrl || "../"}${kind === "individual" ? "i" : "o"}/${encodeURIComponent(d.id)}.html`;
   const bar = h("div", { class: "ed-page-bar" },
     editable ? h("button", { class: "ed-btn primary", type: "button", title: "Edit (E)", onclick: () => go(`${pageHash(v)}&edit`) }, "Edit") : null,
+    moreMenu(kind === "term" && editable ? termActions(v, (run) => inForm(v, run)) : [{ label: "Copy link", run: copyLink }]),
     h("a", { href: site, target: "_blank", rel: "noopener", class: "small" }, "View on the website"),
     !canWrite && !B ? h("span", { class: "muted small" }, ["Viewing only. ", h("a", { href: "#signin" }, "Sign in"), " to make changes."]) : null);
   const history = historySection(d.path); // before the technical details, as on the website
@@ -506,6 +555,28 @@ function renderPage(v) {
   if (history && expert) expert.before(history);
   $("#ed-content").replaceChildren(bar, feedbackSection(v) || "", article);
 }
+/** A "More actions" menu: the actions not needed every time, out of the way, with the one that destroys
+ * something set apart at the end. items: [{label, run, danger}] (null entries are left out). */
+function moreMenu(items) {
+  const menu = h("details", { class: "ed-menu" });
+  const list = items.filter(Boolean);
+  const plain = list.filter((x) => !x.danger);
+  const danger = list.filter((x) => x.danger);
+  const button = (x) => h("button", { type: "button", class: `ed-menu-item${x.danger ? " danger" : ""}`,
+    onclick: () => { menu.open = false; x.run(); } }, x.label);
+  menu.append(h("summary", { class: "ed-btn" }, "More actions"),
+    h("div", { class: "ed-menu-list" }, ...plain.map(button), danger.length ? h("hr") : "", ...danger.map(button)));
+  menu.addEventListener("keydown", (e) => { if (e.key === "Escape" && menu.open) { e.stopPropagation(); menu.open = false; menu.querySelector("summary").focus(); } });
+  document.addEventListener("click", (e) => { if (menu.open && !menu.contains(e.target)) menu.open = false; });
+  return menu;
+}
+
+/** An action on a term chosen in Read mode that needs its form (merge, deprecate…): open the form, then run it. */
+let pendingAction = null;
+function inForm(v, run) {
+  return () => { pendingAction = run; go(`${pageHash(v)}&edit`); };
+}
+
 /** How the editor draws page.js's pages and sections: links go to the editor's own pages. */
 const pageCtx = () => ({ V, O, href: (k) => { const x = pageHash(k); return x ? `#${x}` : null; }, home: null });
 
@@ -745,7 +816,7 @@ function renderModule(id) {
       if (lastHash !== here || !box.isConnected) return;
       const raw = result && result.readiness[id];
       const r = raw && raw.next ? { ...raw, nextLabel: stages[raw.next] || raw.next, ready: raw.checks.every((c) => c.ok || c.advice) } : null;
-      box.replaceWith(r ? readinessSection(m, r, true) : h("p", { class: "muted small" }, "What it needs for the next stage couldn't be worked out in this browser; run termloom status."));
+      box.replaceWith(r ? readinessSection(m, r, true) : cantCheck("What it needs for the next stage", "termloom status"));
     })();
   }
   // Ready for data and AI (aiready.js): worked out with the checks engine, for the files as they are now.
@@ -754,13 +825,13 @@ function renderModule(id) {
   const hereAi = lastHash;
   projectChecks().then((result) => {
     if (lastHash !== hereAi || !aiBox.isConnected) return;
-    aiBox.replaceWith(result && result.ai ? aiReadinessSection(id, result.ai) : h("p", { class: "muted small" }, "Readiness for data and AI couldn't be worked out in this browser; run termloom readiness --ai."));
+    aiBox.replaceWith(result && result.ai ? aiReadinessSection(id, result.ai) : cantCheck("Readiness for data and AI", "termloom readiness --ai"));
   });
   parts.push(h("div", { class: "ed-actions" },
     canWrite ? h("button", { class: "ed-btn primary", type: "button", onclick: () => go(`new=${id}`) }, "+ New term") : null,
-    h("button", { class: "ed-btn", type: "button", onclick: () => go(`table=${id}`) }, "Table of all terms"),
-    h("button", { class: "ed-btn", type: "button", onclick: () => go(`board=${id}`) }, "Board by status"),
-    h("button", { class: "ed-btn", type: "button", onclick: () => go(`mapping=${id}`) }, "Map to another vocabulary"),
+    h("button", { class: "ed-btn", type: "button", onclick: () => go(`table=${id}`) }, "Table view"),
+    h("button", { class: "ed-btn", type: "button", onclick: () => go(`board=${id}`) }, "Board"),
+    h("button", { class: "ed-btn", type: "button", onclick: () => go(`mapping=${id}`) }, "Match with other vocabularies"),
     hasOntology(id) ? h("button", { class: "ed-btn", type: "button", onclick: () => go(`onto=${id}`) }, "Ontology") : null,
     canWrite ? h("button", { class: "ed-btn", type: "button", onclick: () => askReplace(id) }, "Find and replace…") : null),
     sheetSection(id), patternSection(id));
@@ -788,7 +859,7 @@ function guidanceSection(id) {
       toast(`Saved the guidance of ${moduleOf(id).title}.`);
       reportChecks([change.path]);
       renderModule(id);
-    } catch (e) { status.textContent = ""; save.disabled = false; notice(`Could not save: ${e.message}`, true); }
+    } catch (e) { status.textContent = ""; save.disabled = false; failed("Could not save", e); }
   } }, "Save guidance");
   const problems = h("ul", { class: "ed-problems", "aria-live": "polite" });
   function update() {
@@ -863,12 +934,12 @@ function termRows() {
   if (q.trim()) {
     const hits = V.find(q, 200);
     return hits.length ? hits.map((x) => ({ v: x.key, depth: 0, kind: "term", sub: [moduleTitle(V.terms.get(x.key).module), reason(x)].filter(Boolean).join(", ") }))
-      : [{ note: "No terms found." }];
+      : [{ note: "No terms found.", action: canWrite ? { label: `Add "${q.trim()}"`, href: `#new=${module}&name=${encodeURIComponent(q.trim())}` } : null }];
   }
   const inModule = (k) => V.terms.get(k)?.module === module;
   const rows = treeRows(V.roots(module), (v) => V.childrenOf(v).filter(inModule), isOpen);
   for (const r of rows) r.kind = "term";
-  return rows.length ? rows : [{ note: "No terms yet." }];
+  return rows.length ? rows : [{ note: "No terms yet.", action: canWrite ? { label: "Add the first", href: `#new=${module}` } : null }];
 }
 
 function ontologyRows() {
@@ -890,7 +961,8 @@ function ontologyRows() {
 
 function drawTreeRow(r) {
   if (r.head) return h("div", { class: "ed-row ed-tree-head", role: "presentation" }, r.head);
-  if (r.note) return h("div", { class: "ed-row muted small", role: "presentation" }, r.note);
+  if (r.note) return h("div", { class: "ed-row muted small", role: "presentation" }, r.note, // an empty list offers the next step
+    r.action ? [" ", h("a", { href: r.action.href, class: "ed-row-action" }, r.action.label)] : "");
   const onto = r.kind !== "term";
   const item = onto ? O.items.get(r.v) : V.terms.get(r.v);
   const current = editor && editor.form.iri === r.v;
@@ -967,7 +1039,7 @@ function projectChecks() {
   const promise = new Promise((resolve) => {
     try {
       if (!checksWorker) {
-        checksWorker = new Worker("checks-worker.js", { type: "module" });
+        checksWorker = new Worker("checks-worker.js?v=2da1565378", { type: "module" });
         checksWorker.onerror = () => { checksWorker = null; resolve(null); };
       }
       const id = `${Date.now()}-${Math.random()}`;
@@ -989,7 +1061,7 @@ function projectChecks() {
 }
 
 async function loadRules() {
-  if (!rulesInfo) rulesInfo = await fetch("rules.json").then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
+  if (!rulesInfo) rulesInfo = await fetch("rules.json?v=2da1565378").then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
   return rulesInfo;
 }
 
@@ -1015,6 +1087,15 @@ function reportChecks(paths) {
   });
 }
 
+/** On the Workspace: the terms and classes opened last, if any. */
+function recentSection() {
+  const list = recentlyOpened();
+  if (!list.length) return [];
+  return [h("h2", {}, "Opened recently"), h("ul", { class: "ed-recent" }, list.map((v) => h("li", {},
+    h("a", { href: `#${pageHash(v)}` }, recentName(v)),
+    h("small", { class: "muted" }, ` ${V.terms.has(v) ? "term" : what(O.items.get(v).kind)} · ${moduleTitle((V.terms.get(v) || O.items.get(v)).module)}`))))];
+}
+
 /** The home screen: what needs doing (queues), the saved views and the modules. */
 function renderWelcome() {
   renderTree();
@@ -1032,6 +1113,7 @@ function renderWelcome() {
         ? "What you save is your own draft, which only you see; nothing changes in the published vocabulary until you submit it for review and a maintainer accepts it."
         : "Changes are saved straight into the project's files."),
     h("h2", {}, "To do"), todo, byRule, wait, saved,
+    ...recentSection(),
     h("h2", {}, "Modules"),
     S.modules.length > 8 ? h("input", { type: "search", class: "module-filter", placeholder: `Filter the ${S.modules.length} modules…`, "aria-label": "Filter the modules",
       oninput: (e) => { const q = e.target.value.trim().toLowerCase(); for (const c of e.target.nextElementSibling.children) c.hidden = !!q && !c.textContent.toLowerCase().includes(q); } }) : null,
@@ -1050,7 +1132,7 @@ function renderWelcome() {
       h("span", { class: "ed-queue-n" }, String(q.count)), h("span", {}, h("strong", {}, q.title), h("small", { class: "muted" }, q.hint)));
     todo.removeAttribute("aria-busy");
     todo.replaceChildren(...qs.filter((q) => q.count || ["errors", "definitions"].includes(q.id)).map(card),
-      ...(issues === null ? [h("p", { class: "muted small" }, "The problems couldn't be checked in this browser; run termloom validate.")] : []));
+      ...(issues === null ? [cantCheck("The problems", "termloom validate")] : []));
     byRule.replaceChildren(rq.length ? h("details", { class: "ed-rules" }, h("summary", {}, `Problems by rule (${rq.length})`),
       h("ul", {}, rq.map((q) => h("li", {}, h("a", { href: "#" + facetHash({ title: q.title, filters: q.filters }) }, q.title),
         h("small", { class: "muted" }, ` · ${q.count} · ${q.severity} · ${q.hint}`))))) : "");
@@ -1113,7 +1195,7 @@ async function renderProposals() {
   const at = lastHash;
   $("#ed-content").replaceChildren(h("div", { class: "ed-review" }, h("h1", {}, "Review room"), h("p", { class: "muted", "aria-busy": "true" }, "Loading the proposals…")));
   let list;
-  try { list = await B.proposals(); } catch (e) { if (lastHash === at) renderMessage("Review room", `The proposals couldn't be loaded: ${e.message}`); return; }
+  try { list = await B.proposals(); } catch (e) { if (lastHash === at) renderMessage("Review room", `The proposals couldn't be loaded. ${plainError(e)}`); return; }
   if (lastHash !== at) return;
   const age = (iso) => Math.max(0, Math.floor((Date.now() - Date.parse(iso)) / 864e5));
   $("#ed-content").replaceChildren(h("div", { class: "ed-review" },
@@ -1142,7 +1224,7 @@ async function renderReviewRoom(n) {
   $("#ed-content").replaceChildren(h("div", { class: "ed-review" }, h("h1", {}, "Review room"), h("p", { class: "muted", "aria-busy": "true" }, "Loading the proposal…")));
   let p, others;
   try { [p, others] = await Promise.all([B.proposal(n), B.proposals()]); } catch (e) {
-    if (lastHash === at) renderMessage("Review room", `Proposal #${n} couldn't be loaded: ${e.message}`);
+    if (lastHash === at) renderMessage("Review room", `Proposal #${n} couldn't be loaded. ${plainError(e)}`);
     return;
   }
   if (lastHash !== at) return;
@@ -1164,7 +1246,7 @@ async function renderReviewRoom(n) {
         const c = await B.comment(n, iri ? aboutComment(iri, name, text) : text);
         list.append(comment({ ...c, text }));
         box.value = "";
-      } catch (e) { notice(`The comment couldn't be sent: ${e.message}`, true); }
+      } catch (e) { failed("The comment couldn't be sent", e); }
       send.disabled = false; send.textContent = "Comment";
     } }, "Comment");
     return h("div", { class: "ed-thread-box" }, list, h("div", { class: "ed-thread-new" }, box, send));
@@ -1207,7 +1289,7 @@ async function renderReviewRoom(n) {
       toast(event === "APPROVE" ? "Approved." : event === "REQUEST_CHANGES" ? "Changes asked for." : "Review added.");
       renderReviewRoom(n);
     } catch (e) {
-      notice(`The review couldn't be added: ${e.message}`, true);
+      failed("The review couldn't be added", e);
       if (e instanceof ConflictError) renderReviewRoom(n);
       else for (const b of finish.querySelectorAll("button")) b.disabled = false;
     }
@@ -1372,7 +1454,7 @@ function renderPattern(id, moduleId) {
       reportChecks(plan.changes.map((c) => c.path));
       toast(`Created ${plural(n, what).replace("classs", "classes")}.`);
       go(what === "class" ? `onto=${mod}` : `module=${mod}`);
-    } catch (e) { notice(`Nothing was created: ${e.message}`, true); update(); }
+    } catch (e) { failed("Nothing was created", e); update(); }
   };
   const moduleSel = h("select", { onchange: () => { mod = moduleSel.value; setModule(mod); update(); } }, mods.map((m) => h("option", { value: m.id, selected: m.id === mod }, m.title)));
   $("#ed-content").replaceChildren(h("div", { class: "ed-pattern" },
@@ -1549,6 +1631,7 @@ function renderSignIn() {
 // -- the term form ----------------------------------------------------------------------------------
 
 async function openTerm(iriValue) {
+  remember(iriValue);
   const t = V.terms.get(iriValue);
   renderTree();
   $("#ed-content").replaceChildren(h("p", { class: "muted" }, `Loading ${V.label(iriValue)}…`));
@@ -1560,7 +1643,7 @@ async function openTerm(iriValue) {
     const parsed = V.files.get(t.path);
     file = { path: t.path, sha: live ? live.sha : null, text, prefixes: parsed.prefixes, triples: parsed.triples, error: parsed.error };
   } catch (e) {
-    return renderMessage("Could not load the term", e.message);
+    return renderMessage("Could not load the term", plainError(e));
   }
   const form = V.toForm(iriValue, file.triples, t.module);
   editor = { form, original: clone(form), file, id: t.id, dirty: false, readOnly: !canWrite || !!file.error };
@@ -1669,7 +1752,7 @@ function renderForm() {
   const problems = h("ul", { class: "ed-problems", "aria-live": "polite" });
   editor.problemsEl = problems;
   const saveBtn = h("button", { class: "ed-btn primary", type: "button", onclick: save, disabled: true }, form.isNew ? "Add term" : "Save");
-  const status = h("span", { class: "ed-status" });
+  const status = h("span", { class: "ed-status", role: "status" }, savedNote(form.iri));
   editor.saveBtn = saveBtn;
   editor.statusEl = status;
 
@@ -1747,17 +1830,33 @@ function renderForm() {
         h("button", { class: "ed-btn", type: "button", onclick: discard }, form.isNew ? "Cancel" : "Undo changes"),
         form.isNew || !atStage(form.module, "taxonomy") ? null : h("button", { class: "ed-btn", type: "button", onclick: () => go(`new=${form.module}&under=${encodeURIComponent(editor.id)}`) }, "+ Narrower term"),
         status,
-        form.isNew ? null : h("span", { class: "ed-more" },
-          h("button", { class: "ed-btn link", type: "button", onclick: askMerge }, "Merge into…"),
-          !["deprecated", "withdrawn"].includes(V.terms.get(form.iri)?.status) ? h("button", { class: "ed-btn link", type: "button", onclick: askRename }, "Change identifier…") : null,
-          !["deprecated", "withdrawn"].includes(V.terms.get(form.iri)?.status) ? h("button", { class: "ed-btn link", type: "button", onclick: askDeprecate }, "Deprecate…") : null,
-          S.modules.length > 1 && V.childrenOf(form.iri).some((k) => V.terms.get(k).module === form.home)
-            ? h("button", { class: "ed-btn link", type: "button", onclick: askMoveBranch }, "Move with narrower terms…") : null,
-          h("button", { class: "ed-btn link danger", type: "button", onclick: askDelete }, "Delete term…")))));
+        form.isNew ? null : moreMenu(termActions(form.iri, (run) => run)))));
   const hint = $(".ed-form [data-field=status] + .ed-hint");
   hint.textContent = statusHelp[form.status] || "";
   updateFormState();
   renderTree();
+  if (pendingAction && !form.isNew) { const run = pendingAction; pendingAction = null; run(); }
+}
+
+/** The actions on a term besides Save and Edit, for its More actions menu: wrap(run) turns an action that
+ * needs the open form into one that works from where the menu is (Read mode opens the form first). */
+function termActions(v, wrap) {
+  const t = V.terms.get(v);
+  const live = t && !["deprecated", "withdrawn"].includes(t.status);
+  return [
+    canWrite ? { label: "Merge into another term…", run: wrap(askMerge) } : null,
+    canWrite && S.modules.length > 1 && V.childrenOf(v).some((k) => V.terms.get(k).module === t.module)
+      ? { label: "Move with its narrower terms…", run: wrap(askMoveBranch) } : null,
+    canWrite && live ? { label: "Deprecate…", run: wrap(askDeprecate) } : null,
+    canWrite && live ? { label: "Change identifier…", run: wrap(askRename) } : null,
+    { label: "Copy link", run: copyLink },
+    canWrite ? { label: "Delete term…", run: wrap(askDelete), danger: true } : null,
+  ];
+}
+
+/** Copy the address of the page that is open. */
+async function copyLink() {
+  try { await navigator.clipboard.writeText(location.href); toast("Link copied."); } catch { toast(location.href); }
 }
 
 /** On a term's form (termloom edit with ai in ontology.yaml): drafts by AI, to use or ignore. Nothing changes
@@ -1936,7 +2035,7 @@ function updateFormState() {
     document.querySelector(`.ed-form [data-field="${p.field}"] :is(input, textarea, select)`)?.setAttribute("aria-invalid", "true");
   }
   editor.saveBtn.disabled = !editor.dirty;
-  editor.statusEl.textContent = editor.dirty ? "Unsaved changes" : "";
+  editor.statusEl.textContent = editor.dirty ? "Unsaved changes" : savedNote(editor.form && editor.form.iri);
   if (editor.sourceBox.open) {
     try {
       editor.source.textContent = formTurtle();
@@ -2048,6 +2147,7 @@ async function save() {
     editor.dirty = false;
     editor.saving = false;
     await refreshChanges();
+    savedAt.set(iriValue, new Date());
     toast(isNew ? `Added "${name}".` : moved ? `Moved "${name}" to ${moduleTitle}.` : `Saved "${name}".`);
     notice("");
     reportChecks(changes.map((c) => c.path));
@@ -2063,7 +2163,7 @@ async function save() {
     }
     editor.statusEl.textContent = "";
     editor.saveBtn.disabled = false;
-    notice(`Could not save: ${e.message}`, true);
+    failed("Could not save", e);
   }
 }
 
@@ -2083,7 +2183,7 @@ async function askDelete() {
     original = await B.original(t.path);
     verdict = dataVerdict(t.iri, name) || V.deletable(t, [...snapshotFiles.values(), ...(original ? [original.text] : [])]);
   } catch (e) {
-    return notice(`Could not check the term: ${e.message}`, true);
+    return failed("Could not check the term", e);
   }
   if (!verdict.ok) {
     dlg.replaceChildren(h("h2", {}, `"${name}" can't be deleted`), h("p", {}, verdict.reason),
@@ -2103,7 +2203,7 @@ async function askDelete() {
         go(`module=${t.module}`);
       } catch (e) {
         dlg.close();
-        notice(e instanceof ConflictError ? e.message : `Could not delete: ${e.message}`, true);
+        failed("Could not delete", e);
         if (e instanceof ConflictError) openTerm(t.iri);
       }
     } }, "Delete");
@@ -2224,7 +2324,7 @@ function matchingNotes(form, lang) {
 function picker(form, key, { single = false, ro = false, source = SOURCES.term, onchange = null, repeat = false } = {}) {
   const box = h("div", { class: "ed-chips" });
   const values = () => (single ? (form[key] ? [form[key]] : []) : form[key]);
-  const input = h("input", { type: "text", disabled: ro, placeholder: source.placeholder, autocomplete: "off", role: "combobox", "aria-expanded": "false" });
+  const input = h("input", { type: "text", disabled: ro, placeholder: source.placeholder, autocomplete: "off", role: "combobox", "aria-autocomplete": "list", "aria-expanded": "false" });
   const menu = h("ul", { class: "ed-suggest", role: "listbox", hidden: true });
   let hits = [];
   let active = 0;
@@ -2243,7 +2343,7 @@ function picker(form, key, { single = false, ro = false, source = SOURCES.term, 
   }
   function closeMenu() {
     menu.hidden = true;
-    input.setAttribute("aria-expanded", "false");
+    markActive(input, menu, -1);
   }
   function suggest() {
     const self = editor ? editor.form.iri || (editor.onto ? S.ontologyNs : S.baseIri) + editor.id : "";
@@ -2252,7 +2352,7 @@ function picker(form, key, { single = false, ro = false, source = SOURCES.term, 
     menu.replaceChildren(...hits.map((i, n) => h("li", { role: "option", class: n === active ? "active" : null, onmousedown: (e) => { e.preventDefault(); pick(i); } },
       source.label(i), h("small", {}, source.sub(i) || ""))));
     menu.hidden = !hits.length;
-    input.setAttribute("aria-expanded", String(!menu.hidden));
+    markActive(input, menu, active);
   }
   input.addEventListener("input", suggest);
   input.addEventListener("blur", () => setTimeout(closeMenu, 100));
@@ -2261,7 +2361,7 @@ function picker(form, key, { single = false, ro = false, source = SOURCES.term, 
       if (!hits.length) return;
       e.preventDefault();
       active = (active + (e.key === "ArrowDown" ? 1 : hits.length - 1)) % hits.length;
-      [...menu.children].forEach((li, n) => li.classList.toggle("active", n === active));
+      markActive(input, menu, active);
     } else if (e.key === "Enter") {
       e.preventDefault();
       if (hits[active]) pick(hits[active]);
@@ -2408,7 +2508,7 @@ async function commitAll(changes, message, done) {
     return true;
   } catch (e) {
     dlg.close();
-    notice(e instanceof ConflictError ? "Some of these files were changed elsewhere in the meantime. Reload the editor and try again." : `Could not save: ${e.message}`, true);
+    e instanceof ConflictError ? notice("Some of these files were changed elsewhere in the meantime. Reload the editor and try again.", true) : failed("Could not save", e);
     return false;
   }
 }
@@ -2753,7 +2853,7 @@ function renderMapping(moduleId, sourceId) {
   if (mapDraft.module !== moduleId) mapDraft = { module: moduleId, adds: [], removes: [] };
   const title = moduleTitle(moduleId);
   const sources = lookupSources(S, O);
-  const head = [h("h1", {}, `${title}: map to another vocabulary`)];
+  const head = [h("h1", {}, `${title}: match with other vocabularies`)];
   if (!sources.length) {
     return $("#ed-content").replaceChildren(...head,
       h("p", {}, "Link each term to the same thing in another vocabulary, so data described with both can be joined."),
@@ -2907,10 +3007,11 @@ async function setStatus(iriValue, status) {
     await B.write(t.path, text, live ? live.sha : null, `Change status of "${name}" from ${before || "none"} to ${status}`);
     V.setFile(t.path, text);
     await refreshChanges();
-    toast(status === "deprecated" ? `"${name}" is deprecated. Say on its form which term replaces it.` : `"${name}" is now ${status}.`);
+    const undo = before ? { label: "Undo", run: () => setStatus(iriValue, before) } : null; // a move is quickly made by mistake
+    toast(status === "deprecated" ? `"${name}" is deprecated. Say on its form which term replaces it.` : `"${name}" is now ${status}.`, { action: undo });
     reportChecks([t.path]);
   } catch (e) {
-    notice(e instanceof ConflictError ? `"${name}" was changed elsewhere in the meantime; try again.` : `Could not change the status: ${e.message}`, true);
+    e instanceof ConflictError ? notice(`"${name}" was changed elsewhere in the meantime; try again.`, true) : failed("Could not change the status", e);
   }
   route();
 }
@@ -2941,20 +3042,21 @@ function actions() {
   add(`New term in ${title}`, () => go(`new=${module}`), "N", canWrite);
   for (const [, { pattern: pt }] of patterns) if (pt) add(`New from a pattern: ${pt.title}`, () => go(`pattern=${encodeURIComponent(pt.id)}&in=${module}`), "", canWrite);
   add(`${title}: overview and stage`, () => go(`module=${module}`));
-  add(`${title}: table of all terms`, () => go(`table=${module}`));
-  add(`${title}: board by status`, () => go(`board=${module}`));
-  add(`${title}: map to another vocabulary`, () => go(`mapping=${module}`));
+  add(`${title}: table view`, () => go(`table=${module}`));
+  add(`${title}: board`, () => go(`board=${module}`));
+  add(`${title}: match with other vocabularies`, () => go(`mapping=${module}`));
   add(`${title}: find and replace…`, () => askReplace(module), "", canWrite);
   add(`${title}: download for Excel`, () => download(`${module}.xlsx`, writeXlsx(exportSheet(V, [module]), columnHelp(S)), "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"));
   add(`${title}: import a spreadsheet…`, () => { go(`module=${module}`); setTimeout(() => $("#ed-content .ed-sheet input[type=file]")?.click(), 50); }, "", canWrite);
   add(`${title}: ontology`, () => go(`onto=${module}`), "", hasOntology(module));
-  add(`${title}: graph of the classes`, () => go(`graph=${module}`), "", hasOntology(module));
+  add(`${title}: map of the classes`, () => go(`graph=${module}`), "", hasOntology(module));
   add("New class", () => go(`newclass=${module}`), "", canWrite && hasOntology(module));
   add("New property", () => go(`newproperty=${module}`), "", canWrite && hasOntology(module));
   add("New individual", () => go(`newindividual=${module}`), "", canWrite && O.classes().length > 0);
   add("Workspace: what needs doing", () => go(""));
   add("Find and filter every term, class and property", () => go("facets="));
   add("Your changes", showChanges, "", !!B);
+  add("Review room: proposed changes waiting for a review", () => go("review"), "", !!(B && B.proposals));
   add("Find a term in the sidebar", () => $("#ed-search").focus(), "/");
   for (const m of S.modules) if (m.id !== module) add(`Go to module ${m.title}`, () => go(`module=${m.id}`));
   add("Keyboard shortcuts", showShortcuts, "?");
@@ -3018,12 +3120,14 @@ function openPalette() {
       .map((m) => ({ title: m.title, sub: `module · ${(m.stageLabel || m.stage || "").toLowerCase()}`, run: () => go(`module=${m.id}`) })) : [];
     const saved = find ? rank(q, [...views].map(([p, t]) => [p, [readView(t)?.title || p], p, readView(t)?.description || ""]),
       (p) => readView(views.get(p))?.title || p, 3).map((x) => ({ title: readView(views.get(x.key))?.title || x.key, sub: "saved view", run: () => go(`view=${encodeURIComponent(x.key)}`) })) : [];
-    hits = [...mods, ...saved, ...terms, ...items, ...acts].slice(0, 16);
+    const recent = q ? [] : recentlyOpened().slice(0, 5).map((v) => ({ title: recentName(v), sub: "opened recently", run: () => go(pageHash(v)) }));
+    hits = [...recent, ...mods, ...saved, ...terms, ...items, ...acts].slice(0, 16);
     active = Math.min(active, Math.max(hits.length - 1, 0));
     listEl.replaceChildren(...hits.map((x, n) => h("li", { role: "option", class: n === active ? "active" : null, "aria-selected": String(n === active),
       onmousedown: (e) => { e.preventDefault(); run(x); } },
       h("span", {}, x.title), x.sub ? h("small", { class: "muted" }, x.sub) : x.keys ? h("kbd", {}, x.keys) : null)));
-    if (!hits.length) listEl.replaceChildren(h("li", { class: "muted" }, "Nothing found."));
+    if (!hits.length) listEl.replaceChildren(h("li", { class: "muted", role: "presentation" }, "Nothing found."));
+    markActive(input, listEl, active);
   };
   input.addEventListener("input", () => { active = 0; draw(); });
   input.addEventListener("keydown", (e) => {
@@ -3031,7 +3135,7 @@ function openPalette() {
       e.preventDefault();
       if (!hits.length) return;
       active = (active + (e.key === "ArrowDown" ? 1 : hits.length - 1)) % hits.length;
-      draw();
+      markActive(input, listEl, active);
       listEl.children[active]?.scrollIntoView({ block: "nearest" });
     } else if (e.key === "Enter" && hits[active]) { e.preventDefault(); run(hits[active]); }
   });
@@ -3076,8 +3180,8 @@ function setSide(s) {
   side = s;
   $("#ed-tab-terms").classList.toggle("on", s === "terms");
   $("#ed-tab-onto").classList.toggle("on", s === "ontology");
-  $("#ed-tab-terms").setAttribute("aria-selected", String(s === "terms"));
-  $("#ed-tab-onto").setAttribute("aria-selected", String(s === "ontology"));
+  $("#ed-tab-terms").setAttribute("aria-pressed", String(s === "terms")); // two switches, not tabs: each opens a page
+  $("#ed-tab-onto").setAttribute("aria-pressed", String(s === "ontology"));
   for (const id of ["ed-new", "ed-table", "ed-board"]) $("#" + id).hidden = s !== "terms";
   for (const id of ["ed-new-class", "ed-new-property"]) $("#" + id).hidden = s !== "ontology";
   $("#ed-search").placeholder = s === "terms" ? "Find a term…" : "Find a class, property or individual…";
@@ -3166,6 +3270,7 @@ async function renderMap(moduleId, what, { at = "", colour = "", view: path = nu
 }
 
 async function openItem(v) {
+  remember(v);
   const item = O.items.get(v);
   renderTree();
   $("#ed-content").replaceChildren(h("p", { class: "muted" }, `Loading ${O.name(v)}…`));
@@ -3177,7 +3282,7 @@ async function openItem(v) {
     const parsed = V.files.get(item.path);
     file = { path: item.path, sha: live ? live.sha : null, text, prefixes: parsed.prefixes, triples: parsed.triples, error: parsed.error };
   } catch (e) {
-    return renderMessage(`Could not load the ${what(item.kind)}`, e.message);
+    return renderMessage(`Could not load the ${what(item.kind)}`, plainError(e));
   }
   const form = O.toForm(v, file.triples, item.module);
   let shapeSha = null;
@@ -3190,7 +3295,7 @@ async function openItem(v) {
         shapeSha = live ? live.sha : null;
       }
     } catch (e) {
-      return renderMessage("Could not load the class's checks", e.message);
+      return renderMessage("Could not load the class's checks", plainError(e));
     }
     form.checks = SHP.toForm(v, item.id);
   }
@@ -3247,7 +3352,7 @@ function renderItemForm() {
   const problems = h("ul", { class: "ed-problems", "aria-live": "polite" });
   editor.problemsEl = problems;
   const saveBtn = h("button", { class: "ed-btn primary", type: "button", onclick: saveItem, disabled: true }, form.isNew ? `Add ${what(form.kind)}` : "Save");
-  const status = h("span", { class: "ed-status" });
+  const status = h("span", { class: "ed-status", role: "status" }, savedNote(form.iri));
   editor.saveBtn = saveBtn;
   editor.statusEl = status;
 
@@ -3383,8 +3488,10 @@ function renderItemForm() {
         form.isNew || !isClass ? null : h("button", { class: "ed-btn", type: "button", onclick: () => go(`newclass=${form.module}&under=${encodeURIComponent(editor.id)}`) }, "+ Narrower class"),
         form.isNew || !isClass ? null : h("button", { class: "ed-btn", type: "button", onclick: () => go(`newproperty=${form.module}&domain=${encodeURIComponent(editor.id)}`) }, "+ Property"),
         status,
-        form.isNew || ["deprecated", "withdrawn"].includes(O.items.get(form.iri)?.status) ? null : h("button", { class: "ed-btn link", type: "button", onclick: askRename }, "Change identifier…"),
-        form.isNew ? null : h("button", { class: "ed-btn link danger", type: "button", onclick: askDeleteItem }, `Delete ${what(form.kind)}…`))));
+        form.isNew ? null : moreMenu([
+          ["deprecated", "withdrawn"].includes(O.items.get(form.iri)?.status) ? null : { label: "Change identifier…", run: askRename },
+          { label: "Copy link", run: copyLink },
+          { label: `Delete ${what(form.kind)}…`, run: askDeleteItem, danger: true }]))));
   updateFormState();
   renderTree();
 }
@@ -3682,7 +3789,7 @@ function combineMenu(x, set, top, filler = false, datatype = false) {
 
 /** The expression as text in Manchester syntax, checked as people type, with names suggested. */
 function exprText(holder, key, { ro, changed }) {
-  const area = h("textarea", { class: "ed-input ed-expr-text", rows: 2, disabled: ro, spellcheck: "false", "aria-label": "In Manchester syntax",
+  const area = h("textarea", { class: "ed-input ed-expr-text", rows: 2, disabled: ro, spellcheck: "false", "aria-label": "In Manchester syntax", role: "combobox", "aria-autocomplete": "list",
     placeholder: "Vehicle and (hasDriver some Person)" });
   area.value = O.expressionText(holder[key]) || "";
   const message = h("p", { class: "ed-expr-error", role: "status" }, area.value.includes("…") ? "Replace each … with a name." : "");
@@ -3690,7 +3797,7 @@ function exprText(holder, key, { ro, changed }) {
   let hits = [];
   let active = 0;
   const word = () => /(?:'[^']*|[\w:.-]*)$/.exec(area.value.slice(0, area.selectionStart))[0];
-  const close = () => { menu.hidden = true; hits = []; };
+  const close = () => { menu.hidden = true; hits = []; markActive(area, menu, -1); };
   const pick = (v) => {
     const w = word();
     const name = O.manchesterName(v);
@@ -3707,6 +3814,7 @@ function exprText(holder, key, { ro, changed }) {
     menu.replaceChildren(...hits.map((v, n) => h("li", { role: "option", class: n === active ? "active" : null, onmousedown: (e) => { e.preventDefault(); pick(v); } },
       O.manchesterName(v), h("small", {}, O.name(v)))));
     menu.hidden = !hits.length;
+    markActive(area, menu, active);
   };
   // The expression changes as soon as the text makes sense; a mistake is shown after a pause in typing.
   let timer = null;
@@ -3731,7 +3839,7 @@ function exprText(holder, key, { ro, changed }) {
     if (e.key === "ArrowDown" || e.key === "ArrowUp") {
       e.preventDefault();
       active = (active + (e.key === "ArrowDown" ? 1 : hits.length - 1)) % hits.length;
-      [...menu.children].forEach((li, n) => li.classList.toggle("active", n === active));
+      markActive(input, menu, active);
     } else if (e.key === "Enter" || e.key === "Tab") {
       e.preventDefault();
       pick(hits[active]);
@@ -3877,6 +3985,7 @@ async function saveItem() {
     editor.dirty = false;
     editor.saving = false;
     await refreshChanges();
+    savedAt.set(iriValue, new Date());
     toast(isNew ? `Added "${name}".` : moved ? `Moved "${name}" to ${moduleTitle(form.module)}.` : `Saved "${name}".`);
     notice("");
     reportChecks(changes.map((c) => c.path));
@@ -3891,7 +4000,7 @@ async function saveItem() {
     }
     editor.statusEl.textContent = "";
     editor.saveBtn.disabled = false;
-    notice(`Could not save: ${e.message}`, true);
+    failed("Could not save", e);
   }
 }
 
@@ -3907,7 +4016,7 @@ async function askDeleteItem() {
     original = await B.original(item.path);
     verdict = dataVerdict(item.iri, name) || O.deletable(item, [...snapshotFiles.values(), ...(original ? [original.text] : [])]);
   } catch (e) {
-    return notice(`Could not check the ${what(item.kind)}: ${e.message}`, true);
+    return failed(`Could not check the ${what(item.kind)}`, e);
   }
   if (!verdict.ok) {
     dlg.replaceChildren(h("h2", {}, `"${name}" can't be deleted`), h("p", {}, verdict.reason),
@@ -3927,7 +4036,7 @@ async function askDeleteItem() {
         go(`onto=${item.module}`);
       } catch (e) {
         dlg.close();
-        notice(e instanceof ConflictError ? e.message : `Could not delete: ${e.message}`, true);
+        failed("Could not delete", e);
         if (e instanceof ConflictError) openItem(item.iri);
       }
     } }, "Delete");
@@ -4021,7 +4130,7 @@ async function showChanges() {
       } catch (e) {
         submit.disabled = false;
         submit.textContent = "Submit for review";
-        notice(`Could not submit: ${e.message}`, true);
+        failed("Could not submit", e);
       }
     } }, "Submit for review");
     parts.push(h("p", { class: "small" }, "When you're done, submit your changes. The maintainers review them, and the checks and a preview website show what changes."),
@@ -4070,12 +4179,12 @@ async function undo(path) {
     showChanges();
     if (!isDirty()) route();
   } catch (e) {
-    notice(`Could not undo: ${e.message}`, true);
+    failed("Could not undo", e);
     showChanges();
   }
 }
 
 main().catch((e) => {
   console.error(e);
-  notice(`The editor could not start: ${e.message}`, true);
+  failed("The editor could not start", e);
 });

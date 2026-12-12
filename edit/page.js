@@ -9,14 +9,14 @@
 // `entity(V, O, key, {lang})` collects what the page shows, as plain data; `pageHtml(data, ctx)` makes the
 // HTML. Both are pure: no document, no fetch, so they run in the browser, in V8 and in Node.js alike.
 
-import { mentionsIn, linkMentions } from "./mentions.js";
-import { contrastIndex, notConfusedWith, whereWords } from "./contrasts.js";
-import { NS, compareStrings } from "./turtle.js";
-import { handle as expertHandle, stewardHref } from "./experts.js";
-import { LINK_KINDS } from "./model.js";
-import { CHARACTERISTICS, KIND_NAMES, classIndex } from "./ontology.js";
-import { pathsTo } from "./tree.js";
-import { codesOf } from "./codes.js";
+import { mentionsIn, linkMentions } from "./mentions.js?v=2da1565378";
+import { contrastIndex, notConfusedWith, whereWords } from "./contrasts.js?v=2da1565378";
+import { NS, compareStrings } from "./turtle.js?v=2da1565378";
+import { handle as expertHandle, stewardHref } from "./experts.js?v=2da1565378";
+import { LINK_KINDS } from "./model.js?v=2da1565378";
+import { CHARACTERISTICS, KIND_NAMES, classIndex } from "./ontology.js?v=2da1565378";
+import { pathsTo } from "./tree.js?v=2da1565378";
+import { codesOf } from "./codes.js?v=2da1565378";
 
 const RDF_TYPE = NS.rdf + "type";
 const SKOS = (x) => NS.skos + x;
@@ -389,7 +389,7 @@ export const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ESC[c]);
  *   home         {href, label}: the first crumb (the website's home page), or null
  *   moduleHref(m) the address of a module's page, or null
  *   history      [{date, message, author, url?}] newest first, or null to leave the section out; historyMore: a link to all
- *   slots        HTML to add: top (under the name), connections (the Lens figure: lens.js lensFigure), aside
+ *   slots        HTML to add: top (under the name), afterDefinition, connections (the Lens figure: lens.js lensFigure), aside
  *   source       the item's file, as text; file: its path; repo: {view, history, edit} links
  *   languageNames {lang: name}; languages: the project's languages, in order
  */
@@ -459,6 +459,14 @@ export function pageHtml(d, ctx) {
   out.push(`<p class="kind">${esc(PAGE_KINDS[d.kind] || "Property")}</p>`);
   out.push(`<h1${langAttr(titleLang)}>${esc(title || d.id)}${status}</h1>`);
   if (titleLang !== null && titleLang !== lang && titleLang !== "") out.push(`<p class="fallback muted small">No ${esc(langName(lang))} name yet; showing the ${esc(langName(titleLang))} one.</p>`);
+  // Under the name: when it last changed and who looks after it, with a jump to whom to ask (the trust signals
+  // a reader looks for first).
+  const changed = (ctx.history || []).find((c) => c.date && !c.draft);
+  const steward = d.module && d.module.steward;
+  const stewardLink = steward ? (stewardHref(steward, V.s.githubWeb) ? `<a href="${esc(stewardHref(steward, V.s.githubWeb))}" rel="noopener">${esc(steward)}</a>` : esc(steward)) : "";
+  const meta = [changed ? `Changed ${esc(day(changed.date))}` : "", steward ? `${changed ? "steward" : "Steward"} ${stewardLink}` : "",
+    steward || d.experts.length ? '<a href="#ask">Ask a question</a>' : ""].filter(Boolean);
+  if (meta.length) out.push(`<p class="meta muted small">${meta.join(" · ")}</p>`);
   if (ctx.slots?.top) out.push(ctx.slots.top);
   if (d.deprecated) {
     const word = d.status === "withdrawn" ? "withdrawn" : "deprecated";
@@ -476,6 +484,7 @@ export function pageHtml(d, ctx) {
     const nm = (k) => (V.terms.has(k) ? V.label(k, lang) : O.name(k));
     for (const s of aiSentences(d.ai, { name: nm, langName, lang })) out.push(`<p class="ai-mark small"><span class="chip ai" title="Drafted by AI and accepted by a person; it stays marked until a person edits the text">AI</span> ${esc(s)}</p>`);
   }
+  if (ctx.slots?.afterDefinition) out.push(ctx.slots.afterDefinition);
 
   if (d.notConfusedWith && d.notConfusedWith.length) { // a hatnote: where nobody misses it, kept short
     const names = d.notConfusedWith.map((x) => link(x.key));
@@ -486,7 +495,7 @@ export function pageHtml(d, ctx) {
   }
   if (d.summary.length) out.push(summaryHtml(d, ctx));
   const [syns, synLang] = pick(d.synonyms);
-  if (syns && syns.length) out.push(`<p${langAttr(synLang)}>${label("Also called", [...syns].sort((a, b) => a.toLowerCase().localeCompare(b.toLowerCase())).map((x) => `<span class="chip">${esc(x)}</span>`).join(""))}</p>`);
+  if (syns && syns.length) out.push(`<p${langAttr(synLang)}>${label("Other names", [...syns].sort((a, b) => a.toLowerCase().localeCompare(b.toLowerCase())).map((x) => `<span class="chip">${esc(x)}</span>`).join(""))}</p>`);
   if (d.codes && d.codes.length) out.push(`<p>${label(d.codes.length === 1 ? "Code" : "Codes", codesHtml(d.codes, (v) => V.systemName(v, lang)))}</p>`);
   // How to use it: what it covers (scope) and the usage rules, with the names of other terms in them linked.
   const [scope, scopeLang] = pick(d.scope);
@@ -535,7 +544,7 @@ export function pageHtml(d, ctx) {
   const languages = (ctx.languages || V.s.languages || []).filter((l) => d.labels[l] || d.definitions[l]);
   if (languages.length > 1) {
     const syn = (l) => (d.synonyms[l] || []).join(", ");
-    out.push(`<h2>Other languages</h2><table class="langs"><thead><tr><th>Language</th><th>Name</th>${d.kind === "term" ? "<th>Synonyms</th>" : ""}<th>Definition</th></tr></thead><tbody>`
+    out.push(`<h2>Other languages</h2><table class="langs"><thead><tr><th>Language</th><th>Name</th>${d.kind === "term" ? "<th>Other names</th>" : ""}<th>Definition</th></tr></thead><tbody>`
       + languages.map((l) => `<tr><td>${esc(langName(l))}</td><td lang="${esc(l)}">${esc(d.labels[l] || "")}</td>${d.kind === "term" ? `<td lang="${esc(l)}">${esc(syn(l))}</td>` : ""}<td lang="${esc(l)}">${esc(d.definitions[l] || "")}</td></tr>`).join("")
       + "</tbody></table>");
   }
@@ -545,8 +554,8 @@ export function pageHtml(d, ctx) {
   if (d.notes.length) out.push(`<h2>Notes</h2><ul>${d.notes.map((n) => `<li>${esc(n)}</li>`).join("")}</ul>`);
   const ask = [...d.experts.map((x) => `<a href="${esc(x.iri)}" rel="noopener">${esc(x.handle)}</a> (expert)`),
     ...(d.module && d.module.steward ? [`${stewardHref(d.module.steward, V.s.githubWeb) ? `<a href="${esc(stewardHref(d.module.steward, V.s.githubWeb))}" rel="noopener">${esc(d.module.steward)}</a>` : esc(d.module.steward)} (steward of ${esc(d.module.title)})`] : [])];
-  if (d.experts.length) out.push(`<p class="ask">${label(`Ask about this ${w}`, ask.join(" · "))}</p>`);
-  else if (ask.length) out.push(`<p class="ask muted small">${label(`Ask about this ${w}`, ask.join(" · "))}</p>`);
+  if (d.experts.length) out.push(`<p class="ask" id="ask">${label(`Ask about this ${w}`, ask.join(" · "))}</p>`);
+  else if (ask.length) out.push(`<p class="ask muted small" id="ask">${label(`Ask about this ${w}`, ask.join(" · "))}</p>`);
   if (ctx.history) out.push(historyHtml(ctx.history, ctx.historyMore));
 
   out.push('<details class="expert"><summary>Technical details</summary>'

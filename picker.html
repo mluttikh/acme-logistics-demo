@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <script>document.documentElement.classList.add("js")</script><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Use these terms in your own forms · Acme Logistics Vocabulary</title>
-<link rel="stylesheet" href="assets/style.css">
-<script src="assets/search.js" defer></script>
-<script src="assets/app.js" defer></script>
-<script src="assets/picker.js" defer></script></head>
-<body data-root="">
+<link rel="stylesheet" href="assets/style.css?v=2da1565378">
+<script src="assets/search.js?v=2da1565378" defer></script>
+<script src="assets/app.js?v=2da1565378" defer></script>
+<script src="assets/picker.js?v=2da1565378" defer></script></head>
+<body data-root="" data-v="2da1565378">
 <header class="top">
   <div class="wrap top-inner">
     <a class="brand" href="index.html">Acme Logistics Vocabulary</a>    <nav class="site-nav" aria-label="Modules and pages">
@@ -20,8 +20,9 @@
       </details>
     </nav>
     <div class="search js-only">
-      <input id="q" type="search" placeholder="Search terms and synonyms…" autocomplete="off" aria-label="Search terms">
-      <ol id="results" class="results" hidden></ol>
+      <input id="q" type="search" placeholder="Search terms and synonyms (press /)" autocomplete="off" aria-label="Search terms"
+        role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="results"        data-propose="https://github.com/mluttikh/acme-logistics-demo/issues/new?template=new-term.yml">
+      <ol id="results" class="results" role="listbox" aria-label="Search results" hidden></ol>
     </div>
   </div>
 </header>
