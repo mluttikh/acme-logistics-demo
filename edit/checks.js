@@ -4,18 +4,18 @@
 // The rules are described in rules.json. Rules that need other tools stay in Python: SHACL shapes
 // (pyshacl), competency questions (SPARQL), review campaigns and the layout of the files on disk.
 
-import { NS, iri, parse, compareStrings } from "./turtle.js";
-import { Graph } from "./store.js";
-import { classIndex, unsatisfiable, valueProblem } from "./ontology.js";
-import { runTests, OUTCOMES } from "./testcards.js";
-import { Reasoner } from "./el.js";
-import { reviewCards } from "./reviewcards.js";
-import { NOTATION, codesOf, codeSystems, systemOf } from "./codes.js";
-import { ALLOWED, aiReadiness } from "./aiready.js";
-import { LIMITS, length, injection } from "./usage.js";
-import { graphIndex, notConfusedWith, oneSided, whereWords } from "./contrasts.js";
-import { contentWords, normalised, writingProblems } from "./writing.js";
-import { MAX_EXPERTS, handle as expertHandle } from "./experts.js";
+import { NS, iri, parse, compareStrings } from "./turtle.js?v=2da1565378";
+import { Graph } from "./store.js?v=2da1565378";
+import { classIndex, unsatisfiable, valueProblem } from "./ontology.js?v=2da1565378";
+import { runTests, OUTCOMES } from "./testcards.js?v=2da1565378";
+import { Reasoner } from "./el.js?v=2da1565378";
+import { reviewCards } from "./reviewcards.js?v=2da1565378";
+import { NOTATION, codesOf, codeSystems, systemOf } from "./codes.js?v=2da1565378";
+import { ALLOWED, aiReadiness } from "./aiready.js?v=2da1565378";
+import { LIMITS, length, injection } from "./usage.js?v=2da1565378";
+import { graphIndex, notConfusedWith, oneSided, whereWords } from "./contrasts.js?v=2da1565378";
+import { contentWords, normalised, writingProblems } from "./writing.js?v=2da1565378";
+import { MAX_EXPERTS, handle as expertHandle } from "./experts.js?v=2da1565378";
 
 const RDF_TYPE = NS.rdf + "type";
 const SKOS = (n) => NS.skos + n;

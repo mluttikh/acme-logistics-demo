@@ -3,14 +3,14 @@
 // one term per file, only skos:broader stored, skos:topConceptOf when a term has no broader term,
 // status as an ADMS status, owl:deprecated true for deprecated terms.
 
-import { NS, iri, lit, parse, serialize, prefixesFor, termKey, compareStrings } from "./turtle.js";
-import { Graph, Lookup } from "./store.js";
-import { rank } from "./find.js";
-import { NOTATION, codesFrom, codeLiteral, codeSystems, systemOf, systemName } from "./codes.js";
-import { LIMITS, length, injection } from "./usage.js";
-import { writingProblems } from "./writing.js";
-import { ALLOWED } from "./aiready.js";
-import { MAX_EXPERTS, handle as expertHandle, iriOf as expertIri } from "./experts.js";
+import { NS, iri, lit, parse, serialize, prefixesFor, termKey, compareStrings } from "./turtle.js?v=2da1565378";
+import { Graph, Lookup } from "./store.js?v=2da1565378";
+import { rank } from "./find.js?v=2da1565378";
+import { NOTATION, codesFrom, codeLiteral, codeSystems, systemOf, systemName } from "./codes.js?v=2da1565378";
+import { LIMITS, length, injection } from "./usage.js?v=2da1565378";
+import { writingProblems } from "./writing.js?v=2da1565378";
+import { ALLOWED } from "./aiready.js?v=2da1565378";
+import { MAX_EXPERTS, handle as expertHandle, iriOf as expertIri } from "./experts.js?v=2da1565378";
 
 const SKOS = (n) => NS.skos + n;
 const RDF_TYPE = NS.rdf + "type";

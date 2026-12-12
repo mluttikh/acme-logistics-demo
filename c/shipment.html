@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <script>document.documentElement.classList.add("js")</script><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Shipment · Acme Logistics Vocabulary</title>
-<link rel="stylesheet" href="../assets/style.css">
-<script src="../assets/search.js" defer></script>
-<script src="../assets/app.js" defer></script>
+<link rel="stylesheet" href="../assets/style.css?v=2da1565378">
+<script src="../assets/search.js?v=2da1565378" defer></script>
+<script src="../assets/app.js?v=2da1565378" defer></script>
 <link rel="alternate" type="text/turtle" href="shipment.ttl">
 <link rel="alternate" type="application/ld+json" href="shipment.jsonld">
 <link rel="alternate" type="application/json" href="shipment.json">
 </head>
-<body data-root="../">
+<body data-root="../" data-v="2da1565378">
 <header class="top">
   <div class="wrap top-inner">
     <a class="brand" href="../index.html">Acme Logistics Vocabulary</a>    <nav class="site-nav" aria-label="Modules and pages">
@@ -23,8 +23,9 @@
       </details>
     </nav>
     <div class="search js-only">
-      <input id="q" type="search" placeholder="Search terms and synonyms…" autocomplete="off" aria-label="Search terms">
-      <ol id="results" class="results" hidden></ol>
+      <input id="q" type="search" placeholder="Search terms and synonyms (press /)" autocomplete="off" aria-label="Search terms"
+        role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="results"        data-propose="https://github.com/mluttikh/acme-logistics-demo/issues/new?template=new-term.yml">
+      <ol id="results" class="results" role="listbox" aria-label="Search results" hidden></ol>
     </div>
   </div>
 </header>
@@ -34,10 +35,12 @@
   <article class="entity entity-term" data-key="https://example.org/acme/def/shipment"><nav class="crumbs" aria-label="Where it sits"><div><a href="../index.html">Home</a> › <a href="../m/shipping.html">Shipping</a></div></nav>
 <p class="kind">Term</p>
 <h1 lang="en">Shipment <span class="badge s-approved">approved</span></h1>
+<p class="meta muted small">Changed 12 December 2026 · steward <a href="https://github.com/mluttikh" rel="noopener">@mluttikh</a> · <a href="#ask">Ask a question</a></p>
 <p class="definition" lang="en">A collection of goods transported together from one <a class="mention" href="../c/shipper.html">shipper</a> to one <a class="mention" href="../c/consignee.html">consignee</a> under a single transport contract.</p>
+<p class="fb-jump">Is this right? <a href="#fb-title">Ask or comment</a> · <a href="#fb-title">Suggest a change</a></p>
 <p class="hatnote">Not to be confused with <a href="../c/parcel.html" title="A shipping unit small enough for one person to lift, usually sent through a parcel carrier.">Parcel</a>. <span class="muted small">See How to use, below; the scope note of Parcel.</span></p>
 <section class="summary" aria-label="In short"><ul><li class="aspect-is" title="What it is"><strong>Shipment</strong> is a top term of Shipping.</li><li class="aspect-has" title="What it has">It has 3 narrower terms: <a href="../c/inbound-shipment.html" title="A shipment that arrives at one of our facilities from a supplier.">Inbound shipment</a>, <a href="../c/outbound-shipment.html" title="A shipment that leaves one of our facilities for a customer.">Outbound shipment</a> and <a href="../c/return-shipment.html" title="A shipment sent back by a customer to one of our facilities.">Return shipment</a>.</li><li class="aspect-is" title="What it is">It is related to <a href="../c/carrier.html" title="A company that physically transports shipments on our behalf.">Carrier</a> and <a href="../c/delivery.html" title="The handover of a shipment to the consignee at the agreed place and time.">Delivery</a>.</li><li class="aspect-is" title="What it is">In the ontology it is the class <a href="../o/Shipment.html" title="A collection of goods transported together from one shipper to one consignee under a single transport contract.">Shipment</a>.</li></ul></section>
-<p lang="en"><span class="label">Also called</span> <span class="chip">consignment</span></p>
+<p lang="en"><span class="label">Other names</span> <span class="chip">consignment</span></p>
 <section class="usage"><h2>How to use</h2>
 <h3>Usage rules</h3><ul class="usage-rules" lang="en"><li>Count shipments, not <a class="mention" href="../c/parcel.html">parcels</a>, for shipment volume, because one shipment can travel as several parcels.</li></ul>
 </section>
@@ -49,8 +52,8 @@
 <div class="grid3"><div><h3>Broader</h3><p class="muted">Top term of its module</p></div><div><h3>Narrower</h3><ul class="refs"><li><a href="../c/inbound-shipment.html" title="A shipment that arrives at one of our facilities from a supplier.">Inbound shipment</a></li><li><a href="../c/outbound-shipment.html" title="A shipment that leaves one of our facilities for a customer.">Outbound shipment</a></li><li><a href="../c/return-shipment.html" title="A shipment sent back by a customer to one of our facilities.">Return shipment</a></li></ul></div><div><h3>Related</h3><ul class="refs"><li><a href="../c/carrier.html" title="A company that physically transports shipments on our behalf.">Carrier</a></li><li><a href="../c/delivery.html" title="The handover of a shipment to the consignee at the agreed place and time.">Delivery</a></li></ul></div></div>
 <p><span class="label">Modelled as class</span> <a href="../o/Shipment.html" title="A collection of goods transported together from one shipper to one consignee under a single transport contract.">Shipment</a></p>
 <p><span class="label">Mentioned in</span> a usage rule of <a href="../c/proof-of-delivery.html" title="A record confirming that the consignee received the shipment, such as a signature or photo.">Proof of delivery</a>, a usage rule of <a href="../c/shipper.html" title="The party that sends a shipment.">Shipper</a></p>
-<h2>Other languages</h2><table class="langs"><thead><tr><th>Language</th><th>Name</th><th>Synonyms</th><th>Definition</th></tr></thead><tbody><tr><td>English</td><td lang="en">Shipment</td><td lang="en">consignment</td><td lang="en">A collection of goods transported together from one shipper to one consignee under a single transport contract.</td></tr><tr><td>Dutch</td><td lang="nl">Zending</td><td lang="nl"></td><td lang="nl">Een verzameling goederen die samen worden vervoerd van één verzender naar één ontvanger onder één vervoerscontract.</td></tr></tbody></table>
-<p class="ask muted small"><span class="label">Ask about this term</span> <a href="https://github.com/mluttikh" rel="noopener">@mluttikh</a> (steward of Shipping)</p>
+<h2>Other languages</h2><table class="langs"><thead><tr><th>Language</th><th>Name</th><th>Other names</th><th>Definition</th></tr></thead><tbody><tr><td>English</td><td lang="en">Shipment</td><td lang="en">consignment</td><td lang="en">A collection of goods transported together from one shipper to one consignee under a single transport contract.</td></tr><tr><td>Dutch</td><td lang="nl">Zending</td><td lang="nl"></td><td lang="nl">Een verzameling goederen die samen worden vervoerd van één verzender naar één ontvanger onder één vervoerscontract.</td></tr></tbody></table>
+<p class="ask muted small" id="ask"><span class="label">Ask about this term</span> <a href="https://github.com/mluttikh" rel="noopener">@mluttikh</a> (steward of Shipping)</p>
 <section class="history"><h2>History</h2><ol class="history"><li><span class="muted small">12 December 2026</span> Usage rules, module guidance and not-to-be-confused-with notes <span class="muted small">· mluttikh</span></li><li><span class="muted small">5 December 2026</span> Acme Logistics demo vocabulary <span class="muted small">· mluttikh</span></li></ol><p class="muted small">Contributors: mluttikh. <a href="https://github.com/mluttikh/acme-logistics-demo/commits/main/vocab/shipping/shipment.ttl">All changes</a></p></section>
 <details class="expert"><summary>Technical details</summary><p><span class="label">Identifier</span> <code class="iri">https://example.org/acme/def/shipment</code> <button type="button" class="copy js-only" data-copy="https://example.org/acme/def/shipment">Copy</button></p><p><span class="label">Short form</span> <code>acme:shipment</code> · <span class="label">File</span> <code>vocab/shipping/shipment.ttl</code></p><p><a href="https://github.com/mluttikh/acme-logistics-demo/blob/main/vocab/shipping/shipment.ttl">View on GitHub</a> · <a href="https://github.com/mluttikh/acme-logistics-demo/commits/main/vocab/shipping/shipment.ttl">Change history</a> · <a href="https://github.com/mluttikh/acme-logistics-demo/edit/main/vocab/shipping/shipment.ttl">Edit file</a></p><pre class="source"><code>@prefix acme: &lt;https://example.org/acme/def/&gt; .
 @prefix adms: &lt;http://www.w3.org/ns/adms#&gt; .
@@ -78,11 +81,9 @@ acme:shipment
     <p><a href="../data/logistics-mart.html">Logistics data mart</a> 1.0.0: 2 places</p>
 <ul class="data-uses">
 <li><a href="../data/logistics-mart/mart.fct_shipment.html#direction"><code>mart.fct_shipment.direction</code></a> holds codes for kinds of it</li><li><a href="../data/logistics-mart/mart.fct_shipment.html"><code>mart.fct_shipment</code></a> has a row for each (through <a href="../o/Shipment.html">Shipment</a>)</li>    </ul>  </section>
-  </div>
-
-  <aside class="feedback" aria-labelledby="fb-title">
+  </div>  <aside class="feedback" aria-labelledby="fb-title">
     <div class="rv-banner" data-until="2027-03-31">
-      <h2>Under review</h2>
+      <h2 id="rv-title">Under review</h2>
       <p>This term is part of <a href="../r/shipping-cards.html">Shipping in questions</a>, until 31 March. Does it look good to you?</p>
       <div class="rv-buttons" data-rv-mark="shipping-cards|https://example.org/acme/def/shipment">
   <a class="btn primary" href="https://github.com/mluttikh/acme-logistics-demo/issues/new?template=review.yml&amp;title=%5Breview%5D+Shipment&amp;review=shipping-cards&amp;concept=Shipment+%28https%3A%2F%2Fexample.org%2Facme%2Fdef%2Fshipment%29&amp;page=https%3A%2F%2Fmluttikh.github.io%2Facme-logistics-demo%2Fc%2Fshipment.html&amp;version=1acb026&amp;verdict=Looks+good" target="_blank" rel="noopener" data-rv-link="Looks good">Looks good</a>
@@ -91,15 +92,19 @@ acme:shipment
 </div>
 
     </div>
-    <h2 id="fb-title">Is this right?</h2>
-    <p>Your input goes straight to the people who maintain this term (@mluttikh).</p>
-    <a class="btn primary" href="https://github.com/mluttikh/acme-logistics-demo/issues/new?template=term-comment.yml&amp;title=%5Bcomment%5D+Shipment&amp;concept=Shipment+%28https%3A%2F%2Fexample.org%2Facme%2Fdef%2Fshipment%29&amp;page=https%3A%2F%2Fmluttikh.github.io%2Facme-logistics-demo%2Fc%2Fshipment.html&amp;version=084ad21&amp;current=A+collection+of+goods+transported+together+from+one+shipper+to+one+consignee+under+a+single+transport+contract." target="_blank" rel="noopener">Comment or ask a question</a>
-<button type="button" class="btn js-only" hidden data-suggest-open data-json="../c/shipment.json" data-root="../"
-      data-base="https://example.org/acme/def/" data-languages="en,nl" data-label="Shipment"
-      data-gh="https://github.com/mluttikh/acme-logistics-demo/issues/new?template=suggest-change.yml&amp;title=%5Bchange%5D+Shipment&amp;concept=Shipment+%28https%3A%2F%2Fexample.org%2Facme%2Fdef%2Fshipment%29&amp;page=https%3A%2F%2Fmluttikh.github.io%2Facme-logistics-demo%2Fc%2Fshipment.html&amp;version=084ad21&amp;current=A+collection+of+goods+transported+together+from+one+shipper+to+one+consignee+under+a+single+transport+contract.">Suggest changes</button>    <a class="btn" href="https://github.com/mluttikh/acme-logistics-demo/issues/new?template=suggest-change.yml&amp;title=%5Bchange%5D+Shipment&amp;concept=Shipment+%28https%3A%2F%2Fexample.org%2Facme%2Fdef%2Fshipment%29&amp;page=https%3A%2F%2Fmluttikh.github.io%2Facme-logistics-demo%2Fc%2Fshipment.html&amp;version=084ad21&amp;current=A+collection+of+goods+transported+together+from+one+shipper+to+one+consignee+under+a+single+transport+contract." target="_blank" rel="noopener">Describe a change in words</a>
-<a class="btn" href="https://github.com/mluttikh/acme-logistics-demo/issues/new?template=new-term.yml&amp;title=%5Bnew+term%5D+under+Shipment&amp;concept=Shipment+%28https%3A%2F%2Fexample.org%2Facme%2Fdef%2Fshipment%29&amp;page=https%3A%2F%2Fmluttikh.github.io%2Facme-logistics-demo%2Fc%2Fshipment.html&amp;version=084ad21&amp;parent=Shipment+%28https%3A%2F%2Fexample.org%2Facme%2Fdef%2Fshipment%29" target="_blank" rel="noopener">Propose a narrower term</a>    <p class="muted small">Opens a short form on GitHub with this term already filled in. <a href="../feedback.html">More about feedback</a></p>
-<p class="muted small edit-link">Maintainer? <a href="../edit/#term=shipment">Edit this term</a></p>  </aside>
-<script src="../assets/suggest.js" defer></script></div>
+<h2 id="fb-title">Is this right?</h2>    <p>Your input goes straight to the people who maintain this term (@mluttikh).</p>
+    <div class="fb-buttons">
+<a class="btn primary" href="https://github.com/mluttikh/acme-logistics-demo/issues/new?template=term-comment.yml&amp;title=%5Bcomment%5D+Shipment&amp;concept=Shipment+%28https%3A%2F%2Fexample.org%2Facme%2Fdef%2Fshipment%29&amp;page=https%3A%2F%2Fmluttikh.github.io%2Facme-logistics-demo%2Fc%2Fshipment.html&amp;version=084ad21&amp;current=A+collection+of+goods+transported+together+from+one+shipper+to+one+consignee+under+a+single+transport+contract." target="_blank" rel="noopener">Ask or comment</a>    <details class="fb-more">
+      <summary class="btn">Suggest a change</summary>
+      <div class="fb-choices">
+        <button type="button" class="btn js-only" hidden data-suggest-open data-json="../c/shipment.json" data-root="../"
+          data-base="https://example.org/acme/def/" data-languages="en,nl" data-label="Shipment"          data-gh="https://github.com/mluttikh/acme-logistics-demo/issues/new?template=suggest-change.yml&amp;title=%5Bchange%5D+Shipment&amp;concept=Shipment+%28https%3A%2F%2Fexample.org%2Facme%2Fdef%2Fshipment%29&amp;page=https%3A%2F%2Fmluttikh.github.io%2Facme-logistics-demo%2Fc%2Fshipment.html&amp;version=084ad21&amp;current=A+collection+of+goods+transported+together+from+one+shipper+to+one+consignee+under+a+single+transport+contract.">Change the text fields</button>
+<a class="btn" href="https://github.com/mluttikh/acme-logistics-demo/issues/new?template=suggest-change.yml&amp;title=%5Bchange%5D+Shipment&amp;concept=Shipment+%28https%3A%2F%2Fexample.org%2Facme%2Fdef%2Fshipment%29&amp;page=https%3A%2F%2Fmluttikh.github.io%2Facme-logistics-demo%2Fc%2Fshipment.html&amp;version=084ad21&amp;current=A+collection+of+goods+transported+together+from+one+shipper+to+one+consignee+under+a+single+transport+contract." target="_blank" rel="noopener">Describe it in words</a>
+<a class="btn" href="https://github.com/mluttikh/acme-logistics-demo/issues/new?template=new-term.yml&amp;title=%5Bnew+term%5D+under+Shipment&amp;concept=Shipment+%28https%3A%2F%2Fexample.org%2Facme%2Fdef%2Fshipment%29&amp;page=https%3A%2F%2Fmluttikh.github.io%2Facme-logistics-demo%2Fc%2Fshipment.html&amp;version=084ad21&amp;parent=Shipment+%28https%3A%2F%2Fexample.org%2Facme%2Fdef%2Fshipment%29" target="_blank" rel="noopener">Propose a narrower term</a>      </div>
+    </details>
+    <p class="muted small">Opens a short form on GitHub with this term already filled in. <a href="../feedback.html">More about feedback</a></p>
+    </div>
+<p class="muted small edit-link">Maintainer? <a href="../edit/#term=shipment">Edit this term</a></p>  </aside><script src="../assets/suggest.js?v=2da1565378" defer></script></div>
 </main>
 <footer class="wrap foot">
   <span>Acme Logistics Vocabulary · this page: 084ad21, changed 12 December 2026</span>
