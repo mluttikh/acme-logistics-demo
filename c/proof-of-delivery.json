@@ -28,7 +28,11 @@
   "items": []
  },
  "scope": {},
- "usage": {},
+ "usage": {
+  "en": [
+   "Use Proof of delivery, not Delivery, as the evidence that the consignee received a shipment, because the delivery is the handover itself and the proof is its record."
+  ]
+ },
  "notes": [],
  "status": "approved",
  "deprecated": false,
@@ -47,8 +51,23 @@
  "codes": [],
  "mappings": [],
  "classes": [],
- "notConfusedWith": [],
- "mentionedIn": [],
+ "notConfusedWith": [
+  {
+   "iri": "https://example.org/acme/def/delivery",
+   "name": "Delivery",
+   "from": [
+    "a usage rule of Proof of delivery",
+    "the scope note of Delivery"
+   ]
+  }
+ ],
+ "mentionedIn": [
+  {
+   "iri": "https://example.org/acme/def/delivery",
+   "name": "Delivery",
+   "field": "scope"
+  }
+ ],
  "usedBy": [],
  "nonExamples": [],
  "stewards": [

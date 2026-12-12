@@ -28,7 +28,7 @@
   "items": []
  },
  "scope": {
-  "en": "Covers completed handovers only; a failed attempt is not a delivery. For handing goods to a carrier, see Dispatch."
+  "en": "Covers completed handovers only; a failed attempt is not a delivery. For handing goods to a carrier, see Dispatch. For the record that it happened, see Proof of delivery."
  },
  "usage": {
   "en": [
@@ -61,7 +61,16 @@
    "from": [
     "the scope note of Delivery",
     "a usage rule of Delivery",
-    "the scope note of Dispatch"
+    "the scope note of Dispatch",
+    "a usage rule of Dispatch"
+   ]
+  },
+  {
+   "iri": "https://example.org/acme/def/proof-of-delivery",
+   "name": "Proof of delivery",
+   "from": [
+    "the scope note of Delivery",
+    "a usage rule of Proof of delivery"
    ]
   }
  ],
@@ -70,6 +79,16 @@
    "iri": "https://example.org/acme/def/dispatch",
    "name": "Dispatch",
    "field": "scope"
+  },
+  {
+   "iri": "https://example.org/acme/def/dispatch",
+   "name": "Dispatch",
+   "field": "usage"
+  },
+  {
+   "iri": "https://example.org/acme/def/proof-of-delivery",
+   "name": "Proof of delivery",
+   "field": "usage"
   }
  ],
  "usedBy": [],

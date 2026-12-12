@@ -24,7 +24,11 @@
   "items": []
  },
  "scope": {},
- "usage": {},
+ "usage": {
+  "en": [
+   "Use Inbound shipment, not Return shipment, for goods from a supplier, because a return shipment comes from a customer."
+  ]
+ },
  "notes": [],
  "status": "approved",
  "deprecated": false,
@@ -45,8 +49,23 @@
  "codes": [],
  "mappings": [],
  "classes": [],
- "notConfusedWith": [],
- "mentionedIn": [],
+ "notConfusedWith": [
+  {
+   "iri": "https://example.org/acme/def/return-shipment",
+   "name": "Return shipment",
+   "from": [
+    "a usage rule of Inbound shipment",
+    "a usage rule of Return shipment"
+   ]
+  }
+ ],
+ "mentionedIn": [
+  {
+   "iri": "https://example.org/acme/def/return-shipment",
+   "name": "Return shipment",
+   "field": "usage"
+  }
+ ],
  "usedBy": [],
  "nonExamples": [],
  "stewards": [
