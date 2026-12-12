@@ -32,7 +32,11 @@
   "items": []
  },
  "scope": {},
- "usage": {},
+ "usage": {
+  "en": [
+   "If someone asks about the customer of a shipment without saying which, ask whether they mean the shipper or the consignee."
+  ]
+ },
  "notes": [],
  "status": "approved",
  "deprecated": false,

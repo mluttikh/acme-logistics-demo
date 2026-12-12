@@ -52,7 +52,13 @@
  ],
  "classes": [],
  "notConfusedWith": [],
- "mentionedIn": [],
+ "mentionedIn": [
+  {
+   "iri": "https://example.org/acme/def/dispatch",
+   "name": "Dispatch",
+   "field": "usage"
+  }
+ ],
  "usedBy": [],
  "nonExamples": [],
  "stewards": [

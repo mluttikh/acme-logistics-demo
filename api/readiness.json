@@ -34,6 +34,22 @@
    "key": "ai-checked",
    "text": "AI-drafted text has been checked by a person",
    "gap": "AI text not checked"
+  },
+  {
+   "key": "disambiguated",
+   "text": "Says when to use it rather than a term with the same or a similar name",
+   "gap": "not set apart"
+  },
+  {
+   "key": "clean-text",
+   "text": "Its texts are written about the business (no placeholders, capitals or text to an AI)",
+   "gap": "text to fix"
+  },
+  {
+   "key": "guidance",
+   "text": "The module has guidance, within its budget",
+   "gap": "no guidance",
+   "module": true
   }
  ],
  "project": [
@@ -46,16 +62,16 @@
   }
  ],
  "minimum": null,
- "score": 0.975,
- "passed": 318,
- "applicable": 326,
+ "score": 0.981,
+ "passed": 415,
+ "applicable": 423,
  "ready": 49,
  "total": 57,
  "modules": {
   "shipping": {
-   "score": 0.97,
-   "passed": 229,
-   "applicable": 236,
+   "score": 0.977,
+   "passed": 295,
+   "applicable": 302,
    "ready": 35,
    "total": 42,
    "complete": false,
@@ -66,7 +82,10 @@
     "datatype": 0,
     "owner": 0,
     "approved": 7,
-    "ai-checked": 0
+    "ai-checked": 0,
+    "disambiguated": 0,
+    "clean-text": 0,
+    "guidance": 0
    },
    "items": {
     "definition": [],
@@ -81,13 +100,16 @@
      "Transport mode (acmeo:TransportMode)",
      "has carrier (acmeo:hasCarrier)"
     ],
-    "ai-checked": []
+    "ai-checked": [],
+    "disambiguated": [],
+    "clean-text": [],
+    "guidance": []
    }
   },
   "warehousing": {
-   "score": 0.989,
-   "passed": 89,
-   "applicable": 90,
+   "score": 0.992,
+   "passed": 120,
+   "applicable": 121,
    "ready": 14,
    "total": 15,
    "complete": false,
@@ -98,7 +120,10 @@
     "datatype": 0,
     "owner": 0,
     "approved": 1,
-    "ai-checked": 0
+    "ai-checked": 0,
+    "disambiguated": 0,
+    "clean-text": 0,
+    "guidance": 0
    },
    "items": {
     "definition": [],
@@ -109,7 +134,10 @@
     "approved": [
      "Fulfilment centre (acme:fulfilment-centre)"
     ],
-    "ai-checked": []
+    "ai-checked": [],
+    "disambiguated": [],
+    "clean-text": [],
+    "guidance": []
    }
   }
  },

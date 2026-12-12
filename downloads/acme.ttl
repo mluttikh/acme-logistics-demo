@@ -134,7 +134,7 @@ acme:delivery
     skos:altLabel "levering"@nl ;
     skos:definition "The handover of a shipment to the consignee at the agreed place and time."@en,
         "De overdracht van een zending aan de ontvanger op de afgesproken plaats en tijd."@nl ;
-    skos:scopeNote "Covers completed handovers only; a failed attempt is not a delivery. For handing goods to a carrier, see Dispatch."@en ;
+    skos:scopeNote "Covers completed handovers only; a failed attempt is not a delivery. For handing goods to a carrier, see Dispatch. For the record that it happened, see Proof of delivery."@en ;
     cmns-av:usageNote "If someone asks for 'delivery time' without saying which, ask whether they mean the promised time or the actual handover time."@en,
         "Use the delivery date, not the dispatch date, for on-time performance, because the promise to the consignee is about the handover."@en ;
     skos:narrower acme:last-mile-delivery,
@@ -153,6 +153,7 @@ acme:dispatch
     skos:definition "Handing over packed shipping units to a carrier."@en,
         "Het overdragen van verpakte verzendeenheden aan een vervoerder."@nl ;
     skos:scopeNote "Covers handing packed units to a carrier at our facility. For the handover to the consignee, see Delivery."@en ;
+    cmns-av:usageNote "Use the dispatch date, not the delivery date, for warehouse throughput, because dispatch is the handover to the carrier at our facility."@en ;
     skos:broader acme:warehouse-process ;
     skos:related acme:carrier ;
     skos:inScheme acme:warehousing ;
@@ -214,6 +215,7 @@ acme:inbound-shipment
         "Inkomende zending"@nl ;
     skos:definition "A shipment that arrives at one of our facilities from a supplier."@en,
         "Een zending die vanaf een leverancier bij een van onze locaties aankomt."@nl ;
+    cmns-av:usageNote "Use Inbound shipment, not Return shipment, for goods from a supplier, because a return shipment comes from a customer."@en ;
     skos:broader acme:shipment ;
     skos:related acme:receiving ;
     skos:inScheme acme:shipping ;
@@ -566,6 +568,7 @@ acme:proof-of-delivery
     skos:altLabel "POD"@en ;
     skos:definition "A record confirming that the consignee received the shipment, such as a signature or photo."@en,
         "Een vastlegging die bevestigt dat de ontvanger de zending heeft ontvangen, zoals een handtekening of foto."@nl ;
+    cmns-av:usageNote "Use Proof of delivery, not Delivery, as the evidence that the consignee received a shipment, because the delivery is the handover itself and the proof is its record."@en ;
     skos:broader acme:delivery ;
     skos:inScheme acme:shipping ;
     adms:status admsstatus:Completed .
@@ -617,6 +620,7 @@ acme:return-shipment
         "retour"@nl ;
     skos:definition "A shipment sent back by a customer to one of our facilities."@en,
         "Een zending die een klant terugstuurt naar een van onze locaties."@nl ;
+    cmns-av:usageNote "Use Return shipment, not Inbound shipment, for goods a customer sends back, because an inbound shipment comes from a supplier."@en ;
     skos:broader acme:shipment ;
     skos:inScheme acme:shipping ;
     adms:status admsstatus:Completed .
@@ -683,6 +687,7 @@ acme:shipper
         "afzender"@nl ;
     skos:definition "The party that sends a shipment."@en,
         "De partij die een zending verstuurt."@nl ;
+    cmns-av:usageNote "If someone asks about the customer of a shipment without saying which, ask whether they mean the shipper or the consignee."@en ;
     skos:broader acme:party ;
     skos:inScheme acme:shipping ;
     adms:status admsstatus:Completed .

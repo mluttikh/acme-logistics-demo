@@ -35,7 +35,7 @@
     }
    ],
    "skos:scopeNote": {
-    "@value": "Covers completed handovers only; a failed attempt is not a delivery. For handing goods to a carrier, see Dispatch.",
+    "@value": "Covers completed handovers only; a failed attempt is not a delivery. For handing goods to a carrier, see Dispatch. For the record that it happened, see Proof of delivery.",
     "@language": "en"
    },
    "cmns-av:usageNote": [

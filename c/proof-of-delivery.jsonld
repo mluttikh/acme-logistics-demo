@@ -3,6 +3,7 @@
   "acme": "https://example.org/acme/def/",
   "adms": "http://www.w3.org/ns/adms#",
   "admsstatus": "http://purl.org/adms/status/",
+  "cmns-av": "https://www.omg.org/spec/Commons/AnnotationVocabulary/",
   "skos": "http://www.w3.org/2004/02/skos/core#"
  },
  "@graph": [
@@ -33,6 +34,10 @@
      "@language": "nl"
     }
    ],
+   "cmns-av:usageNote": {
+    "@value": "Use Proof of delivery, not Delivery, as the evidence that the consignee received a shipment, because the delivery is the handover itself and the proof is its record.",
+    "@language": "en"
+   },
    "skos:broader": {
     "@id": "acme:delivery"
    },

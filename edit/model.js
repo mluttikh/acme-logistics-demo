@@ -8,6 +8,8 @@ import { Graph, Lookup } from "./store.js";
 import { rank } from "./find.js";
 import { NOTATION, codesFrom, codeLiteral, codeSystems, systemOf, systemName } from "./codes.js";
 import { LIMITS, length, injection } from "./usage.js";
+import { writingProblems } from "./writing.js";
+import { ALLOWED } from "./aiready.js";
 import { MAX_EXPERTS, handle as expertHandle, iriOf as expertIri } from "./experts.js";
 
 const SKOS = (n) => NS.skos + n;
@@ -32,10 +34,11 @@ export const LINK_KINDS = {
   [SKOS("narrowMatch")]: "Narrower match",
   [SKOS("relatedMatch")]: "Related match",
 };
-const TEXT_FIELDS = { labels: SKOS("prefLabel"), definitions: SKOS("definition"), scopeNotes: SKOS("scopeNote"), examples: SKOS("example") };
+const TEXT_FIELDS = { labels: SKOS("prefLabel"), definitions: SKOS("definition"), scopeNotes: SKOS("scopeNote") };
+const EXAMPLE = SKOS("example"); // an example: one per text, any number per language
 // Everything the form manages; any other triple of the term is kept as it is.
 const MANAGED = new Set([
-  ...Object.values(TEXT_FIELDS), SKOS("altLabel"), USAGE_NOTE, CONTACT, SKOS("broader"), SKOS("related"), SKOS("topConceptOf"),
+  ...Object.values(TEXT_FIELDS), SKOS("altLabel"), EXAMPLE, USAGE_NOTE, CONTACT, SKOS("broader"), SKOS("related"), SKOS("topConceptOf"),
   STATUS, DEPRECATED, REPLACED_BY, NOTATION, ...Object.keys(LINK_KINDS),
 ]);
 
@@ -393,8 +396,8 @@ export class Vocabulary {
       } else if (p.v === SKOS("altLabel")) {
         if (o.t === "lit" && !o.dt) (form.synonyms[lang] ||= []).push(o.v);
         else keep(t);
-      } else if (p.v === USAGE_NOTE) {
-        if (o.t === "lit" && !o.dt) (form.usage[lang] ||= []).push(o.v);
+      } else if (p.v === USAGE_NOTE || p.v === EXAMPLE) {
+        if (o.t === "lit" && !o.dt) (form[p.v === EXAMPLE ? "examples" : "usage"][lang] ||= []).push(o.v);
         else keep(t);
       } else if (p.v === CONTACT) {
         if (o.t === "iri") form.experts.push(expertHandle(o.v, this.s.githubWeb));
@@ -424,7 +427,7 @@ export class Vocabulary {
     if (form.status === "deprecated") form.kept = form.kept.filter(([, p, o]) => !(p.v === DEPRECATED && o.v === "true" && o.dt === BOOLEAN));
     form.placed = form.top || form.broader.length > 0;
     for (const list of Object.values(form.synonyms)) list.sort(compareStrings);
-    for (const list of Object.values(form.usage)) list.sort(compareStrings);
+    for (const list of [...Object.values(form.usage), ...Object.values(form.examples)]) list.sort(compareStrings);
     form.experts.sort(compareStrings);
     form.codes.sort((a, b) => compareStrings(a.system, b.system) || compareStrings(a.code, b.code));
     return form;
@@ -458,9 +461,11 @@ export class Vocabulary {
     for (const [lang, values] of Object.entries(form.synonyms)) {
       for (const v of values) if (v.trim()) add(SKOS("altLabel"), lit(v.trim(), lang));
     }
-    for (const [lang, values] of Object.entries(form.usage || {})) {
-      const seen = new Set();
-      for (const v of values) if (v.trim() && !seen.has(v.trim())) { seen.add(v.trim()); add(USAGE_NOTE, lit(v.trim(), lang)); }
+    for (const [key, pred] of [["examples", EXAMPLE], ["usage", USAGE_NOTE]]) {
+      for (const [lang, values] of Object.entries(form[key] || {})) {
+        const seen = new Set();
+        for (const v of values) if (v.trim() && !seen.has(v.trim())) { seen.add(v.trim()); add(pred, lit(v.trim(), lang)); }
+      }
     }
     const experts = new Set((form.experts || []).map((x) => expertIri(x, this.s.githubWeb)).filter(Boolean));
     for (const e of experts) add(CONTACT, iri(e));
@@ -597,6 +602,7 @@ export class Vocabulary {
     }
     this.checkCodes(form, self, err, warn);
     this.checkUsage(form, err, warn);
+    this.checkWriting(form, err, warn, (field, message) => problems.push({ level: "info", field, message }));
     const experts = (form.experts || []).map((x) => x.trim()).filter(Boolean);
     for (const x of experts) if (!expertIri(x, this.s.githubWeb)) err("experts", `Not a GitHub user or team, e-mail address or web address: ${x}. Write @name or @organisation/team.`);
     const known = new Set(experts.map((x) => expertIri(x, this.s.githubWeb)).filter(Boolean));
@@ -608,15 +614,48 @@ export class Vocabulary {
     return problems;
   }
 
-  /** The form's scope note, usage rules and example, as termloom validate checks them (checks.js textChecks):
+  /** The form's scope note, usage rules and examples, as termloom validate checks them (checks.js textChecks):
    * nothing that reads like an instruction to an AI assistant, and short enough for an assistant to take in. */
+  /** Words in capitals that aren't shouting (writing.js): codes, allowed abbreviations, words in names. */
+  knownWords() {
+    const memo = (this._known ||= { version: -1 });
+    if (memo.version === this.version) return memo.words;
+    const out = new Set([...ALLOWED, ...((this.s.readinessAI && this.s.readinessAI.allow) || []).map(String)]);
+    for (const t of this.terms.values()) {
+      for (const x of [...Object.values(t.labels), ...t.synonyms]) for (const w of x.match(/[A-Z][A-Z0-9'’]+/g) || []) out.add(w);
+      for (const c of t.codes || []) out.add(String(c.code).trim());
+    }
+    memo.version = this.version;
+    return (memo.words = out);
+  }
+
+  /** How the form's texts are written (writing.js), as termloom validate says it. */
+  checkWriting(form, err, warn, hint) {
+    const known = this.knownWords();
+    const mine = new Set([...Object.values(form.labels), ...Object.values(form.synonyms).flat()].flatMap((x) => x.match(/[A-Z][A-Z0-9'’]+/g) || []));
+    const fields = [["definitions", "definition", "definition"], ["scopeNotes", "scope", "scope note"], ["usage", "usage", "usage rule"], ["examples", "example", "example"]];
+    for (const [key, field, word] of fields) {
+      for (const [lang, value] of Object.entries(form[key] || {})) {
+        const list = Array.isArray(value) ? value : [value];
+        list.forEach((raw, i) => {
+          const where = `${list.length > 1 || Array.isArray(value) ? ` ${i + 1}` : ""}${lang === this.s.defaultLanguage ? "" : ` (${lang})`}`;
+          for (const p of writingProblems(raw, { field, lang, known: (w) => known.has(w) || mine.has(w) })) {
+            const say = p.level === "error" ? err : p.level === "warning" ? warn : hint;
+            say(key === "definitions" ? "definition" : key === "scopeNotes" ? "scope" : key, `${word[0].toUpperCase()}${word.slice(1)}${where}: ${p.why}.`);
+          }
+        });
+      }
+    }
+  }
+
   checkUsage(form, err, warn) {
-    const langs = new Set([...Object.keys(form.usage || {}), ...Object.keys(form.scopeNotes), ...Object.keys(form.examples)]);
+    const langs = new Set([...Object.keys(form.usage || {}), ...Object.keys(form.scopeNotes), ...Object.keys(form.examples || {})]);
     for (const l of langs) {
       const rules = (form.usage?.[l] || []).map((x) => x.trim()).filter(Boolean);
       const scope = (form.scopeNotes[l] || "").trim();
       const where = l === this.s.defaultLanguage ? "" : ` (${l})`;
-      for (const [field, what, texts] of [["usage", "usage rule", rules], ["scope", "scope note", [scope]], ["example", "example", [(form.examples[l] || "").trim()]]]) {
+      const examples = (form.examples?.[l] || []).map((x) => x.trim()).filter(Boolean);
+      for (const [field, what, texts] of [["usage", "usage rule", rules], ["scope", "scope note", [scope]], ["examples", "example", examples]]) {
         for (const x of texts) {
           const why = x && injection(x);
           if (why) err(field, `This ${what}${where} reads like an instruction to an AI assistant (${why}). Write about the business: what to use, and why.`);
@@ -628,6 +667,13 @@ export class Vocabulary {
       });
       if (rules.length > LIMITS.usageRules) warn("usage", `${rules.length} usage rules${where}: keep to the ${LIMITS.usageRules} that matter most.`);
       if (new Set(rules).size < rules.length) warn("usage", `A usage rule${where} is there twice.`);
+      (form.examples?.[l] || []).forEach((raw, i) => {
+        const x = raw.trim();
+        if (length(x) > LIMITS.example) warn("examples", `Example ${i + 1}${where} has ${length(x)} characters (at most ${LIMITS.example}). Keep examples short and concrete.`);
+        if (/\n/.test(x)) warn("examples", `Example ${i + 1}${where} has more than one line. For another example, use + Add example.`);
+      });
+      if (examples.length > LIMITS.examples) warn("examples", `${examples.length} examples${where}: keep the ${LIMITS.examples} clearest.`);
+      if (new Set(examples).size < examples.length) warn("examples", `An example${where} is there twice.`);
       const total = rules.reduce((n, x) => n + length(x), length(scope));
       if (total > LIMITS.aiText) warn("usage", `Scope note and usage rules${where} have ${total} characters together: keep them under ${LIMITS.aiText}, so an assistant takes them all in.`);
     }
@@ -669,7 +715,7 @@ export class Vocabulary {
     if (!before) return "added";
     const fields = [];
     const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
-    const names = { labels: "name", synonyms: "synonyms", definitions: "definition", scopeNotes: "scope note", examples: "example",
+    const names = { labels: "name", synonyms: "synonyms", definitions: "definition", scopeNotes: "scope note", examples: "examples",
       usage: "usage rules", experts: "experts", broader: "broader term", related: "related terms", codes: "codes", status: "status", replacedBy: "replacement", links: "links",
       module: "module" };
     for (const [k, label] of Object.entries(names)) {

@@ -62,6 +62,11 @@
    "iri": "https://example.org/acme/def/dispatch",
    "name": "Dispatch",
    "field": "scope"
+  },
+  {
+   "iri": "https://example.org/acme/def/dispatch",
+   "name": "Dispatch",
+   "field": "usage"
   }
  ],
  "usedBy": [],

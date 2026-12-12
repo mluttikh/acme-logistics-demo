@@ -73,6 +73,16 @@
    "iri": "https://example.org/acme/def/parcel",
    "name": "Parcel",
    "field": "scope"
+  },
+  {
+   "iri": "https://example.org/acme/def/proof-of-delivery",
+   "name": "Proof of delivery",
+   "field": "usage"
+  },
+  {
+   "iri": "https://example.org/acme/def/shipper",
+   "name": "Shipper",
+   "field": "usage"
   }
  ],
  "usedBy": [],

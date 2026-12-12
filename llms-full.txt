@@ -105,8 +105,8 @@ The handover of a shipment to the consignee at the agreed place and time.
 - It is related to Consignee and Shipment.
 - Usage: If someone asks for 'delivery time' without saying which, ask whether they mean the promised time or the actual handover time.
 - Usage: Use the delivery date, not the dispatch date, for on-time performance, because the promise to the consignee is about the handover.
-- Scope: Covers completed handovers only; a failed attempt is not a delivery. For handing goods to a carrier, see Dispatch.
-- Not to be confused with: Dispatch.
+- Scope: Covers completed handovers only; a failed attempt is not a delivery. For handing goods to a carrier, see Dispatch. For the record that it happened, see Proof of delivery.
+- Not to be confused with: Dispatch, Proof of delivery.
 
 ## Dispatch
 
@@ -117,6 +117,7 @@ Handing over packed shipping units to a carrier.
 - Dispatch is a kind of Warehouse process.
 - It is related to Carrier and Outbound shipment.
 - Also called: goods-out, shipping.
+- Usage: Use the dispatch date, not the delivery date, for warehouse throughput, because dispatch is the handover to the carrier at our facility.
 - Scope: Covers handing packed units to a carrier at our facility. For the handover to the consignee, see Delivery.
 - Not to be confused with: Delivery.
 
@@ -166,6 +167,8 @@ A shipment that arrives at one of our facilities from a supplier.
 
 - Inbound shipment is a kind of Shipment.
 - It is related to Receiving.
+- Usage: Use Inbound shipment, not Return shipment, for goods from a supplier, because a return shipment comes from a customer.
+- Not to be confused with: Return shipment.
 
 ## Inventory
 
@@ -278,6 +281,8 @@ A record confirming that the consignee received the shipment, such as a signatur
 
 - Proof of delivery is a kind of Delivery.
 - Also called: POD.
+- Usage: Use Proof of delivery, not Delivery, as the evidence that the consignee received a shipment, because the delivery is the handover itself and the proof is its record.
+- Not to be confused with: Delivery.
 
 ## Put-away
 
@@ -317,6 +322,8 @@ A shipment sent back by a customer to one of our facilities.
 
 - Return shipment is a kind of Shipment.
 - Also called: return, reverse shipment.
+- Usage: Use Return shipment, not Inbound shipment, for goods a customer sends back, because an inbound shipment comes from a supplier.
+- Not to be confused with: Inbound shipment.
 
 ## Road transport
 
@@ -371,6 +378,7 @@ The party that sends a shipment.
 - Shipper is a kind of Party.
 - In the ontology it is the class Shipper.
 - Also called: consignor, sender.
+- Usage: If someone asks about the customer of a shipment without saying which, ask whether they mean the shipper or the consignee.
 
 ## Shipping unit
 

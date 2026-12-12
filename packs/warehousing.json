@@ -45,6 +45,9 @@
     "goods-out",
     "shipping"
    ],
+   "usage": [
+    "Use the dispatch date, not the delivery date, for warehouse throughput, because dispatch is the handover to the carrier at our facility."
+   ],
    "scope": "Covers handing packed units to a carrier at our facility. For the handover to the consignee, see Delivery.",
    "notConfusedWith": [
     "Delivery"
