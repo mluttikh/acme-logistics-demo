@@ -32,6 +32,7 @@
   "items": []
  },
  "scope": {},
+ "usage": {},
  "notes": [],
  "status": "approved",
  "deprecated": false,
@@ -62,8 +63,13 @@
  "classes": [
   "https://example.org/acme/def/ontology/Container"
  ],
+ "notConfusedWith": [],
+ "mentionedIn": [],
  "usedBy": [],
  "nonExamples": [],
+ "stewards": [
+  "@mluttikh"
+ ],
  "summary": [
   {
    "aspect": "is",

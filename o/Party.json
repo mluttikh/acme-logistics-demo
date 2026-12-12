@@ -24,6 +24,7 @@
   "items": []
  },
  "scope": {},
+ "usage": {},
  "notes": [],
  "status": "approved",
  "deprecated": false,
@@ -53,6 +54,9 @@
  "members": [],
  "usedBy": [],
  "nonExamples": [],
+ "stewards": [
+  "@mluttikh"
+ ],
  "summary": [
   {
    "aspect": "is",

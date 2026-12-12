@@ -3,6 +3,7 @@
   "acme": "https://example.org/acme/def/",
   "adms": "http://www.w3.org/ns/adms#",
   "admsstatus": "http://purl.org/adms/status/",
+  "cmns-av": "https://www.omg.org/spec/Commons/AnnotationVocabulary/",
   "skos": "http://www.w3.org/2004/02/skos/core#"
  },
  "@graph": [
@@ -31,6 +32,20 @@
     {
      "@value": "De overdracht van een zending aan de ontvanger op de afgesproken plaats en tijd.",
      "@language": "nl"
+    }
+   ],
+   "skos:scopeNote": {
+    "@value": "Covers completed handovers only; a failed attempt is not a delivery. For handing goods to a carrier, see Dispatch.",
+    "@language": "en"
+   },
+   "cmns-av:usageNote": [
+    {
+     "@value": "If someone asks for 'delivery time' without saying which, ask whether they mean the promised time or the actual handover time.",
+     "@language": "en"
+    },
+    {
+     "@value": "Use the delivery date, not the dispatch date, for on-time performance, because the promise to the consignee is about the handover.",
+     "@language": "en"
     }
    ],
    "skos:topConceptOf": {

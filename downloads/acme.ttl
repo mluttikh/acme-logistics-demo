@@ -3,6 +3,7 @@
 @prefix acmeo: <https://example.org/acme/def/ontology/> .
 @prefix adms: <http://www.w3.org/ns/adms#> .
 @prefix admsstatus: <http://purl.org/adms/status/> .
+@prefix cmns-av: <https://www.omg.org/spec/Commons/AnnotationVocabulary/> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
@@ -18,6 +19,19 @@ acme:ontology
 acme:shipping
     a skos:ConceptScheme ;
     skos:prefLabel "Shipping"@en ;
+    cmns-av:usageNote """## Covers
+Shipments from our facilities to customers, returns from customers, and the parties and carriers involved. Warehouse work (receiving, storing, picking, packing, dispatch) is in Warehousing.
+
+## Defaults
+- Weights are gross weights in kilograms.
+- Delivery dates are the consignee's local date.
+- A month without a year means the current year.
+
+## Ask first
+- If someone asks about 'volume' without a unit, ask whether they mean shipments, parcels or kilograms.
+
+## Common mistakes
+- Counting parcels as shipments: one shipment can travel as several parcels."""@en ;
     skos:hasTopConcept acme:carrier,
         acme:delivery,
         acme:package-unit,
@@ -29,6 +43,15 @@ acme:shipping
 acme:warehousing
     a skos:ConceptScheme ;
     skos:prefLabel "Warehousing"@en ;
+    cmns-av:usageNote """## Covers
+What happens inside our warehouses: receiving, storing, picking, packing and dispatch. Transport to the customer and the parties involved are in Shipping.
+
+## Defaults
+- Stock quantities are in units of the article, not in cartons or pallets.
+- A day ends at midnight in the warehouse's time zone.
+
+## Common mistakes
+- Adding up inventory over several days: inventory is a stock, so use the quantity on the last day."""@en ;
     skos:hasTopConcept acme:inventory,
         acme:stock-keeping-unit,
         acme:storage-location,
@@ -111,6 +134,9 @@ acme:delivery
     skos:altLabel "levering"@nl ;
     skos:definition "The handover of a shipment to the consignee at the agreed place and time."@en,
         "De overdracht van een zending aan de ontvanger op de afgesproken plaats en tijd."@nl ;
+    skos:scopeNote "Covers completed handovers only; a failed attempt is not a delivery. For handing goods to a carrier, see Dispatch."@en ;
+    cmns-av:usageNote "If someone asks for 'delivery time' without saying which, ask whether they mean the promised time or the actual handover time."@en,
+        "Use the delivery date, not the dispatch date, for on-time performance, because the promise to the consignee is about the handover."@en ;
     skos:narrower acme:last-mile-delivery,
         acme:proof-of-delivery ;
     skos:topConceptOf acme:shipping ;
@@ -126,6 +152,7 @@ acme:dispatch
         "uitslag"@nl ;
     skos:definition "Handing over packed shipping units to a carrier."@en,
         "Het overdragen van verpakte verzendeenheden aan een vervoerder."@nl ;
+    skos:scopeNote "Covers handing packed units to a carrier at our facility. For the handover to the consignee, see Delivery."@en ;
     skos:broader acme:warehouse-process ;
     skos:related acme:carrier ;
     skos:inScheme acme:warehousing ;
@@ -199,6 +226,7 @@ acme:inventory
     skos:altLabel "stock"@en ;
     skos:definition "The quantity of goods held in stock at a given moment."@en,
         "De hoeveelheid goederen die op een bepaald moment op voorraad is."@nl ;
+    cmns-av:usageNote "Inventory must not be summed across dates; for a period, use the quantity on its last day, because inventory is a stock, not a flow."@en ;
     skos:topConceptOf acme:warehousing ;
     skos:inScheme acme:warehousing ;
     adms:status admsstatus:Completed .
@@ -499,6 +527,7 @@ acme:parcel
         "pakje"@nl ;
     skos:definition "A shipping unit small enough for one person to lift, usually sent through a parcel carrier."@en,
         "Een verzendeenheid die klein genoeg is om door één persoon te worden getild."@nl ;
+    skos:scopeNote "Covers one packed piece. For everything sent to one consignee at one time, which can travel as several parcels, see Shipment."@en ;
     skos:broader acme:shipping-unit ;
     skos:related acme:packing ;
     skos:inScheme acme:shipping ;
@@ -634,6 +663,7 @@ acme:shipment
     skos:altLabel "consignment"@en ;
     skos:definition "A collection of goods transported together from one shipper to one consignee under a single transport contract."@en,
         "Een verzameling goederen die samen worden vervoerd van één verzender naar één ontvanger onder één vervoerscontract."@nl ;
+    cmns-av:usageNote "Count shipments, not parcels, for shipment volume, because one shipment can travel as several parcels."@en ;
     skos:example "Forty cartons of coffee sent from the Rotterdam warehouse to one café chain."@en ;
     skos:narrower acme:inbound-shipment,
         acme:outbound-shipment,
@@ -799,6 +829,12 @@ acmeid:sea
     skos:definition "Transport by ship."@en ;
     adms:status admsstatus:Completed ;
     rdfs:isDefinedBy acme:shipping .
+
+cmns-av:usageNote
+    a owl:AnnotationProperty ;
+    rdfs:label "usage note"@en ;
+    skos:definition "note that provides information about how a given resource is used or may be extended"@en ;
+    rdfs:subPropertyOf skos:note .
 
 _:b0
     a owl:AllDisjointClasses ;

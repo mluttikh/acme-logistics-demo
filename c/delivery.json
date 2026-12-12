@@ -27,7 +27,15 @@
   "texts": {},
   "items": []
  },
- "scope": {},
+ "scope": {
+  "en": "Covers completed handovers only; a failed attempt is not a delivery. For handing goods to a carrier, see Dispatch."
+ },
+ "usage": {
+  "en": [
+   "If someone asks for 'delivery time' without saying which, ask whether they mean the promised time or the actual handover time.",
+   "Use the delivery date, not the dispatch date, for on-time performance, because the promise to the consignee is about the handover."
+  ]
+ },
  "notes": [],
  "status": "approved",
  "deprecated": false,
@@ -46,8 +54,29 @@
  "codes": [],
  "mappings": [],
  "classes": [],
+ "notConfusedWith": [
+  {
+   "iri": "https://example.org/acme/def/dispatch",
+   "name": "Dispatch",
+   "from": [
+    "the scope note of Delivery",
+    "a usage rule of Delivery",
+    "the scope note of Dispatch"
+   ]
+  }
+ ],
+ "mentionedIn": [
+  {
+   "iri": "https://example.org/acme/def/dispatch",
+   "name": "Dispatch",
+   "field": "scope"
+  }
+ ],
  "usedBy": [],
  "nonExamples": [],
+ "stewards": [
+  "@mluttikh"
+ ],
  "summary": [
   {
    "aspect": "is",

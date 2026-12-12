@@ -43,6 +43,10 @@
      "@language": "nl"
     }
    ],
+   "skos:scopeNote": {
+    "@value": "Covers handing packed units to a carrier at our facility. For the handover to the consignee, see Delivery.",
+    "@language": "en"
+   },
    "skos:broader": {
     "@id": "acme:warehouse-process"
    },

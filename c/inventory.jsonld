@@ -3,6 +3,7 @@
   "acme": "https://example.org/acme/def/",
   "adms": "http://www.w3.org/ns/adms#",
   "admsstatus": "http://purl.org/adms/status/",
+  "cmns-av": "https://www.omg.org/spec/Commons/AnnotationVocabulary/",
   "skos": "http://www.w3.org/2004/02/skos/core#"
  },
  "@graph": [
@@ -33,6 +34,10 @@
      "@language": "nl"
     }
    ],
+   "cmns-av:usageNote": {
+    "@value": "Inventory must not be summed across dates; for a period, use the quantity on its last day, because inventory is a stock, not a flow.",
+    "@language": "en"
+   },
    "skos:topConceptOf": {
     "@id": "acme:warehousing"
    },

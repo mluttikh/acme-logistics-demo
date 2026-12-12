@@ -23,11 +23,14 @@ import { Graph } from "./store.js";
 import { readPattern, fillPattern } from "./patterns.js";
 import { similarNames } from "./duplicates.js";
 import { mentionsIn } from "./mentions.js";
+import { LIMITS, length, injection } from "./usage.js";
+import { MAX_EXPERTS, parse as parseExperts } from "./experts.js";
 import { MATCH_KINDS, lookupSources, suggestLocal, lookupOutside, matchesOf, mappingPlan } from "./lookup.js";
 import { $, h, clone, toast, notice, day } from "./ui.js";
 import { VirtualList, treeRows, pathsTo } from "./tree.js";
 import { rank, reason } from "./find.js";
-import { entity, pageHtml, historyHtml, summaryHtml, usedByHtml, PAGE_KINDS } from "./page.js";
+import { entity, pageHtml, historyHtml, summaryHtml, usedByHtml, PAGE_KINDS, termTexts } from "./page.js";
+import { oneSided, whereWords } from "./contrasts.js";
 import { definitionHelp } from "./define.js";
 import { FACETS, VALUE_NAMES, facetRows as tableRows, filterRows, facetCounts, queryOrder, queues, viewText, readView, viewPath, viewKind } from "./facets.js";
 
@@ -729,7 +732,49 @@ function renderModule(id) {
     hasOntology(id) ? h("button", { class: "ed-btn", type: "button", onclick: () => go(`onto=${id}`) }, "Ontology") : null,
     canWrite ? h("button", { class: "ed-btn", type: "button", onclick: () => askReplace(id) }, "Find and replace…") : null),
     sheetSection(id), patternSection(id));
+  parts.splice(4, 0, guidanceSection(id));
   $("#ed-content").replaceChildren(h("div", { class: "ed-welcome" }, ...parts));
+}
+
+/** A module's guidance (cmns-av:usageNote on its scheme): what holds across its terms, for people and AI
+ * assistants, under four headings. Changing it is a major change: the module's steward approves it. */
+const GUIDANCE_TEMPLATE = "## Covers\nWhat the module is about, what it isn't, and where to look instead.\n\n## Defaults\n- \n\n## Ask first\n- If someone asks about … without saying which, ask whether they mean … or ….\n\n## Common mistakes\n- ";
+function guidanceSection(id) {
+  const lang = S.defaultLanguage;
+  const before = V.guidance(id, lang);
+  const count = h("span", { class: "ed-usage-count" });
+  const status = h("span", { class: "ed-status" });
+  const area = h("textarea", { class: "ed-input", rows: 12, disabled: !canWrite, lang, name: "guidance", "aria-label": "Guidance for this module",
+    oninput: () => update() }, before);
+  const save = h("button", { class: "ed-btn primary", type: "button", disabled: true, onclick: async () => {
+    save.disabled = true; status.textContent = "Saving…";
+    const change = V.guidanceChange(id, lang, area.value);
+    try {
+      await B.commit([{ ...change, sha: V.files.has(change.path) ? await blobSha(V.files.get(change.path).text) : null }], `Change the guidance of ${moduleOf(id).title}`);
+      V.setFile(change.path, change.text);
+      await refreshChanges();
+      toast(`Saved the guidance of ${moduleOf(id).title}.`);
+      reportChecks([change.path]);
+      renderModule(id);
+    } catch (e) { status.textContent = ""; save.disabled = false; notice(`Could not save: ${e.message}`, true); }
+  } }, "Save guidance");
+  const problems = h("ul", { class: "ed-problems", "aria-live": "polite" });
+  function update() {
+    const text = area.value.trim();
+    const n = length(text);
+    count.textContent = `${n} / ${LIMITS.aiText}`;
+    count.className = `ed-usage-count ${n > LIMITS.aiText ? "over" : n > LIMITS.guidance ? "long" : ""}`;
+    const why = text && injection(text);
+    problems.replaceChildren(...(why ? [h("li", { class: "error" }, `This reads like an instruction to an AI assistant (${why}). Write about the business.`)] : []));
+    save.disabled = !canWrite || text === before.trim() || !!why;
+  }
+  update();
+  return h("section", { class: "ed-section" }, h("h2", {}, "Guidance for this module"),
+    h("p", { class: "ed-hint" }, "What holds across its terms: what it covers, defaults, what to ask first, common mistakes. AI assistants read it before the terms; a term's usage rule comes first where the two differ. About 1,500 characters. A change is approved by the module's steward."),
+    area, h("div", { class: "ed-usage-meta" }, count),
+    problems,
+    canWrite ? h("div", { class: "ed-actions" }, save,
+      before ? null : h("button", { class: "ed-btn", type: "button", onclick: () => { area.value = GUIDANCE_TEMPLATE; update(); area.focus(); } }, "Start with the headings"), status) : null);
 }
 
 function setModule(id) {
@@ -1096,7 +1141,8 @@ async function renderReviewRoom(n) {
   const changeRow = (e, c) => {
     const reason = h("input", { type: "text", class: "ed-reason", placeholder: "Why? (optional)", "aria-label": `Why leave out: ${c.text}`, hidden: true,
       oninput: () => { reasons[c.id] = reason.value; } });
-    const row = h("li", { class: `ed-change ${c.op}` }, h("span", { class: "ed-sign", "aria-hidden": "true" }, SIGN[c.op]), h("span", { class: "ed-change-text" }, c.text));
+    const row = h("li", { class: `ed-change ${c.op}` }, h("span", { class: "ed-sign", "aria-hidden": "true" }, SIGN[c.op]), h("span", { class: "ed-change-text" }, c.text),
+      c.told ? [" ", h("span", { class: "ed-tag ai", title: "A usage rule: a major change, in any language. The module's steward approves it." }, "changes what AI assistants are told")] : null);
     if (c.fixed) { row.append(h("small", { class: "muted" }, " (goes with the other changes)")); return row; }
     const keep = h("button", { type: "button", class: "ed-btn small", "aria-pressed": "true" }, "Accept");
     const drop = h("button", { type: "button", class: "ed-btn small", "aria-pressed": "false" }, "Leave out");
@@ -1617,10 +1663,13 @@ function renderForm() {
       ro ? null : assistBox(),
       ro ? null : aiBox(form, "definition"),
       ro ? null : lookupBox(form)),
-    h("section", { class: "ed-section" }, h("h2", {}, "Examples and scope"),
-      h("div", { class: "ed-grid2" },
-        field("Example", "", text("examples", lang, { long: true, rows: 2 })),
-        field("Scope", "When to use it, and when not.", text("scopeNotes", lang, { long: true, rows: 2 })))),
+    h("section", { class: "ed-section" }, h("h2", {}, "How to use"),
+      field("Scope", "What it covers and what it doesn't, and which term to use for the rest.", text("scopeNotes", lang, { long: true, rows: 2 }), "scope"),
+      h("div", { class: "ed-field", dataset: { field: "usage" } }, h("span", {}, "Usage rules"),
+        h("span", { class: "ed-hint" }, "How your organisation uses it: what to use for what, and why. One rule each, about 150 characters. AI assistants are told these; a steward approves them. ",
+          h("a", { href: "https://mluttikh.github.io/termloom/guides/stewards/usage-rules/", target: "_blank", rel: "noopener" }, "How to write them")),
+        usageRules(form, lang, ro), ro || form.isNew ? null : matchingNotes(form, lang)),
+      field("Example", "", text("examples", lang, { long: true, rows: 2 }), "example")),
     ro && !form.codes.length ? null : h("section", { class: "ed-section" }, h("h2", {}, "Codes"),
       h("div", { class: "ed-field", dataset: { field: "codes" } },
         h("p", { class: "ed-hint" }, "What systems and data store for this term, such as ROAD for Road transport. Each code belongs to a code system, and means one term in it."),
@@ -1640,14 +1689,18 @@ function renderForm() {
       ro ? null : aiBox(form, "translations"),
       others.map((l) => h("div", { class: "ed-lang" }, h("h3", {}, langName(l)),
         h("div", { class: "ed-grid2" }, field("Name", "", text("labels", l)), field("Other names", "", chips(form, l, ro))),
-        field("Definition", "", text("definitions", l, { long: true, rows: 2 }))))) : null,
+        field("Definition", "", text("definitions", l, { long: true, rows: 2 })),
+        ro && !(form.usage[l] || []).length ? null : h("div", { class: "ed-field" }, h("span", {}, "Usage rules"), usageRules(form, l, ro))))) : null,
     show.links ? h("section", { class: "ed-section" }, h("h2", {}, "Links to other vocabularies"),
       field("Links", "Web pages or terms in other vocabularies about the same thing.", linkRows, "links"),
       ro ? null : h("button", { class: "ed-btn", type: "button", onclick: () => { form.links.push({ kind: Object.keys(LINK_KINDS)[0], url: "" }); drawLinks(); markDirty(); } }, "+ Add link")) : null,
     h("section", { class: "ed-section" }, h("h2", {}, "Status"),
       field("Status", "", h("select", { disabled: ro, name: "status", onchange: (e) => { form.status = e.target.value; replaced.hidden = form.status !== "deprecated"; hint.textContent = statusHelp[form.status] || ""; markDirty(); } },
         Object.keys(S.statuses).map((k) => h("option", { value: k, selected: k === form.status }, k[0].toUpperCase() + k.slice(1)))), "status"),
-      h("p", { class: "ed-hint" }), replaced),
+      h("p", { class: "ed-hint" }), replaced,
+      field("Experts", `Who to ask about this term: GitHub users or teams, such as @ana-ops or @acme/fleet, separated by ";". At most ${MAX_EXPERTS}; the module's steward${moduleOf(form.module).steward ? ` (${moduleOf(form.module).steward})` : ""} is asked anyway. Not taken over by narrower terms.`,
+        h("input", { class: "ed-input", name: "experts", disabled: ro, value: (form.experts || []).join("; "), placeholder: "@name",
+          oninput: (e) => { form.experts = parseExperts(e.target.value); markDirty(); } }), "experts")),
     form.isNew ? null : historySection(editor.file.path),
     sourceBox,
     effectsBox(),
@@ -2054,6 +2107,65 @@ function chips(form, lang, ro, key = "synonyms") {
     box.replaceChildren(...list.map((s, i) => h("span", { class: "ed-chip" }, s,
       ro ? null : h("button", { type: "button", "aria-label": `Remove ${s}`, onclick: () => { list.splice(i, 1); draw(); markDirty(); } }, "×"))), input);
   }
+  draw();
+  return box;
+}
+
+/** The usage rules of a term in one language: one text each, with its length, and patterns to start from. */
+const USAGE_PATTERNS = [
+  ["Use … , not … , for …", (n) => `Use ${n}, not …, for …, because ….`],
+  ["Count … , not … , for …", (n) => `Count ${n}, not …, for …, because ….`],
+  ["… must not …", (n) => `${n} must not be …, because ….`],
+  ["If someone asks about … , ask …", (n) => `If someone asks about '…' without saying which, ask whether they mean ${n} or ….`],
+];
+function usageRules(form, lang, ro) {
+  const list = ((form.usage ||= {})[lang] ||= []);
+  const box = h("div", { class: "ed-usage" });
+  const rows = h("ol", { class: "ed-usage-rules" });
+  const counter = (x) => {
+    const n = length(x.trim());
+    return [`${n} / ${LIMITS.usageRule}`, n > LIMITS.usageRule ? "over" : n > 150 ? "long" : ""];
+  };
+  const draw = (focus = -1) => {
+    rows.replaceChildren(...list.map((value, i) => {
+      const [words, cls] = counter(value);
+      const count = h("span", { class: `ed-usage-count ${cls}`, "aria-live": "polite" }, words);
+      const area = h("textarea", { class: "ed-input", rows: 2, disabled: ro, lang, name: `usage-${lang}-${i}`, "aria-label": `Usage rule ${i + 1} (${langName(lang)})`,
+        oninput: (e) => { list[i] = e.target.value; const [w, c] = counter(e.target.value); count.textContent = w; count.className = `ed-usage-count ${c}`; markDirty(); } }, value);
+      return h("li", {}, area, h("span", { class: "ed-usage-meta" }, count,
+        ro ? null : h("button", { class: "ed-btn link", type: "button", "aria-label": `Remove usage rule ${i + 1}`, onclick: () => { list.splice(i, 1); draw(); markDirty(); } }, "Remove")));
+    }));
+    if (focus >= 0) rows.querySelectorAll("textarea")[focus]?.focus();
+  };
+  const add = (value = "") => { list.push(value); draw(list.length - 1); markDirty(); };
+  const name = () => (form.labels[lang] || form.labels[S.defaultLanguage] || "…").trim() || "…";
+  draw();
+  box.append(rows);
+  if (!ro) box.append(h("div", { class: "ed-usage-add" },
+    h("button", { class: "ed-btn", type: "button", onclick: () => add() }, "+ Add usage rule"),
+    h("select", { "aria-label": "Start a usage rule from a pattern", onchange: (e) => { const p = USAGE_PATTERNS[+e.target.value]; e.target.value = ""; if (p) add(p[1](name())); } },
+      h("option", { value: "" }, "Start from a pattern…"), USAGE_PATTERNS.map(([label], i) => h("option", { value: String(i) }, label)))));
+  return box;
+}
+
+/** Other terms whose scope note or usage rules set them apart from this one, while this one doesn't name them
+ * (the check one-sided-contrast): each with "Draft the matching note", which starts a usage rule here. */
+function matchingNotes(form, lang) {
+  let found;
+  try { found = oneSided(termTexts(V, O)).filter((x) => x.to === form.iri); } catch { return null; }
+  const mine = (form.usage[lang] || []).join(" ") + " " + (form.scopeNotes[lang] || "");
+  found = found.filter((x) => !mine.toLowerCase().includes(V.label(x.from, lang).toLowerCase()));
+  if (!found.length) return null;
+  const box = h("div", { class: "ed-matching" });
+  const draw = () => box.replaceChildren(...found.map((x) => {
+    const other = V.label(x.from, lang);
+    return h("p", { class: "ed-hint" }, `${whereWords(x.field, other)[0].toUpperCase()}${whereWords(x.field, other).slice(1)} sets ${other} apart from this term, but this term doesn't name ${other}. `,
+      h("button", { class: "ed-btn link", type: "button", onclick: () => {
+        (form.usage[lang] ||= []).push(`Use ${form.labels[lang] || V.label(form.iri, lang)}, not ${other}, for …, because ….`);
+        found = found.filter((y) => y !== x);
+        renderForm(); markDirty();
+      } }, "Draft the matching note"));
+  }));
   draw();
   return box;
 }

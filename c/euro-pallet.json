@@ -29,6 +29,7 @@
   "items": []
  },
  "scope": {},
+ "usage": {},
  "notes": [],
  "status": "approved",
  "deprecated": false,
@@ -48,8 +49,13 @@
  "codes": [],
  "mappings": [],
  "classes": [],
+ "notConfusedWith": [],
+ "mentionedIn": [],
  "usedBy": [],
  "nonExamples": [],
+ "stewards": [
+  "@mluttikh"
+ ],
  "summary": [
   {
    "aspect": "is",

@@ -39,6 +39,10 @@
      "@language": "nl"
     }
    ],
+   "skos:scopeNote": {
+    "@value": "Covers one packed piece. For everything sent to one consignee at one time, which can travel as several parcels, see Shipment.",
+    "@language": "en"
+   },
    "skos:broader": {
     "@id": "acme:shipping-unit"
    },

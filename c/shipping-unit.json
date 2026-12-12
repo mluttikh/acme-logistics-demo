@@ -32,6 +32,7 @@
   "items": []
  },
  "scope": {},
+ "usage": {},
  "notes": [],
  "status": "approved",
  "deprecated": false,
@@ -52,6 +53,8 @@
  "classes": [
   "https://example.org/acme/def/ontology/ShippingUnit"
  ],
+ "notConfusedWith": [],
+ "mentionedIn": [],
  "usedBy": [
   {
    "how": "Replaces",
@@ -61,6 +64,9 @@
   }
  ],
  "nonExamples": [],
+ "stewards": [
+  "@mluttikh"
+ ],
  "summary": [
   {
    "aspect": "is",

@@ -24,6 +24,7 @@
   "items": []
  },
  "scope": {},
+ "usage": {},
  "notes": [],
  "status": "approved",
  "deprecated": false,
@@ -41,8 +42,13 @@
  "classes": [
   "https://example.org/acme/def/ontology/Party"
  ],
+ "notConfusedWith": [],
+ "mentionedIn": [],
  "usedBy": [],
  "nonExamples": [],
+ "stewards": [
+  "@mluttikh"
+ ],
  "summary": [
   {
    "aspect": "is",

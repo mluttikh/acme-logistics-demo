@@ -32,6 +32,11 @@
   "items": []
  },
  "scope": {},
+ "usage": {
+  "en": [
+   "Count shipments, not parcels, for shipment volume, because one shipment can travel as several parcels."
+  ]
+ },
  "notes": [],
  "status": "approved",
  "deprecated": false,
@@ -53,8 +58,28 @@
  "classes": [
   "https://example.org/acme/def/ontology/Shipment"
  ],
+ "notConfusedWith": [
+  {
+   "iri": "https://example.org/acme/def/parcel",
+   "name": "Parcel",
+   "from": [
+    "a usage rule of Shipment",
+    "the scope note of Parcel"
+   ]
+  }
+ ],
+ "mentionedIn": [
+  {
+   "iri": "https://example.org/acme/def/parcel",
+   "name": "Parcel",
+   "field": "scope"
+  }
+ ],
  "usedBy": [],
  "nonExamples": [],
+ "stewards": [
+  "@mluttikh"
+ ],
  "summary": [
   {
    "aspect": "is",

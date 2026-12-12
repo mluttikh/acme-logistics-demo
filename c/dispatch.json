@@ -31,7 +31,10 @@
   "texts": {},
   "items": []
  },
- "scope": {},
+ "scope": {
+  "en": "Covers handing packed units to a carrier at our facility. For the handover to the consignee, see Delivery."
+ },
+ "usage": {},
  "notes": [],
  "status": "approved",
  "deprecated": false,
@@ -53,8 +56,34 @@
  "codes": [],
  "mappings": [],
  "classes": [],
+ "notConfusedWith": [
+  {
+   "iri": "https://example.org/acme/def/delivery",
+   "name": "Delivery",
+   "from": [
+    "the scope note of Dispatch",
+    "the scope note of Delivery",
+    "a usage rule of Delivery"
+   ]
+  }
+ ],
+ "mentionedIn": [
+  {
+   "iri": "https://example.org/acme/def/delivery",
+   "name": "Delivery",
+   "field": "scope"
+  },
+  {
+   "iri": "https://example.org/acme/def/delivery",
+   "name": "Delivery",
+   "field": "usage"
+  }
+ ],
  "usedBy": [],
  "nonExamples": [],
+ "stewards": [
+  "@mluttikh"
+ ],
  "summary": [
   {
    "aspect": "is",

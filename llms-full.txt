@@ -2,6 +2,45 @@
 
 > Every term, class, property and individual, in words.
 
+## Guidance for Shipping
+
+A term's usage rule comes before this guidance where the two differ.
+
+### Covers
+
+Shipments from our facilities to customers, returns from customers, and the parties and carriers involved. Warehouse work (receiving, storing, picking, packing, dispatch) is in Warehousing.
+
+### Defaults
+
+- Weights are gross weights in kilograms.
+- Delivery dates are the consignee's local date.
+- A month without a year means the current year.
+
+### Ask first
+
+- If someone asks about 'volume' without a unit, ask whether they mean shipments, parcels or kilograms.
+
+### Common mistakes
+
+- Counting parcels as shipments: one shipment can travel as several parcels.
+
+## Guidance for Warehousing
+
+A term's usage rule comes before this guidance where the two differ.
+
+### Covers
+
+What happens inside our warehouses: receiving, storing, picking, packing and dispatch. Transport to the customer and the parties involved are in Shipping.
+
+### Defaults
+
+- Stock quantities are in units of the article, not in cartons or pallets.
+- A day ends at midnight in the warehouse's time zone.
+
+### Common mistakes
+
+- Adding up inventory over several days: inventory is a stock, so use the quantity on the last day.
+
 ## Air transport
 
 Term in Shipping, approved. Page: https://mluttikh.github.io/acme-logistics-demo/c/air-transport.html. IRI: <https://example.org/acme/def/air-transport>
@@ -64,6 +103,10 @@ The handover of a shipment to the consignee at the agreed place and time.
 - Delivery is a top term of Shipping.
 - It has 2 narrower terms: Last-mile delivery and Proof of delivery.
 - It is related to Consignee and Shipment.
+- Usage: If someone asks for 'delivery time' without saying which, ask whether they mean the promised time or the actual handover time.
+- Usage: Use the delivery date, not the dispatch date, for on-time performance, because the promise to the consignee is about the handover.
+- Scope: Covers completed handovers only; a failed attempt is not a delivery. For handing goods to a carrier, see Dispatch.
+- Not to be confused with: Dispatch.
 
 ## Dispatch
 
@@ -74,6 +117,8 @@ Handing over packed shipping units to a carrier.
 - Dispatch is a kind of Warehouse process.
 - It is related to Carrier and Outbound shipment.
 - Also called: goods-out, shipping.
+- Scope: Covers handing packed units to a carrier at our facility. For the handover to the consignee, see Delivery.
+- Not to be confused with: Delivery.
 
 ## Distribution centre
 
@@ -131,6 +176,7 @@ The quantity of goods held in stock at a given moment.
 - Inventory is a top term of Warehousing.
 - It is related to Stock-keeping unit and Warehouse.
 - Also called: stock.
+- Usage: Inventory must not be summed across dates; for a period, use the quantity on its last day, because inventory is a stock, not a flow.
 
 ## Last-mile delivery
 
@@ -201,6 +247,8 @@ A shipping unit small enough for one person to lift, usually sent through a parc
 - It is related to Last-mile delivery and Packing.
 - In the ontology it is the class Parcel.
 - Also called: package.
+- Scope: Covers one packed piece. For everything sent to one consignee at one time, which can travel as several parcels, see Shipment.
+- Not to be confused with: Shipment.
 
 ## Party
 
@@ -310,7 +358,9 @@ A collection of goods transported together from one shipper to one consignee und
 - It is related to Carrier and Delivery.
 - In the ontology it is the class Shipment.
 - Also called: consignment.
+- Usage: Count shipments, not parcels, for shipment volume, because one shipment can travel as several parcels.
 - Example: Forty cartons of coffee sent from the Rotterdam warehouse to one café chain.
+- Not to be confused with: Parcel.
 
 ## Shipper
 
