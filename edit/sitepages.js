@@ -1,16 +1,16 @@
 // The website's entity pages, made with the editor's own page (page.js) when the site is built: termloom
 // build calls load() once with the project, then render() for the pages, a few hundred at a time (engine.py).
 
-import { Vocabulary } from "./model.js?v=73f2061eb1";
-import { Ontology } from "./ontology.js?v=73f2061eb1";
-import { entity, pageHtml, entityJson, entityText } from "./page.js?v=73f2061eb1";
-import { toJsonLd } from "./turtle.js?v=73f2061eb1";
-import { lensFigure, lensModel, lensLayout, lensSvgFile, lensMermaid, edgesOf } from "./lens.js?v=73f2061eb1";
-import { mapTree, mapData } from "./map.js?v=73f2061eb1";
-import { beforeModel, changesBetween } from "./compare.js?v=73f2061eb1";
-import { networkGraph, networkLayout, networkData } from "./network.js?v=73f2061eb1";
-import { search as agentSearch, neighbours as agentNeighbours } from "./agent.js?v=73f2061eb1";
-import { withhold } from "./usage.js?v=73f2061eb1";
+import { Vocabulary } from "./model.js?v=c688dedd8c";
+import { Ontology } from "./ontology.js?v=c688dedd8c";
+import { entity, pageHtml, entityJson, entityText } from "./page.js?v=c688dedd8c";
+import { toJsonLd } from "./turtle.js?v=c688dedd8c";
+import { lensFigure, lensModel, lensLayout, lensSvgFile, lensMermaid, edgesOf } from "./lens.js?v=c688dedd8c";
+import { mapTree, mapData } from "./map.js?v=c688dedd8c";
+import { beforeModel, changesBetween } from "./compare.js?v=c688dedd8c";
+import { networkGraph, networkLayout, networkData } from "./network.js?v=c688dedd8c";
+import { search as agentSearch, neighbours as agentNeighbours } from "./agent.js?v=c688dedd8c";
+import { withhold } from "./usage.js?v=c688dedd8c";
 
 let V = null, O = null, urls = {}, site = "", diff = null, provenance = [];
 

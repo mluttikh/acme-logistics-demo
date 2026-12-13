@@ -14,7 +14,7 @@
 // where a term is { t: "iri", v } or { t: "lit", v, lang, dt }. A restriction's value is "" for owl:Thing (some,
 // only) or for no class at all (min, max, exactly).
 
-import { NS, iri, lit, bnode, termKey } from "./turtle.js?v=73f2061eb1";
+import { NS, iri, lit, bnode, termKey } from "./turtle.js?v=c688dedd8c";
 
 const OWL = (n) => NS.owl + n;
 const RDF_TYPE = NS.rdf + "type";
