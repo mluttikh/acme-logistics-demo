@@ -3,36 +3,36 @@
 // Locally (`termloom edit`) saves go to the project's files; on the website they become commits on a
 // personal branch, and "Submit for review" opens a pull request.
 
-import { Vocabulary, LINK_KINDS, slugify } from "./model.js?v=73f2061eb1";
-import { Ontology, KIND_NAMES, CHARACTERISTICS, classId, propertyId, classIndex } from "./ontology.js?v=73f2061eb1";
-import { NS } from "./turtle.js?v=73f2061eb1";
-import { expressionWords, ExpressionError, facetDatatype } from "./expressions.js?v=73f2061eb1";
-import { Shapes, SEVERITIES } from "./shapes.js?v=73f2061eb1";
-import { LocalBackend, GitHubBackend, ConflictError, blobSha, tokenUrl, checkToken } from "./backends.js?v=73f2061eb1";
-import { exportSheet, columnHelp, writeXlsx, toCsv, readTable, planImport, sentence } from "./sheet.js?v=73f2061eb1";
-import { mergePlan, deprecatePlan, moveBranchPlan, replacePlan, renamePlan, branchOf } from "./bulk.js?v=73f2061eb1";
-import { lensView } from "./lensview.js?v=73f2061eb1";
-import { kindOf } from "./lens.js?v=73f2061eb1";
-import { mapTree } from "./map.js?v=73f2061eb1";
-import { mapView } from "./mapview.js?v=73f2061eb1";
-import { beforeModel, changesBetween } from "./compare.js?v=73f2061eb1";
-import { consequences, proposalEffects } from "./consequences.js?v=73f2061eb1";
-import { usesOf, usedBy, dataEffects, requests } from "./datause.js?v=73f2061eb1";
-import { proposalChanges, leaveOut, overlaps, aboutComment, threads, reviewBody } from "./reviewroom.js?v=73f2061eb1";
-import { Graph } from "./store.js?v=73f2061eb1";
-import { readPattern, fillPattern } from "./patterns.js?v=73f2061eb1";
-import { similarNames } from "./duplicates.js?v=73f2061eb1";
-import { mentionsIn } from "./mentions.js?v=73f2061eb1";
-import { LIMITS, length, injection } from "./usage.js?v=73f2061eb1";
-import { MAX_EXPERTS, parse as parseExperts } from "./experts.js?v=73f2061eb1";
-import { MATCH_KINDS, lookupSources, suggestLocal, lookupOutside, matchesOf, mappingPlan } from "./lookup.js?v=73f2061eb1";
-import { $, h, clone, toast, notice, failed, plainError, day, markActive } from "./ui.js?v=73f2061eb1";
-import { VirtualList, treeRows, pathsTo } from "./tree.js?v=73f2061eb1";
-import { rank, reason } from "./find.js?v=73f2061eb1";
-import { entity, pageHtml, historyHtml, summaryHtml, usedByHtml, PAGE_KINDS, termTexts } from "./page.js?v=73f2061eb1";
-import { oneSided, whereWords } from "./contrasts.js?v=73f2061eb1";
-import { definitionHelp } from "./define.js?v=73f2061eb1";
-import { FACETS, VALUE_NAMES, facetRows as tableRows, filterRows, facetCounts, queryOrder, queues, viewText, readView, viewPath, viewKind } from "./facets.js?v=73f2061eb1";
+import { Vocabulary, LINK_KINDS, slugify } from "./model.js?v=c688dedd8c";
+import { Ontology, KIND_NAMES, CHARACTERISTICS, classId, propertyId, classIndex } from "./ontology.js?v=c688dedd8c";
+import { NS } from "./turtle.js?v=c688dedd8c";
+import { expressionWords, ExpressionError, facetDatatype } from "./expressions.js?v=c688dedd8c";
+import { Shapes, SEVERITIES } from "./shapes.js?v=c688dedd8c";
+import { LocalBackend, GitHubBackend, ConflictError, blobSha, tokenUrl, checkToken } from "./backends.js?v=c688dedd8c";
+import { exportSheet, columnHelp, writeXlsx, toCsv, readTable, planImport, sentence } from "./sheet.js?v=c688dedd8c";
+import { mergePlan, deprecatePlan, moveBranchPlan, replacePlan, renamePlan, branchOf } from "./bulk.js?v=c688dedd8c";
+import { lensView } from "./lensview.js?v=c688dedd8c";
+import { kindOf } from "./lens.js?v=c688dedd8c";
+import { mapTree } from "./map.js?v=c688dedd8c";
+import { mapView } from "./mapview.js?v=c688dedd8c";
+import { beforeModel, changesBetween } from "./compare.js?v=c688dedd8c";
+import { consequences, proposalEffects } from "./consequences.js?v=c688dedd8c";
+import { usesOf, usedBy, dataEffects, requests } from "./datause.js?v=c688dedd8c";
+import { proposalChanges, leaveOut, overlaps, aboutComment, threads, reviewBody } from "./reviewroom.js?v=c688dedd8c";
+import { Graph } from "./store.js?v=c688dedd8c";
+import { readPattern, fillPattern } from "./patterns.js?v=c688dedd8c";
+import { similarNames } from "./duplicates.js?v=c688dedd8c";
+import { mentionsIn } from "./mentions.js?v=c688dedd8c";
+import { LIMITS, length, injection } from "./usage.js?v=c688dedd8c";
+import { MAX_EXPERTS, parse as parseExperts } from "./experts.js?v=c688dedd8c";
+import { MATCH_KINDS, lookupSources, suggestLocal, lookupOutside, matchesOf, mappingPlan } from "./lookup.js?v=c688dedd8c";
+import { $, h, clone, toast, notice, failed, plainError, day, markActive } from "./ui.js?v=c688dedd8c";
+import { VirtualList, treeRows, pathsTo } from "./tree.js?v=c688dedd8c";
+import { rank, reason } from "./find.js?v=c688dedd8c";
+import { entity, pageHtml, historyHtml, summaryHtml, usedByHtml, PAGE_KINDS, termTexts } from "./page.js?v=c688dedd8c";
+import { oneSided, whereWords } from "./contrasts.js?v=c688dedd8c";
+import { definitionHelp } from "./define.js?v=c688dedd8c";
+import { FACETS, VALUE_NAMES, facetRows as tableRows, filterRows, facetCounts, queryOrder, queues, viewText, readView, viewPath, viewKind } from "./facets.js?v=c688dedd8c";
 
 const TOKEN_KEY = "termloom-editor-token";
 
@@ -1099,32 +1099,45 @@ function projectChecks() {
   const shapeDirs = ((S.shapes && S.shapes.dirs) || []).map((d) => d + "/");
   const files = {};
   for (const [p, f] of V.files) if (!shapeDirs.some((d) => p.startsWith(d))) files[p] = f.text;
-  const promise = new Promise((resolve) => {
+  const payload = { settings: S, files, external: externalTexts, questions: questionResults, tests: testCards, provenance };
+  // One try in the worker; null when it fails (said in the console, so it can be looked into). A worker
+  // that crashed is replaced, and a failure is tried once more before the page says so.
+  const once = () => new Promise((resolve) => {
     try {
-      if (!checksWorker) {
-        checksWorker = new Worker("checks-worker.js?v=73f2061eb1", { type: "module" });
-        checksWorker.onerror = () => { checksWorker = null; resolve(null); };
-      }
+      if (!checksWorker) checksWorker = new Worker("checks-worker.js?v=c688dedd8c", { type: "module" });
+      const worker = checksWorker;
       const id = `${Date.now()}-${Math.random()}`;
-      const answer = (e) => {
-        if (e.data.id !== id) return;
-        checksWorker.removeEventListener("message", answer);
-        resolve(e.data.error ? null : e.data.result);
+      const done = (result, why) => {
+        worker.removeEventListener("message", answer);
+        worker.removeEventListener("error", crashed);
+        if (why) console.warn(`termloom: the checks could not run: ${why}`);
+        resolve(result);
       };
-      checksWorker.addEventListener("message", answer);
-      checksWorker.postMessage({ id, payload: { settings: S, files, external: externalTexts, questions: questionResults, tests: testCards, provenance } });
-    } catch {
+      const answer = (e) => { if (e.data.id === id) done(e.data.error ? null : e.data.result, e.data.error); };
+      const crashed = (e) => {
+        if (checksWorker === worker) { worker.terminate(); checksWorker = null; }
+        done(null, (e && e.message) || "the worker stopped");
+      };
+      worker.addEventListener("message", answer);
+      worker.addEventListener("error", crashed);
+      worker.postMessage({ id, payload });
+    } catch (err) {
+      console.warn(`termloom: the checks could not run: ${err.message || err}`);
       resolve(null);
     }
   });
+  const promise = once().then((result) => (result === null ? once() : result));
   const run = { version: V.version, promise };
-  promise.then((result) => { run.result = result; }); // for what needs it at once: the Ready for AI facet
+  promise.then((result) => {
+    run.result = result; // for what needs it at once: the Ready for AI facet
+    if (result === null && checksRun === run) checksRun = null; // not kept: the next page tries again
+  });
   checksRun = run;
   return promise;
 }
 
 async function loadRules() {
-  if (!rulesInfo) rulesInfo = await fetch("rules.json?v=73f2061eb1").then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
+  if (!rulesInfo) rulesInfo = await fetch("rules.json?v=c688dedd8c").then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
   return rulesInfo;
 }
 
@@ -1192,7 +1205,7 @@ function renderWelcome() {
     const rows = currentRows(issues);
     const { queues: qs, rules: rq } = queues(rows, rules, { languages: S.languages });
     const card = (q) => h("a", { class: ["ed-queue", q.count ? "" : "empty", q.severity || ""].join(" ").trim(), href: "#" + facetHash({ title: q.title, filters: q.filters }) },
-      h("span", { class: "ed-queue-n" }, String(q.count)), h("span", {}, h("strong", {}, q.title), h("small", { class: "muted" }, q.hint)));
+      h("span", { class: "ed-queue-n" }, q.count.toLocaleString("en")), h("span", {}, h("strong", {}, q.title), h("small", { class: "muted" }, q.hint)));
     todo.removeAttribute("aria-busy");
     todo.replaceChildren(...qs.filter((q) => q.count || ["errors", "definitions"].includes(q.id)).map(card),
       ...(issues === null ? [cantCheck("The problems", "termloom validate")] : []));

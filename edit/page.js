@@ -9,14 +9,14 @@
 // `entity(V, O, key, {lang})` collects what the page shows, as plain data; `pageHtml(data, ctx)` makes the
 // HTML. Both are pure: no document, no fetch, so they run in the browser, in V8 and in Node.js alike.
 
-import { mentionsIn, linkMentions } from "./mentions.js?v=73f2061eb1";
-import { contrastIndex, notConfusedWith, whereWords } from "./contrasts.js?v=73f2061eb1";
-import { NS, compareStrings } from "./turtle.js?v=73f2061eb1";
-import { handle as expertHandle, stewardHref } from "./experts.js?v=73f2061eb1";
-import { LINK_KINDS } from "./model.js?v=73f2061eb1";
-import { CHARACTERISTICS, KIND_NAMES, classIndex } from "./ontology.js?v=73f2061eb1";
-import { pathsTo } from "./tree.js?v=73f2061eb1";
-import { codesOf } from "./codes.js?v=73f2061eb1";
+import { mentionsIn, linkMentions } from "./mentions.js?v=c688dedd8c";
+import { contrastIndex, notConfusedWith, whereWords } from "./contrasts.js?v=c688dedd8c";
+import { NS, compareStrings } from "./turtle.js?v=c688dedd8c";
+import { handle as expertHandle, stewardHref } from "./experts.js?v=c688dedd8c";
+import { LINK_KINDS } from "./model.js?v=c688dedd8c";
+import { CHARACTERISTICS, KIND_NAMES, classIndex } from "./ontology.js?v=c688dedd8c";
+import { pathsTo } from "./tree.js?v=c688dedd8c";
+import { codesOf } from "./codes.js?v=c688dedd8c";
 
 const RDF_TYPE = NS.rdf + "type";
 const SKOS = (x) => NS.skos + x;

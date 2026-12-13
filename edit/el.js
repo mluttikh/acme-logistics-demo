@@ -9,7 +9,7 @@
 //
 // Each derived fact remembers the rule and the statements it came from, so why(x, y) gives the statements
 // that make it so, in order, as sentences: the first derivation found, which is usually the shortest.
-import { NS, compareStrings } from "./turtle.js?v=73f2061eb1";
+import { NS, compareStrings } from "./turtle.js?v=c688dedd8c";
 
 const OWL = (n) => NS.owl + n;
 const RDFS = (n) => NS.rdfs + n;
