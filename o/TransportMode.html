@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <script>document.documentElement.classList.add("js")</script><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Transport mode · Acme Logistics Vocabulary</title>
-<link rel="stylesheet" href="../assets/style.css?v=2da1565378">
-<script src="../assets/search.js?v=2da1565378" defer></script>
-<script src="../assets/app.js?v=2da1565378" defer></script>
+<link rel="stylesheet" href="../assets/style.css?v=73f2061eb1">
+<script src="../assets/search.js?v=73f2061eb1" defer></script>
+<script src="../assets/app.js?v=73f2061eb1" defer></script>
 <link rel="alternate" type="text/turtle" href="TransportMode.ttl">
 <link rel="alternate" type="application/ld+json" href="TransportMode.jsonld">
 <link rel="alternate" type="application/json" href="TransportMode.json">
 </head>
-<body data-root="../" data-v="2da1565378">
+<body data-root="../" data-v="73f2061eb1">
 <header class="top">
   <div class="wrap top-inner">
     <a class="brand" href="../index.html">Acme Logistics Vocabulary</a>    <nav class="site-nav" aria-label="Modules and pages">
@@ -33,12 +33,15 @@
 <div class="concept">
   <div>
   <article class="entity entity-class" data-key="https://example.org/acme/def/ontology/TransportMode"><nav class="crumbs" aria-label="Where it sits"><div><a href="../index.html">Home</a> › <a href="../m/shipping.html#classes">Shipping</a></div></nav>
+<div class="card-top">
 <p class="kind">Class</p>
 <h1 lang="en">Transport mode <span class="badge s-draft">draft</span></h1>
 <p class="meta muted small">Changed 5 December 2026 · steward <a href="https://github.com/mluttikh" rel="noopener">@mluttikh</a> · <a href="#ask">Ask a question</a></p>
 <p class="definition" lang="en">The means by which a <a class="mention" href="../o/Shipment.html">shipment</a> is moved from one place to another.</p>
 <p class="fb-jump">Is this right? <a href="#fb-title">Ask or comment</a> · <a href="#fb-title">Suggest a change</a></p>
 <section class="summary" aria-label="In short"><ul><li class="aspect-is" title="What it is"><strong>Transport mode</strong> is a top class: it is not a kind of another class.</li></ul></section>
+</div>
+<div class="part part-use"><p class="part-head">Using this class</p>
 <section class="examples"><h2>Examples</h2>
 <p><span class="label">For instance</span> <a href="../i/air.html" title="Transport by aircraft.">Air</a>, <a href="../i/rail.html" title="Transport by train over the rail network.">Rail</a>, <a href="../i/road.html" title="Transport by truck or van over public roads.">Road</a>, <a href="../i/sea.html" title="Transport by ship.">Sea</a></p>
 </section>
@@ -48,9 +51,17 @@
 <h2>Properties</h2>
 <p class="muted">No properties have this class as their domain.</p>
 <h2>Individuals</h2><p class="muted small">Named members of this class.</p><ul class="columns"><li><a href="../i/air.html" title="Transport by aircraft.">Air</a></li><li><a href="../i/rail.html" title="Transport by train over the rail network.">Rail</a></li><li><a href="../i/road.html" title="Transport by truck or van over public roads.">Road</a></li><li><a href="../i/sea.html" title="Transport by ship.">Sea</a></li></ul>
+  <section class="in-data" aria-labelledby="data-title">
+    <h2 id="data-title">In the data</h2>
+    <p><a href="../data/logistics-mart.html">Logistics data mart</a> 1.0.0: 2 places</p>
+<ul class="data-uses">
+<li><a href="../data/logistics-mart/mart.dim_transport_mode.html"><code>mart.dim_transport_mode</code></a> has a row for each</li><li><a href="../data/logistics-mart/mart.dim_transport_mode.html#transport_mode_code"><code>mart.dim_transport_mode.transport_mode_code</code></a> holds codes for kinds of it (through <a href="../c/transport-mode.html">Transport mode</a>)</li>    </ul>  </section>
+
+<p class="ask muted small" id="ask"><span class="label">Ask about this class</span> <a href="https://github.com/mluttikh" rel="noopener">@mluttikh</a> (steward of Shipping)</p>
+</div>
+<div class="part part-ref"><p class="part-head">Reference</p>
 <h2>Used by</h2><dl class="facts used-by"><dt>Checked by the SHACL rules</dt><dd>acme:shapes/Shipment</dd><dt>The value of</dt><dd><a href="../o/usesTransportMode.html" title="How the shipment travels: by road, rail, sea or air.">uses transport mode</a></dd></dl>
 <h2>Other languages</h2><table class="langs"><thead><tr><th>Language</th><th>Name</th><th>Definition</th></tr></thead><tbody><tr><td>English</td><td lang="en">Transport mode</td><td lang="en">The means by which a shipment is moved from one place to another.</td></tr><tr><td>Dutch</td><td lang="nl">Vervoerswijze</td><td lang="nl">De manier waarop een zending van de ene naar de andere plaats wordt verplaatst.</td></tr></tbody></table>
-<p class="ask muted small" id="ask"><span class="label">Ask about this class</span> <a href="https://github.com/mluttikh" rel="noopener">@mluttikh</a> (steward of Shipping)</p>
 <section class="history"><h2>History</h2><ol class="history"><li><span class="muted small">5 December 2026</span> Shipping becomes an ontology: classes, properties and rules next to the terms <span class="muted small">· mluttikh</span></li></ol><p class="muted small">Contributors: mluttikh. <a href="https://github.com/mluttikh/acme-logistics-demo/commits/main/vocab/shipping/_ontology/TransportMode.ttl">All changes</a></p></section>
 <details class="expert"><summary>Technical details</summary><p><span class="label">Identifier</span> <code class="iri">https://example.org/acme/def/ontology/TransportMode</code> <button type="button" class="copy js-only" data-copy="https://example.org/acme/def/ontology/TransportMode">Copy</button></p><p><span class="label">Short form</span> <code>acmeo:TransportMode</code> · <span class="label">File</span> <code>vocab/shipping/_ontology/TransportMode.ttl</code></p><p><a href="https://github.com/mluttikh/acme-logistics-demo/blob/main/vocab/shipping/_ontology/TransportMode.ttl">View on GitHub</a> · <a href="https://github.com/mluttikh/acme-logistics-demo/commits/main/vocab/shipping/_ontology/TransportMode.ttl">Change history</a> · <a href="https://github.com/mluttikh/acme-logistics-demo/edit/main/vocab/shipping/_ontology/TransportMode.ttl">Edit file</a></p><pre class="source"><code>@prefix acme: &lt;https://example.org/acme/def/&gt; .
 @prefix acmeo: &lt;https://example.org/acme/def/ontology/&gt; .
@@ -70,16 +81,12 @@ acmeo:TransportMode
     adms:status admsstatus:UnderDevelopment ;
     dcterms:subject acme:transport-mode ;
     rdfs:isDefinedBy acme:shipping .
-</code></pre></details></article>
-  <section class="in-data" aria-labelledby="data-title">
-    <h2 id="data-title">In the data</h2>
-    <p><a href="../data/logistics-mart.html">Logistics data mart</a> 1.0.0: 2 places</p>
-<ul class="data-uses">
-<li><a href="../data/logistics-mart/mart.dim_transport_mode.html"><code>mart.dim_transport_mode</code></a> has a row for each</li><li><a href="../data/logistics-mart/mart.dim_transport_mode.html#transport_mode_code"><code>mart.dim_transport_mode.transport_mode_code</code></a> holds codes for kinds of it (through <a href="../c/transport-mode.html">Transport mode</a>)</li>    </ul>  </section>
+</code></pre></details>
+</div></article>
   </div>  <aside class="feedback" aria-labelledby="fb-title">
 <h2 id="fb-title">Is this right?</h2>    <p>Your input goes straight to the people who maintain this class (@mluttikh).</p>
     <div class="fb-buttons">
-<a class="btn primary" href="https://github.com/mluttikh/acme-logistics-demo/issues/new?template=term-comment.yml&amp;title=%5Bcomment%5D+Transport+mode&amp;concept=Transport+mode+%28https%3A%2F%2Fexample.org%2Facme%2Fdef%2Fontology%2FTransportMode%29&amp;page=https%3A%2F%2Fmluttikh.github.io%2Facme-logistics-demo%2Fo%2FTransportMode.html&amp;version=b6ef487&amp;current=The+means+by+which+a+shipment+is+moved+from+one+place+to+another." target="_blank" rel="noopener">Ask or comment</a><a class="btn" href="https://github.com/mluttikh/acme-logistics-demo/issues/new?template=suggest-change.yml&amp;title=%5Bchange%5D+Transport+mode&amp;concept=Transport+mode+%28https%3A%2F%2Fexample.org%2Facme%2Fdef%2Fontology%2FTransportMode%29&amp;page=https%3A%2F%2Fmluttikh.github.io%2Facme-logistics-demo%2Fo%2FTransportMode.html&amp;version=b6ef487&amp;current=The+means+by+which+a+shipment+is+moved+from+one+place+to+another." target="_blank" rel="noopener">Suggest a change</a>    <p class="muted small">Opens a short form on GitHub with this class already filled in. <a href="../feedback.html">More about feedback</a></p>
+<a class="btn primary" href="https://github.com/mluttikh/acme-logistics-demo/issues/new?template=term-comment.yml&amp;title=%5Bcomment%5D+Transport+mode&amp;concept=Transport+mode+%28https%3A%2F%2Fexample.org%2Facme%2Fdef%2Fontology%2FTransportMode%29&amp;page=https%3A%2F%2Fmluttikh.github.io%2Facme-logistics-demo%2Fo%2FTransportMode.html&amp;version=b6ef487&amp;current=The+means+by+which+a+shipment+is+moved+from+one+place+to+another." target="_blank" rel="noopener">Ask or comment</a><a class="btn" href="https://github.com/mluttikh/acme-logistics-demo/issues/new?template=suggest-change.yml&amp;title=%5Bchange%5D+Transport+mode&amp;concept=Transport+mode+%28https%3A%2F%2Fexample.org%2Facme%2Fdef%2Fontology%2FTransportMode%29&amp;page=https%3A%2F%2Fmluttikh.github.io%2Facme-logistics-demo%2Fo%2FTransportMode.html&amp;version=b6ef487&amp;current=The+means+by+which+a+shipment+is+moved+from+one+place+to+another." target="_blank" rel="noopener">Suggest a change</a>    <p class="muted small">Opens a short form on GitHub with this class already filled in. <a href="../feedback.html">How this works</a></p>
     </div>
 <p class="muted small edit-link">Maintainer? <a href="../edit/#class=TransportMode">Edit this class</a></p>  </aside></div>
 </main>
