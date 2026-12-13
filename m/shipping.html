@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <script>document.documentElement.classList.add("js")</script><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Shipping · Acme Logistics Vocabulary</title>
-<link rel="stylesheet" href="../assets/style.css?v=2da1565378">
-<script src="../assets/search.js?v=2da1565378" defer></script>
-<script src="../assets/app.js?v=2da1565378" defer></script>
+<link rel="stylesheet" href="../assets/style.css?v=73f2061eb1">
+<script src="../assets/search.js?v=73f2061eb1" defer></script>
+<script src="../assets/app.js?v=73f2061eb1" defer></script>
 </head>
-<body data-root="../" data-v="2da1565378">
+<body data-root="../" data-v="73f2061eb1">
 <header class="top">
   <div class="wrap top-inner">
     <a class="brand" href="../index.html">Acme Logistics Vocabulary</a>    <nav class="site-nav" aria-label="Modules and pages">
@@ -29,7 +29,7 @@
 <main class="wrap">
 <nav class="crumbs"><a href="../index.html">Home</a> › Shipping</nav>
 <h1>Shipping</h1>
-<p class="muted">24 terms · 21 approved · 1 deprecated · 2 draft · steward @mluttikh · stage <a href="#progress">Ontology</a></p>
+<p class="muted">24 terms · 21 approved · 1 deprecated · 2 draft · steward @mluttikh · stage <a href="shipping/progress.html" title="How far this module is">Ontology</a>: classes and properties with rules describe things in data</p>
 <section class="guidance" id="guidance">
 <h2>Guidance for this module</h2>
 <p class="muted small">What holds across its terms, for people and AI assistants. A term's usage rule comes before it where the two differ.</p>
@@ -167,8 +167,9 @@
   <li>Which transport modes can a shipment use?</li>
   <li>Which shipments go by road?</li>
 </ul>
-<h2 id="classes">Ontology</h2>
-<p class="muted">11 classes · 8 properties. Classes say what things are and what they have; they model the terms above.</p>
+<details class="onto-more" id="classes">
+<summary><h2>Ontology</h2> <span class="muted">11 classes and 8 properties, 4 individuals: for data and AI teams</span></summary>
+<p class="muted">Classes say what things are and what they have; they model the terms above.</p>
 <h3>Classes</h3><ul class="tree root">
   <li>
     <details open>
@@ -243,146 +244,11 @@
     <tr><td><a href="../i/sea.html" title="Transport by ship.">Sea</a></td><td>Transport mode</td></tr>
   </tbody>
 </table>
-<section class="progress" id="progress">
-<h2>Progress</h2>
-<p class="muted">Stage: <strong>Ontology</strong>. What the module has, and what it still needs; for its steward and the people who help.</p>
-<ol class="ladder" aria-label="Maturity: Ontology">
-  <li class="done" title="Controlled vocabulary">Controlled vocabulary</li>
-  <li class="done" title="Metadata standard">Metadata standard</li>
-  <li class="done" title="Taxonomy">Taxonomy</li>
-  <li class="done" title="Thesaurus">Thesaurus</li>
-  <li class="current" title="Ontology">Ontology</li>
-  <li class="" title="Knowledge graph">Knowledge graph</li>
-</ol>
-
-<details class="readiness panel" open>
-  <summary>Before the next stage, <strong>Knowledge graph</strong>: 2 to do</summary>
-  <h2>Taxonomy <span class="muted small">still open</span></h2>
-  <ul class="checks">
-    <li class="advice"><span class="mark" aria-hidden="true">·</span>
-      No term with only one narrower term <span class="muted small">(1 found)</span> <span class="muted small">advice</span><span class="muted small"> · Pallet (acme:pallet)</span></li>
-  </ul>
-  <h2>Ontology <span class="muted small">this stage</span></h2>
-  <ul class="checks">
-    <li class="ok"><span class="mark" aria-hidden="true">✓</span>
-      Competency questions are written down <span class="muted small">(9 in questions/shipping.yaml)</span></li>
-    <li class="ok"><span class="mark" aria-hidden="true">✓</span>
-      The ontology has classes <span class="muted small">(11 classes)</span></li>
-    <li class="ok"><span class="mark" aria-hidden="true">✓</span>
-      Every class has a definition <span class="muted small">(11 of 11 classes)</span></li>
-    <li class="ok"><span class="mark" aria-hidden="true">✓</span>
-      Every property says what it is used for and what its value is</li>
-    <li class="ok"><span class="mark" aria-hidden="true">✓</span>
-      No class that can never have members</li>
-    <li class="todo"><span class="mark" aria-hidden="true">✗</span>
-      Every test card holds <span class="muted small">(5 of 6 hold)</span><span class="muted small"> · Every Shipment has carrier a Carrier</span></li>
-  </ul>
-  <h2>Knowledge graph <span class="muted small">next stage</span></h2>
-  <ul class="checks">
-    <li class="todo"><span class="mark" aria-hidden="true">✗</span>
-      Every competency question has a query that answers it <span class="muted small">(8 of 9 answered)</span></li>
-    <li class="ok"><span class="mark" aria-hidden="true">✓</span>
-      Example data shows the ontology in use <span class="muted small">(example data files in the questions)</span></li>
-  </ul>
 </details>
-
-<details class="readiness panel" id="ready-for-ai">
-  <summary>Ready for data and AI: <strong>98%</strong> · 35 of 42 terms, classes and properties pass every check</summary>
-  <ul class="checks">
-    <li class="ok"><span class="mark" aria-hidden="true">✓</span>
-      Has a definition</li>
-    <li class="ok"><span class="mark" aria-hidden="true">✓</span>
-      Its name spells words out (no abbreviations)</li>
-    <li class="ok"><span class="mark" aria-hidden="true">✓</span>
-      Its other names belong to it alone</li>
-    <li class="ok"><span class="mark" aria-hidden="true">✓</span>
-      A value says what type it is (a datatype)</li>
-    <li class="ok"><span class="mark" aria-hidden="true">✓</span>
-      Has an owner (its module&#39;s steward)</li>
-    <li class="todo"><span class="mark" aria-hidden="true">✗</span>
-      Is approved <span class="muted small">· <a href="../edit/#facets=%7B%22title%22%3A%22Shipping%3A%20not%20approved%22%2C%22filters%22%3A%7B%22module%22%3A%5B%22shipping%22%5D%2C%22ready%22%3A%5B%22approved%22%5D%7D%7D">7</a> not approved: Last-mile delivery (acme:last-mile-delivery), Rail transport (acme:rail-transport), Road shipment (acmeo:RoadShipment), Transport mode (acmeo:TransportMode), has carrier (acmeo:hasCarrier) and 2 more</span></li>
-    <li class="ok"><span class="mark" aria-hidden="true">✓</span>
-      AI-drafted text has been checked by a person</li>
-    <li class="ok"><span class="mark" aria-hidden="true">✓</span>
-      Says when to use it rather than a term with the same or a similar name</li>
-    <li class="ok"><span class="mark" aria-hidden="true">✓</span>
-      Its texts are written about the business (no placeholders, capitals or text to an AI)</li>
-    <li class="ok"><span class="mark" aria-hidden="true">✓</span>
-      The module has guidance, within its budget</li>
-  </ul>
-  <h2>Branches</h2>
-  <p class="muted small">A branch is ready when its top term and every term below it are.</p>
-  <ul class="checks">
-    <li class="ok"><span class="mark" aria-hidden="true">✓</span>
-      <a href="../c/carrier.html">Carrier</a></li>
-    <li class="todo"><span class="mark" aria-hidden="true">✗</span>
-      <a href="../c/delivery.html">Delivery</a> <span class="muted small">1 not ready</span></li>
-    <li class="ok"><span class="mark" aria-hidden="true">✓</span>
-      <a href="../c/party.html">Party</a></li>
-    <li class="ok"><span class="mark" aria-hidden="true">✓</span>
-      <a href="../c/shipment.html">Shipment</a></li>
-    <li class="ok"><span class="mark" aria-hidden="true">✓</span>
-      <a href="../c/shipping-unit.html">Shipping unit</a></li>
-    <li class="todo"><span class="mark" aria-hidden="true">✗</span>
-      <a href="../c/transport-mode.html">Transport mode</a> <span class="muted small">1 not ready</span></li>
-  </ul>
-  <p class="muted small"><a href="../edit/#facets=%7B%22title%22%3A%22Shipping%3A%20not%20ready%20for%20AI%22%2C%22filters%22%3A%7B%22module%22%3A%5B%22shipping%22%5D%2C%22ready%22%3A%5B%22definition%22%2C%22names%22%2C%22synonyms%22%2C%22datatype%22%2C%22owner%22%2C%22approved%22%2C%22ai-checked%22%2C%22disambiguated%22%2C%22clean-text%22%5D%7D%7D">Find what isn't ready</a> in the editor. The checks are explained in termloom's guide <em>Ready for data and AI</em>.</p>
-</details>
-
-<h2 id="questions">Competency questions</h2>
-<p class="muted">The questions this module's data must be able to answer. Each with a query is checked on every change.</p>
-<ul class="checks questions">
-  <li class="ok"><span class="mark" aria-hidden="true">✓</span>
-    Which kinds of shipping unit are there? <span class="muted small">answered</span></li>
-  <li class="ok"><span class="mark" aria-hidden="true">✓</span>
-    Which parties can be involved in a shipment? <span class="muted small">answered</span></li>
-  <li class="ok"><span class="mark" aria-hidden="true">✓</span>
-    Which carrier handles shipment ACME-1001? <span class="muted small">answered</span></li>
-  <li class="ok"><span class="mark" aria-hidden="true">✓</span>
-    Which shipments go to Contoso? <span class="muted small">answered</span></li>
-  <li class="ok"><span class="mark" aria-hidden="true">✓</span>
-    Which shipments weigh more than 100 kg? <span class="muted small">answered</span></li>
-  <li class="advice"><span class="mark" aria-hidden="true">–</span>
-    Which shipments contain dangerous goods? <span class="muted small">There is no property in &#34;contain dangerous goods&#34; in the ontology yet.</span></li>
-  <li class="ok"><span class="mark" aria-hidden="true">✓</span>
-    Which kinds of party are there? <span class="muted small">answered</span></li>
-  <li class="ok"><span class="mark" aria-hidden="true">✓</span>
-    Which transport modes can a shipment use? <span class="muted small">answered</span></li>
-  <li class="ok"><span class="mark" aria-hidden="true">✓</span>
-    Which shipments go by road? <span class="muted small">answered</span></li>
-</ul>
-<h2 id="tests">Test cards</h2>
-<p class="muted">What the ontology must say, in plain sentences, checked on every change. A test that doesn't follow yet is what to model next.</p>
-<ul class="checks tests">
-  <li class="ok"><span class="mark" aria-hidden="true">✓</span>
-    Every Pallet is a Shipping unit <span class="muted small">holds</span>
-<details class="why"><summary>Why</summary><ol><li><a href="../o/Pallet.html">Pallet is a kind of Shipping unit.</a></li></ol></details>
-</li>
-  <li class="ok"><span class="mark" aria-hidden="true">✓</span>
-    No Pallet is a Container <span class="muted small">holds</span>
-<details class="why"><summary>Why</summary><ol><li><a href="../o/Pallet.html">Pallet and Container never overlap.</a></li></ol></details>
-</li>
-  <li class="ok"><span class="mark" aria-hidden="true">✓</span>
-    Every Shipment has shipper exactly 1 Shipper <span class="muted small">holds</span>
-<details class="why"><summary>Why</summary><ol><li><a href="../o/Shipment.html">Shipment has shipper exactly 1 Shipper.</a></li></ol></details>
-</li>
-  <li class="ok"><span class="mark" aria-hidden="true">✓</span>
-    Every Shipment contains unit a Shipping unit <span class="muted small">holds</span>
-<details class="why"><summary>Why</summary><ol><li><a href="../o/Shipment.html">Shipment contains unit some Shipping unit.</a></li></ol></details>
-</li>
-  <li class="ok"><span class="mark" aria-hidden="true">✓</span>
-    Road is a Transport mode <span class="muted small">holds</span>
-<details class="why"><summary>Why</summary><ol><li><a href="../i/road.html">Road is a Transport mode.</a></li></ol></details>
-</li>
-  <li class="advice"><span class="mark" aria-hidden="true">–</span>
-    Every Shipment has carrier a Carrier <span class="muted small">doesn&#39;t follow yet</span>
-<span class="muted small"> · Nothing says every Shipment has carrier a Carrier yet.</span></li>
-</ul>
-
-</section>
+<p class="muted small"><a href="shipping/progress.html">How far this module is</a>: its stage, what it still needs, its readiness for data and AI, and its test cards.</p>
 </main>
 <footer class="wrap foot">
-  <span>Acme Logistics Vocabulary · version 1acb026 · built 2026-12-12</span>
+  <span>Acme Logistics Vocabulary · version 1acb026 · built 2026-12-13</span>
   <span><a href="../feedback.html">How to give feedback</a> · <a href="../picker.html">Use these terms in your forms</a> · made with termloom 0.2.0</span>
 </footer>
 </body>

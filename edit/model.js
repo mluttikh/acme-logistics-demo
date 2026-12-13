@@ -3,14 +3,14 @@
 // one term per file, only skos:broader stored, skos:topConceptOf when a term has no broader term,
 // status as an ADMS status, owl:deprecated true for deprecated terms.
 
-import { NS, iri, lit, parse, serialize, prefixesFor, termKey, compareStrings } from "./turtle.js?v=2da1565378";
-import { Graph, Lookup } from "./store.js?v=2da1565378";
-import { rank } from "./find.js?v=2da1565378";
-import { NOTATION, codesFrom, codeLiteral, codeSystems, systemOf, systemName } from "./codes.js?v=2da1565378";
-import { LIMITS, length, injection } from "./usage.js?v=2da1565378";
-import { writingProblems } from "./writing.js?v=2da1565378";
-import { ALLOWED } from "./aiready.js?v=2da1565378";
-import { MAX_EXPERTS, handle as expertHandle, iriOf as expertIri } from "./experts.js?v=2da1565378";
+import { NS, iri, lit, parse, serialize, prefixesFor, termKey, compareStrings } from "./turtle.js?v=73f2061eb1";
+import { Graph, Lookup } from "./store.js?v=73f2061eb1";
+import { rank } from "./find.js?v=73f2061eb1";
+import { NOTATION, codesFrom, codeLiteral, codeSystems, systemOf, systemName } from "./codes.js?v=73f2061eb1";
+import { LIMITS, length, injection } from "./usage.js?v=73f2061eb1";
+import { writingProblems } from "./writing.js?v=73f2061eb1";
+import { ALLOWED } from "./aiready.js?v=73f2061eb1";
+import { MAX_EXPERTS, handle as expertHandle, iriOf as expertIri } from "./experts.js?v=73f2061eb1";
 
 const SKOS = (n) => NS.skos + n;
 const RDF_TYPE = NS.rdf + "type";
@@ -596,6 +596,13 @@ export class Vocabulary {
     if (form.broader.includes(self)) err("broader", "A term can't be its own broader term.");
     else if (this.ancestors(self, form.broader).has(self)) err("broader", "This would make a loop in the hierarchy.");
     for (const b of form.broader) if (!this.terms.has(b)) err("broader", `Unknown broader term: ${b}`);
+    for (const b of form.broader) { // a retired broader term: say what replaced it, as a one-click fix
+      const old = this.terms.get(b);
+      if (!old || !["deprecated", "withdrawn"].includes(old.status)) continue;
+      const to = (old.replacedBy || []).find((r) => this.terms.has(r) && r !== self && !form.broader.includes(r));
+      warn("broader", `${this.label(b)} is ${old.status}.${to ? ` Use "${this.label(to)}" instead?` : " Choose another broader term."}`);
+      if (to) problems[problems.length - 1].fix = { label: `Use ${this.label(to)}`, field: "broader", from: b, to };
+    }
     const ancestors = this.ancestors(self, form.broader);
     for (const r of form.related) {
       if (ancestors.has(r) || this.ancestors(r).has(self)) warn("related", `${this.label(r)} is in the same branch; use "related" only for terms in other branches.`);

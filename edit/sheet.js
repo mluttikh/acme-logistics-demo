@@ -5,10 +5,10 @@
 // deletes. `_version` holds a checksum of the exported row, so a term changed after the export isn't
 // overwritten by an old row.
 
-import { NS, iri, lit, termKey, compareStrings } from "./turtle.js?v=2da1565378";
-import { slugify } from "./model.js?v=2da1565378";
-import { handle as expertHandle, iriOf as expertIri } from "./experts.js?v=2da1565378";
-import { NOTATION, codesFrom, codesCell, codeLiteral, parseCodes, systemRefs, systemResolver } from "./codes.js?v=2da1565378";
+import { NS, iri, lit, termKey, compareStrings } from "./turtle.js?v=73f2061eb1";
+import { slugify } from "./model.js?v=73f2061eb1";
+import { handle as expertHandle, iriOf as expertIri } from "./experts.js?v=73f2061eb1";
+import { NOTATION, codesFrom, codesCell, codeLiteral, parseCodes, systemRefs, systemResolver } from "./codes.js?v=73f2061eb1";
 
 export const VERSION = "_version";
 const SEP = "; ";
