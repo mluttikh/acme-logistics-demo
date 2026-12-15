@@ -1,0 +1,1 @@
+TermloomShard("n/a",[[74,"Euro pallets in practice","Euro pallets in practice","Size","How many fit in a trailer","Not every pallet is a Euro pallet"],[100,"How goods flow through a warehouse","How goods flow through a warehouse"]]);

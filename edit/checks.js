@@ -4,18 +4,18 @@
 // The rules are described in rules.json. Rules that need other tools stay in Python: SHACL shapes
 // (pyshacl), competency questions (SPARQL), review campaigns and the layout of the files on disk.
 
-import { NS, iri, parse, compareStrings } from "./turtle.js?v=c688dedd8c";
-import { Graph } from "./store.js?v=c688dedd8c";
-import { classIndex, unsatisfiable, valueProblem } from "./ontology.js?v=c688dedd8c";
-import { runTests, OUTCOMES } from "./testcards.js?v=c688dedd8c";
-import { Reasoner } from "./el.js?v=c688dedd8c";
-import { reviewCards } from "./reviewcards.js?v=c688dedd8c";
-import { NOTATION, codesOf, codeSystems, systemOf } from "./codes.js?v=c688dedd8c";
-import { ALLOWED, aiReadiness } from "./aiready.js?v=c688dedd8c";
-import { LIMITS, length, injection } from "./usage.js?v=c688dedd8c";
-import { graphIndex, notConfusedWith, oneSided, whereWords } from "./contrasts.js?v=c688dedd8c";
-import { contentWords, normalised, writingProblems } from "./writing.js?v=c688dedd8c";
-import { MAX_EXPERTS, handle as expertHandle } from "./experts.js?v=c688dedd8c";
+import { NS, iri, parse, compareStrings } from "./turtle.js?v=9c5dab28dc";
+import { Graph } from "./store.js?v=9c5dab28dc";
+import { classIndex, unsatisfiable, valueProblem } from "./ontology.js?v=9c5dab28dc";
+import { runTests, OUTCOMES } from "./testcards.js?v=9c5dab28dc";
+import { Reasoner } from "./el.js?v=9c5dab28dc";
+import { reviewCards } from "./reviewcards.js?v=9c5dab28dc";
+import { NOTATION, codesOf, codeSystems, systemOf } from "./codes.js?v=9c5dab28dc";
+import { ALLOWED, aiReadiness } from "./aiready.js?v=9c5dab28dc";
+import { LIMITS, length, injection } from "./usage.js?v=9c5dab28dc";
+import { graphIndex, notConfusedWith, oneSided, whereWords } from "./contrasts.js?v=9c5dab28dc";
+import { contentWords, normalised, writingProblems } from "./writing.js?v=9c5dab28dc";
+import { MAX_EXPERTS, handle as expertHandle } from "./experts.js?v=9c5dab28dc";
 
 const RDF_TYPE = NS.rdf + "type";
 const SKOS = (n) => NS.skos + n;

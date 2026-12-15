@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <script>document.documentElement.classList.add("js")</script><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Warehouse process · Acme Logistics Vocabulary</title>
-<link rel="stylesheet" href="../assets/style.css?v=c688dedd8c">
-<script src="../assets/search.js?v=c688dedd8c" defer></script>
-<script src="../assets/app.js?v=c688dedd8c" defer></script>
+<link rel="stylesheet" href="../assets/style.css?v=9c5dab28dc">
+<script src="../assets/search.js?v=9c5dab28dc" defer></script>
+<script src="../assets/app.js?v=9c5dab28dc" defer></script>
 <link rel="alternate" type="text/turtle" href="warehouse-process.ttl">
 <link rel="alternate" type="application/ld+json" href="warehouse-process.jsonld">
 <link rel="alternate" type="application/json" href="warehouse-process.json">
 </head>
-<body data-root="../" data-v="c688dedd8c">
+<body data-root="../" data-v="9c5dab28dc" data-mermaid="https://cdn.jsdelivr.net/npm/mermaid@12.4.1/dist/mermaid.min.js" data-mermaid-sri="sha384-z0cuOi4jvuyyFKlaE/uufTDT1IuX+FasUgwIYWcQpTQbzihEruzZs4waB7YMxREO">
 <header class="top">
   <div class="wrap top-inner">
     <a class="brand" href="../index.html">Acme Logistics Vocabulary</a>    <nav class="site-nav" aria-label="Modules and pages">
       <ul class="nav-list">
-<li><a href="../m/shipping.html">Shipping</a></li><li><a href="../m/warehousing.html" aria-current="page">Warehousing</a></li>        <li class="js-only"><a href="../map.html">Map</a></li>        <li class="js-only"><a href="../network.html">Network</a></li>        <li><a href="../views.html">Pictures</a></li>        <li><a href="../data/index.html">Data</a></li>        <li class="nav-keep"><a href="../reviews.html" class="nav-review">Reviews <span class="count">2</span></a></li>      </ul>
+<li><a href="../m/shipping.html">Shipping</a></li><li><a href="../m/warehousing.html" aria-current="page">Warehousing</a></li>        <li class="js-only"><a href="../map.html">Map</a></li>        <li class="js-only"><a href="../network.html">Network</a></li>        <li><a href="../views.html">Pictures</a></li>        <li><a href="../a/index.html">Articles</a></li>        <li><a href="../data/index.html">Data</a></li>        <li class="nav-keep"><a href="../reviews.html" class="nav-review">Reviews <span class="count">2</span></a></li>      </ul>
       <details class="nav-menu nav-more js-only" hidden>
         <summary>More</summary>
         <ul class="nav-menu-list nav-more-list"></ul>
@@ -48,6 +48,33 @@
 
 <p class="ask muted small" id="ask"><span class="label">Ask about this term</span> <a href="https://github.com/mluttikh" rel="noopener">@mluttikh</a> (steward of Warehousing)</p>
 </div>
+<section class="part part-articles" aria-labelledby="articles-head">
+<p class="part-head" id="articles-head">Article · not part of the definition</p>
+<div class="article-main"><h2>How goods flow through a warehouse</h2>
+<div class="article-body"><p>Every <a class="term-link" href="../c/warehouse.html" title="A building where goods are stored and handled before they are shipped onward.">warehouse</a> runs the same chain of processes. Goods come in at <a class="mention" href="../c/receiving.html" title="Accepting and checking goods that arrive at the warehouse.">receiving</a> and leave at
+<a class="mention" href="../c/dispatch.html" title="Handing over packed shipping units to a carrier.">dispatch</a>; in between, they are stored and later picked and packed for an order.</p>
+<pre class="mermaid">flowchart LR
+  R[Receiving] --&gt; PA[Put-away] --&gt; S[(Storage)] --&gt; PI[Picking] --&gt; PK[Packing] --&gt; D[Dispatch]
+  R -. cross-dock .-&gt; D
+</pre>
+<ol>
+<li><strong><a class="term-link" href="../c/receiving.html" title="Accepting and checking goods that arrive at the warehouse.">Receiving</a></strong>: check the goods against the order and the <a class="mention" href="../c/delivery.html" title="The handover of a shipment to the consignee at the agreed place and time.">delivery</a> note.</li>
+<li><strong><a class="term-link" href="../c/put-away.html" title="Moving received goods to the storage location where they will be kept.">Put-away</a></strong>: move them to a <a class="term-link" href="../c/storage-location.html" title="An addressable place in a warehouse where goods can be stored.">Storage location</a>, such as a <a class="term-link" href="../c/pallet-rack-location.html" title="A storage location in a pallet racking system that holds one pallet.">Pallet rack location</a>.</li>
+<li><strong><a class="term-link" href="../c/picking.html" title="Collecting goods from storage locations to fulfil an order.">Picking</a></strong>: collect what an order needs.</li>
+<li><strong><a class="term-link" href="../c/packing.html" title="Placing picked goods in shipping units and preparing them for dispatch.">Packing</a></strong>: pack it into <a class="mention" href="../c/shipping-unit.html" title="A physical unit in which goods are handled and transported as one piece.">shipping units</a>.</li>
+<li><strong><a class="term-link" href="../c/dispatch.html" title="Handing over packed shipping units to a carrier.">Dispatch</a></strong>: hand the shipping units to a <a class="mention" href="../c/carrier.html" title="A company that physically transports shipments on our behalf.">carrier</a>.</li>
+</ol>
+<blockquote class="callout callout-note">
+<p class="callout-title">A shortcut</p>
+<p>At a <a class="term-link" href="../c/cross-dock.html" title="A facility where incoming goods are moved directly to outbound vehicles with little or no storage.">cross-dock</a>, incoming goods go straight from receiving to dispatch, with little or no
+storage. There is no put-away and no picking from stock.</p>
+</blockquote>
+<p>Each step has its own term, so that reports can say where time is lost: a long time between receiving
+and put-away is a different problem from slow picking.</p>
+</div>
+<p class="small"><a href="../a/warehousing/flow-through-the-warehouse.html">Open the article as a page</a></p>
+</div>
+</section>
 <div class="part part-ref"><p class="part-head">Reference</p>
 <h2>Other languages</h2><table class="langs"><thead><tr><th>Language</th><th>Name</th><th>Other names</th><th>Definition</th></tr></thead><tbody><tr><td>English</td><td lang="en">Warehouse process</td><td lang="en"></td><td lang="en">An activity performed on goods inside a warehouse.</td></tr><tr><td>Dutch</td><td lang="nl">Magazijnproces</td><td lang="nl"></td><td lang="nl">Een handeling die in een magazijn met goederen wordt uitgevoerd.</td></tr></tbody></table>
 <section class="history"><h2>History</h2><ol class="history"><li><span class="muted small">5 December 2026</span> Acme Logistics demo vocabulary <span class="muted small">· mluttikh</span></li></ol><p class="muted small">Contributors: mluttikh. <a href="https://github.com/mluttikh/acme-logistics-demo/commits/main/vocab/warehousing/warehouse-process.ttl">All changes</a></p></section>
@@ -72,8 +99,8 @@ acme:warehouse-process
       <h2 id="rv-title">Under review</h2>
       <p>This term is part of <a href="../r/warehousing-2027.html">Warehousing terms, first review</a>, until 31 January. Does it look good to you?</p>
       <div class="rv-buttons" data-rv-mark="warehousing-2027|https://example.org/acme/def/warehouse-process">
-  <a class="btn primary" href="https://github.com/mluttikh/acme-logistics-demo/issues/new?template=review.yml&amp;title=%5Breview%5D+Warehouse+process&amp;review=warehousing-2027&amp;concept=Warehouse+process+%28https%3A%2F%2Fexample.org%2Facme%2Fdef%2Fwarehouse-process%29&amp;page=https%3A%2F%2Fmluttikh.github.io%2Facme-logistics-demo%2Fc%2Fwarehouse-process.html&amp;version=1acb026&amp;verdict=Looks+good" target="_blank" rel="noopener" data-rv-link="Looks good">Looks good</a>
-  <a class="btn" href="https://github.com/mluttikh/acme-logistics-demo/issues/new?template=review.yml&amp;title=%5Breview%5D+Warehouse+process&amp;review=warehousing-2027&amp;concept=Warehouse+process+%28https%3A%2F%2Fexample.org%2Facme%2Fdef%2Fwarehouse-process%29&amp;page=https%3A%2F%2Fmluttikh.github.io%2Facme-logistics-demo%2Fc%2Fwarehouse-process.html&amp;version=1acb026&amp;verdict=Needs+a+change" target="_blank" rel="noopener" data-rv-link="Needs a change">Needs a change</a>
+  <a class="btn primary" href="https://github.com/mluttikh/acme-logistics-demo/issues/new?template=review.yml&amp;title=%5Breview%5D+Warehouse+process&amp;review=warehousing-2027&amp;concept=Warehouse+process+%28https%3A%2F%2Fexample.org%2Facme%2Fdef%2Fwarehouse-process%29&amp;page=https%3A%2F%2Fmluttikh.github.io%2Facme-logistics-demo%2Fc%2Fwarehouse-process.html&amp;version=086a9a1&amp;verdict=Looks+good" target="_blank" rel="noopener" data-rv-link="Looks good">Looks good</a>
+  <a class="btn" href="https://github.com/mluttikh/acme-logistics-demo/issues/new?template=review.yml&amp;title=%5Breview%5D+Warehouse+process&amp;review=warehousing-2027&amp;concept=Warehouse+process+%28https%3A%2F%2Fexample.org%2Facme%2Fdef%2Fwarehouse-process%29&amp;page=https%3A%2F%2Fmluttikh.github.io%2Facme-logistics-demo%2Fc%2Fwarehouse-process.html&amp;version=086a9a1&amp;verdict=Needs+a+change" target="_blank" rel="noopener" data-rv-link="Needs a change">Needs a change</a>
   <span class="rv-mine muted small" hidden></span>
 </div>
 
@@ -90,11 +117,11 @@ acme:warehouse-process
     </details>
     <p class="muted small">Opens a short form on GitHub with this term already filled in. <a href="../feedback.html">How this works</a></p>
     </div>
-<p class="muted small edit-link">Maintainer? <a href="../edit/#term=warehouse-process">Edit this term</a></p>  </aside><script src="../assets/suggest.js?v=c688dedd8c" defer></script></div>
+<p class="muted small edit-link">Maintainer? <a href="../edit/#term=warehouse-process">Edit this term</a></p>  </aside><script src="../assets/suggest.js?v=9c5dab28dc" defer></script></div>
 </main>
 <footer class="wrap foot">
   <span>Acme Logistics Vocabulary · this page: a8f32a1, changed 5 December 2026</span>
-  <span><a href="../feedback.html">How to give feedback</a> · <a href="../picker.html">Use these terms in your forms</a> · made with termloom 0.2.0</span>
+  <span><a href="../feedback.html">How to give feedback</a> · <a href="../picker.html">Use these terms in your forms</a> · made with termloom 0.3.0</span>
 </footer>
 </body>
 </html>

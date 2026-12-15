@@ -429,7 +429,7 @@ The means by which a shipment is moved from one place to another.
 
 Term in Shipping, approved. Page: https://mluttikh.github.io/acme-logistics-demo/c/twenty-foot-container.html. IRI: <https://example.org/acme/def/twenty-foot-container>
 
-A container 20 feet long, equal to one twenty-foot equivalent unit (TEU).
+A container 20 feet (6.06 m) long on the outside, counted as one twenty-foot equivalent unit (TEU).
 
 - Twenty-foot container is a kind of Container.
 - Also called: 20ft container, TEU.

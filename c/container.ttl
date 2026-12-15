@@ -18,3 +18,6 @@ acme:container
     skos:inScheme acme:shipping ;
     rdfs:seeAlso <https://en.wikipedia.org/wiki/Intermodal_container> ;
     adms:status admsstatus:Completed .
+
+# Built: articles about it (not in the vocabulary's files)
+<https://example.org/acme/def/container> <https://schema.org/subjectOf> <https://mluttikh.github.io/acme-logistics-demo/a/shipping/two-container-terms> .
