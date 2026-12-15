@@ -29,7 +29,8 @@
   "downloads/acme.ttl",
   "downloads/acme.jsonld",
   "downloads/acme-shapes.ttl",
-  "downloads/acme.csv"
+  "downloads/acme.csv",
+  "downloads/articles.ttl"
  ],
  "llms": "llms.txt",
  "digest": "api/digest.json",

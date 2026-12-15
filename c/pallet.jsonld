@@ -4,6 +4,7 @@
   "adms": "http://www.w3.org/ns/adms#",
   "admsstatus": "http://purl.org/adms/status/",
   "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+  "schema": "https://schema.org/",
   "skos": "http://www.w3.org/2004/02/skos/core#"
  },
  "@graph": [
@@ -48,6 +49,9 @@
    },
    "adms:status": {
     "@id": "admsstatus:Completed"
+   },
+   "schema:subjectOf": {
+    "@id": "https://mluttikh.github.io/acme-logistics-demo/a/shipping/euro-pallet"
    }
   }
  ]

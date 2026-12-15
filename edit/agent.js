@@ -6,7 +6,7 @@
 //   neighbours(d)                                          [{relation, key}] of one entity page (page.js entity)
 //
 // Pure.
-import { rank, reason } from "./find.js?v=c688dedd8c";
+import { rank, reason } from "./find.js?v=9c5dab28dc";
 
 /** The kinds an agent asks for, and the kinds of entity each covers. */
 export const KINDS = {

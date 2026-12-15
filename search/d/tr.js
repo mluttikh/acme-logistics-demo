@@ -1,1 +1,1 @@
-TermloomShard("d/tr",{"tracked":[62],"train":[2,45],"trains":[23,24],"transport":[0,1,2,3,6,7,19,20,53],"transported":[19,20,42,43],"transports":[10,11,31],"travel":[82],"travels":[40,64,104],"truck":[3,40,46],"trucks":[23,24]});
+TermloomShard("d/tr",{"tracked":[62],"trailer":[74],"train":[2,45],"trains":[23,24],"transport":[0,1,2,3,6,7,19,20,53],"transported":[19,20,42,43],"transports":[10,11,31],"travel":[83],"travels":[40,64,107],"truck":[3,40,46],"trucks":[23,24]});

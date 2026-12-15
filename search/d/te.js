@@ -1,1 +1,1 @@
-TermloomShard("d/te",{"term":[63],"teu":[70]});
+TermloomShard("d/te",{"term":[63,105],"teu":[70]});
