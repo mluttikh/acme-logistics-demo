@@ -4,6 +4,8 @@ const __m_find = (() => {
 
 // Finding terms, classes and properties by what someone types: their names and other names, their
 // identifiers and their definitions, with room for a typo. Used by the Finder (⌘K) and the sidebar search.
+// A candidate's last names may be search-only names (skos:hiddenLabel): found by, never shown; a hit through
+// one says so, and a name that is shown wins a tie.
 //
 // Each candidate gets a tier; lower is better, and within a tier shorter names come first:
 //   0 the name, exactly          3 a name contains the text         6 every word is in the definition
@@ -65,17 +67,21 @@ function fuzzyWord(q, w) {
 
 /**
  * A candidate, prepared for matching: its names (the first is its own name), identifier and definition,
- * with the names and identifier in lower case without accents. Kept per `owner` object (a term or an item):
- * a save makes a new one, so what is kept is never out of date. A name already in lower case is kept once.
+ * with the names and identifier in lower case without accents. Names from `searchFrom` on are search-only.
+ * Kept per `owner` object (a term or an item): a save makes a new one, so what is kept is never out of
+ * date. A name already in lower case is kept once.
  */
 const prepared = new WeakMap();
-function prepare(owner, names, id, definition) {
+function prepare(owner, names, id, definition, searchFrom = names.length) {
   const norm = names.map(normalize);
-  const p = { names, norm: norm.every((n, i) => n === names[i]) ? names : norm, id: normalize(id || ""), definition: definition || "" };
+  const p = { names, norm: norm.every((n, i) => n === names[i]) ? names : norm, id: normalize(id || ""), definition: definition || "", searchFrom };
   if (owner) prepared.set(owner, p);
   return p;
 }
-/** The prepared candidate of `owner`, made with `describe(owner)` -> [names, id, definition] the first time. */
+/** A match through name `n` of `p`: [tier, via] or, through a search-only name, [tier, via, true]. */
+const through = (p, n, tier) => (n >= p.searchFrom ? [tier, p.names[n], true] : [tier, n ? p.names[n] : null]);
+/** The prepared candidate of `owner`, made with `describe(owner)` -> [names, id, definition, searchFrom] the
+ * first time. */
 function preparedFor(owner, describe) {
   return prepared.get(owner) || prepare(owner, ...describe(owner));
 }
@@ -92,26 +98,27 @@ class Query {
   }
   get empty() { return !this.text; }
 
-  /** The tier of a candidate by its names (the first is its own name), identifier and definition, and the
-   * text it matched when that isn't the name: [tier, via] or null. `deep` tries the slow tiers too. */
-  match(names, id = "", definition = "", deep = false) {
-    const p = prepare(null, names, id, definition);
+  /** The tier of a candidate by its names (the first is its own name; those from `searchFrom` on
+   * search-only), identifier and definition, and the text it matched when that isn't the name: [tier, via],
+   * [tier, via, true] through a search-only name, or null. `deep` tries the slow tiers too. */
+  match(names, id = "", definition = "", deep = false, searchFrom = names.length) {
+    const p = prepare(null, names, id, definition, searchFrom);
     return this.quick(p) || (deep ? this.slow(p) : null);
   }
 
   /** Tiers 0–4. */
   quick(p) {
     const q = this.text;
-    let best = 9, via = null;
+    let best = 9, at = -1;
     for (let n = 0; n < p.norm.length; n++) {
       const s = p.norm[n];
       if (!s.includes(this.words[0] || q)) continue; // every tier below needs the first word in the name
       const t = s === q ? 0 : s.startsWith(q) ? 1 : this.wordStarts(s) ? 2 : s.includes(q) ? 3 : 9;
-      if (t < best) { best = t; via = n ? p.names[n] : null; }
+      if (t < best) { best = t; at = n; }
       if (best === 0) break;
     }
-    if (best > 4 && p.id && p.id.includes(q)) { best = 4; via = p.id; }
-    return best < 9 ? [best, via] : null;
+    if (best > 4 && p.id && p.id.includes(q)) return [4, p.id];
+    return best < 9 ? through(p, at, best) : null;
   }
 
   /** Tiers 5 (typos) and 6 (the definition). */
@@ -119,7 +126,7 @@ class Query {
     if (this.typos) {
       for (let n = 0; n < p.norm.length; n++) {
         const ws = words(p.norm[n]);
-        if (this.fuzzy.every((w) => ws.some((x) => fuzzyWord(w, x)))) return [5, n ? p.names[n] : null];
+        if (this.fuzzy.every((w) => ws.some((x) => fuzzyWord(w, x)))) return through(p, n, 5);
       }
     }
     if (p.definition && this.inDefinition) {
@@ -137,9 +144,11 @@ class Query {
 }
 
 /**
- * The best candidates for `text`: `candidates` gives [key, names, id, definition] for each, or [key, owner,
- * describe] to keep the prepared candidate with object `owner` (describe(owner) gives [names, id,
- * definition]); `nameOf(key)` is the name to sort by within a tier. Returns [{key, tier, via}], at most `limit`.
+ * The best candidates for `text`: `candidates` gives [key, names, id, definition, searchFrom] for each, or
+ * [key, owner, describe] to keep the prepared candidate with object `owner` (describe(owner) gives [names,
+ * id, definition, searchFrom]); `searchFrom` is where the search-only names start (none when left out).
+ * `nameOf(key)` is the name to sort by within a tier. Returns [{key, tier, via, searchOnly}], at most `limit`;
+ * searchOnly is true for a hit through a search-only name.
  */
 function rank(text, candidates, nameOf, limit = 30) {
   const q = new Query(text);
@@ -148,15 +157,15 @@ function rank(text, candidates, nameOf, limit = 30) {
   const hits = [];
   for (const c of candidates) {
     const key = c[0];
-    const p = typeof c[2] === "function" ? preparedFor(c[1], c[2]) : prepare(null, c[1], c[2], c[3]);
+    const p = typeof c[2] === "function" ? preparedFor(c[1], c[2]) : prepare(null, c[1], c[2], c[3], c[4]);
     const m = q.quick(p);
-    if (m) hits.push({ key, tier: m[0], via: m[1] });
+    if (m) hits.push(hit(key, m));
     else all.push([key, p]);
   }
   if (hits.length < limit) {
     for (const [key, p] of all) {
       const m = q.slow(p);
-      if (m) hits.push({ key, tier: m[0], via: m[1] });
+      if (m) hits.push(hit(key, m));
     }
   }
   // Within a tier, shorter names first (they are closer to what was typed), then by name.
@@ -166,8 +175,12 @@ function rank(text, candidates, nameOf, limit = 30) {
   return hits.slice(0, limit);
 }
 
-/** Why a hit was found, for showing under it: "other name: skid", "in the definition", ... */
+const hit = (key, m) => (m[2] ? { key, tier: m[0], via: m[1], searchOnly: true } : { key, tier: m[0], via: m[1] });
+
+/** Why a hit was found, for showing under it: "other name: skid", "search-only name: palet", "in the
+ * definition", ... */
 function reason(hit) {
+  if (hit.searchOnly) return `search-only name: ${hit.via}`;
   if (!hit.via) return "";
   if (hit.tier === 6) return "in the definition";
   if (hit.tier === 4) return `identifier ${hit.via}`;
@@ -188,7 +201,8 @@ const { Query, normalize, words } = __m_find;
 // also from a site opened from disk):
 //   manifest   {chunk, names: {split, pages}, defs: {split, pages}}
 //   e/<n>      the entries n*chunk ... as [name, url, what, status, definition (cut short)]
-//   n/<key>    candidates whose names have a word starting with <key>: [id, name, other names...]
+//   n/<key>    candidates whose names have a word starting with <key>: [id, name, other names...], and
+//              after a null their search-only names, if any (found by, never shown)
 //   d/<key>    words of definitions starting with <key>: {word: [ids]}
 // A key is the first two letters of a word; one with too many entries is split into keys one letter longer
 // (its own words stay under it), and one that can't be split is written in pages, best first.
@@ -252,8 +266,8 @@ function shard(byWord, max, shape, size) {
 }
 
 /**
- * The search files for `entries` ([{l: name, o: names in other languages, s: other names, d: definition, u:
- * url, m: what (module, kind), x: status}]): {path: text}. Their ids are in the Finder's order within a tier:
+ * The search files for `entries` ([{l: name, o: names in other languages, s: other names, h: search-only
+ * names, d: definition, u: url, m: what (module, kind), x: status}]): {path: text}. Their ids are in the Finder's order within a tier:
  * shorter names first, then by name; so ids alone order the hits of a tier.
  */
 function indexFiles({ entries, maxNames = MAX_NAMES, maxIds = MAX_IDS }) {
@@ -270,17 +284,18 @@ function indexFiles({ entries, maxNames = MAX_NAMES, maxIds = MAX_IDS }) {
   }
   // Names: each candidate under each word of its names.
   const names = entries.map((e) => [e.l, ...(e.o || []), ...(e.s || [])].filter(Boolean));
+  const hidden = entries.map((e, id) => [...new Set((e.h || []).filter((n) => n && !names[id].includes(n)))]);
   const nameWords = new Map();
   names.forEach((ns, id) => {
-    for (const w of new Set(ns.flatMap(indexWords))) (nameWords.get(w) || nameWords.set(w, []).get(w)).push(id);
+    for (const w of new Set([...ns, ...hidden[id]].flatMap(indexWords))) (nameWords.get(w) || nameWords.set(w, []).get(w)).push(id);
   });
   // Best first, for a word in pages: a name that starts with the word, then shorter names.
-  const starts = (id, w) => names[id].some((n) => normalize(n).startsWith(w));
+  const starts = (id, w) => [...names[id], ...hidden[id]].some((n) => normalize(n).startsWith(w));
   const n = shard(nameWords, maxNames, (ws) => {
     const ids = [...new Set(ws.flatMap((w) => nameWords.get(w)))];
     if (ws.length === 1) ids.sort((a, b) => (starts(b, ws[0]) - starts(a, ws[0])) || names[a][0].length - names[b][0].length || a - b);
     else ids.sort((a, b) => a - b);
-    return ids.map((id) => [id, ...names[id]]);
+    return ids.map((id) => (hidden[id].length ? [id, ...names[id], null, ...hidden[id]] : [id, ...names[id]]));
   }, (ids) => ids.length);
   for (const [key, data] of Object.entries(n.files)) write(`n/${pageKey(key)}`, data);
   // Definitions: each word, with the candidates whose definition has it.
@@ -308,7 +323,8 @@ function filesFor(word, { leaves, split, pages }) {
 }
 
 /**
- * Find `text`: [{name, url, what, status, definition, via}], at most `limit`. `load(name)` gives the data of
+ * Find `text`: [{name, url, what, status, definition, via, searchOnly}], at most `limit`; searchOnly is
+ * true when `via` is a search-only name. `load(name)` gives the data of
  * the file search/<name> (a promise); files already loaded aren't loaded again.
  */
 async function search(text, load, limit = LIMIT) {
@@ -327,10 +343,12 @@ async function search(text, load, limit = LIMIT) {
     for (const f of files) {
       if (found.size >= limit || loaded === MAX_FILES) return loaded < files.length; // a common word: the first pages have the best
       loaded++;
-      for (const [id, ...names] of await get(`n/${f}`)) {
+      for (const [id, ...row] of await get(`n/${f}`)) {
         if (found.has(id)) continue;
-        const m = q.match(names, "", "", true);
-        if (m) found.set(id, { tier: m[0], via: m[1], name: names[0] });
+        const cut = row.indexOf(null);
+        const names = cut < 0 ? row : [...row.slice(0, cut), ...row.slice(cut + 1)];
+        const m = q.match(names, "", "", true, cut < 0 ? names.length : cut);
+        if (m) found.set(id, { tier: m[0], via: m[1], searchOnly: !!m[2], name: names[0] });
       }
     }
     return false;
@@ -366,7 +384,9 @@ async function search(text, load, limit = LIMIT) {
   for (const [id, f] of ranked) {
     const chunk = await get(`e/${Math.floor(id / manifest.chunk)}`);
     const [name, url, what, status, definition] = chunk[id % manifest.chunk];
-    hits.push({ name, url, what, status, definition, via: f.tier === 6 ? "in the definition" : f.via || "" });
+    const hit = { name, url, what, status, definition, via: f.tier === 6 ? "in the definition" : f.via || "" };
+    if (f.searchOnly) hit.searchOnly = true;
+    hits.push(hit);
   }
   return { hits, short };
 }

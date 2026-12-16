@@ -57,7 +57,8 @@ export function withhold(d) {
       if (why) { delete d[field][lang]; out.push(`${word}${lang ? ` (${lang})` : ""}: ${why}`); }
     }
   }
-  const lists = [[d.usage, "usage rule"], [d.examples && d.examples.texts, "example"], [d.synonyms, "synonym"]];
+  const lists = [[d.usage, "usage rule"], [d.examples && d.examples.texts, "example"], [d.synonyms, "synonym"],
+    [d.notes, "note"], [d.history, "history note"], [d.editorial, "note for editors"]];
   for (const [byLang, word] of lists) {
     for (const [lang, texts] of Object.entries(byLang || {})) {
       const kept = texts.filter((t) => { const why = injection(t); if (why) out.push(`${word}${lang ? ` (${lang})` : ""}: ${why}`); return !why; });
@@ -65,6 +66,11 @@ export function withhold(d) {
       if (kept.length) byLang[lang] = kept;
       else delete byLang[lang];
     }
+  }
+  if (d.sources) d.sources = d.sources.filter((x) => { const why = x.text ? injection(x.text) : ""; if (why) out.push(`source: ${why}`); return !why; });
+  if (d.more) { // "Other facts": any other text in the file
+    for (const m of d.more) m.values = m.values.filter((x) => { const why = x.text ? injection(x.text) : ""; if (why) out.push(`${m.name.toLowerCase()}: ${why}`); return !why; });
+    d.more = d.more.filter((m) => m.values.length);
   }
   return out;
 }

@@ -30,7 +30,21 @@
  },
  "scope": {},
  "usage": {},
- "notes": [],
+ "notes": {
+  "en": [
+   "Licensed makers burn the EPAL mark into the corner blocks; a pallet of the same size without it is not a Euro pallet."
+  ]
+ },
+ "history": {},
+ "sources": [
+  {
+   "text": "EN 13698-1:2003",
+   "lang": ""
+  },
+  {
+   "url": "https://www.epal-pallets.org/"
+  }
+ ],
  "status": "approved",
  "deprecated": false,
  "replacedBy": null,
@@ -51,6 +65,13 @@
  "classes": [],
  "notConfusedWith": [],
  "mentionedIn": [],
+ "memberOf": [
+  {
+   "iri": "https://example.org/acme/def/load-carriers",
+   "name": "Load carriers"
+  }
+ ],
+ "more": [],
  "usedBy": [],
  "nonExamples": [],
  "stewards": [

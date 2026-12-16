@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <script>document.documentElement.classList.add("js")</script><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Last-mile delivery · Acme Logistics Vocabulary</title>
-<link rel="stylesheet" href="../assets/style.css?v=9c5dab28dc">
-<script src="../assets/search.js?v=9c5dab28dc" defer></script>
-<script src="../assets/app.js?v=9c5dab28dc" defer></script>
+<link rel="stylesheet" href="../assets/style.css?v=1e2921564a">
+<script src="../assets/search.js?v=1e2921564a" defer></script>
+<script src="../assets/app.js?v=1e2921564a" defer></script>
 <link rel="alternate" type="text/turtle" href="last-mile-delivery.ttl">
 <link rel="alternate" type="application/ld+json" href="last-mile-delivery.jsonld">
 <link rel="alternate" type="application/json" href="last-mile-delivery.json">
 </head>
-<body data-root="../" data-v="9c5dab28dc" data-mermaid="https://cdn.jsdelivr.net/npm/mermaid@12.4.1/dist/mermaid.min.js" data-mermaid-sri="sha384-z0cuOi4jvuyyFKlaE/uufTDT1IuX+FasUgwIYWcQpTQbzihEruzZs4waB7YMxREO">
+<body data-root="../" data-v="1e2921564a" data-mermaid="https://cdn.jsdelivr.net/npm/mermaid@12.4.1/dist/mermaid.min.js" data-mermaid-sri="sha384-z0cuOi4jvuyyFKlaE/uufTDT1IuX+FasUgwIYWcQpTQbzihEruzZs4waB7YMxREO">
 <header class="top">
   <div class="wrap top-inner">
     <a class="brand" href="../index.html">Acme Logistics Vocabulary</a>    <nav class="site-nav" aria-label="Modules and pages">
@@ -36,7 +36,7 @@
 <div class="card-top">
 <p class="kind">Term</p>
 <h1 lang="en">Last-mile delivery <span class="badge s-draft">draft</span></h1>
-<p class="meta muted small">Changed 5 December 2026 · steward <a href="https://github.com/mluttikh" rel="noopener">@mluttikh</a> · <a href="#ask">Ask a question</a></p>
+<p class="meta muted small">Changed 16 December 2026 · steward <a href="https://github.com/mluttikh" rel="noopener">@mluttikh</a> · <a href="#ask">Ask a question</a></p>
 <p class="definition" lang="en">The final stage of <a class="mention" href="../c/delivery.html">delivery</a>, from a local hub to the consignee&#39;s address.</p>
 <p class="fb-jump">Is this right? <a href="#fb-title">Ask or comment</a> · <a href="#fb-title">Suggest a change</a></p>
 <p lang="en"><span class="label">Other names</span> <span class="chip">final-mile delivery</span></p>
@@ -52,7 +52,7 @@
 <div class="part part-ref"><p class="part-head">Reference</p>
 <h2>Other languages</h2><table class="langs"><thead><tr><th>Language</th><th>Name</th><th>Other names</th><th>Definition</th></tr></thead><tbody><tr><td>English</td><td lang="en">Last-mile delivery</td><td lang="en">final-mile delivery</td><td lang="en">The final stage of delivery, from a local hub to the consignee&#39;s address.</td></tr><tr><td>Dutch</td><td lang="nl">Laatste-kilometerlevering</td><td lang="nl"></td><td lang="nl">De laatste stap van de aflevering, van een lokale hub naar het adres van de ontvanger.</td></tr></tbody></table>
 <h2>Links to other vocabularies</h2><ul class="plain"><li><span class="label">See also</span> <a href="https://en.wikipedia.org/wiki/Last_mile_(transportation)" rel="noopener">en.wikipedia.org/wiki/Last_mile_(transportation)</a></li></ul>
-<section class="history"><h2>History</h2><ol class="history"><li><span class="muted small">5 December 2026</span> Acme Logistics demo vocabulary <span class="muted small">· mluttikh</span></li></ol><p class="muted small">Contributors: mluttikh. <a href="https://github.com/mluttikh/acme-logistics-demo/commits/main/vocab/shipping/last-mile-delivery.ttl">All changes</a></p></section>
+<section class="history"><h2>History</h2><ol class="history"><li><span class="muted small">16 December 2026</span> Notes, sources, a search-only name and the group Load carriers <span class="muted small">· mluttikh</span></li><li><span class="muted small">5 December 2026</span> Acme Logistics demo vocabulary <span class="muted small">· mluttikh</span></li></ol><p class="muted small">Contributors: mluttikh. <a href="https://github.com/mluttikh/acme-logistics-demo/commits/main/vocab/shipping/last-mile-delivery.ttl">All changes</a></p></section>
 <details class="expert"><summary>Technical details</summary><p><span class="label">Identifier</span> <code class="iri">https://example.org/acme/def/last-mile-delivery</code> <button type="button" class="copy js-only" data-copy="https://example.org/acme/def/last-mile-delivery">Copy</button></p><p><span class="label">Short form</span> <code>acme:last-mile-delivery</code> · <span class="label">File</span> <code>vocab/shipping/last-mile-delivery.ttl</code></p><p><a href="https://github.com/mluttikh/acme-logistics-demo/blob/main/vocab/shipping/last-mile-delivery.ttl">View on GitHub</a> · <a href="https://github.com/mluttikh/acme-logistics-demo/commits/main/vocab/shipping/last-mile-delivery.ttl">Change history</a> · <a href="https://github.com/mluttikh/acme-logistics-demo/edit/main/vocab/shipping/last-mile-delivery.ttl">Edit file</a></p><pre class="source"><code>@prefix acme: &lt;https://example.org/acme/def/&gt; .
 @prefix adms: &lt;http://www.w3.org/ns/adms#&gt; .
 @prefix admsstatus: &lt;http://purl.org/adms/status/&gt; .
@@ -70,7 +70,8 @@ acme:last-mile-delivery
     skos:related acme:parcel ;
     skos:inScheme acme:shipping ;
     rdfs:seeAlso &lt;https://en.wikipedia.org/wiki/Last_mile_(transportation)&gt; ;
-    adms:status admsstatus:UnderDevelopment .
+    adms:status admsstatus:UnderDevelopment ;
+    skos:editorialNote &quot;Ask the delivery team whether drop-offs at parcel lockers count as last-mile delivery.&quot;@en .
 </code></pre></details>
 </div></article>
   </div>  <aside class="feedback" aria-labelledby="fb-title">
@@ -78,29 +79,29 @@ acme:last-mile-delivery
       <h2 id="rv-title">Under review</h2>
       <p>This term is part of <a href="../r/shipping-cards.html">Shipping in questions</a>, until 31 March. Does it look good to you?</p>
       <div class="rv-buttons" data-rv-mark="shipping-cards|https://example.org/acme/def/last-mile-delivery">
-  <a class="btn primary" href="https://github.com/mluttikh/acme-logistics-demo/issues/new?template=review.yml&amp;title=%5Breview%5D+Last-mile+delivery&amp;review=shipping-cards&amp;concept=Last-mile+delivery+%28https%3A%2F%2Fexample.org%2Facme%2Fdef%2Flast-mile-delivery%29&amp;page=https%3A%2F%2Fmluttikh.github.io%2Facme-logistics-demo%2Fc%2Flast-mile-delivery.html&amp;version=a411635&amp;verdict=Looks+good" target="_blank" rel="noopener" data-rv-link="Looks good">Looks good</a>
-  <a class="btn" href="https://github.com/mluttikh/acme-logistics-demo/issues/new?template=review.yml&amp;title=%5Breview%5D+Last-mile+delivery&amp;review=shipping-cards&amp;concept=Last-mile+delivery+%28https%3A%2F%2Fexample.org%2Facme%2Fdef%2Flast-mile-delivery%29&amp;page=https%3A%2F%2Fmluttikh.github.io%2Facme-logistics-demo%2Fc%2Flast-mile-delivery.html&amp;version=a411635&amp;verdict=Needs+a+change" target="_blank" rel="noopener" data-rv-link="Needs a change">Needs a change</a>
+  <a class="btn primary" href="https://github.com/mluttikh/acme-logistics-demo/issues/new?template=review.yml&amp;title=%5Breview%5D+Last-mile+delivery&amp;review=shipping-cards&amp;concept=Last-mile+delivery+%28https%3A%2F%2Fexample.org%2Facme%2Fdef%2Flast-mile-delivery%29&amp;page=https%3A%2F%2Fmluttikh.github.io%2Facme-logistics-demo%2Fc%2Flast-mile-delivery.html&amp;version=2f277cb&amp;verdict=Looks+good" target="_blank" rel="noopener" data-rv-link="Looks good">Looks good</a>
+  <a class="btn" href="https://github.com/mluttikh/acme-logistics-demo/issues/new?template=review.yml&amp;title=%5Breview%5D+Last-mile+delivery&amp;review=shipping-cards&amp;concept=Last-mile+delivery+%28https%3A%2F%2Fexample.org%2Facme%2Fdef%2Flast-mile-delivery%29&amp;page=https%3A%2F%2Fmluttikh.github.io%2Facme-logistics-demo%2Fc%2Flast-mile-delivery.html&amp;version=2f277cb&amp;verdict=Needs+a+change" target="_blank" rel="noopener" data-rv-link="Needs a change">Needs a change</a>
   <span class="rv-mine muted small" hidden></span>
 </div>
 
     </div>
 <h2 id="fb-title">Is this right?</h2>    <p>Your input goes straight to the people who maintain this term (@mluttikh).</p>
     <div class="fb-buttons">
-<a class="btn primary" href="https://github.com/mluttikh/acme-logistics-demo/issues/new?template=term-comment.yml&amp;title=%5Bcomment%5D+Last-mile+delivery&amp;concept=Last-mile+delivery+%28https%3A%2F%2Fexample.org%2Facme%2Fdef%2Flast-mile-delivery%29&amp;page=https%3A%2F%2Fmluttikh.github.io%2Facme-logistics-demo%2Fc%2Flast-mile-delivery.html&amp;version=a8f32a1&amp;current=The+final+stage+of+delivery%2C+from+a+local+hub+to+the+consignee%27s+address." target="_blank" rel="noopener">Ask or comment</a>    <details class="fb-more">
+<a class="btn primary" href="https://github.com/mluttikh/acme-logistics-demo/issues/new?template=term-comment.yml&amp;title=%5Bcomment%5D+Last-mile+delivery&amp;concept=Last-mile+delivery+%28https%3A%2F%2Fexample.org%2Facme%2Fdef%2Flast-mile-delivery%29&amp;page=https%3A%2F%2Fmluttikh.github.io%2Facme-logistics-demo%2Fc%2Flast-mile-delivery.html&amp;version=2f277cb&amp;current=The+final+stage+of+delivery%2C+from+a+local+hub+to+the+consignee%27s+address." target="_blank" rel="noopener">Ask or comment</a>    <details class="fb-more">
       <summary class="btn">Suggest a change</summary>
       <div class="fb-choices">
         <button type="button" class="btn js-only" hidden data-suggest-open data-json="../c/last-mile-delivery.json" data-root="../"
-          data-base="https://example.org/acme/def/" data-languages="en,nl" data-label="Last-mile delivery"          data-gh="https://github.com/mluttikh/acme-logistics-demo/issues/new?template=suggest-change.yml&amp;title=%5Bchange%5D+Last-mile+delivery&amp;concept=Last-mile+delivery+%28https%3A%2F%2Fexample.org%2Facme%2Fdef%2Flast-mile-delivery%29&amp;page=https%3A%2F%2Fmluttikh.github.io%2Facme-logistics-demo%2Fc%2Flast-mile-delivery.html&amp;version=a8f32a1&amp;current=The+final+stage+of+delivery%2C+from+a+local+hub+to+the+consignee%27s+address.">Change the text fields</button>
-<a class="btn" href="https://github.com/mluttikh/acme-logistics-demo/issues/new?template=suggest-change.yml&amp;title=%5Bchange%5D+Last-mile+delivery&amp;concept=Last-mile+delivery+%28https%3A%2F%2Fexample.org%2Facme%2Fdef%2Flast-mile-delivery%29&amp;page=https%3A%2F%2Fmluttikh.github.io%2Facme-logistics-demo%2Fc%2Flast-mile-delivery.html&amp;version=a8f32a1&amp;current=The+final+stage+of+delivery%2C+from+a+local+hub+to+the+consignee%27s+address." target="_blank" rel="noopener">Describe it in words</a>
-<a class="btn" href="https://github.com/mluttikh/acme-logistics-demo/issues/new?template=new-term.yml&amp;title=%5Bnew+term%5D+under+Last-mile+delivery&amp;concept=Last-mile+delivery+%28https%3A%2F%2Fexample.org%2Facme%2Fdef%2Flast-mile-delivery%29&amp;page=https%3A%2F%2Fmluttikh.github.io%2Facme-logistics-demo%2Fc%2Flast-mile-delivery.html&amp;version=a8f32a1&amp;parent=Last-mile+delivery+%28https%3A%2F%2Fexample.org%2Facme%2Fdef%2Flast-mile-delivery%29" target="_blank" rel="noopener">Propose a narrower term</a>      </div>
+          data-base="https://example.org/acme/def/" data-languages="en,nl" data-label="Last-mile delivery"          data-gh="https://github.com/mluttikh/acme-logistics-demo/issues/new?template=suggest-change.yml&amp;title=%5Bchange%5D+Last-mile+delivery&amp;concept=Last-mile+delivery+%28https%3A%2F%2Fexample.org%2Facme%2Fdef%2Flast-mile-delivery%29&amp;page=https%3A%2F%2Fmluttikh.github.io%2Facme-logistics-demo%2Fc%2Flast-mile-delivery.html&amp;version=2f277cb&amp;current=The+final+stage+of+delivery%2C+from+a+local+hub+to+the+consignee%27s+address.">Change the text fields</button>
+<a class="btn" href="https://github.com/mluttikh/acme-logistics-demo/issues/new?template=suggest-change.yml&amp;title=%5Bchange%5D+Last-mile+delivery&amp;concept=Last-mile+delivery+%28https%3A%2F%2Fexample.org%2Facme%2Fdef%2Flast-mile-delivery%29&amp;page=https%3A%2F%2Fmluttikh.github.io%2Facme-logistics-demo%2Fc%2Flast-mile-delivery.html&amp;version=2f277cb&amp;current=The+final+stage+of+delivery%2C+from+a+local+hub+to+the+consignee%27s+address." target="_blank" rel="noopener">Describe it in words</a>
+<a class="btn" href="https://github.com/mluttikh/acme-logistics-demo/issues/new?template=new-term.yml&amp;title=%5Bnew+term%5D+under+Last-mile+delivery&amp;concept=Last-mile+delivery+%28https%3A%2F%2Fexample.org%2Facme%2Fdef%2Flast-mile-delivery%29&amp;page=https%3A%2F%2Fmluttikh.github.io%2Facme-logistics-demo%2Fc%2Flast-mile-delivery.html&amp;version=2f277cb&amp;parent=Last-mile+delivery+%28https%3A%2F%2Fexample.org%2Facme%2Fdef%2Flast-mile-delivery%29" target="_blank" rel="noopener">Propose a narrower term</a>      </div>
     </details>
     <p class="muted small">Opens a short form on GitHub with this term already filled in. <a href="../feedback.html">How this works</a></p>
     </div>
-<p class="muted small edit-link">Maintainer? <a href="../edit/#term=last-mile-delivery">Edit this term</a></p>  </aside><script src="../assets/suggest.js?v=9c5dab28dc" defer></script></div>
+<p class="muted small edit-link">Maintainer? <a href="../edit/#term=last-mile-delivery">Edit this term</a></p>  </aside><script src="../assets/suggest.js?v=1e2921564a" defer></script></div>
 </main>
 <footer class="wrap foot">
-  <span>Acme Logistics Vocabulary · this page: a8f32a1, changed 5 December 2026</span>
-  <span><a href="../feedback.html">How to give feedback</a> · <a href="../picker.html">Use these terms in your forms</a> · made with termloom 0.3.0</span>
+  <span>Acme Logistics Vocabulary · this page: 2f277cb, changed 16 December 2026</span>
+  <span><a href="../feedback.html">How to give feedback</a> · <a href="../picker.html">Use these terms in your forms</a> · made with termloom 0.4.0</span>
 </footer>
 </body>
 </html>

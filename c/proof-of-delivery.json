@@ -33,7 +33,9 @@
    "Use Proof of delivery, not Delivery, as the evidence that the consignee received a shipment, because the delivery is the handover itself and the proof is its record."
   ]
  },
- "notes": [],
+ "notes": {},
+ "history": {},
+ "sources": [],
  "status": "approved",
  "deprecated": false,
  "replacedBy": null,
@@ -68,6 +70,8 @@
    "field": "scope"
   }
  ],
+ "memberOf": [],
+ "more": [],
  "usedBy": [],
  "nonExamples": [],
  "stewards": [

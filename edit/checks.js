@@ -4,18 +4,18 @@
 // The rules are described in rules.json. Rules that need other tools stay in Python: SHACL shapes
 // (pyshacl), competency questions (SPARQL), review campaigns and the layout of the files on disk.
 
-import { NS, iri, parse, compareStrings } from "./turtle.js?v=9c5dab28dc";
-import { Graph } from "./store.js?v=9c5dab28dc";
-import { classIndex, unsatisfiable, valueProblem } from "./ontology.js?v=9c5dab28dc";
-import { runTests, OUTCOMES } from "./testcards.js?v=9c5dab28dc";
-import { Reasoner } from "./el.js?v=9c5dab28dc";
-import { reviewCards } from "./reviewcards.js?v=9c5dab28dc";
-import { NOTATION, codesOf, codeSystems, systemOf } from "./codes.js?v=9c5dab28dc";
-import { ALLOWED, aiReadiness } from "./aiready.js?v=9c5dab28dc";
-import { LIMITS, length, injection } from "./usage.js?v=9c5dab28dc";
-import { graphIndex, notConfusedWith, oneSided, whereWords } from "./contrasts.js?v=9c5dab28dc";
-import { contentWords, normalised, writingProblems } from "./writing.js?v=9c5dab28dc";
-import { MAX_EXPERTS, handle as expertHandle } from "./experts.js?v=9c5dab28dc";
+import { NS, iri, parse, compareStrings } from "./turtle.js?v=1e2921564a";
+import { Graph } from "./store.js?v=1e2921564a";
+import { classIndex, unsatisfiable, valueProblem } from "./ontology.js?v=1e2921564a";
+import { runTests, OUTCOMES } from "./testcards.js?v=1e2921564a";
+import { Reasoner } from "./el.js?v=1e2921564a";
+import { reviewCards } from "./reviewcards.js?v=1e2921564a";
+import { NOTATION, codesOf, codeSystems, systemOf } from "./codes.js?v=1e2921564a";
+import { ALLOWED, aiReadiness } from "./aiready.js?v=1e2921564a";
+import { LIMITS, length, injection } from "./usage.js?v=1e2921564a";
+import { graphIndex, notConfusedWith, oneSided, whereWords } from "./contrasts.js?v=1e2921564a";
+import { contentWords, normalised, writingProblems } from "./writing.js?v=1e2921564a";
+import { MAX_EXPERTS, handle as expertHandle } from "./experts.js?v=1e2921564a";
 
 const RDF_TYPE = NS.rdf + "type";
 const SKOS = (n) => NS.skos + n;
@@ -305,6 +305,14 @@ function skosChecks(P, add) {
     for (const alt of g.objects(c, SKOS("altLabel"))) {
       if (isLit(alt) && pref.has(`${alt.lang || ""}\u0000${lower(alt.v)}`)) add(ERROR, "synonym-equals-name", c, `has '${alt.v}' both as its name and as a synonym.`);
     }
+    // SKOS keeps the three kinds of name apart (S13): a search-only name is neither the name nor a synonym.
+    const alts = new Set(g.objects(c, SKOS("altLabel")).filter(isLit).map((l) => `${l.lang || ""}\u0000${lower(l.v)}`));
+    for (const hidden of g.objects(c, SKOS("hiddenLabel"))) {
+      if (!isLit(hidden)) continue;
+      const k = `${hidden.lang || ""}\u0000${lower(hidden.v)}`;
+      const as = pref.has(k) ? "its name" : alts.has(k) ? "a synonym" : "";
+      if (as) add(ERROR, "search-name-equals-name", c, `has '${hidden.v}' both as ${as} and as a search-only name. Remove the search-only name: the term is found by its ${as === "its name" ? "name" : "synonyms"} anyway.`);
+    }
   }
   for (const { scheme, lang, label, members } of byLabel.values()) {
     // A tombstone may keep the name of what replaced it (a renamed term keeps its name, under a new IRI).
@@ -335,6 +343,60 @@ function skosChecks(P, add) {
       if (ancestors.get(c.v).has(r.v) || (ancestors.get(r.v) || new Set()).has(c.v)) {
         add(WARNING, "related-and-broader", c, `is both related to and in the same branch as ${P.label(r)}; use one or the other.`);
       }
+    }
+  }
+  qualityChecks(P, add, concepts, isConcept, ancestors);
+}
+
+// Texts that must say something: a term's names and notes (qSKOS "empty labels", "unprintable characters").
+const TERM_TEXTS = [[SKOS("prefLabel"), "name"], [SKOS("altLabel"), "synonym"], [SKOS("hiddenLabel"), "search-only name"],
+  [SKOS("definition"), "definition"], [SKOS("scopeNote"), "scope note"], [SKOS("example"), "example"], [NS.cmnsav + "usageNote", "usage rule"],
+  [SKOS("note"), "note"], [SKOS("historyNote"), "history note"], [SKOS("editorialNote"), "note for editors"], [SKOS("changeNote"), "change note"]];
+const NAMES = new Set([SKOS("prefLabel"), SKOS("altLabel"), SKOS("hiddenLabel")]);
+const MATCHES = { exactMatch: "an exact match", closeMatch: "a close match", broadMatch: "a broader match", narrowMatch: "a narrower match", relatedMatch: "a related match" };
+// eslint-disable-next-line no-control-regex
+const CONTROL = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/;
+
+/** SKOS quality checks after qSKOS: empty texts, clashing and misplaced mappings, a broader term that is
+ * already above through another, and related terms that are siblings. */
+function qualityChecks(P, add, concepts, isConcept, ancestors) {
+  const g = P.data;
+  const schemesOf = (c) => new Set(g.objects(c, SKOS("inScheme")).map((s) => s.v));
+  for (const c of concepts) {
+    for (const [p, word] of TERM_TEXTS) {
+      for (const o of g.objects(c, p)) {
+        if (!isLit(o)) continue;
+        const where = o.lang ? ` (${o.lang})` : "";
+        if (!o.v.trim()) add(ERROR, "empty-text", c, `has an empty ${word}${where}. Remove it, or write it.`);
+        else if (CONTROL.test(o.v) || (NAMES.has(p) && /[\r\n\t]/.test(o.v))) {
+          add(ERROR, "empty-text", c, `has a ${word}${where} with an invisible control character${NAMES.has(p) ? " or a line break" : ""}: '${o.v.replace(/[\u0000-\u001F\u007F]/g, "\u2423").slice(0, 60)}'. Retype it.`);
+        }
+      }
+    }
+    // Mappings: "the same as" excludes "broader", "narrower" and "related" (SKOS S46); and they link to other vocabularies.
+    const mapped = new Map(); // target -> [kind]
+    for (const kind of Object.keys(MATCHES)) for (const o of g.objects(c, SKOS(kind))) if (isIri(o)) (mapped.get(o.v) || mapped.set(o.v, []).get(o.v)).push(kind);
+    const mine = schemesOf(c);
+    for (const [target, kinds] of mapped) {
+      const clash = kinds.includes("exactMatch") ? kinds.filter((k) => ["broadMatch", "narrowMatch", "relatedMatch"].includes(k)) : [];
+      if (clash.length) add(ERROR, "mapping-clash", iri(c.v), `has ${target} both as an exact match and as ${clash.map((k) => MATCHES[k]).join(" and as ")}. It can't be the same and different; keep one.`);
+      if (isConcept.has(target) && [...schemesOf(iri(target))].some((s) => mine.has(s))) {
+        const instead = kinds.some((k) => k === "broadMatch" || k === "narrowMatch") ? "broader or narrower" : kinds.includes("exactMatch") ? "one term (merge them)" : "related";
+        add(WARNING, "mapping-inside", c, `has ${P.label(iri(target))}, in the same module, as ${MATCHES[kinds[0]]}. Matches link to other vocabularies; inside a module, use ${instead === "one term (merge them)" ? "one term: merge them" : `${instead} terms`}.`);
+      }
+    }
+    // A broader term that is above it already, through another of its broader terms (qSKOS "hierarchical redundancy").
+    const broader = g.objects(c, SKOS("broader")).filter((b) => isConcept.has(b.v));
+    for (const b of broader) {
+      const via = broader.find((o) => o.v !== b.v && (ancestors.get(o.v) || new Set()).has(b.v) && !(ancestors.get(b.v) || new Set()).has(o.v));
+      if (via) add(WARNING, "redundant-broader", c, `has ${P.label(b)} as a broader term, but ${P.label(b)} is above it already, through ${P.label(via)}. Remove the direct link.`);
+    }
+    // Related terms with a broader term in common: siblings, which the tree shows together already (qSKOS "valueless associative relations").
+    const parents = new Set(broader.map((b) => b.v));
+    for (const r of g.objects(c, SKOS("related"))) {
+      if (!isConcept.has(r.v) || r.v <= c.v && g.objects(r, SKOS("related")).some((x) => x.v === c.v)) continue; // each pair once
+      const shared = g.objects(r, SKOS("broader")).find((b) => parents.has(b.v));
+      if (shared) add(INFO, "related-siblings", c, `is related to ${P.label(r)}, and both are kinds of ${P.label(shared)}. Siblings are shown together already; a related link between them helps only when people mix them up (then say so in the scope note).`);
     }
   }
 }
@@ -720,6 +782,29 @@ export class Facts {
     });
   }
   compound(m) { return this.terms.get(m.id).filter((c) => COMPOUND.test(this.text(c, SKOS("prefLabel")))); }
+  /** A term's search-only names (skos:hiddenLabel) that are another term's name or synonym in the module:
+   * [[term, text, other]]. A search would offer both terms, the other one with that very name. */
+  searchNameClashes(m) {
+    const names = new Map();
+    for (const c of this.terms.get(m.id)) {
+      for (const p of [SKOS("prefLabel"), SKOS("altLabel")]) {
+        for (const [lang, labels] of this.texts(c, p)) for (const l of labels) {
+          const k = `${lang}\u0000${lower(l)}`;
+          if (!names.has(k) || p === SKOS("prefLabel")) names.set(k, c);
+        }
+      }
+    }
+    const out = [];
+    for (const c of this.terms.get(m.id)) {
+      for (const [lang, hidden] of this.texts(c, SKOS("hiddenLabel"))) {
+        for (const h of hidden) {
+          const other = names.get(`${lang}\u0000${lower(h)}`);
+          if (other && other.v !== c.v) out.push([c, h, other]);
+        }
+      }
+    }
+    return out;
+  }
   synonymClashes(m) {
     const names = new Map();
     for (const c of this.terms.get(m.id)) for (const [lang, labels] of this.texts(c, SKOS("prefLabel"))) for (const l of labels) names.set(`${lang}\u0000${lower(l)}`, c);
@@ -764,6 +849,7 @@ function stageChecks(P, add) {
     for (const c of f.circular(m)) add(WARNING, "circular-definition", c, `has a definition that uses its own name, '${f.text(c, SKOS("prefLabel"))}'. Say what kind of thing it is and what sets it apart, in other words.`);
     for (const c of f.compound(m)) add(INFO, "compound-name", c, `has a name with 'and', 'or' or '/': '${f.text(c, SKOS("prefLabel"))}'. If it covers two things, make two terms.`);
     for (const [c, alt, other] of f.synonymClashes(m)) add(WARNING, "synonym-is-other-term", c, `has the synonym '${alt}', which is the name of another term, ${P.describe(other)}. Remove the synonym, or merge the terms.`);
+    for (const [c, h, other] of f.searchNameClashes(m)) add(WARNING, "search-name-is-other-term", c, `has the search-only name '${h}', which is a name of another term, ${P.describe(other)}. Remove the search-only name, or merge the terms.`);
     if (P.atLeast(m, "taxonomy")) {
       for (const c of f.singleNarrower(m)) add(INFO, "single-narrower", c, "has only one narrower term. Is the narrower term really different, or are more kinds missing?");
       const tops = f.tops(m);
@@ -783,7 +869,7 @@ function stageChecks(P, add) {
 const USAGE = NS.cmnsav + "usageNote";
 const GUIDANCE_HEADINGS = ["covers", "defaults", "ask first", "common mistakes"];
 const AGENT_TEXTS = [[SKOS("definition"), "definition"], [SKOS("scopeNote"), "scope note"], [USAGE, "usage rule"],
-  [SKOS("example"), "example"], [SKOS("altLabel"), "synonym"], [SKOS("note"), "note"], [RDFS("comment"), "description"],
+  [SKOS("example"), "example"], [SKOS("altLabel"), "synonym"], [SKOS("hiddenLabel"), "search-only name"], [SKOS("note"), "note"], [SKOS("historyNote"), "history note"], [SKOS("editorialNote"), "note for editors"], [NS.dcterms + "source", "source"], [RDFS("comment"), "description"],
   [SKOS("prefLabel"), "name"], [RDFS("label"), "name"]];
 const PACK_HEAD = 1000; // bytes: a context pack's title, notice and guidance heading (packs.py), about
 const thousands = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ",");

@@ -37,7 +37,9 @@
    "If someone asks about the customer of a shipment without saying which, ask whether they mean the shipper or the consignee."
   ]
  },
- "notes": [],
+ "notes": {},
+ "history": {},
+ "sources": [],
  "status": "approved",
  "deprecated": false,
  "replacedBy": null,
@@ -59,6 +61,8 @@
  ],
  "notConfusedWith": [],
  "mentionedIn": [],
+ "memberOf": [],
+ "more": [],
  "usedBy": [],
  "nonExamples": [],
  "stewards": [

@@ -39,7 +39,9 @@
    "Use the dispatch date, not the delivery date, for warehouse throughput, because dispatch is the handover to the carrier at our facility."
   ]
  },
- "notes": [],
+ "notes": {},
+ "history": {},
+ "sources": [],
  "status": "approved",
  "deprecated": false,
  "replacedBy": null,
@@ -84,6 +86,8 @@
    "field": "usage"
   }
  ],
+ "memberOf": [],
+ "more": [],
  "usedBy": [],
  "nonExamples": [],
  "stewards": [

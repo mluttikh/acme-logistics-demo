@@ -181,9 +181,12 @@ acme:euro-pallet
         "EUR pallet"@en ;
     skos:definition "A pallet of 1200 by 800 millimetres that conforms to the EPAL standard."@en,
         "Een pallet van 1200 bij 800 millimeter volgens de EPAL-norm."@nl ;
+    dcterms:source <https://www.epal-pallets.org/>,
+        "EN 13698-1:2003" ;
     skos:broader acme:pallet ;
     skos:inScheme acme:shipping ;
-    adms:status admsstatus:Completed .
+    adms:status admsstatus:Completed ;
+    skos:note "Licensed makers burn the EPAL mark into the corner blocks; a pallet of the same size without it is not a Euro pallet."@en .
 
 acme:forty-foot-container
     a skos:Concept ;
@@ -244,7 +247,17 @@ acme:last-mile-delivery
     skos:related acme:parcel ;
     skos:inScheme acme:shipping ;
     rdfs:seeAlso <https://en.wikipedia.org/wiki/Last_mile_(transportation)> ;
-    adms:status admsstatus:UnderDevelopment .
+    adms:status admsstatus:UnderDevelopment ;
+    skos:editorialNote "Ask the delivery team whether drop-offs at parcel lockers count as last-mile delivery."@en .
+
+acme:load-carriers
+    a skos:Collection ;
+    skos:prefLabel "Load carriers"@en,
+        "Ladingdragers"@nl ;
+    skos:definition "The things goods are stacked on or packed in for transport, as the warehouse system lists them."@en ;
+    skos:member acme:container,
+        acme:euro-pallet,
+        acme:pallet .
 
 acmeo:Carrier
     a owl:Class ;
@@ -501,6 +514,8 @@ acme:pallet
     skos:prefLabel "Pallet"@en,
         "Pallet"@nl ;
     skos:altLabel "skid"@en ;
+    skos:hiddenLabel "palet"@en,
+        "palet"@nl ;
     skos:definition "A flat transport structure that supports goods so that they can be lifted by a forklift or pallet jack."@en,
         "Een platte draagconstructie waarop goederen staan zodat ze met een heftruck of palletwagen kunnen worden opgetild."@nl ;
     skos:broader acme:shipping-unit ;
@@ -508,7 +523,9 @@ acme:pallet
     skos:related acme:pallet-rack-location ;
     skos:inScheme acme:shipping ;
     rdfs:seeAlso <https://en.wikipedia.org/wiki/Pallet> ;
-    adms:status admsstatus:Completed .
+    adms:status admsstatus:Completed ;
+    skos:historyNote "Called skid in the 2019 warehouse glossary; Pallet since the shipping and warehouse glossaries were merged in 2021."@en ;
+    dcterms:created "2019-03-04"^^xsd:date .
 
 acme:pallet-rack-location
     a skos:Concept ;

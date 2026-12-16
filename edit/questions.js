@@ -11,9 +11,9 @@
 //
 // P is a property's name ("has carrier", or "carrier" for it). Pure: Python runs the queries
 // (pipeline.run_questions) on the vocabulary and the question's example data.
-import { NS, parse } from "./turtle.js?v=9c5dab28dc";
-import { Graph } from "./store.js?v=9c5dab28dc";
-import { nameIndex, longest, norm, ARTICLES } from "./testcards.js?v=9c5dab28dc";
+import { NS, parse } from "./turtle.js?v=1e2921564a";
+import { Graph } from "./store.js?v=1e2921564a";
+import { nameIndex, longest, norm, ARTICLES } from "./testcards.js?v=1e2921564a";
 
 const SUB = `<${NS.rdfs}subClassOf>`, BROADER = `<${NS.skos}broader>`, TYPE = `<${NS.rdf}type>`;
 const QUANTITY = new Set(["a", "an", "some", "the", "any"]);
