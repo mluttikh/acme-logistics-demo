@@ -13,13 +13,14 @@ const __m_suggest = (() => {
 //   - Add broader term: "Shipping unit"    by name (or identifier); also related terms
 //   - Remove related term: "Container"
 //   - Add expert: "@ana-ops"               a GitHub user or team to ask about the term (experts.js)
+//   - Add source: "ISO 445:2013"           where the definition comes from: a text, or a web address (a link)
 //
 // Texts are JSON strings, so quotes and line breaks in them are kept exactly.
 
 const SEVERAL = "Several changes (listed)"; // the value of "What should change?" for such a list
 const ONE = [["labels", "Name"], ["definitions", "Definition"], ["scope", "Scope note"]];
 const MANY = [["synonyms", "synonym"], ["examples", "example"], ["usage", "usage rule"]];
-const REFS = [["broader", "broader term"], ["related", "related term"], ["experts", "expert"]];
+const REFS = [["broader", "broader term"], ["related", "related term"], ["experts", "expert"], ["sources", "source"]];
 
 const clean = (s) => String(s ?? "").replace(/\s+/g, " ").trim();
 const list = (xs) => {
@@ -31,7 +32,7 @@ const has = (xs, x) => xs.some((o) => o.toLowerCase() === x.toLowerCase());
 
 /** The values of a term's fields as Suggest mode edits them, from its page's JSON (c/<slug>.json) and the
  * names of its broader and related terms: {labels, definitions, scope: {lang: text}, synonyms, examples,
- * usage: {lang: [text]}, broader, related: [name], experts: [@name]}. */
+ * usage: {lang: [text]}, broader, related: [name], experts: [@name], sources: [text or web address]}. */
 function fieldsOf(json, names = {}) {
   const ex = json.examples && !Array.isArray(json.examples) && json.examples.texts ? json.examples.texts : json.examples || {};
   return {
@@ -41,6 +42,7 @@ function fieldsOf(json, names = {}) {
     usage: Object.fromEntries(Object.entries(json.usage || {}).map(([l, v]) => [l, [...v]])),
     broader: (json.broader || []).map((i) => names[i] || i), related: (json.related || []).map((i) => names[i] || i),
     experts: [...(json.experts || [])],
+    sources: (json.sources || []).map((x) => x.url || x.text),
   };
 }
 
@@ -133,9 +135,9 @@ function open(button) {
   if (typeof dialog.showModal === "function") dialog.showModal(); else dialog.setAttribute("open", "");
 
   const after = () => {
-    const f = { labels: {}, definitions: {}, scope: {}, synonyms: {}, examples: {}, usage: {}, broader: [], related: [], experts: [] };
+    const f = { labels: {}, definitions: {}, scope: {}, synonyms: {}, examples: {}, usage: {}, broader: [], related: [], experts: [], sources: [] };
     for (const [key, lang, input] of inputs) {
-      if (key === "broader" || key === "related" || key === "experts") f[key] = lines(input.value);
+      if (key === "broader" || key === "related" || key === "experts" || key === "sources") f[key] = lines(input.value);
       else if (key === "synonyms" || key === "examples" || key === "usage") f[key][lang] = lines(input.value);
       else f[key][lang] = input.value;
     }
@@ -174,7 +176,8 @@ function open(button) {
       el("fieldset", {}, el("legend", { class: "label" }, "Place and links"),
         field("Broader terms", "names, one per line", "broader", "", fields.broader.join("\n"), 2),
         field("Related terms", "names, one per line", "related", "", fields.related.join("\n"), 2),
-        field("Experts", "who to ask about it: GitHub users such as @ana-ops, one per line", "experts", "", fields.experts.join("\n"), 2)));
+        field("Experts", "who to ask about it: GitHub users such as @ana-ops, one per line", "experts", "", fields.experts.join("\n"), 2),
+        field("Sources", "where the definition comes from: a standard, a contract or a web address; one per line", "sources", "", fields.sources.join("\n"), 2)));
     update();
     const firstInput = body.querySelector("input, textarea");
     if (firstInput) firstInput.focus();

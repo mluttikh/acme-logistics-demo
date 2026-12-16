@@ -29,7 +29,9 @@
    "Use Inbound shipment, not Return shipment, for goods from a supplier, because a return shipment comes from a customer."
   ]
  },
- "notes": [],
+ "notes": {},
+ "history": {},
+ "sources": [],
  "status": "approved",
  "deprecated": false,
  "replacedBy": null,
@@ -66,6 +68,8 @@
    "field": "usage"
   }
  ],
+ "memberOf": [],
+ "more": [],
  "usedBy": [],
  "nonExamples": [],
  "stewards": [

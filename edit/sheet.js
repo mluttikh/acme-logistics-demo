@@ -5,10 +5,10 @@
 // deletes. `_version` holds a checksum of the exported row, so a term changed after the export isn't
 // overwritten by an old row.
 
-import { NS, iri, lit, termKey, compareStrings } from "./turtle.js?v=9c5dab28dc";
-import { slugify } from "./model.js?v=9c5dab28dc";
-import { handle as expertHandle, iriOf as expertIri } from "./experts.js?v=9c5dab28dc";
-import { NOTATION, codesFrom, codesCell, codeLiteral, parseCodes, systemRefs, systemResolver } from "./codes.js?v=9c5dab28dc";
+import { NS, iri, lit, termKey, compareStrings } from "./turtle.js?v=1e2921564a";
+import { slugify } from "./model.js?v=1e2921564a";
+import { handle as expertHandle, iriOf as expertIri } from "./experts.js?v=1e2921564a";
+import { NOTATION, codesFrom, codesCell, codeLiteral, parseCodes, systemRefs, systemResolver } from "./codes.js?v=1e2921564a";
 
 export const VERSION = "_version";
 const SEP = "; ";
@@ -27,6 +27,7 @@ export const FIELDS = {
   id: ["Identifier, part of the term's web address. Leave it empty for a new term.", "vocabulary"],
   label: ["The preferred name.", "vocabulary"],
   synonyms: ["Other names, separated by semicolons.", "vocabulary"],
+  search_names: ["Search-only names: misspellings, old spellings and other words people search with that aren't right as a name, separated by semicolons. Searches find the term by them; pages don't show them.", "thesaurus"],
   definition: ["One or two sentences: what kind of thing it is, and what makes it different.", "vocabulary"],
   examples: ["Examples of the term in use, one per line.", "vocabulary"],
   scope_note: ["When to use the term, and when not.", "vocabulary"],
@@ -38,15 +39,25 @@ export const FIELDS = {
   replaced_by: ["For a deprecated term: the term to use instead.", "vocabulary"],
   see_also: ["Web addresses about the same thing, separated by semicolons.", "thesaurus"],
   experts: ["Who to ask about the term: GitHub users or teams (@name, @organisation/team), separated by semicolons. Not taken over by narrower terms.", "vocabulary"],
+  // Sources and notes: no stage offers them (""); a sheet has them when a term does, and an import takes them when given.
+  sources: ["Where the definition comes from, one per line: a text (ISO 445:2013) or a web address. Only in a sheet whose terms have sources; add the column to add one.", ""],
+  note: ["Notes: anything else readers should know, one per line. Only in a sheet whose terms have notes; add the column to add one.", ""],
+  history_note: ["History notes: what the term used to mean or be called, one per line. Only in a sheet whose terms have them; add the column to add one.", ""],
+  editorial_note: ["Notes for editors: questions and to-dos, not shown on the website, one per line. Only in a sheet whose terms have them; add the column to add one.", ""],
 };
-const TRANSLATED = ["label", "synonyms", "definition"];
-const ALIASES = { name: "label", preflabel: "label", altlabel: "synonyms", scopenote: "scope_note",
+const TRANSLATED = ["label", "synonyms", "search_names", "definition"];
+const ALIASES = { name: "label", preflabel: "label", altlabel: "synonyms", hiddenlabel: "search_names", scopenote: "scope_note",
+  historynote: "history_note", editorialnote: "editorial_note", source: "sources",
   example: "examples", usage: "usage_rules", usagenote: "usage_rules", usage_note: "usage_rules", usagerules: "usage_rules", seealso: "see_also", replacedby: "replaced_by", identifier: "id",
   expert: "experts", contactpoint: "experts", contact_point: "experts" };
-const LIST_FIELDS = new Set(["synonyms", "codes", "broader", "related", "see_also"]);
+const LIST_FIELDS = new Set(["synonyms", "search_names", "codes", "broader", "related", "see_also"]);
+const NAME_PROPS = { synonyms: SKOS("altLabel"), search_names: SKOS("hiddenLabel") };
+// Columns of texts, one per line in the cell.
+const LINE_PROPS = { examples: SKOS("example"), usage_rules: NS.cmnsav + "usageNote", note: SKOS("note"), history_note: SKOS("historyNote"), editorial_note: SKOS("editorialNote") };
 const TEXT_PROPS = { label: SKOS("prefLabel"), definition: SKOS("definition"), scope_note: SKOS("scopeNote") };
-export const FIELD_WORDS = { label: "name", synonyms: "synonyms", definition: "definition", examples: "examples", scope_note: "scope note",
-  usage_rules: "usage rules", codes: "codes", broader: "broader term", related: "related terms", status: "status", replaced_by: "replacement", see_also: "links", experts: "experts" };
+export const FIELD_WORDS = { label: "name", synonyms: "synonyms", search_names: "search-only names", definition: "definition", examples: "examples", scope_note: "scope note",
+  usage_rules: "usage rules", codes: "codes", broader: "broader term", related: "related terms", status: "status", replaced_by: "replacement", see_also: "links", experts: "experts",
+  note: "notes", history_note: "history notes", editorial_note: "notes for editors", sources: "sources" };
 
 /** A short checksum (32-bit FNV-1a of the UTF-8 bytes, 8 hex digits), as spreadsheet.fnv1a. */
 export function fnv1a(text) {
@@ -57,9 +68,13 @@ export function fnv1a(text) {
 
 const items = (value) => (value || "").split(SPLIT).filter(Boolean);
 const USAGE_NOTE = NS.cmnsav + "usageNote";
-const OPTIONAL = ["codes", "usage_rules", "experts"]; // columns left out of the checksum while empty (added after the first sheets)
+const OPTIONAL = ["codes", "usage_rules", "experts", "search_names", "note", "history_note", "editorial_note", "sources"]; // columns left out of the checksum while empty (added after the first sheets)
 /** A usage rule on one line of its cell, and the rules in a cell: one per line, in order, each once (as spreadsheet._rules). */
 const oneLine = (text) => text.split(/\s+/).filter(Boolean).join(" ");
+const SOURCE = NS.dcterms + "source";
+/** A source as a cell gives it: a link when it is a web address, else a text in no language (a title, a standard). */
+const sourceOf = (text) => (isUrl(text) ? iri(text) : lit(text, ""));
+
 /** The experts in a cell ("@ana-ops; @acme/fleet"), as IRIs, and what is wrong with it ("" when nothing). */
 function expertsOf(value, web) {
   const want = [];
@@ -129,6 +144,15 @@ export class SheetTerms {
     return this.id(node);
   }
 
+  /** Its sources a sheet shows, by the text a cell has for them: links, and texts in no language or the sheet's. */
+  sources(c) {
+    const out = new Map();
+    for (const [, p, o] of this.triples(c)) {
+      if (p.v === SOURCE && (o.t === "iri" || (o.t === "lit" && !o.dt && ["", this.lang].includes(o.lang || "")))) out.set(oneLine(o.v), o);
+    }
+    return out;
+  }
+
   values(c) {
     const first = (xs) => xs[0] || "";
     const statusByIri = Object.fromEntries(Object.entries(this.S.statuses).map(([k, v]) => [v, k]));
@@ -137,6 +161,7 @@ export class SheetTerms {
       id: this.id(c),
       label: first(this.texts(c, SKOS("prefLabel"), this.lang)),
       synonyms: this.texts(c, SKOS("altLabel"), this.lang).join(SEP),
+      search_names: this.texts(c, SKOS("hiddenLabel"), this.lang).join(SEP),
       definition: first(this.texts(c, SKOS("definition"), this.lang)),
       examples: this.texts(c, SKOS("example"), this.lang).map(oneLine).join("\n"),
       scope_note: first(this.texts(c, SKOS("scopeNote"), this.lang)),
@@ -148,20 +173,23 @@ export class SheetTerms {
       replaced_by: first(sorted(this.iris(c, REPLACED_BY).map((o) => this.ref(o)))),
       see_also: sorted(this.iris(c, SEE_ALSO)).join(SEP),
       experts: sorted(this.iris(c, CONTACT).map((v) => expertHandle(v, this.S.githubWeb))).join(SEP),
+      ...Object.fromEntries(["note", "history_note", "editorial_note"].map((k) => [k, this.texts(c, LINE_PROPS[k], this.lang).map(oneLine).join("\n")])),
+      sources: sorted([...this.sources(c).keys()]).join("\n"),
     };
     for (const l of this.S.languages) {
       if (l === this.lang) continue;
       out[`label@${l}`] = first(this.texts(c, SKOS("prefLabel"), l));
       out[`synonyms@${l}`] = this.texts(c, SKOS("altLabel"), l).join(SEP);
+      out[`search_names@${l}`] = this.texts(c, SKOS("hiddenLabel"), l).join(SEP);
       out[`definition@${l}`] = first(this.texts(c, SKOS("definition"), l));
     }
     return out;
   }
 
-  /** The row's checksum. Without codes or usage rules, it leaves those columns out: a sheet made before
-   * termloom had them still imports. */
+  /** The row's checksum. Without codes, usage rules, experts or search-only names, it leaves those columns
+   * out: a sheet made before termloom had them still imports. */
   version(values) {
-    return fnv1a(allColumns(this.S).filter((k) => !OPTIONAL.includes(k) || values[k]).map((k) => values[k]).join("\x1f"));
+    return fnv1a(allColumns(this.S).filter((k) => !OPTIONAL.includes(k.split("@")[0]) || values[k]).map((k) => values[k]).join("\x1f"));
   }
 
   /** A module's terms in the order of its tree: top terms by name, each followed by its narrower terms. */
@@ -204,7 +232,8 @@ export function exportSheet(V, moduleIds = null) {
   const columns = allColumns(S).filter((col) => {
     const base = col.split("@")[0];
     // Codes when the project has code systems, or a term has a code.
-    const offered = base === "codes" ? terms.systems.length > 0 : modules.some((m) => stageAtLeast(m, FIELDS[base][1]));
+    const stage = FIELDS[base][1];
+    const offered = base === "codes" ? terms.systems.length > 0 : !!stage && modules.some((m) => stageAtLeast(m, stage));
     return offered || order.some((c) => values.get(c)[col]);
   });
   if (modules.length > 1) columns.splice(1, 0, "module");
@@ -350,7 +379,7 @@ function colName(n) {
 }
 const colIndex = (ref) => [...ref.match(/^[A-Z]+/)[0]].reduce((n, ch) => n * 26 + ch.charCodeAt(0) - 64, 0) - 1;
 
-const WIDTHS = { id: 18, label: 24, synonyms: 24, definition: 60, examples: 40, scope_note: 40, usage_rules: 60, codes: 22, broader: 22, related: 22, status: 12, replaced_by: 18, see_also: 30, experts: 22, module: 14, [VERSION]: 10 };
+const WIDTHS = { id: 18, label: 24, synonyms: 24, search_names: 20, definition: 60, examples: 40, scope_note: 40, usage_rules: 60, codes: 22, broader: 22, related: 22, status: 12, replaced_by: 18, see_also: 30, experts: 22, note: 40, history_note: 40, editorial_note: 40, sources: 40, module: 14, [VERSION]: 10 };
 const STYLES = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n' +
   '<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' +
   '<fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts>' +
@@ -567,7 +596,7 @@ export function planImport(V, table, moduleId = "") {
     const base = key.split("@")[0];
     const asSet = (xs) => JSON.stringify([...new Set(xs)].sort());
     if (["broader", "related", "replaced_by"].includes(base)) return asSet(items(cell).map((x) => resolve(x) || x)) !== asSet(items(current).map((x) => resolve(x) || x));
-    if (base === "usage_rules" || base === "examples") return JSON.stringify(rules(cell)) !== JSON.stringify(rules(current)); // one text per line
+    if (base in LINE_PROPS || base === "sources") return JSON.stringify(rules(cell)) !== JSON.stringify(rules(current)); // one per line
     if (base === "experts") return asSet(items(cell).map((x) => expertIri(x, S.githubWeb) || x)) !== asSet(items(current).map((x) => expertIri(x, S.githubWeb) || x));
     if (base === "codes") return codeKeys(cell) !== codeKeys(current);
     if (LIST_FIELDS.has(base)) return asSet(items(cell)) !== asSet(items(current));
@@ -617,18 +646,19 @@ export function planImport(V, table, moduleId = "") {
         const old = terms.texts(c, TEXT_PROPS[base], colLang);
         if (old.length) remove(TEXT_PROPS[base], lit(old[0], colLang));
         if (value) add(TEXT_PROPS[base], lit(value, colLang));
-      } else if (base === "usage_rules" || base === "examples") { // one text per line; one written over lines stays as it is
-        const prop = base === "usage_rules" ? USAGE_NOTE : SKOS("example");
+      } else if (base in LINE_PROPS) { // one text per line; one written over lines stays as it is
+        const prop = LINE_PROPS[base];
         const want = rules(value);
         const have = terms.texts(c, prop, colLang);
         for (const x of have) if (!want.includes(oneLine(x))) remove(prop, lit(x, colLang));
         const kept = new Set(have.map(oneLine));
         for (const x of want) if (!kept.has(x)) add(prop, lit(x, colLang));
-      } else if (base === "synonyms") {
+      } else if (base in NAME_PROPS) {
+        const prop = NAME_PROPS[base];
         const want = new Set(items(value));
-        const have = new Set(terms.texts(c, SKOS("altLabel"), colLang));
-        for (const x of have) if (!want.has(x)) remove(SKOS("altLabel"), lit(x, colLang));
-        for (const x of want) if (!have.has(x)) add(SKOS("altLabel"), lit(x, colLang));
+        const have = new Set(terms.texts(c, prop, colLang));
+        for (const x of have) if (!want.has(x)) remove(prop, lit(x, colLang));
+        for (const x of want) if (!have.has(x)) add(prop, lit(x, colLang));
       } else if (base === "codes") {
         const r = codesOfCell(value);
         if (r.error !== undefined) { codeProblem(n, name, r); ok = false; continue; }
@@ -668,6 +698,11 @@ export function planImport(V, table, moduleId = "") {
         }
         removeAll(REPLACED_BY);
         for (const o of targets) add(REPLACED_BY, iri(o));
+      } else if (base === "sources") { // one per line: a web address is a link; one unchanged stays as it is
+        const want = rules(value);
+        const have = terms.sources(c);
+        for (const [x, o] of have) if (!want.includes(x)) remove(SOURCE, o);
+        for (const x of want) if (!have.has(x)) add(SOURCE, sourceOf(x));
       } else if (base === "experts") {
         const { want, bad } = expertsOf(value, S.githubWeb);
         if (bad) { plan.problems.push(`Row ${n} (${name}): ${bad}`); ok = false; continue; }
@@ -730,20 +765,24 @@ export function planImport(V, table, moduleId = "") {
     add(SKOS("prefLabel"), lit(label, lang));
     if (r.definition) add(SKOS("definition"), lit(r.definition, lang));
     for (const x of items(r.synonyms)) add(SKOS("altLabel"), lit(x, lang));
+    for (const x of items(r.search_names)) add(SKOS("hiddenLabel"), lit(x, lang));
     for (const x of rules(r.examples)) add(SKOS("example"), lit(x, lang));
     if (r.scope_note) add(SKOS("scopeNote"), lit(r.scope_note, lang));
     for (const x of rules(r.usage_rules)) add(USAGE_NOTE, lit(x, lang));
+    for (const k of ["note", "history_note", "editorial_note"]) for (const x of rules(r[k])) add(LINE_PROPS[k], lit(x, lang));
     for (const l of S.languages) {
       if (l === lang) continue;
       if (r[`label@${l}`]) add(SKOS("prefLabel"), lit(r[`label@${l}`], l));
       if (r[`definition@${l}`]) add(SKOS("definition"), lit(r[`definition@${l}`], l));
       for (const x of items(r[`synonyms@${l}`])) add(SKOS("altLabel"), lit(x, l));
+      for (const x of items(r[`search_names@${l}`])) add(SKOS("hiddenLabel"), lit(x, l));
     }
     add(SKOS("inScheme"), scheme);
     for (const b of targets.broader) add(SKOS("broader"), iri(b));
     if (!targets.broader.length) add(SKOS("topConceptOf"), scheme);
     for (const x of targets.related) add(SKOS("related"), iri(x));
     for (const u of items(r.see_also)) add(SEE_ALSO, iri(u));
+    for (const x of rules(r.sources)) add(SOURCE, sourceOf(x));
     for (const o of experts.want) add(CONTACT, iri(o));
     add(STATUS, iri(S.statuses[status]));
     if (status === "deprecated") add(DEPRECATED, lit("true", "", BOOLEAN));

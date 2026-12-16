@@ -29,7 +29,9 @@
  },
  "scope": {},
  "usage": {},
- "notes": [],
+ "notes": {},
+ "history": {},
+ "sources": [],
  "status": "approved",
  "deprecated": false,
  "replacedBy": null,
@@ -59,6 +61,8 @@
    "field": "usage"
   }
  ],
+ "memberOf": [],
+ "more": [],
  "usedBy": [],
  "nonExamples": [],
  "stewards": [

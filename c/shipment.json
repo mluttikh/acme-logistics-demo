@@ -37,7 +37,9 @@
    "Count shipments, not parcels, for shipment volume, because one shipment can travel as several parcels."
   ]
  },
- "notes": [],
+ "notes": {},
+ "history": {},
+ "sources": [],
  "status": "approved",
  "deprecated": false,
  "replacedBy": null,
@@ -85,6 +87,8 @@
    "field": "usage"
   }
  ],
+ "memberOf": [],
+ "more": [],
  "usedBy": [],
  "nonExamples": [],
  "stewards": [

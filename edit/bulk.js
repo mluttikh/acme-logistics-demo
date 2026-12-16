@@ -2,8 +2,8 @@
 // and find and replace in names, synonyms and definitions. Each returns the file changes ({ path, text },
 // text null to delete) for one commit, plus words for the person to check first. Nothing is saved here.
 
-import { NS, iri, lit, termKey } from "./turtle.js?v=9c5dab28dc";
-import { closureOf } from "./model.js?v=9c5dab28dc";
+import { NS, iri, lit, termKey } from "./turtle.js?v=1e2921564a";
+import { closureOf } from "./model.js?v=1e2921564a";
 
 const SKOS = (n) => NS.skos + n;
 const STATUS = NS.adms + "status";
@@ -85,6 +85,12 @@ export function mergePlan(V, from, into) {
     const named = names(bt, into, SKOS("prefLabel")).some(([, , x]) => (x.lang || "") === lang);
     bt.push([iri(into), iri(p.v === SKOS("prefLabel") && !named ? p.v : SKOS("altLabel")), lit(o.v, lang)]);
     added.push(o.v);
+  }
+  // Its search-only names stay search-only names of `into`, unless `into` has them as a name already.
+  const anyName = (lang) => new Set(["prefLabel", "altLabel", "hiddenLabel"].flatMap((p) => names(bt, into, SKOS(p)))
+    .filter(([, , o]) => (o.lang || "") === lang).map(([, , o]) => o.v.toLowerCase()));
+  for (const [, , o] of names(at, from, SKOS("hiddenLabel"))) {
+    if (!anyName(o.lang || "").has(o.v.toLowerCase())) bt.push([iri(into), iri(SKOS("hiddenLabel")), lit(o.v, o.lang || "")]);
   }
   d.set(b.path, bt);
 

@@ -84,6 +84,7 @@ A standardised, reusable steel box used to move goods between ships, trains and 
 - It is related to Sea transport.
 - In the ontology it is the class Container.
 - Also called: intermodal container, shipping container.
+- Member of: Load carriers.
 
 ## Cross-dock
 
@@ -139,6 +140,9 @@ A pallet of 1200 by 800 millimetres that conforms to the EPAL standard.
 
 - Euro pallet is a kind of Pallet.
 - Also called: EPAL pallet, EUR pallet.
+- Sources: EN 13698-1:2003; https://www.epal-pallets.org/.
+- Note: Licensed makers burn the EPAL mark into the corner blocks; a pallet of the same size without it is not a Euro pallet.
+- Member of: Load carriers.
 
 ## Forty-foot container
 
@@ -229,6 +233,9 @@ A flat transport structure that supports goods so that they can be lifted by a f
 - It is related to Pallet rack location.
 - In the ontology it is the class Pallet.
 - Also called: skid.
+- History: Called skid in the 2019 warehouse glossary; Pallet since the shipping and warehouse glossaries were merged in 2021.
+- Member of: Load carriers.
+- Created: 4 March 2019
 
 ## Pallet rack location
 

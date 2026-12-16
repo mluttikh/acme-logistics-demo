@@ -48,6 +48,10 @@
    },
    "adms:status": {
     "@id": "admsstatus:UnderDevelopment"
+   },
+   "skos:editorialNote": {
+    "@value": "Ask the delivery team whether drop-offs at parcel lockers count as last-mile delivery.",
+    "@language": "en"
    }
   }
  ]

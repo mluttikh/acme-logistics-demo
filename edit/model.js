@@ -3,14 +3,14 @@
 // one term per file, only skos:broader stored, skos:topConceptOf when a term has no broader term,
 // status as an ADMS status, owl:deprecated true for deprecated terms.
 
-import { NS, iri, lit, parse, serialize, prefixesFor, termKey, compareStrings } from "./turtle.js?v=9c5dab28dc";
-import { Graph, Lookup } from "./store.js?v=9c5dab28dc";
-import { rank } from "./find.js?v=9c5dab28dc";
-import { NOTATION, codesFrom, codeLiteral, codeSystems, systemOf, systemName } from "./codes.js?v=9c5dab28dc";
-import { LIMITS, length, injection } from "./usage.js?v=9c5dab28dc";
-import { writingProblems } from "./writing.js?v=9c5dab28dc";
-import { ALLOWED } from "./aiready.js?v=9c5dab28dc";
-import { MAX_EXPERTS, handle as expertHandle, iriOf as expertIri } from "./experts.js?v=9c5dab28dc";
+import { NS, iri, lit, parse, serialize, prefixesFor, termKey, compareStrings } from "./turtle.js?v=1e2921564a";
+import { Graph, Lookup } from "./store.js?v=1e2921564a";
+import { rank } from "./find.js?v=1e2921564a";
+import { NOTATION, codesFrom, codeLiteral, codeSystems, systemOf, systemName } from "./codes.js?v=1e2921564a";
+import { LIMITS, length, injection } from "./usage.js?v=1e2921564a";
+import { writingProblems } from "./writing.js?v=1e2921564a";
+import { ALLOWED } from "./aiready.js?v=1e2921564a";
+import { MAX_EXPERTS, handle as expertHandle, iriOf as expertIri } from "./experts.js?v=1e2921564a";
 
 const SKOS = (n) => NS.skos + n;
 const RDF_TYPE = NS.rdf + "type";
@@ -22,6 +22,10 @@ const NOTHING = Object.freeze([]);
 const none = (list) => (list.length ? list : NOTHING);
 const SEE_ALSO = NS.rdfs + "seeAlso";
 const USAGE_NOTE = NS.cmnsav + "usageNote"; // a usage rule: one per text, any number per language
+// Where its definition comes from: a text (a standard, a contract) or a web address, as SOURCE.
+export const SOURCE = NS.dcterms + "source";
+/** Whether a source is a web address (written as a link) rather than a text. */
+export const isWebAddress = (value) => /^https?:\/\/\S+$/.test(String(value || "").trim());
 const CONTACT = NS.dcat + "contactPoint"; // an expert: a GitHub user or team (experts.js)
 const BOOLEAN = NS.xsd + "boolean";
 const DATATYPE = NS.rdfs + "Datatype";
@@ -36,9 +40,13 @@ export const LINK_KINDS = {
 };
 const TEXT_FIELDS = { labels: SKOS("prefLabel"), definitions: SKOS("definition"), scopeNotes: SKOS("scopeNote") };
 const EXAMPLE = SKOS("example"); // an example: one per text, any number per language
+// Notes, by who reads them: one per text, any number per language. skos:changeNote isn't one of them: Git
+// records changes, so the form shows a term's change notes without editing them (they stay in form.kept).
+export const NOTE_FIELDS = { history: SKOS("historyNote"), notes: SKOS("note"), editorial: SKOS("editorialNote") };
+const LIST_FIELDS = { examples: EXAMPLE, usage: USAGE_NOTE, ...NOTE_FIELDS };
 // Everything the form manages; any other triple of the term is kept as it is.
 const MANAGED = new Set([
-  ...Object.values(TEXT_FIELDS), SKOS("altLabel"), EXAMPLE, USAGE_NOTE, CONTACT, SKOS("broader"), SKOS("related"), SKOS("topConceptOf"),
+  ...Object.values(TEXT_FIELDS), SKOS("altLabel"), SKOS("hiddenLabel"), ...Object.values(LIST_FIELDS), SOURCE, CONTACT, SKOS("broader"), SKOS("related"), SKOS("topConceptOf"),
   STATUS, DEPRECATED, REPLACED_BY, NOTATION, ...Object.keys(LINK_KINDS),
 ]);
 
@@ -115,7 +123,7 @@ export class Vocabulary {
 
   /** Rebuild every index from the files (patch does it file by file). */
   reindex() {
-    this.terms = new Map(); // iri -> {iri, id, path, module, labels, broader, status, definition, synonyms, codes}
+    this.terms = new Map(); // iri -> {iri, id, path, module, labels, broader, status, definition, synonyms, searchNames, codes}
     this.children = new Map(); // iri -> narrower iris
     this.conceptFiles = new Map(); // iri -> paths of the files that say it is a concept
     this.termIds = new Lookup(); // lower-case id -> iris
@@ -176,6 +184,7 @@ export class Vocabulary {
       module: module ? module.id : "",
       labels: Object.fromEntries(texts(SKOS("prefLabel")).map(([, , o]) => [o.lang || "", o.v])),
       synonyms: texts(SKOS("altLabel")).map(([, , o]) => o.v),
+      searchNames: texts(SKOS("hiddenLabel")).map(([, , o]) => o.v),
       definition: (texts(SKOS("definition")).find(([, , o]) => (o.lang || "") === this.s.defaultLanguage) || [, , { v: "" }])[2].v,
       broader: iris(SKOS("broader")),
       codes: none(codesFrom(mine.filter(([, q]) => q.v === NOTATION).map(([, , o]) => o))),
@@ -242,11 +251,12 @@ export class Vocabulary {
     return seen;
   }
 
-  /** Terms matching `query` (see find.js): [{key: iri, tier, via}], the best first. */
+  /** Terms matching `query` (see find.js): [{key: iri, tier, via, searchOnly}], the best first. */
   find(query, limit = 30) {
     const describe = (t) => {
       const own = this.label(t.iri);
-      return [[own, ...Object.values(t.labels).filter((l) => l !== own), ...t.synonyms, ...t.codes.map((c) => c.code)], t.id, t.definition];
+      const names = [own, ...Object.values(t.labels).filter((l) => l !== own), ...t.synonyms, ...t.codes.map((c) => c.code)];
+      return [[...names, ...t.searchNames], t.id, t.definition, names.length];
     };
     const self = this;
     function* candidates() { for (const t of self.terms.values()) yield [t.iri, t, describe]; }
@@ -382,7 +392,8 @@ export class Vocabulary {
     const mine = triples.filter(([s]) => s.v === iriValue);
     const scheme = this.s.baseIri + moduleId;
     const form = {
-      iri: iriValue, module: moduleId, home: moduleId, labels: {}, synonyms: {}, definitions: {}, scopeNotes: {}, examples: {}, usage: {}, experts: [],
+      iri: iriValue, module: moduleId, home: moduleId, labels: {}, synonyms: {}, searchNames: {}, definitions: {}, scopeNotes: {}, examples: {}, usage: {},
+      history: {}, notes: {}, editorial: {}, changeNotes: [], sources: [], experts: [],
       broader: [], related: [], codes: [], status: "", replacedBy: "", links: [], top: false, placed: false, kept: [],
     };
     const keep = (t) => form.kept.push(t);
@@ -393,11 +404,17 @@ export class Vocabulary {
       if (field) {
         if (o.t === "lit" && !o.dt && !(lang in form[field])) form[field][lang] = o.v;
         else keep(t);
-      } else if (p.v === SKOS("altLabel")) {
-        if (o.t === "lit" && !o.dt) (form.synonyms[lang] ||= []).push(o.v);
+      } else if (p.v === SKOS("altLabel") || p.v === SKOS("hiddenLabel")) {
+        if (o.t === "lit" && !o.dt) (form[p.v === SKOS("altLabel") ? "synonyms" : "searchNames"][lang] ||= []).push(o.v);
         else keep(t);
-      } else if (p.v === USAGE_NOTE || p.v === EXAMPLE) {
-        if (o.t === "lit" && !o.dt) (form[p.v === EXAMPLE ? "examples" : "usage"][lang] ||= []).push(o.v);
+      } else if (Object.values(LIST_FIELDS).includes(p.v)) {
+        const key = Object.keys(LIST_FIELDS).find((k) => LIST_FIELDS[k] === p.v);
+        if (o.t === "lit" && !o.dt) (form[key][lang] ||= []).push(o.v);
+        else keep(t);
+      } else if (p.v === SOURCE) {
+        // {value, iri, lang}: a link or a text, kept as it is until it is changed (then a web address is a link)
+        if (o.t === "iri") form.sources.push({ value: o.v, iri: true, lang: "" });
+        else if (o.t === "lit" && !o.dt) form.sources.push({ value: o.v, iri: false, lang });
         else keep(t);
       } else if (p.v === CONTACT) {
         if (o.t === "iri") form.experts.push(expertHandle(o.v, this.s.githubWeb));
@@ -422,12 +439,15 @@ export class Vocabulary {
         if (o.t === "lit" && !o.lang && (!o.dt || systemOf(o))) form.codes.push({ code: o.v, system: systemOf(o) });
         else keep(t);
       } else if (p.v === DEPRECATED) keep(t); // see applyForm
+      else if (p.v === SKOS("changeNote") && o.t === "lit") form.changeNotes.push(o.v); // shown, not edited: applyForm leaves them
     }
+    form.changeNotes.sort(compareStrings);
+    form.sources.sort((a, b) => compareStrings(a.value, b.value));
     // owl:deprecated true belongs to the status deprecated; otherwise (or false) it is kept as it is.
     if (form.status === "deprecated") form.kept = form.kept.filter(([, p, o]) => !(p.v === DEPRECATED && o.v === "true" && o.dt === BOOLEAN));
     form.placed = form.top || form.broader.length > 0;
-    for (const list of Object.values(form.synonyms)) list.sort(compareStrings);
-    for (const list of [...Object.values(form.usage), ...Object.values(form.examples)]) list.sort(compareStrings);
+    for (const list of [...Object.values(form.synonyms), ...Object.values(form.searchNames)]) list.sort(compareStrings);
+    for (const key of Object.keys(LIST_FIELDS)) for (const list of Object.values(form[key])) list.sort(compareStrings);
     form.experts.sort(compareStrings);
     form.codes.sort((a, b) => compareStrings(a.system, b.system) || compareStrings(a.code, b.code));
     return form;
@@ -436,7 +456,8 @@ export class Vocabulary {
   /** A new, empty form for a term in `moduleId`. */
   newForm(moduleId, broader = []) {
     return {
-      iri: "", isNew: true, module: moduleId, labels: {}, synonyms: {}, definitions: {}, scopeNotes: {}, examples: {}, usage: {}, experts: [],
+      iri: "", isNew: true, module: moduleId, labels: {}, synonyms: {}, searchNames: {}, definitions: {}, scopeNotes: {}, examples: {}, usage: {},
+      history: {}, notes: {}, editorial: {}, changeNotes: [], sources: [], experts: [],
       broader, related: [], codes: [], status: "draft", replacedBy: "", links: [], top: false, placed: false, kept: [],
     };
   }
@@ -461,11 +482,21 @@ export class Vocabulary {
     for (const [lang, values] of Object.entries(form.synonyms)) {
       for (const v of values) if (v.trim()) add(SKOS("altLabel"), lit(v.trim(), lang));
     }
-    for (const [key, pred] of [["examples", EXAMPLE], ["usage", USAGE_NOTE]]) {
+    for (const [lang, values] of Object.entries(form.searchNames || {})) {
+      for (const v of values) if (v.trim()) add(SKOS("hiddenLabel"), lit(v.trim(), lang));
+    }
+    for (const [key, pred] of Object.entries(LIST_FIELDS)) {
       for (const [lang, values] of Object.entries(form[key] || {})) {
         const seen = new Set();
         for (const v of values) if (v.trim() && !seen.has(v.trim())) { seen.add(v.trim()); add(pred, lit(v.trim(), lang)); }
       }
+    }
+    const sources = new Set();
+    for (const src of form.sources || []) {
+      const v = src.value.trim();
+      if (!v || sources.has(v)) continue;
+      sources.add(v);
+      add(SOURCE, src.iri ? iri(v) : lit(v, src.lang || ""));
     }
     const experts = new Set((form.experts || []).map((x) => expertIri(x, this.s.githubWeb)).filter(Boolean));
     for (const e of experts) add(CONTACT, iri(e));
@@ -591,6 +622,16 @@ export class Vocabulary {
         .some((v) => v !== form.iri && !(this.isTombstone(this.terms.get(v)) && this.terms.get(v).replacedBy.includes(form.iri)));
       if (clash) err("label", `"${label}" is already the name of another term in this module.`);
     }
+    for (const [l, list] of Object.entries(form.searchNames || {})) {
+      const own = new Map([[(form.labels[l] || "").trim().toLowerCase(), "its name"], ...(form.synonyms[l] || []).map((x) => [x.trim().toLowerCase(), "a synonym"])]);
+      for (const v of list) {
+        const k = v.trim().toLowerCase();
+        if (!k) continue;
+        if (own.has(k)) { err("searchNames", `"${v.trim()}" is ${own.get(k)} already, so it is found anyway: remove it here.`); continue; }
+        const other = [...this.termNames.get(this.nameKey(form.module, l, v))].find((x) => x !== form.iri);
+        if (other) warn("searchNames", `"${v.trim()}" is the name of ${this.label(other)}: a search would offer both terms.`);
+      }
+    }
     if (!(form.definitions[lang] || "").trim()) warn("definition", "Add a definition: one or two sentences saying what it is.");
     const self = form.iri || this.s.baseIri + id;
     if (form.broader.includes(self)) err("broader", "A term can't be its own broader term.");
@@ -617,6 +658,9 @@ export class Vocabulary {
     if (form.status === "deprecated" && !form.replacedBy) warn("replacedBy", "Say which term replaces this one, if any.");
     for (const { url } of form.links) {
       if (url.trim() && !/^https?:\/\/\S+$/.test(url.trim())) err("links", `Not a web address: ${url}`);
+    }
+    for (const src of form.sources || []) { // a link is one when typed as a web address; this one won't be
+      if (!src.iri && /^https?:\/\//i.test(src.value.trim()) && !isWebAddress(src.value)) warn("sources", `"${src.value.trim()}" will be saved as text, not as a link: a web address has no spaces.`);
     }
     return problems;
   }
@@ -722,8 +766,8 @@ export class Vocabulary {
     if (!before) return "added";
     const fields = [];
     const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
-    const names = { labels: "name", synonyms: "synonyms", definitions: "definition", scopeNotes: "scope note", examples: "examples",
-      usage: "usage rules", experts: "experts", broader: "broader term", related: "related terms", codes: "codes", status: "status", replacedBy: "replacement", links: "links",
+    const names = { labels: "name", synonyms: "synonyms", searchNames: "search-only names", definitions: "definition", scopeNotes: "scope note", examples: "examples",
+      usage: "usage rules", history: "history notes", notes: "notes", editorial: "notes for editors", sources: "sources", experts: "experts", broader: "broader term", related: "related terms", codes: "codes", status: "status", replacedBy: "replacement", links: "links",
       module: "module" };
     for (const [k, label] of Object.entries(names)) {
       if (!same(norm(before[k]), norm(after[k]))) fields.push(label);

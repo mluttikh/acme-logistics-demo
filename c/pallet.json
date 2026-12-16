@@ -29,7 +29,13 @@
  },
  "scope": {},
  "usage": {},
- "notes": [],
+ "notes": {},
+ "history": {
+  "en": [
+   "Called skid in the 2019 warehouse glossary; Pallet since the shipping and warehouse glossaries were merged in 2021."
+  ]
+ },
+ "sources": [],
  "status": "approved",
  "deprecated": false,
  "replacedBy": null,
@@ -60,6 +66,26 @@
  ],
  "notConfusedWith": [],
  "mentionedIn": [],
+ "memberOf": [
+  {
+   "iri": "https://example.org/acme/def/load-carriers",
+   "name": "Load carriers"
+  }
+ ],
+ "more": [
+  {
+   "prop": "http://purl.org/dc/terms/created",
+   "name": "Created",
+   "values": [
+    {
+     "text": "4 March 2019",
+     "lang": "",
+     "type": "",
+     "date": "2019-03-04"
+    }
+   ]
+  }
+ ],
  "usedBy": [],
  "nonExamples": [],
  "stewards": [

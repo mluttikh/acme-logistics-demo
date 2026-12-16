@@ -2,7 +2,7 @@
 // is listed as you type (suggest.js), and sent as one suggestion: through the feedback form when the site has
 // the feedback bot, else through GitHub's form. Bundled as assets/suggest.js; runs when the page loads.
 
-import { SEVERAL, changeLines, fieldsOf } from "./suggest.js?v=9c5dab28dc";
+import { SEVERAL, changeLines, fieldsOf } from "./suggest.js?v=1e2921564a";
 
 const LIMIT = 4000; // what the feedback bot and GitHub's form take
 
@@ -56,9 +56,9 @@ function open(button) {
   if (typeof dialog.showModal === "function") dialog.showModal(); else dialog.setAttribute("open", "");
 
   const after = () => {
-    const f = { labels: {}, definitions: {}, scope: {}, synonyms: {}, examples: {}, usage: {}, broader: [], related: [], experts: [] };
+    const f = { labels: {}, definitions: {}, scope: {}, synonyms: {}, examples: {}, usage: {}, broader: [], related: [], experts: [], sources: [] };
     for (const [key, lang, input] of inputs) {
-      if (key === "broader" || key === "related" || key === "experts") f[key] = lines(input.value);
+      if (key === "broader" || key === "related" || key === "experts" || key === "sources") f[key] = lines(input.value);
       else if (key === "synonyms" || key === "examples" || key === "usage") f[key][lang] = lines(input.value);
       else f[key][lang] = input.value;
     }
@@ -97,7 +97,8 @@ function open(button) {
       el("fieldset", {}, el("legend", { class: "label" }, "Place and links"),
         field("Broader terms", "names, one per line", "broader", "", fields.broader.join("\n"), 2),
         field("Related terms", "names, one per line", "related", "", fields.related.join("\n"), 2),
-        field("Experts", "who to ask about it: GitHub users such as @ana-ops, one per line", "experts", "", fields.experts.join("\n"), 2)));
+        field("Experts", "who to ask about it: GitHub users such as @ana-ops, one per line", "experts", "", fields.experts.join("\n"), 2),
+        field("Sources", "where the definition comes from: a standard, a contract or a web address; one per line", "sources", "", fields.sources.join("\n"), 2)));
     update();
     const firstInput = body.querySelector("input, textarea");
     if (firstInput) firstInput.focus();
