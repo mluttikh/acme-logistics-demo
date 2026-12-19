@@ -1,0 +1,95 @@
+{
+ "iri": "https://example.org/acme/def/ontology/hasConsignee",
+ "page": "o/hasConsignee.html",
+ "name": "has consignee",
+ "kind": "object",
+ "id": "hasConsignee",
+ "path": "vocab/shipping/_ontology/hasConsignee.ttl",
+ "module": {
+  "id": "shipping",
+  "title": "Shipping"
+ },
+ "labels": {
+  "en": "has consignee"
+ },
+ "definitions": {
+  "en": "The party that receives the shipment."
+ },
+ "synonyms": {},
+ "ai": [],
+ "examples": {
+  "texts": {},
+  "items": []
+ },
+ "scope": {},
+ "usage": {},
+ "notes": {},
+ "history": {},
+ "sources": [],
+ "status": "approved",
+ "deprecated": false,
+ "replacedBy": null,
+ "replacements": [],
+ "why": "",
+ "paths": [],
+ "terms": [],
+ "domain": [
+  [
+   {
+    "key": "https://example.org/acme/def/ontology/Shipment"
+   }
+  ]
+ ],
+ "range": [
+  [
+   {
+    "key": "https://example.org/acme/def/ontology/Consignee"
+   }
+  ]
+ ],
+ "superproperties": [],
+ "subproperties": [],
+ "inverse": [],
+ "characteristics": [],
+ "same": [],
+ "disjointProperties": [],
+ "chains": [],
+ "relationship": {
+  "from": "https://example.org/acme/def/ontology/Shipment",
+  "to": "https://example.org/acme/def/ontology/Consignee",
+  "forward": {
+   "min": 1,
+   "max": 1
+  },
+  "reverse": {
+   "min": 0,
+   "max": null
+  },
+  "shape": "many-to-one",
+  "text": "Each Shipment links to exactly one Consignee; each Consignee is linked from any number of Shipments.",
+  "short": "exactly one Consignee per Shipment; any number of Shipments per Consignee",
+  "toWords": "exactly one Consignee"
+ },
+ "usedBy": [
+  {
+   "how": "In the rules of",
+   "keys": [
+    "https://example.org/acme/def/ontology/Shipment"
+   ]
+  }
+ ],
+ "nonExamples": [],
+ "stewards": [
+  "@mluttikh"
+ ],
+ "summary": [
+  {
+   "aspect": "is",
+   "text": "has consignee links Shipment to Consignee."
+  },
+  {
+   "aspect": "has",
+   "text": "Each Shipment links to exactly one Consignee; each Consignee is linked from any number of Shipments (many-to-one)."
+  }
+ ]
+}

@@ -1,0 +1,68 @@
+{
+ "iri": "https://example.org/acme/def/warehouse-process",
+ "page": "c/warehouse-process.html",
+ "name": "Warehouse process",
+ "kind": "term",
+ "id": "warehouse-process",
+ "path": "vocab/warehousing/warehouse-process.ttl",
+ "module": {
+  "id": "warehousing",
+  "title": "Warehousing"
+ },
+ "labels": {
+  "en": "Warehouse process",
+  "nl": "Magazijnproces"
+ },
+ "definitions": {
+  "en": "An activity performed on goods inside a warehouse.",
+  "nl": "Een handeling die in een magazijn met goederen wordt uitgevoerd."
+ },
+ "synonyms": {},
+ "ai": [],
+ "examples": {
+  "texts": {},
+  "items": []
+ },
+ "scope": {},
+ "usage": {},
+ "notes": {},
+ "history": {},
+ "sources": [],
+ "status": "approved",
+ "deprecated": false,
+ "replacedBy": null,
+ "replacements": [],
+ "why": "",
+ "paths": [],
+ "broader": [],
+ "narrower": [
+  "https://example.org/acme/def/dispatch",
+  "https://example.org/acme/def/packing",
+  "https://example.org/acme/def/picking",
+  "https://example.org/acme/def/put-away",
+  "https://example.org/acme/def/receiving"
+ ],
+ "related": [],
+ "codes": [],
+ "mappings": [],
+ "classes": [],
+ "notConfusedWith": [],
+ "mentionedIn": [],
+ "memberOf": [],
+ "more": [],
+ "usedBy": [],
+ "nonExamples": [],
+ "stewards": [
+  "@mluttikh"
+ ],
+ "summary": [
+  {
+   "aspect": "is",
+   "text": "Warehouse process is a top term of Warehousing."
+  },
+  {
+   "aspect": "has",
+   "text": "It has 5 narrower terms: Dispatch, Packing, Picking, Put-away and Receiving."
+  }
+ ]
+}

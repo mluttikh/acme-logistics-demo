@@ -1,0 +1,56 @@
+{
+ "@context": {
+  "acme": "https://example.org/acme/def/",
+  "adms": "http://www.w3.org/ns/adms#",
+  "admsstatus": "http://purl.org/adms/status/",
+  "skos": "http://www.w3.org/2004/02/skos/core#"
+ },
+ "@graph": [
+  {
+   "@id": "acme:put-away",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Put-away",
+     "@language": "en"
+    },
+    {
+     "@value": "Wegzetten",
+     "@language": "nl"
+    }
+   ],
+   "skos:altLabel": [
+    {
+     "@value": "putaway",
+     "@language": "en"
+    },
+    {
+     "@value": "inslag",
+     "@language": "nl"
+    }
+   ],
+   "skos:definition": [
+    {
+     "@value": "Moving received goods to the storage location where they will be kept.",
+     "@language": "en"
+    },
+    {
+     "@value": "Het verplaatsen van ontvangen goederen naar de opslaglocatie waar ze worden bewaard.",
+     "@language": "nl"
+    }
+   ],
+   "skos:broader": {
+    "@id": "acme:warehouse-process"
+   },
+   "skos:related": {
+    "@id": "acme:storage-location"
+   },
+   "skos:inScheme": {
+    "@id": "acme:warehousing"
+   },
+   "adms:status": {
+    "@id": "admsstatus:Completed"
+   }
+  }
+ ]
+}

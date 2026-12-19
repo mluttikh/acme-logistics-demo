@@ -1,0 +1,26 @@
+{
+ "title": "Euro pallets in practice",
+ "url": "a/shipping/euro-pallet.html",
+ "lang": "en",
+ "summary": "How big a Euro pallet is, how many fit in a trailer, and why we swap them.",
+ "about": [
+  "https://example.org/acme/def/euro-pallet",
+  "https://example.org/acme/def/pallet"
+ ],
+ "main": "https://example.org/acme/def/euro-pallet",
+ "links": [
+  "https://example.org/acme/def/euro-pallet",
+  "https://example.org/acme/def/forty-foot-container",
+  "https://example.org/acme/def/pallet",
+  "https://example.org/acme/def/proof-of-delivery"
+ ],
+ "mentions": [
+  "https://example.org/acme/def/carrier",
+  "https://example.org/acme/def/pallet",
+  "https://example.org/acme/def/receiving"
+ ],
+ "articles": [],
+ "updated": "2026-12-15T20:32:26+01:00",
+ "stale": "",
+ "markdown": "a/shipping/euro-pallet.md"
+}

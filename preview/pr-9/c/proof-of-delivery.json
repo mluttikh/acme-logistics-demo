@@ -1,0 +1,87 @@
+{
+ "iri": "https://example.org/acme/def/proof-of-delivery",
+ "page": "c/proof-of-delivery.html",
+ "name": "Proof of delivery",
+ "kind": "term",
+ "id": "proof-of-delivery",
+ "path": "vocab/shipping/proof-of-delivery.ttl",
+ "module": {
+  "id": "shipping",
+  "title": "Shipping"
+ },
+ "labels": {
+  "en": "Proof of delivery",
+  "nl": "Afleverbewijs"
+ },
+ "definitions": {
+  "en": "A record confirming that the consignee received the shipment, such as a signature or photo.",
+  "nl": "Een vastlegging die bevestigt dat de ontvanger de zending heeft ontvangen, zoals een handtekening of foto."
+ },
+ "synonyms": {
+  "en": [
+   "POD"
+  ]
+ },
+ "ai": [],
+ "examples": {
+  "texts": {},
+  "items": []
+ },
+ "scope": {},
+ "usage": {
+  "en": [
+   "Use Proof of delivery, not Delivery, as the evidence that the consignee received a shipment, because the delivery is the handover itself and the proof is its record."
+  ]
+ },
+ "notes": {},
+ "history": {},
+ "sources": [],
+ "status": "approved",
+ "deprecated": false,
+ "replacedBy": null,
+ "replacements": [],
+ "why": "",
+ "paths": [
+  [
+   "https://example.org/acme/def/delivery"
+  ]
+ ],
+ "broader": [
+  "https://example.org/acme/def/delivery"
+ ],
+ "narrower": [],
+ "related": [],
+ "codes": [],
+ "mappings": [],
+ "classes": [],
+ "notConfusedWith": [
+  {
+   "iri": "https://example.org/acme/def/delivery",
+   "name": "Delivery",
+   "from": [
+    "a usage rule of Proof of delivery",
+    "the scope note of Delivery"
+   ]
+  }
+ ],
+ "mentionedIn": [
+  {
+   "iri": "https://example.org/acme/def/delivery",
+   "name": "Delivery",
+   "field": "scope"
+  }
+ ],
+ "memberOf": [],
+ "more": [],
+ "usedBy": [],
+ "nonExamples": [],
+ "stewards": [
+  "@mluttikh"
+ ],
+ "summary": [
+  {
+   "aspect": "is",
+   "text": "Proof of delivery is a kind of Delivery."
+  }
+ ]
+}

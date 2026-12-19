@@ -2,95 +2,106 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.classList.add("js")</script><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Preview · Shipment · Acme Logistics Vocabulary</title>
-<link rel="stylesheet" href="../assets/style.css">
-<script src="../assets/search-index.js" defer></script>
-<script src="../assets/app.js" defer></script>
+<link rel="stylesheet" href="../assets/style.css?v=1efcd7fa35">
+<script src="../assets/search.js?v=1efcd7fa35" defer></script>
+<script src="../assets/app.js?v=1efcd7fa35" defer></script>
+<link rel="alternate" type="text/turtle" href="shipment.ttl">
+<link rel="alternate" type="application/ld+json" href="shipment.jsonld">
+<link rel="alternate" type="application/json" href="shipment.json">
 </head>
-<body data-root="../">
+<body data-root="../" data-v="1efcd7fa35" data-mermaid="https://cdn.jsdelivr.net/npm/mermaid@12.4.1/dist/mermaid.min.js" data-mermaid-sri="sha384-z0cuOi4jvuyyFKlaE/uufTDT1IuX+FasUgwIYWcQpTQbzihEruzZs4waB7YMxREO">
 <header class="top">
   <div class="wrap top-inner">
-    <a class="brand" href="../index.html">Acme Logistics Vocabulary</a>
-    <nav class="modules">
-<a href="../m/shipping.html">Shipping</a><a href="../m/warehousing.html">Warehousing</a>    </nav>
-    <div class="search">
-      <input id="q" type="search" placeholder="Search terms and synonyms…" autocomplete="off" aria-label="Search terms">
-      <ol id="results" class="results" hidden></ol>
+    <a class="brand" href="../index.html">Acme Logistics Vocabulary</a>    <nav class="site-nav" aria-label="Modules and pages">
+      <ul class="nav-list">
+<li><a href="../m/shipping.html" aria-current="page">Shipping</a></li><li><a href="../m/warehousing.html">Warehousing</a></li>        <li class="js-only"><a href="../map.html">Map</a></li>        <li class="js-only"><a href="../network.html">Network</a></li>        <li><a href="../views.html">Pictures</a></li>        <li><a href="../a/index.html">Articles</a></li>        <li><a href="../data/index.html">Data</a></li>      </ul>
+      <details class="nav-menu nav-more js-only" hidden>
+        <summary>More</summary>
+        <ul class="nav-menu-list nav-more-list"></ul>
+      </details>
+    </nav>
+    <div class="search js-only">
+      <input id="q" type="search" placeholder="Search terms and synonyms (press /)" autocomplete="off" aria-label="Search terms"
+        role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="results">
+      <ol id="results" class="results" role="listbox" aria-label="Search results" hidden></ol>
     </div>
   </div>
 </header>
 <div class="preview-bar" role="note">
   <div class="wrap">
     <strong>Preview of proposal #9.</strong> This is not the official vocabulary.
-    <a href="../changes.html">What changed (2)</a>
+    <a href="../changes.html">What changed (3)</a>
  · <a href="https://github.com/mluttikh/acme-logistics-demo/pull/9">Discuss this proposal</a> · <a href="https://mluttikh.github.io/acme-logistics-demo/">Official version</a>  </div>
 </div>
 <main class="wrap">
-<nav class="crumbs">
-  <a href="../index.html">Home</a>
- › <a href="../m/shipping.html">Shipping</a></nav>
-
 <div class="concept">
-  <article>
-    <h1>Shipment <span class="badge s-approved">approved</span></h1>
-<p class="definition">A collection of goods transported together from one shipper to one consignee under a single transport contract.</p>
-    <p><span class="label">Also called</span> <span class="chip">consignment</span></p>
-<p><span class="label">Example</span> Forty cartons of coffee sent from the Rotterdam warehouse to one café chain.</p>
-    <h2>Connections</h2>
-    <figure class="graph-wrap"><svg class="graph" viewBox="0 0 760 324" role="img" aria-label="How Shipment relates to other terms"><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="arrowhead"/></marker></defs><text x="536" y="22" class="col">Narrower</text><path d="M480 106.0 C 506 106.0, 510 58.0, 536 58.0" class="edge" marker-end="url(#arr)"/><a href="../c/inbound-shipment.html"><title>Inbound shipment: A shipment that arrives at one of our facilities from a supplier.</title><rect x="536" y="40.0" width="200" height="36" rx="8" class="n"/><text x="636.0" y="62.5" text-anchor="middle" class="n-t">Inbound shipment</text></a><path d="M480 106.0 C 506 106.0, 510 106.0, 536 106.0" class="edge" marker-end="url(#arr)"/><a href="../c/outbound-shipment.html"><title>Outbound shipment: A shipment that leaves one of our facilities for a customer.</title><rect x="536" y="88.0" width="200" height="36" rx="8" class="n"/><text x="636.0" y="110.5" text-anchor="middle" class="n-t">Outbound shipment</text></a><path d="M480 106.0 C 506 106.0, 510 154.0, 536 154.0" class="edge" marker-end="url(#arr)"/><a href="../c/return-shipment.html"><title>Return shipment: A shipment sent back by a customer to one of our facilities.</title><rect x="536" y="136.0" width="200" height="36" rx="8" class="n"/><text x="636.0" y="158.5" text-anchor="middle" class="n-t">Return shipment</text></a><text x="388.0" y="198" class="col">Related</text><path d="M380.0 124.0 V 212" class="edge rel"/><a href="../c/carrier.html"><title>Carrier: A company that physically transports shipments on our behalf.</title><rect x="280" y="212" width="200" height="36" rx="8" class="n rel"/><text x="380.0" y="234.5" text-anchor="middle" class="n-t">Carrier</text></a><a href="../c/delivery.html"><title>Delivery: The handover of a shipment to the consignee at the agreed place and time.</title><rect x="280" y="260" width="200" height="36" rx="8" class="n rel"/><text x="380.0" y="282.5" text-anchor="middle" class="n-t">Delivery</text></a><rect x="280" y="88.0" width="200" height="36" rx="8" class="me"/><text x="380.0" y="110.5" text-anchor="middle" class="me-t">Shipment</text></svg></figure>
-    <div class="grid3">
-      <div><h3>Broader</h3><p class="muted">Top term of its module</p></div>
-      <div><h3>Narrower</h3><ul class="refs"><li><a href="../c/inbound-shipment.html" title="A shipment that arrives at one of our facilities from a supplier.">Inbound shipment</a></li><li><a href="../c/outbound-shipment.html" title="A shipment that leaves one of our facilities for a customer.">Outbound shipment</a></li><li><a href="../c/return-shipment.html" title="A shipment sent back by a customer to one of our facilities.">Return shipment</a></li></ul></div>
-      <div><h3>Related</h3><ul class="refs"><li><a href="../c/carrier.html" title="A company that physically transports shipments on our behalf.">Carrier</a></li><li><a href="../c/delivery.html" title="The handover of a shipment to the consignee at the agreed place and time.">Delivery</a></li></ul></div>
-    </div>
+  <div>
+  <article class="entity entity-term" data-key="https://example.org/acme/def/shipment"><nav class="crumbs" aria-label="Where it sits"><div><a href="../index.html">Home</a> › <a href="../m/shipping.html">Shipping</a></div></nav>
+<div class="card-top">
+<p class="kind">Term</p>
+<h1 lang="en">Shipment <span class="badge s-approved">approved</span></h1>
+<p class="meta muted small">Changed 12 December 2026 · steward <a href="https://github.com/mluttikh" rel="noopener">@mluttikh</a> · <a href="#ask">Ask a question</a></p>
+<p class="definition" lang="en">A collection of goods transported together from one <a class="mention" href="../c/shipper.html">shipper</a> to one <a class="mention" href="../c/consignee.html">consignee</a> under a single transport contract.</p>
+<p class="hatnote">Not to be confused with <a href="../c/parcel.html" title="A shipping unit small enough for one person to lift, usually sent through a parcel carrier.">Parcel</a>. <span class="muted small">See How to use, below; the scope note of Parcel.</span></p>
+<p lang="en"><span class="label">Other names</span> <span class="chip">consignment</span></p>
+<section class="summary" aria-label="In short"><ul><li class="aspect-is" title="What it is"><strong>Shipment</strong> is a top term of Shipping.</li><li class="aspect-has" title="What it has">It has 3 narrower terms: <a href="../c/inbound-shipment.html" title="A shipment that arrives at one of our facilities from a supplier.">Inbound shipment</a>, <a href="../c/outbound-shipment.html" title="A shipment that leaves one of our facilities for a customer.">Outbound shipment</a> and <a href="../c/return-shipment.html" title="A shipment sent back by a customer to one of our facilities.">Return shipment</a>.</li><li class="aspect-is" title="What it is">It is related to <a href="../c/carrier.html" title="A company that physically transports shipments on our behalf.">Carrier</a> and <a href="../c/delivery.html" title="The handover of a shipment to the consignee at the agreed place and time.">Delivery</a>.</li><li class="aspect-is" title="What it is">In the ontology it is the class <a href="../o/Shipment.html" title="A collection of goods transported together from one shipper to one consignee under a single transport contract.">Shipment</a>.</li></ul></section>
+</div>
+<div class="part part-use"><p class="part-head">Using this term</p>
+<section class="usage"><h2>How to use</h2>
+<h3>Usage rules</h3><ul class="usage-rules" lang="en"><li>Count shipments, not <a class="mention" href="../c/parcel.html">parcels</a>, for shipment volume, because one shipment can travel as several parcels.</li></ul>
+</section>
+<section class="examples"><h2>Examples</h2>
+<ul lang="en"><li>Forty cartons of coffee sent from the Rotterdam warehouse to one café chain.</li></ul>
+</section>
+<h2>Connections</h2>
+<figure class="graph-wrap lens-wrap"><svg class="lens" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 798 211" width="798" height="211" aria-hidden="true" data-focus="https://example.org/acme/def/shipment"><defs><marker id="lens-up" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11 Z" class="lens-head-open"/></marker><marker id="lens-to" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" class="lens-head"/></marker></defs><path d="M247,145 C247,116 408,116 408,87" class="lens-e lens-broader" marker-end="url(#lens-up)"/><path d="M408.5,145 C408.5,116 408,116 408,87" class="lens-e lens-broader" marker-end="url(#lens-up)"/><path d="M567,145 C567,116 408,116 408,87" class="lens-e lens-broader" marker-end="url(#lens-up)"/><path d="M450,59 C576,59 576,47 702,47" class="lens-e lens-related"/><path d="M450,81 C576,81 576,93 702,93" class="lens-e lens-related"/><path d="M96,70 C231,70 231,70 366,70" class="lens-e lens-term" marker-end="url(#lens-to)"/><text x="104" y="63" class="lens-el" text-anchor="start">models</text><a href="../c/shipment.html" tabindex="-1"><g class="lens-n lens-term lens-focus" transform="translate(366,53)" data-key="https://example.org/acme/def/shipment"><title>Shipment (term)</title><rect x="0" y="0" width="84" height="34" rx="7"/><text x="42" y="17" text-anchor="middle" dominant-baseline="central">Shipment</text></g></a><a href="../c/inbound-shipment.html" tabindex="-1"><g class="lens-n lens-term" transform="translate(179,145)" data-key="https://example.org/acme/def/inbound-shipment"><title>Inbound shipment (term)</title><rect x="0" y="0" width="136" height="34" rx="7"/><text x="68" y="17" text-anchor="middle" dominant-baseline="central">Inbound shipment</text></g></a><a href="../c/outbound-shipment.html" tabindex="-1"><g class="lens-n lens-term" transform="translate(337,145)" data-key="https://example.org/acme/def/outbound-shipment"><title>Outbound shipment (term)</title><rect x="0" y="0" width="143" height="34" rx="7"/><text x="71.5" y="17" text-anchor="middle" dominant-baseline="central">Outbound shipment</text></g></a><a href="../c/return-shipment.html" tabindex="-1"><g class="lens-n lens-term" transform="translate(502,145)" data-key="https://example.org/acme/def/return-shipment"><title>Return shipment (term)</title><rect x="0" y="0" width="130" height="34" rx="7"/><text x="65" y="17" text-anchor="middle" dominant-baseline="central">Return shipment</text></g></a><a href="../c/carrier.html" tabindex="-1"><g class="lens-n lens-term" transform="translate(702,30)" data-key="https://example.org/acme/def/carrier"><title>Carrier (term)</title><rect x="0" y="0" width="84" height="34" rx="7"/><text x="42" y="17" text-anchor="middle" dominant-baseline="central">Carrier</text></g></a><a href="../c/delivery.html" tabindex="-1"><g class="lens-n lens-term" transform="translate(702,76)" data-key="https://example.org/acme/def/delivery"><title>Delivery (term)</title><rect x="0" y="0" width="84" height="34" rx="7"/><text x="42" y="17" text-anchor="middle" dominant-baseline="central">Delivery</text></g></a><a href="../o/Shipment.html" tabindex="-1"><g class="lens-n lens-class" transform="translate(12,53)" data-key="https://example.org/acme/def/ontology/Shipment"><title>Shipment (class)</title><rect x="0" y="0" width="84" height="34" rx="17"/><text x="42" y="17" text-anchor="middle" dominant-baseline="central">Shipment</text></g></a></svg><figcaption><details class="lens-words"><summary>The picture in words</summary><ul class="lens-list"><li><a href="../c/inbound-shipment.html">Inbound shipment</a> is narrower than <a href="../c/shipment.html">Shipment</a></li><li><a href="../c/outbound-shipment.html">Outbound shipment</a> is narrower than <a href="../c/shipment.html">Shipment</a></li><li><a href="../c/return-shipment.html">Return shipment</a> is narrower than <a href="../c/shipment.html">Shipment</a></li><li><a href="../c/shipment.html">Shipment</a> is related to <a href="../c/carrier.html">Carrier</a></li><li><a href="../c/shipment.html">Shipment</a> is related to <a href="../c/delivery.html">Delivery</a></li><li><a href="../o/Shipment.html">Shipment</a> models the term <a href="../c/shipment.html">Shipment</a></li></ul></details></figcaption></figure>
+<div class="grid3"><div><h3>Broader</h3><p class="muted">Top term of its module</p></div><div><h3>Narrower</h3><ul class="refs"><li><a href="../c/inbound-shipment.html" title="A shipment that arrives at one of our facilities from a supplier.">Inbound shipment</a></li><li><a href="../c/outbound-shipment.html" title="A shipment that leaves one of our facilities for a customer.">Outbound shipment</a></li><li><a href="../c/return-shipment.html" title="A shipment sent back by a customer to one of our facilities.">Return shipment</a></li></ul></div><div><h3>Related</h3><ul class="refs"><li><a href="../c/carrier.html" title="A company that physically transports shipments on our behalf.">Carrier</a></li><li><a href="../c/delivery.html" title="The handover of a shipment to the consignee at the agreed place and time.">Delivery</a></li></ul></div></div>
+<p><span class="label">Modelled as class</span> <a href="../o/Shipment.html" title="A collection of goods transported together from one shipper to one consignee under a single transport contract.">Shipment</a></p>
+<p><span class="label">Mentioned in</span> a usage rule of <a href="../c/proof-of-delivery.html" title="A record confirming that the consignee received the shipment, such as a signature or photo.">Proof of delivery</a>, a usage rule of <a href="../c/shipper.html" title="The party that sends a shipment.">Shipper</a></p>
+  <section class="in-data" aria-labelledby="data-title">
+    <h2 id="data-title">In the data</h2>
+    <p><a href="../data/logistics-mart.html">Logistics data mart</a> 1.0.0: 2 places</p>
+<ul class="data-uses">
+<li><a href="../data/logistics-mart/mart.fct_shipment.html#direction"><code>mart.fct_shipment.direction</code></a> holds codes for kinds of it</li><li><a href="../data/logistics-mart/mart.fct_shipment.html"><code>mart.fct_shipment</code></a> has a row for each (through <a href="../o/Shipment.html">Shipment</a>)</li>    </ul>  </section>
 
-    <h2>Other languages</h2>
-    <table class="langs">
-      <thead><tr><th>Language</th><th>Name</th><th>Synonyms</th><th>Definition</th></tr></thead>
-      <tbody>
-        <tr><td>English</td><td>Shipment</td><td>consignment</td><td>A collection of goods transported together from one shipper to one consignee under a single transport contract.</td></tr>
-        <tr><td>Dutch</td><td>Zending</td><td></td><td>Een verzameling goederen die samen worden vervoerd van één verzender naar één ontvanger onder één vervoerscontract.</td></tr>
-      </tbody>
-    </table>
-
-
-    <details class="expert">
-      <summary>Technical details</summary>
-      <p><span class="label">Identifier</span> <code id="iri">https://example.org/acme/def/shipment</code> <button type="button" class="copy" data-copy="https://example.org/acme/def/shipment">Copy</button></p>
-      <p><span class="label">Short form</span> <code>acme:shipment</code> · <span class="label">File</span> <code>vocab/shipping/shipment.ttl</code></p>
-<p><a href="https://github.com/mluttikh/acme-logistics-demo/blob/main/vocab/shipping/shipment.ttl">View on GitHub</a> · <a href="https://github.com/mluttikh/acme-logistics-demo/commits/main/vocab/shipping/shipment.ttl">Change history</a> · <a href="https://github.com/mluttikh/acme-logistics-demo/edit/main/vocab/shipping/shipment.ttl">Edit file</a></p><pre class="source"><code>@prefix acme: &lt;https://example.org/acme/def/&gt; .
+<p class="ask muted small" id="ask"><span class="label">Ask about this term</span> <a href="https://github.com/mluttikh" rel="noopener">@mluttikh</a> (steward of Shipping)</p>
+</div>
+<div class="part part-ref"><p class="part-head">Reference</p>
+<h2>Other languages</h2><table class="langs"><thead><tr><th>Language</th><th>Name</th><th>Other names</th><th>Definition</th></tr></thead><tbody><tr><td>English</td><td lang="en">Shipment</td><td lang="en">consignment</td><td lang="en">A collection of goods transported together from one shipper to one consignee under a single transport contract.</td></tr><tr><td>Dutch</td><td lang="nl">Zending</td><td lang="nl"></td><td lang="nl">Een verzameling goederen die samen worden vervoerd van één verzender naar één ontvanger onder één vervoerscontract.</td></tr></tbody></table>
+<section class="history"><h2>History</h2><ol class="history"><li><span class="muted small">12 December 2026</span> Usage rules, module guidance and not-to-be-confused-with notes <span class="muted small">· mluttikh</span></li><li><span class="muted small">5 December 2026</span> Acme Logistics demo vocabulary <span class="muted small">· mluttikh</span></li></ol><p class="muted small">Contributors: mluttikh. <a href="https://github.com/mluttikh/acme-logistics-demo/commits/main/vocab/shipping/shipment.ttl">All changes</a></p></section>
+<details class="expert"><summary>Technical details</summary><p><span class="label">Identifier</span> <code class="iri">https://example.org/acme/def/shipment</code> <button type="button" class="copy js-only" data-copy="https://example.org/acme/def/shipment">Copy</button></p><p><span class="label">Short form</span> <code>acme:shipment</code> · <span class="label">File</span> <code>vocab/shipping/shipment.ttl</code></p><p><a href="https://github.com/mluttikh/acme-logistics-demo/blob/main/vocab/shipping/shipment.ttl">View on GitHub</a> · <a href="https://github.com/mluttikh/acme-logistics-demo/commits/main/vocab/shipping/shipment.ttl">Change history</a> · <a href="https://github.com/mluttikh/acme-logistics-demo/edit/main/vocab/shipping/shipment.ttl">Edit file</a></p><pre class="source"><code>@prefix acme: &lt;https://example.org/acme/def/&gt; .
 @prefix adms: &lt;http://www.w3.org/ns/adms#&gt; .
 @prefix admsstatus: &lt;http://purl.org/adms/status/&gt; .
+@prefix cmns-av: &lt;https://www.omg.org/spec/Commons/AnnotationVocabulary/&gt; .
 @prefix skos: &lt;http://www.w3.org/2004/02/skos/core#&gt; .
 
 acme:shipment
     a skos:Concept ;
-    skos:prefLabel &#34;Shipment&#34;@en,
-        &#34;Zending&#34;@nl ;
-    skos:altLabel &#34;consignment&#34;@en ;
-    skos:definition &#34;A collection of goods transported together from one shipper to one consignee under a single transport contract.&#34;@en,
-        &#34;Een verzameling goederen die samen worden vervoerd van één verzender naar één ontvanger onder één vervoerscontract.&#34;@nl ;
-    skos:example &#34;Forty cartons of coffee sent from the Rotterdam warehouse to one café chain.&#34;@en ;
+    skos:prefLabel &quot;Shipment&quot;@en,
+        &quot;Zending&quot;@nl ;
+    skos:altLabel &quot;consignment&quot;@en ;
+    skos:definition &quot;A collection of goods transported together from one shipper to one consignee under a single transport contract.&quot;@en,
+        &quot;Een verzameling goederen die samen worden vervoerd van één verzender naar één ontvanger onder één vervoerscontract.&quot;@nl ;
+    cmns-av:usageNote &quot;Count shipments, not parcels, for shipment volume, because one shipment can travel as several parcels.&quot;@en ;
+    skos:example &quot;Forty cartons of coffee sent from the Rotterdam warehouse to one café chain.&quot;@en ;
     skos:related acme:carrier,
         acme:delivery ;
     skos:topConceptOf acme:shipping ;
     skos:inScheme acme:shipping ;
     adms:status admsstatus:Completed .
-</code></pre>    </details>
-  </article>
-
-  <aside class="feedback" aria-labelledby="fb-title">
-    <h2 id="fb-title">Is this right?</h2>
-    <p>This page shows a <strong>proposed</strong> version. Tell the authors what you think of the proposal before it is accepted.</p>
+</code></pre></details>
+</div></article>
+  </div>  <aside class="feedback" aria-labelledby="fb-title">
+<h2 id="fb-title">Is this right?</h2>    <p>This page shows a <strong>proposed</strong> version. Tell the authors what you think of it before it is accepted.</p>
 <a class="btn primary" href="https://github.com/mluttikh/acme-logistics-demo/pull/9" target="_blank" rel="noopener">Discuss this proposal</a>    <a class="btn" href="../changes.html">See everything that changes</a>
-<a class="btn" href="https://mluttikh.github.io/acme-logistics-demo/c/shipment.html">Official version of this page</a>  </aside>
-</div>
+<a class="btn" href="https://mluttikh.github.io/acme-logistics-demo/c/shipment.html">Official version of this page</a>  </aside></div>
 </main>
 <footer class="wrap foot">
-  <span>Acme Logistics Vocabulary · version e7d14db · built 2026-12-05</span>
-  <span><a href="../feedback.html">How to give feedback</a> · made with termloom 0.1.0</span>
+  <span>Acme Logistics Vocabulary · this page: 084ad21, changed 12 December 2026</span>
+  <span><a href="../feedback.html">How to give feedback</a> · <a href="../picker.html">Use these terms in your forms</a> · made with termloom 0.6.0</span>
 </footer>
 </body>
 </html>
