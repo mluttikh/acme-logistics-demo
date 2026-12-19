@@ -1,1 +1,1 @@
-TermloomShard("d/sm",{"small":[9,10,48]});
+TermloomShard("d/sm",{"small":[8,9,47]});

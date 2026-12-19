@@ -1,1 +1,1 @@
-TermloomShard("n/is",[[76,"Euro pallets in practice","Euro pallets in practice","Size","How many fit in a trailer","Not every pallet is a Euro pallet"]]);
+TermloomShard("n/is",[[75,"Euro pallets in practice","Euro pallets in practice","Size","How many fit in a trailer","Not every pallet is a Euro pallet"]]);

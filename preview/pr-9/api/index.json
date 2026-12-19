@@ -9,7 +9,7 @@
    "title": "Shipping",
    "page": "m/shipping.html",
    "json": "api/m/shipping.json",
-   "terms": 25,
+   "terms": 24,
    "classes": 11,
    "properties": 8,
    "individuals": 4

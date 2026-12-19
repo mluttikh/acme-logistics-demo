@@ -1,1 +1,1 @@
-TermloomShard("n/vo",[[26,"Inventory","Voorraad","stock"]]);
+TermloomShard("n/vo",[[25,"Inventory","Voorraad","stock"]]);

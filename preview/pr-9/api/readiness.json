@@ -62,18 +62,18 @@
   }
  ],
  "minimum": null,
- "score": 0.977,
- "passed": 429,
- "applicable": 439,
+ "score": 0.979,
+ "passed": 422,
+ "applicable": 431,
  "ready": 49,
- "total": 59,
+ "total": 58,
  "modules": {
   "shipping": {
-   "score": 0.974,
-   "passed": 302,
-   "applicable": 310,
+   "score": 0.977,
+   "passed": 295,
+   "applicable": 302,
    "ready": 35,
-   "total": 43,
+   "total": 42,
    "complete": false,
    "gaps": {
     "definition": 0,
@@ -81,7 +81,7 @@
     "synonyms": 0,
     "datatype": 0,
     "owner": 0,
-    "approved": 8,
+    "approved": 7,
     "ai-checked": 0,
     "disambiguated": 0,
     "clean-text": 0,
@@ -96,9 +96,9 @@
     "approved": [
      "Last-mile delivery (acme:last-mile-delivery)",
      "Rail transport (acme:rail-transport)",
-     "Term (acme:term)",
      "Road shipment (acmeo:RoadShipment)",
-     "Transport mode (acmeo:TransportMode)"
+     "Transport mode (acmeo:TransportMode)",
+     "has carrier (acmeo:hasCarrier)"
     ],
     "ai-checked": [],
     "disambiguated": [],
@@ -216,9 +216,6 @@
   "https://example.org/acme/def/shipping-unit": [],
   "https://example.org/acme/def/stock-keeping-unit": [],
   "https://example.org/acme/def/storage-location": [],
-  "https://example.org/acme/def/term": [
-   "approved"
-  ],
   "https://example.org/acme/def/transport-mode": [],
   "https://example.org/acme/def/twenty-foot-container": [],
   "https://example.org/acme/def/warehouse": [],

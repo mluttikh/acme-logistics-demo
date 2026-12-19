@@ -29,8 +29,7 @@
             schema:encodingFormat "text/markdown" ] ;
     schema:inLanguage "en" ;
     schema:mainEntity acme:container ;
-    schema:mentions acme:carrier,
-        acme:term ;
+    schema:mentions acme:carrier ;
     schema:name "Decision: one term per container size"@en .
 
 <https://mluttikh.github.io/acme-logistics-demo/preview/pr-9/a/warehousing/flow-through-the-warehouse> a schema:Article ;
@@ -54,7 +53,6 @@
         acme:receiving,
         acme:shipping-unit,
         acme:storage-location,
-        acme:term,
         acme:warehouse ;
     schema:name "How goods flow through a warehouse"@en .
 

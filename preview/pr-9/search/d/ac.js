@@ -1,1 +1,1 @@
-TermloomShard("d/ac",{"accepting":[27],"acme":[35,54,62,100],"across":[42],"activity":[60]});
+TermloomShard("d/ac",{"accepting":[26],"acme":[34,53,61,99],"across":[41],"activity":[59]});

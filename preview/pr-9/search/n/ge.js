@@ -1,1 +1,1 @@
-TermloomShard("n/ge",[[22,"Consignee","Ontvanger","receiver","recipient","geadresseerde"]]);
+TermloomShard("n/ge",[[21,"Consignee","Ontvanger","receiver","recipient","geadresseerde"]]);

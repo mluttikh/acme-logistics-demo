@@ -1,1 +1,1 @@
-TermloomShard("n/pr",[[59,"Proof of delivery","Afleverbewijs","POD"],[60,"Warehouse process","Magazijnproces"],[76,"Euro pallets in practice","Euro pallets in practice","Size","How many fit in a trailer","Not every pallet is a Euro pallet"]]);
+TermloomShard("n/pr",[[58,"Proof of delivery","Afleverbewijs","POD"],[59,"Warehouse process","Magazijnproces"],[75,"Euro pallets in practice","Euro pallets in practice","Size","How many fit in a trailer","Not every pallet is a Euro pallet"]]);

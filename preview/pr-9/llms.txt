@@ -6,7 +6,7 @@ Every term, class, property and individual has a page (HTML) and the same as dat
 
 ## Modules
 
-- [Shipping](https://mluttikh.github.io/acme-logistics-demo/preview/pr-9/m/shipping.html): 25 terms, 11 classes.
+- [Shipping](https://mluttikh.github.io/acme-logistics-demo/preview/pr-9/m/shipping.html): 24 terms, 11 classes.
 - [Warehousing](https://mluttikh.github.io/acme-logistics-demo/preview/pr-9/m/warehousing.html): 16 terms.
 
 ## Data
