@@ -3,41 +3,41 @@
 // Locally (`termloom edit`) saves go to the project's files; on the website they become commits on a
 // personal branch, and "Submit for review" opens a pull request.
 
-import { Vocabulary, LINK_KINDS, TEXT_FIELDS, slugify, isWebAddress, textsOf } from "./model.js?v=22392d5e02";
-import { FIELD_PATHS, SCREEN_FIELDS, screenRows, writeRules, impact } from "./termrules.js?v=22392d5e02";
-import { Ontology, KIND_NAMES, CHARACTERISTICS, classId, propertyId, classIndex } from "./ontology.js?v=22392d5e02";
-import { NS } from "./turtle.js?v=22392d5e02";
-import { expressionWords, ExpressionError, facetDatatype } from "./expressions.js?v=22392d5e02";
-import { Shapes, SEVERITIES } from "./shapes.js?v=22392d5e02";
-import { LocalBackend, GitHubBackend, ConflictError, blobSha, tokenUrl, checkToken } from "./backends.js?v=22392d5e02";
-import { exportSheet, columnHelp, writeXlsx, toCsv, readTable, planImport, sentence } from "./sheet.js?v=22392d5e02";
-import { mergePlan, deprecatePlan, moveBranchPlan, replacePlan, renamePlan, branchOf } from "./bulk.js?v=22392d5e02";
-import { lensView } from "./lensview.js?v=22392d5e02";
-import { kindOf } from "./lens.js?v=22392d5e02";
-import { mapTree } from "./map.js?v=22392d5e02";
-import { mapView } from "./mapview.js?v=22392d5e02";
-import { beforeModel, changesBetween } from "./compare.js?v=22392d5e02";
-import { consequences, proposalEffects } from "./consequences.js?v=22392d5e02";
-import { usesOf, usedBy, dataEffects, requests } from "./datause.js?v=22392d5e02";
-import { joinsOf, plural as pluralOf, relationship, relationshipText } from "./relationships.js?v=22392d5e02";
-import { proposalChanges, leaveOut, overlaps, aboutComment, threads, reviewBody } from "./reviewroom.js?v=22392d5e02";
-import { Graph } from "./store.js?v=22392d5e02";
-import { readPattern, fillPattern } from "./patterns.js?v=22392d5e02";
-import { similarNames } from "./duplicates.js?v=22392d5e02";
-import { mentionsIn } from "./mentions.js?v=22392d5e02";
-import { LIMITS, length, injection } from "./usage.js?v=22392d5e02";
-import { MAX_EXPERTS, parse as parseExperts } from "./experts.js?v=22392d5e02";
-import { MATCH_KINDS, lookupSources, suggestLocal, lookupOutside, matchesOf, mappingPlan } from "./lookup.js?v=22392d5e02";
-import { $, h, clone, toast, notice, failed, plainError, day, markActive } from "./ui.js?v=22392d5e02";
-import { VirtualList, treeRows, pathsTo } from "./tree.js?v=22392d5e02";
-import { rank, reason } from "./find.js?v=22392d5e02";
-import { entity, pageHtml, historyHtml, summaryHtml, usedByHtml, moreHtml, PAGE_KINDS, termTexts } from "./page.js?v=22392d5e02";
-import { oneSided, whereWords } from "./contrasts.js?v=22392d5e02";
-import { definitionHelp } from "./define.js?v=22392d5e02";
+import { Vocabulary, LINK_KINDS, TEXT_FIELDS, slugify, isWebAddress, textsOf } from "./model.js?v=7345b650fa";
+import { FIELD_PATHS, SCREEN_FIELDS, screenRows, writeRules, impact } from "./termrules.js?v=7345b650fa";
+import { Ontology, KIND_NAMES, CHARACTERISTICS, classId, propertyId, classIndex } from "./ontology.js?v=7345b650fa";
+import { NS } from "./turtle.js?v=7345b650fa";
+import { expressionWords, ExpressionError, facetDatatype } from "./expressions.js?v=7345b650fa";
+import { Shapes, SEVERITIES } from "./shapes.js?v=7345b650fa";
+import { LocalBackend, GitHubBackend, ConflictError, blobSha, tokenUrl, checkToken, refusal } from "./backends.js?v=7345b650fa";
+import { exportSheet, columnHelp, writeXlsx, toCsv, readTable, planImport, sentence } from "./sheet.js?v=7345b650fa";
+import { mergePlan, deprecatePlan, moveBranchPlan, replacePlan, renamePlan, branchOf } from "./bulk.js?v=7345b650fa";
+import { lensView } from "./lensview.js?v=7345b650fa";
+import { kindOf } from "./lens.js?v=7345b650fa";
+import { mapTree } from "./map.js?v=7345b650fa";
+import { mapView } from "./mapview.js?v=7345b650fa";
+import { beforeModel, changesBetween } from "./compare.js?v=7345b650fa";
+import { consequences, proposalEffects } from "./consequences.js?v=7345b650fa";
+import { usesOf, usedBy, dataEffects, requests } from "./datause.js?v=7345b650fa";
+import { joinsOf, plural as pluralOf, relationship, relationshipText } from "./relationships.js?v=7345b650fa";
+import { proposalChanges, leaveOut, overlaps, aboutComment, threads, reviewBody } from "./reviewroom.js?v=7345b650fa";
+import { Graph } from "./store.js?v=7345b650fa";
+import { readPattern, fillPattern } from "./patterns.js?v=7345b650fa";
+import { similarNames } from "./duplicates.js?v=7345b650fa";
+import { mentionsIn } from "./mentions.js?v=7345b650fa";
+import { LIMITS, length, injection } from "./usage.js?v=7345b650fa";
+import { MAX_EXPERTS, parse as parseExperts } from "./experts.js?v=7345b650fa";
+import { MATCH_KINDS, lookupSources, suggestLocal, lookupOutside, matchesOf, mappingPlan } from "./lookup.js?v=7345b650fa";
+import { $, h, clone, toast, notice, failed, plainError, day, markActive } from "./ui.js?v=7345b650fa";
+import { VirtualList, treeRows, pathsTo } from "./tree.js?v=7345b650fa";
+import { rank, reason } from "./find.js?v=7345b650fa";
+import { entity, pageHtml, historyHtml, summaryHtml, usedByHtml, moreHtml, PAGE_KINDS, termTexts } from "./page.js?v=7345b650fa";
+import { oneSided, whereWords } from "./contrasts.js?v=7345b650fa";
+import { definitionHelp } from "./define.js?v=7345b650fa";
 import { setupArticles, articlesOn, isArticleFile, overlayArticle, loadStale, articleRows, drawArticleRow, articleHits, renderArticles,
-  newArticleDialog, openNewArticle, openArticle, articleSection, fillArticleSection, writeAction, describePath, undoGroup, articleChanges, articleTodo, renderArticleTodo, staleKnown } from "./articleview.js?v=22392d5e02";
-import { articlesLeftOut, articlesReviewLines } from "./articleedit.js?v=22392d5e02";
-import { FACETS, VALUE_NAMES, facetRows as tableRows, filterRows, facetCounts, queryOrder, queues, viewText, readView, viewPath, viewKind } from "./facets.js?v=22392d5e02";
+  newArticleDialog, openNewArticle, openArticle, articleSection, fillArticleSection, writeAction, describePath, undoGroup, articleChanges, articleTodo, renderArticleTodo, staleKnown } from "./articleview.js?v=7345b650fa";
+import { articlesLeftOut, articlesReviewLines } from "./articleedit.js?v=7345b650fa";
+import { FACETS, VALUE_NAMES, facetRows as tableRows, filterRows, facetCounts, queryOrder, queues, viewText, readView, viewPath, viewKind } from "./facets.js?v=7345b650fa";
 
 const TOKEN_KEY = "termloom-editor-token";
 
@@ -53,6 +53,7 @@ let snapshotFiles = new Map(); // path -> text, the files as the editor started 
 let module = "";
 let editor = null; // the open form: { form, original, file, id, dirty }
 let suppressHash = false;
+let signInProblem = ""; // why the last sign-in didn't hold (refusal), for the sign-in page
 let baseNotice = { text: "", error: false }; // what to show when no message is pending (e.g. "viewing only")
 const langName = (l) => (S.languageNames || {})[l] || l;
 
@@ -251,6 +252,7 @@ async function connect() {
   }
   try {
     const info = await B.start();
+    signInProblem = "";
     canWrite = info.canWrite;
     const overlay = await B.overlay();
     for (const [path, text] of Object.entries(overlay)) {
@@ -275,10 +277,13 @@ async function connect() {
     renderReviewsButton();
   } catch (e) {
     if (B.kind === "github" && (e.status === 401 || e.status === 403)) {
+      // Signed out again, and why: kept in view (and on the sign-in page) rather than replaced by "viewing".
       sessionStorage.removeItem(TOKEN_KEY);
       B = null;
-      notice("Your GitHub sign-in has expired or doesn't give access to this repository. Please sign in again.", true);
+      signInProblem = refusal(e, S.github);
       await connect();
+      baseNotice = { text: `You are not signed in. ${signInProblem}`, error: true };
+      notice(baseNotice.text, true);
       return;
     }
     failed("Could not connect", e);
@@ -1237,7 +1242,7 @@ function projectChecks() {
   // that crashed is replaced, and a failure is tried once more before the page says so.
   const once = () => new Promise((resolve) => {
     try {
-      if (!checksWorker) checksWorker = new Worker("checks-worker.js?v=22392d5e02", { type: "module" });
+      if (!checksWorker) checksWorker = new Worker("checks-worker.js?v=7345b650fa", { type: "module" });
       const worker = checksWorker;
       const id = `${Date.now()}-${Math.random()}`;
       const done = (result, why) => {
@@ -1270,7 +1275,7 @@ function projectChecks() {
 }
 
 async function loadRules() {
-  if (!rulesInfo) rulesInfo = await fetch("rules.json?v=22392d5e02").then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
+  if (!rulesInfo) rulesInfo = await fetch("rules.json?v=7345b650fa").then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
   return rulesInfo;
 }
 
@@ -1965,9 +1970,11 @@ function renderFacets(state) {
 
 function renderSignIn() {
   const gh = S.github;
+  if (signInProblem) notice(""); // said on this page, next to what to do about it
   const content = h("div", { class: "ed-signin" },
     h("h1", {}, "Sign in to edit"),
-    h("p", {}, "What you change is saved as your own draft, on GitHub. When you're done, you submit it for review; a maintainer then accepts it into the published vocabulary."));
+    h("p", {}, "What you change is saved as your own draft, on GitHub. When you're done, you submit it for review; a maintainer then accepts it into the published vocabulary."),
+    signInProblem ? h("p", { class: "ed-token-result ed-bad", role: "alert" }, `The last sign-in didn't work. ${signInProblem}`) : null);
   const loginBox = h("p", {}, h("span", { class: "muted" }, "Checking sign-in options…"));
   content.append(loginBox);
   // Without the sign-in service: a token, in three steps. GitHub's form opens with everything filled

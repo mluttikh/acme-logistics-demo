@@ -9,15 +9,15 @@
 // `entity(V, O, key, {lang})` collects what the page shows, as plain data; `pageHtml(data, ctx)` makes the
 // HTML. Both are pure: no document, no fetch, so they run in the browser, in V8 and in Node.js alike.
 
-import { mentionsIn, linkMentions } from "./mentions.js?v=22392d5e02";
-import { contrastIndex, notConfusedWith, whereWords } from "./contrasts.js?v=22392d5e02";
-import { NS, compareStrings } from "./turtle.js?v=22392d5e02";
-import { handle as expertHandle, stewardHref } from "./experts.js?v=22392d5e02";
-import { LINK_KINDS } from "./model.js?v=22392d5e02";
-import { CHARACTERISTICS, KIND_NAMES, classIndex } from "./ontology.js?v=22392d5e02";
-import { pathsTo } from "./tree.js?v=22392d5e02";
-import { codesOf } from "./codes.js?v=22392d5e02";
-import { countWords, relationship, relationshipShort, relationshipText } from "./relationships.js?v=22392d5e02";
+import { mentionsIn, linkMentions } from "./mentions.js?v=7345b650fa";
+import { contrastIndex, notConfusedWith, whereWords } from "./contrasts.js?v=7345b650fa";
+import { NS, compareStrings } from "./turtle.js?v=7345b650fa";
+import { handle as expertHandle, stewardHref } from "./experts.js?v=7345b650fa";
+import { LINK_KINDS } from "./model.js?v=7345b650fa";
+import { CHARACTERISTICS, KIND_NAMES, classIndex } from "./ontology.js?v=7345b650fa";
+import { pathsTo } from "./tree.js?v=7345b650fa";
+import { codesOf } from "./codes.js?v=7345b650fa";
+import { countWords, relationship, relationshipShort, relationshipText } from "./relationships.js?v=7345b650fa";
 
 const RDF_TYPE = NS.rdf + "type";
 const SKOS = (x) => NS.skos + x;
