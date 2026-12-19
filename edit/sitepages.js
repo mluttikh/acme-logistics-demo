@@ -1,19 +1,19 @@
 // The website's entity pages, made with the editor's own page (page.js) when the site is built: termloom
 // build calls load() once with the project, then render() for the pages, a few hundred at a time (engine.py).
 
-import { Vocabulary } from "./model.js?v=1efcd7fa35";
-import { Ontology } from "./ontology.js?v=1efcd7fa35";
-import { entity, pageHtml, entityJson, entityText } from "./page.js?v=1efcd7fa35";
-import { toJsonLd } from "./turtle.js?v=1efcd7fa35";
-import { lensFigure, lensModel, lensLayout, lensSvgFile, lensMermaid, edgesOf } from "./lens.js?v=1efcd7fa35";
-import { mapTree, mapData } from "./map.js?v=1efcd7fa35";
-import { beforeModel, changesBetween } from "./compare.js?v=1efcd7fa35";
-import { networkGraph, networkLayout, networkData } from "./network.js?v=1efcd7fa35";
-import { search as agentSearch, neighbours as agentNeighbours } from "./agent.js?v=1efcd7fa35";
-import { withhold, injection } from "./usage.js?v=1efcd7fa35";
-import { indexArticles, renderArticle, articlesFor, articleText, curieOf, moduleOfArticle } from "./articles.js?v=1efcd7fa35";
-import { rank } from "./find.js?v=1efcd7fa35";
-import { similarNames } from "./duplicates.js?v=1efcd7fa35";
+import { Vocabulary } from "./model.js?v=22392d5e02";
+import { Ontology } from "./ontology.js?v=22392d5e02";
+import { entity, pageHtml, entityJson, entityText } from "./page.js?v=22392d5e02";
+import { toJsonLd } from "./turtle.js?v=22392d5e02";
+import { lensFigure, lensModel, lensLayout, lensSvgFile, lensMermaid, edgesOf } from "./lens.js?v=22392d5e02";
+import { mapTree, mapData } from "./map.js?v=22392d5e02";
+import { beforeModel, changesBetween } from "./compare.js?v=22392d5e02";
+import { networkGraph, networkLayout, networkData } from "./network.js?v=22392d5e02";
+import { search as agentSearch, neighbours as agentNeighbours } from "./agent.js?v=22392d5e02";
+import { withhold, injection } from "./usage.js?v=22392d5e02";
+import { indexArticles, renderArticle, articlesFor, articleText, curieOf, moduleOfArticle } from "./articles.js?v=22392d5e02";
+import { rank } from "./find.js?v=22392d5e02";
+import { similarNames } from "./duplicates.js?v=22392d5e02";
 
 let V = null, O = null, urls = {}, site = "", diff = null, provenance = [];
 // The articles (articles.js): {index, texts: {path: text}, url: {id: "a/x.html"}, assets: {path: "a/x.png"},
