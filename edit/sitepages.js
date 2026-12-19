@@ -1,18 +1,19 @@
 // The website's entity pages, made with the editor's own page (page.js) when the site is built: termloom
 // build calls load() once with the project, then render() for the pages, a few hundred at a time (engine.py).
 
-import { Vocabulary } from "./model.js?v=0b2726622f";
-import { Ontology } from "./ontology.js?v=0b2726622f";
-import { entity, pageHtml, entityJson, entityText } from "./page.js?v=0b2726622f";
-import { toJsonLd } from "./turtle.js?v=0b2726622f";
-import { lensFigure, lensModel, lensLayout, lensSvgFile, lensMermaid, edgesOf } from "./lens.js?v=0b2726622f";
-import { mapTree, mapData } from "./map.js?v=0b2726622f";
-import { beforeModel, changesBetween } from "./compare.js?v=0b2726622f";
-import { networkGraph, networkLayout, networkData } from "./network.js?v=0b2726622f";
-import { search as agentSearch, neighbours as agentNeighbours } from "./agent.js?v=0b2726622f";
-import { withhold, injection } from "./usage.js?v=0b2726622f";
-import { indexArticles, renderArticle, articlesFor, articleText, curieOf, moduleOfArticle } from "./articles.js?v=0b2726622f";
-import { rank } from "./find.js?v=0b2726622f";
+import { Vocabulary } from "./model.js?v=1efcd7fa35";
+import { Ontology } from "./ontology.js?v=1efcd7fa35";
+import { entity, pageHtml, entityJson, entityText } from "./page.js?v=1efcd7fa35";
+import { toJsonLd } from "./turtle.js?v=1efcd7fa35";
+import { lensFigure, lensModel, lensLayout, lensSvgFile, lensMermaid, edgesOf } from "./lens.js?v=1efcd7fa35";
+import { mapTree, mapData } from "./map.js?v=1efcd7fa35";
+import { beforeModel, changesBetween } from "./compare.js?v=1efcd7fa35";
+import { networkGraph, networkLayout, networkData } from "./network.js?v=1efcd7fa35";
+import { search as agentSearch, neighbours as agentNeighbours } from "./agent.js?v=1efcd7fa35";
+import { withhold, injection } from "./usage.js?v=1efcd7fa35";
+import { indexArticles, renderArticle, articlesFor, articleText, curieOf, moduleOfArticle } from "./articles.js?v=1efcd7fa35";
+import { rank } from "./find.js?v=1efcd7fa35";
+import { similarNames } from "./duplicates.js?v=1efcd7fa35";
 
 let V = null, O = null, urls = {}, site = "", diff = null, provenance = [];
 // The articles (articles.js): {index, texts: {path: text}, url: {id: "a/x.html"}, assets: {path: "a/x.png"},
@@ -106,6 +107,16 @@ export function describe({ keys }) {
     const json = entityJson(d, { V, O, page });
     if (withheld.length) json.withheld = withheld;
     return { json, text: entityText(d, { V, O, page: page && site + page }), neighbours: agentNeighbours(d) };
+  });
+}
+
+/** The terms whose names or other names are nearly these (duplicates.js, the editor's near-duplicate guard),
+ * in any module, the same name too: [{iri, name, module, matched, why, status, definition}], closest first. */
+export function similar({ names, limit = 5 }) {
+  const lang = V.s.defaultLanguage;
+  return similarNames(V, O, names, { kind: "term", limit }).map((x) => {
+    const d = entity(V, O, x.iri);
+    return { ...x, status: V.terms.get(x.iri)?.status || "", definition: d ? (d.definitions[lang] || Object.values(d.definitions)[0] || "") : "" };
   });
 }
 
