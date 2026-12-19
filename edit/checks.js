@@ -4,20 +4,20 @@
 // The rules are described in rules.json. Rules that need other tools stay in Python: SHACL shapes
 // (pyshacl), competency questions (SPARQL), review campaigns and the layout of the files on disk.
 
-import { NS, iri, parse, compareStrings } from "./turtle.js?v=0b2726622f";
-import { Graph } from "./store.js?v=0b2726622f";
-import { classIndex, unsatisfiable, valueProblem } from "./ontology.js?v=0b2726622f";
-import { runTests, OUTCOMES } from "./testcards.js?v=0b2726622f";
-import { Reasoner } from "./el.js?v=0b2726622f";
-import { reviewCards } from "./reviewcards.js?v=0b2726622f";
-import { NOTATION, codesOf, codeSystems, systemOf } from "./codes.js?v=0b2726622f";
-import { ALLOWED, aiReadiness } from "./aiready.js?v=0b2726622f";
-import { LIMITS, length, injection } from "./usage.js?v=0b2726622f";
-import { graphIndex, notConfusedWith, oneSided, whereWords } from "./contrasts.js?v=0b2726622f";
-import { contentWords, normalised, writingProblems } from "./writing.js?v=0b2726622f";
-import { MAX_EXPERTS, handle as expertHandle } from "./experts.js?v=0b2726622f";
-import { conceptShapes, termRules } from "./termrules.js?v=0b2726622f";
-import { joinChecks } from "./relationships.js?v=0b2726622f";
+import { NS, iri, parse, compareStrings } from "./turtle.js?v=1efcd7fa35";
+import { Graph } from "./store.js?v=1efcd7fa35";
+import { classIndex, unsatisfiable, valueProblem } from "./ontology.js?v=1efcd7fa35";
+import { runTests, OUTCOMES } from "./testcards.js?v=1efcd7fa35";
+import { Reasoner } from "./el.js?v=1efcd7fa35";
+import { reviewCards } from "./reviewcards.js?v=1efcd7fa35";
+import { NOTATION, codesOf, codeSystems, systemOf } from "./codes.js?v=1efcd7fa35";
+import { ALLOWED, aiReadiness } from "./aiready.js?v=1efcd7fa35";
+import { LIMITS, length, injection } from "./usage.js?v=1efcd7fa35";
+import { graphIndex, notConfusedWith, oneSided, whereWords } from "./contrasts.js?v=1efcd7fa35";
+import { contentWords, normalised, writingProblems } from "./writing.js?v=1efcd7fa35";
+import { MAX_EXPERTS, handle as expertHandle } from "./experts.js?v=1efcd7fa35";
+import { conceptShapes, termRules } from "./termrules.js?v=1efcd7fa35";
+import { joinChecks } from "./relationships.js?v=1efcd7fa35";
 
 const RDF_TYPE = NS.rdf + "type";
 const SKOS = (n) => NS.skos + n;

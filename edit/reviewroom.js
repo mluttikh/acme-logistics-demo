@@ -9,8 +9,8 @@
 //   reviewBody(entities, leftOut, reasons)              the review's text on the pull request
 //
 // Pure, without the DOM.
-import { parse, serialize, prefixesFor, compareStrings } from "./turtle.js?v=0b2726622f";
-import { closureOf } from "./model.js?v=0b2726622f";
+import { parse, serialize, prefixesFor, compareStrings } from "./turtle.js?v=1efcd7fa35";
+import { closureOf } from "./model.js?v=1efcd7fa35";
 
 const NS = {
   rdf: "http://www.w3.org/1999/02/22-rdf-syntax-ns#", rdfs: "http://www.w3.org/2000/01/rdf-schema#",

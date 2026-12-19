@@ -3,41 +3,41 @@
 // Locally (`termloom edit`) saves go to the project's files; on the website they become commits on a
 // personal branch, and "Submit for review" opens a pull request.
 
-import { Vocabulary, LINK_KINDS, TEXT_FIELDS, slugify, isWebAddress, textsOf } from "./model.js?v=0b2726622f";
-import { FIELD_PATHS, SCREEN_FIELDS, screenRows, writeRules, impact } from "./termrules.js?v=0b2726622f";
-import { Ontology, KIND_NAMES, CHARACTERISTICS, classId, propertyId, classIndex } from "./ontology.js?v=0b2726622f";
-import { NS } from "./turtle.js?v=0b2726622f";
-import { expressionWords, ExpressionError, facetDatatype } from "./expressions.js?v=0b2726622f";
-import { Shapes, SEVERITIES } from "./shapes.js?v=0b2726622f";
-import { LocalBackend, GitHubBackend, ConflictError, blobSha, tokenUrl, checkToken } from "./backends.js?v=0b2726622f";
-import { exportSheet, columnHelp, writeXlsx, toCsv, readTable, planImport, sentence } from "./sheet.js?v=0b2726622f";
-import { mergePlan, deprecatePlan, moveBranchPlan, replacePlan, renamePlan, branchOf } from "./bulk.js?v=0b2726622f";
-import { lensView } from "./lensview.js?v=0b2726622f";
-import { kindOf } from "./lens.js?v=0b2726622f";
-import { mapTree } from "./map.js?v=0b2726622f";
-import { mapView } from "./mapview.js?v=0b2726622f";
-import { beforeModel, changesBetween } from "./compare.js?v=0b2726622f";
-import { consequences, proposalEffects } from "./consequences.js?v=0b2726622f";
-import { usesOf, usedBy, dataEffects, requests } from "./datause.js?v=0b2726622f";
-import { joinsOf, plural as pluralOf, relationship, relationshipText } from "./relationships.js?v=0b2726622f";
-import { proposalChanges, leaveOut, overlaps, aboutComment, threads, reviewBody } from "./reviewroom.js?v=0b2726622f";
-import { Graph } from "./store.js?v=0b2726622f";
-import { readPattern, fillPattern } from "./patterns.js?v=0b2726622f";
-import { similarNames } from "./duplicates.js?v=0b2726622f";
-import { mentionsIn } from "./mentions.js?v=0b2726622f";
-import { LIMITS, length, injection } from "./usage.js?v=0b2726622f";
-import { MAX_EXPERTS, parse as parseExperts } from "./experts.js?v=0b2726622f";
-import { MATCH_KINDS, lookupSources, suggestLocal, lookupOutside, matchesOf, mappingPlan } from "./lookup.js?v=0b2726622f";
-import { $, h, clone, toast, notice, failed, plainError, day, markActive } from "./ui.js?v=0b2726622f";
-import { VirtualList, treeRows, pathsTo } from "./tree.js?v=0b2726622f";
-import { rank, reason } from "./find.js?v=0b2726622f";
-import { entity, pageHtml, historyHtml, summaryHtml, usedByHtml, moreHtml, PAGE_KINDS, termTexts } from "./page.js?v=0b2726622f";
-import { oneSided, whereWords } from "./contrasts.js?v=0b2726622f";
-import { definitionHelp } from "./define.js?v=0b2726622f";
+import { Vocabulary, LINK_KINDS, TEXT_FIELDS, slugify, isWebAddress, textsOf } from "./model.js?v=1efcd7fa35";
+import { FIELD_PATHS, SCREEN_FIELDS, screenRows, writeRules, impact } from "./termrules.js?v=1efcd7fa35";
+import { Ontology, KIND_NAMES, CHARACTERISTICS, classId, propertyId, classIndex } from "./ontology.js?v=1efcd7fa35";
+import { NS } from "./turtle.js?v=1efcd7fa35";
+import { expressionWords, ExpressionError, facetDatatype } from "./expressions.js?v=1efcd7fa35";
+import { Shapes, SEVERITIES } from "./shapes.js?v=1efcd7fa35";
+import { LocalBackend, GitHubBackend, ConflictError, blobSha, tokenUrl, checkToken } from "./backends.js?v=1efcd7fa35";
+import { exportSheet, columnHelp, writeXlsx, toCsv, readTable, planImport, sentence } from "./sheet.js?v=1efcd7fa35";
+import { mergePlan, deprecatePlan, moveBranchPlan, replacePlan, renamePlan, branchOf } from "./bulk.js?v=1efcd7fa35";
+import { lensView } from "./lensview.js?v=1efcd7fa35";
+import { kindOf } from "./lens.js?v=1efcd7fa35";
+import { mapTree } from "./map.js?v=1efcd7fa35";
+import { mapView } from "./mapview.js?v=1efcd7fa35";
+import { beforeModel, changesBetween } from "./compare.js?v=1efcd7fa35";
+import { consequences, proposalEffects } from "./consequences.js?v=1efcd7fa35";
+import { usesOf, usedBy, dataEffects, requests } from "./datause.js?v=1efcd7fa35";
+import { joinsOf, plural as pluralOf, relationship, relationshipText } from "./relationships.js?v=1efcd7fa35";
+import { proposalChanges, leaveOut, overlaps, aboutComment, threads, reviewBody } from "./reviewroom.js?v=1efcd7fa35";
+import { Graph } from "./store.js?v=1efcd7fa35";
+import { readPattern, fillPattern } from "./patterns.js?v=1efcd7fa35";
+import { similarNames } from "./duplicates.js?v=1efcd7fa35";
+import { mentionsIn } from "./mentions.js?v=1efcd7fa35";
+import { LIMITS, length, injection } from "./usage.js?v=1efcd7fa35";
+import { MAX_EXPERTS, parse as parseExperts } from "./experts.js?v=1efcd7fa35";
+import { MATCH_KINDS, lookupSources, suggestLocal, lookupOutside, matchesOf, mappingPlan } from "./lookup.js?v=1efcd7fa35";
+import { $, h, clone, toast, notice, failed, plainError, day, markActive } from "./ui.js?v=1efcd7fa35";
+import { VirtualList, treeRows, pathsTo } from "./tree.js?v=1efcd7fa35";
+import { rank, reason } from "./find.js?v=1efcd7fa35";
+import { entity, pageHtml, historyHtml, summaryHtml, usedByHtml, moreHtml, PAGE_KINDS, termTexts } from "./page.js?v=1efcd7fa35";
+import { oneSided, whereWords } from "./contrasts.js?v=1efcd7fa35";
+import { definitionHelp } from "./define.js?v=1efcd7fa35";
 import { setupArticles, articlesOn, isArticleFile, overlayArticle, loadStale, articleRows, drawArticleRow, articleHits, renderArticles,
-  newArticleDialog, openNewArticle, openArticle, articleSection, fillArticleSection, writeAction, describePath, undoGroup, articleChanges, articleTodo, renderArticleTodo, staleKnown } from "./articleview.js?v=0b2726622f";
-import { articlesLeftOut, articlesReviewLines } from "./articleedit.js?v=0b2726622f";
-import { FACETS, VALUE_NAMES, facetRows as tableRows, filterRows, facetCounts, queryOrder, queues, viewText, readView, viewPath, viewKind } from "./facets.js?v=0b2726622f";
+  newArticleDialog, openNewArticle, openArticle, articleSection, fillArticleSection, writeAction, describePath, undoGroup, articleChanges, articleTodo, renderArticleTodo, staleKnown } from "./articleview.js?v=1efcd7fa35";
+import { articlesLeftOut, articlesReviewLines } from "./articleedit.js?v=1efcd7fa35";
+import { FACETS, VALUE_NAMES, facetRows as tableRows, filterRows, facetCounts, queryOrder, queues, viewText, readView, viewPath, viewKind } from "./facets.js?v=1efcd7fa35";
 
 const TOKEN_KEY = "termloom-editor-token";
 
@@ -207,21 +207,22 @@ async function main() {
   sel.replaceChildren(...S.modules.map((m) => h("option", { value: m.id }, m.title)));
   sel.addEventListener("change", () => go(`${side === "articles" ? "articles" : "module"}=${sel.value}`));
   $("#ed-search").addEventListener("input", renderTree);
-  $("#ed-new").addEventListener("click", () => quickAdd({ module }));
+  $("#ed-new").addEventListener("click", () => quickAdd({ module })); // quickAdd asks mayChange
   $("#ed-table").addEventListener("click", () => go(`table=${module}`));
   $("#ed-board").addEventListener("click", () => go(`board=${module}`));
   $("#ed-palette-btn").addEventListener("click", openPalette);
   $("#ed-palette-btn kbd").textContent = `${MOD}K`;
   document.addEventListener("keydown", shortcut);
-  $("#ed-new-class").addEventListener("click", () => go(`newclass=${module}`));
-  $("#ed-new-property").addEventListener("click", () => go(`newproperty=${module}`));
+  $("#ed-new-class").addEventListener("click", () => mayChange() && go(`newclass=${module}`));
+  $("#ed-new-property").addEventListener("click", () => mayChange() && go(`newproperty=${module}`));
   $("#ed-map").addEventListener("click", () => go(`map=${module}${side === "ontology" ? "&classes" : ""}`));
   $("#ed-tab-terms").addEventListener("click", () => go(`module=${module}`));
   $("#ed-tab-onto").addEventListener("click", () => go(`onto=${module}`));
   $("#ed-tab-articles").addEventListener("click", () => go(`articles=${module}`));
-  $("#ed-new-article").addEventListener("click", () => newArticleDialog(module));
+  $("#ed-new-article").addEventListener("click", () => mayChange() && newArticleDialog(module));
   $("#ed-changes").addEventListener("click", showChanges);
   window.addEventListener("hashchange", route);
+  fitSidebar();
   window.addEventListener("beforeunload", (e) => { if (isDirty()) { e.preventDefault(); e.returnValue = ""; } });
 
   await connect();
@@ -283,6 +284,16 @@ async function connect() {
     failed("Could not connect", e);
     canWrite = false;
   }
+}
+
+/** Whether this person may change the vocabulary. If not, it shows how they could: without a sign-in, the sign-in
+ * page; signed in without the right to change it, a message. Every way to start adding something asks it first, so
+ * nobody fills in a form that can't be saved. */
+function mayChange() {
+  if (B && canWrite) return true;
+  if (!B && S.mode !== "local") go("signin");
+  else toast("You can't change this vocabulary.");
+  return false;
 }
 
 function signOut() {
@@ -1054,6 +1065,23 @@ function openAbove(v) {
   }
 }
 
+/** The sidebar ends at the bottom of the window, so its foot is always in view and keeps the tree out of the corner
+ * where the browser shows a hovered link's address. A notice above it moves it down until the page scrolls, so its
+ * height follows where it starts. */
+function fitSidebar() {
+  const box = $(".ed-side");
+  let queued = false;
+  const fit = () => {
+    queued = false;
+    box.style.setProperty("--side-height", `${Math.max(0, Math.round(innerHeight - Math.max(0, box.getBoundingClientRect().top)))}px`);
+  };
+  const later = () => { if (!queued) { queued = true; requestAnimationFrame(fit); } };
+  window.addEventListener("scroll", later, { passive: true });
+  window.addEventListener("resize", later);
+  if (typeof ResizeObserver !== "undefined") new ResizeObserver(later).observe($("#ed-notice"));
+  fit();
+}
+
 /** The sidebar: the module's hierarchy, or the search hits; only the rows in view are drawn (tree.js). */
 function renderTree() {
   const box = $("#ed-tree");
@@ -1068,6 +1096,28 @@ function renderTree() {
   const at = current && current !== treeCurrent ? rows.findIndex((r) => r.v === current && !r.again) : -1;
   treeCurrent = current;
   tree.show(rows, at);
+  $("#ed-tree-foot").textContent = treeFoot(rows);
+}
+
+/** The words under the tree: how many it holds in this module, or how many the filter found, and how many changed. */
+function treeFoot(rows) {
+  const count = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+  if ($("#ed-search").value.trim()) return count(rows.filter((r) => r.v).length, "found", "found");
+  let parts, changes;
+  if (side === "ontology") {
+    const classes = O.classes(module), props = O.properties(module), inds = O.individuals(module);
+    parts = [count(classes.length, "class", "classes"), count(props.length, "property", "properties"), inds.length ? count(inds.length, "individual") : ""];
+    changes = [...classes, ...props, ...inds].filter((i) => changed.has(i.path)).length;
+  } else if (side === "articles") {
+    const shown = rows.filter((r) => r.kind === "article");
+    parts = [count(shown.length, "article")];
+    changes = shown.filter((r) => r.changed).length;
+  } else {
+    const terms = [...V.terms.values()].filter((t) => t.module === module);
+    parts = [count(terms.length, "term")];
+    changes = terms.filter((t) => changed.has(t.path)).length;
+  }
+  return [...parts, changes ? `${changes} changed` : ""].filter(Boolean).join(" · ");
 }
 
 const toggle = (v) => { collapsed.has(v) ? collapsed.delete(v) : collapsed.add(v); renderTree(); };
@@ -1186,7 +1236,7 @@ function projectChecks() {
   // that crashed is replaced, and a failure is tried once more before the page says so.
   const once = () => new Promise((resolve) => {
     try {
-      if (!checksWorker) checksWorker = new Worker("checks-worker.js?v=0b2726622f", { type: "module" });
+      if (!checksWorker) checksWorker = new Worker("checks-worker.js?v=1efcd7fa35", { type: "module" });
       const worker = checksWorker;
       const id = `${Date.now()}-${Math.random()}`;
       const done = (result, why) => {
@@ -1219,7 +1269,7 @@ function projectChecks() {
 }
 
 async function loadRules() {
-  if (!rulesInfo) rulesInfo = await fetch("rules.json?v=0b2726622f").then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
+  if (!rulesInfo) rulesInfo = await fetch("rules.json?v=1efcd7fa35").then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
   return rulesInfo;
 }
 
@@ -2003,6 +2053,7 @@ function openNew(moduleId, broader, start = {}) {
  * is; Add and open the full form saves it and opens it. From a Broader or Related picker (onAdded) the new
  * term is linked there, without leaving the form. */
 function quickAdd({ module: moduleId, name = "", broader = [], onAdded = null } = {}) {
+  if (!mayChange()) return;
   const lang = S.defaultLanguage;
   const form = V.newForm(moduleId, broader);
   form.labels[lang] = name;
@@ -2045,6 +2096,7 @@ function quickAdd({ module: moduleId, name = "", broader = [], onAdded = null } 
   async function submit(openFull) {
     attempted = true;
     if (update().length) { nameIn.focus(); return; }
+    if (!B || !canWrite) { notes.replaceChildren(h("li", { class: "error" }, B ? "You can't change this vocabulary." : "Sign in to add terms.")); return; }
     const id = idOf();
     const iriValue = S.baseIri + id;
     const path = V.pathFor(moduleId, id);
@@ -3952,7 +4004,7 @@ function setSide(s) {
   $("#ed-tab-articles").setAttribute("aria-pressed", String(s === "articles"));
   for (const id of ["ed-new", "ed-table", "ed-board"]) $("#" + id).hidden = s !== "terms";
   for (const id of ["ed-new-class", "ed-new-property"]) $("#" + id).hidden = s !== "ontology";
-  $("#ed-new-article").hidden = s !== "articles" || !canWrite;
+  $("#ed-new-article").hidden = s !== "articles";
   $("#ed-map").hidden = s === "articles";
   $("#ed-search").placeholder = "Filter this tree…"; // finding anything is the box in the top bar
 }
