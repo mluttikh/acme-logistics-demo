@@ -1,1 +1,1 @@
-TermloomShard("n/le",[[17,"Delivery","Aflevering","levering"],[48,"Shelf location","Legbordlocatie"]]);
+TermloomShard("n/le",[[16,"Delivery","Aflevering","levering"],[47,"Shelf location","Legbordlocatie"]]);

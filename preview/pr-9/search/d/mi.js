@@ -1,1 +1,1 @@
-TermloomShard("d/mi",{"millimetres":[31]});
+TermloomShard("d/mi",{"millimetres":[30]});

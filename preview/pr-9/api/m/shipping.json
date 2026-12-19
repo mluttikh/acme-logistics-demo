@@ -246,17 +246,6 @@
    "jsonld": "c/shipping-unit.jsonld"
   },
   {
-   "iri": "https://example.org/acme/def/term",
-   "id": "term",
-   "name": "Term",
-   "kind": "term",
-   "status": "draft",
-   "page": "c/term.html",
-   "json": "c/term.json",
-   "ttl": "c/term.ttl",
-   "jsonld": "c/term.jsonld"
-  },
-  {
    "iri": "https://example.org/acme/def/transport-mode",
    "id": "transport-mode",
    "name": "Transport mode",

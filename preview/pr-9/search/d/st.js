@@ -1,1 +1,1 @@
-TermloomShard("d/st",{"stage":[61],"standard":[31,70],"standardised":[24,25],"steel":[24,25],"steps":[102],"stock":[26,81,86,117],"stocks":[35],"storage":[14,19,29,48,64,69,86],"stored":[28,55,66],"stores":[62,64],"structure":[7,8]});
+TermloomShard("d/st",{"stage":[60],"standard":[30,69],"standardised":[23,24],"steel":[23,24],"steps":[101],"stock":[25,80,85,116],"stocks":[34],"storage":[13,18,28,47,63,68,85],"stored":[27,54,65],"stores":[61,63],"structure":[6,7]});

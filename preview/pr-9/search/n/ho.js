@@ -1,1 +1,1 @@
-TermloomShard("n/ho",[[76,"Euro pallets in practice","Euro pallets in practice","Size","How many fit in a trailer","Not every pallet is a Euro pallet"],[102,"How goods flow through a warehouse","How goods flow through a warehouse"]]);
+TermloomShard("n/ho",[[75,"Euro pallets in practice","Euro pallets in practice","Size","How many fit in a trailer","Not every pallet is a Euro pallet"],[101,"How goods flow through a warehouse","How goods flow through a warehouse"]]);

@@ -15,8 +15,7 @@
   "https://example.org/acme/def/twenty-foot-container"
  ],
  "mentions": [
-  "https://example.org/acme/def/carrier",
-  "https://example.org/acme/def/term"
+  "https://example.org/acme/def/carrier"
  ],
  "articles": [],
  "updated": "2026-12-15T20:32:26+01:00",

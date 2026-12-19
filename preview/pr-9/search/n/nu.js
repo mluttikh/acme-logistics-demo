@@ -1,1 +1,1 @@
-TermloomShard("n/nu",[[52,"tracking number"],[100,"mart.fct_shipment.shipment_number","shipment_number","dcterms:identifier"],[101,"mart.fct_shipment.tracking_number","tracking_number","tracking number"],[109,"mart.fct_shipment_unit.shipment_number","shipment_number","contains unit"]]);
+TermloomShard("n/nu",[[51,"tracking number"],[99,"mart.fct_shipment.shipment_number","shipment_number","dcterms:identifier"],[100,"mart.fct_shipment.tracking_number","tracking_number","tracking number"],[108,"mart.fct_shipment_unit.shipment_number","shipment_number","contains unit"]]);

@@ -38,7 +38,6 @@ Shipments from our facilities to customers, returns from customers, and the part
         acme:party,
         acme:shipment,
         acme:shipping-unit,
-        acme:term,
         acme:transport-mode .
 
 acme:warehousing
@@ -766,14 +765,6 @@ acme:storage-location
     skos:topConceptOf acme:warehousing ;
     skos:inScheme acme:warehousing ;
     adms:status admsstatus:Completed .
-
-acme:term
-    a skos:Concept ;
-    skos:prefLabel "Term"@en ;
-    skos:definition "Test"@en ;
-    skos:topConceptOf acme:shipping ;
-    skos:inScheme acme:shipping ;
-    adms:status admsstatus:UnderDevelopment .
 
 acme:transport-codes
     a rdfs:Datatype ;

@@ -429,14 +429,6 @@ An addressable place in a warehouse where goods can be stored.
 - It is related to Picking and Put-away.
 - Also called: bin location, slot.
 
-## Term
-
-Term in Shipping, draft. Page: https://mluttikh.github.io/acme-logistics-demo/preview/pr-9/c/term.html. IRI: <https://example.org/acme/def/term>
-
-Test
-
-- Term is a top term of Shipping.
-
 ## Transport mode
 
 Term in Shipping, approved. Page: https://mluttikh.github.io/acme-logistics-demo/preview/pr-9/c/transport-mode.html. IRI: <https://example.org/acme/def/transport-mode>

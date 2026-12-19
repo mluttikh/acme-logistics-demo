@@ -1,1 +1,1 @@
-TermloomShard("n/ar",[[63,"Stock-keeping unit","Artikel","article","SKU","SKU"]]);
+TermloomShard("n/ar",[[62,"Stock-keeping unit","Artikel","article","SKU","SKU"]]);
