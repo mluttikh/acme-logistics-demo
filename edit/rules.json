@@ -7,7 +7,7 @@
   },
   "shape": {
     "severity": "error or warning",
-    "what": "A term breaks one of the SHACL rules in `shapes/`; the rule's own message says which (for example a missing definition or status).",
+    "what": "A term breaks one of the SHACL rules in `shapes/`; the rule's own message says which (for example a missing definition or status). The editor checks the rules about how many of a field a term has (`sh:minCount`, `sh:maxCount`, `sh:uniqueLang`) as you work; see [Rules for terms](../guides/stewards/rules-for-terms.md).",
     "fix": "Add or correct what the message names.",
     "where": "python"
   },
@@ -21,6 +21,12 @@
     "severity": "error",
     "what": "A term has more than one preferred name in the same language.",
     "fix": "Keep one name; make the others synonyms (`skos:altLabel`).",
+    "where": "engine"
+  },
+  "one-scope-note-per-language": {
+    "severity": "warning",
+    "what": "A term has more than one scope note (`skos:scopeNote`) in the same language. SKOS allows it, but a vocabulary reads best with one: imports often split one note in two, or put another kind of note there. Only when the project's shapes say nothing about how many scope notes a term has; when they do, they decide (see [Rules for terms](../guides/stewards/rules-for-terms.md)).",
+    "fix": "Open the term in the editor: its form shows every scope note, with Join into one, Move to notes and Delete.",
     "where": "engine"
   },
   "synonym-equals-name": {
@@ -580,6 +586,18 @@
     "what": "A deprecated or withdrawn entity is still used by a data source: a table or column is it or is about it, or a code means it.",
     "fix": "Say what replaces it, and tell the data team; the warning goes when their next manifest no longer uses it.",
     "where": "python"
+  },
+  "data-relationship": {
+    "severity": "warning",
+    "what": "A data source binds a foreign key (a column that holds a key of another table) to a relationship whose classes don't fit the two tables: their rows are of classes it isn't used for, or doesn't link to. Or it fits the other way round: the column is bound to the property of the other direction.",
+    "fix": "Bind the column to the right property (for the other direction, the one given as Other direction), or correct what the property is used for and links to.",
+    "where": "engine"
+  },
+  "data-cardinality": {
+    "severity": "info",
+    "what": "A data source keeps one value for each row in a foreign key that is bound to a relationship, but the ontology lets a thing have any number of them: the data is many-to-one, the relationship many-to-many.",
+    "fix": "If a thing never has more than one, make the relationship *At most one value* (or give the class a rule such as `has carrier: exactly 1 Carrier`); if it can have more, tell the data team that the data keeps only one.",
+    "where": "engine"
   },
   "unknown-data-name": {
     "severity": "warning",

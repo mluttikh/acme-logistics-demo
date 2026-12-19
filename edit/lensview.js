@@ -12,7 +12,7 @@
 // - Under it: "Save as a view…" (a saved view: views/<name>.json, facets.js), "Copy as Mermaid" and
 //   "Download as SVG", to keep the picture or put it in Markdown, a pull request or a slide.
 // - Nothing moves by itself (no animation), so there is nothing to turn off for prefers-reduced-motion.
-import { RELATIONS, lensModel, lensLayout, lensSvg, lensList, diffKey, lensSvgFile, lensMermaid } from "./lens.js?v=1e2921564a";
+import { RELATIONS, lensModel, lensLayout, lensSvg, lensList, diffKey, lensSvgFile, lensMermaid } from "./lens.js?v=0b2726622f";
 
 const KIND = { term: "term", class: "class", object: "relationship", datatype: "attribute", annotation: "annotation property",
   individual: "individual", external: "from another vocabulary", group: "group" };

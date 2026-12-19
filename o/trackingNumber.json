@@ -29,6 +29,7 @@
  "status": "approved",
  "deprecated": false,
  "replacedBy": null,
+ "replacements": [],
  "why": "",
  "paths": [],
  "terms": [],
@@ -53,6 +54,7 @@
  "same": [],
  "disjointProperties": [],
  "chains": [],
+ "relationship": null,
  "usedBy": [
   {
    "how": "Checked by the SHACL rules",

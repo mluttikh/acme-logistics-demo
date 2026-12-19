@@ -245,6 +245,8 @@ details.ed-fold[open] { padding-bottom: 16px; }
 .ed-checks { border: 0; padding: 0; margin: 8px 0 14px; }
 .ed-checks legend { font-weight: 600; padding: 0; margin-bottom: 4px; }
 .ed-checks .ed-check { align-items: baseline; margin: 4px 0; }
+.ed-howmany-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; margin: 6px 0; font-weight: normal; }
+.ed-howmany-row select { min-width: 9em; }
 .ed-kept { margin: 6px 0 0; padding-left: 20px; }
 .ed-kept li { margin: 3px 0; }
 .ed-kept .ed-btn.link { margin-left: 8px; }
@@ -458,6 +460,7 @@ p.ed-overlap { font-size: 0.9rem; margin: 4px 0 8px; }
 .ed-usage-count.long { color: var(--warn); }
 .ed-usage-count.over { color: var(--bad); font-weight: 600; }
 .ed-usage-add { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.ed-usage-add[hidden] { display: none; }
 .ed-usage-add select { max-width: 16em; }
 .ed-page .hatnote { font-style: italic; }
 .ed-page .ask { margin-top: 1.5em; }
@@ -578,3 +581,26 @@ html { scroll-padding-top: 64px; scroll-padding-bottom: 72px; }
 .ed-art-choice { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin: .25rem 0 .5rem; }
 .ed-art-choice .ed-reason { margin-left: 0; }
 .ed-review-entity.article.left-out .ed-art-review { opacity: .45; }
+/* A term's other names, definitions or scope notes in one language (from a file): one box each, with what to do */
+.ed-extra { border-left: 3px solid var(--warn); padding: 6px 0 6px 12px; margin: -4px 0 14px; }
+.ed-extra-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; margin-bottom: 8px; }
+.ed-extra-actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: flex-end; font-size: 0.85rem; }
+.ed-extra > .ed-btn { justify-self: start; margin-bottom: 4px; }
+.ed-extra .ed-field-msg { margin: 4px 0 0; }
+
+/* The rules for terms: "required" beside a field's name; the other texts of a field that may have several. */
+.ed-required { margin-left: 0.5em; padding: 0 0.4em; border-radius: 0.6em; font-size: 0.75em; font-weight: 500; color: var(--muted, #666); border: 1px solid var(--line, #ccc); vertical-align: 0.1em; }
+.ed-several { display: block; margin: -4px 0 14px; }
+.ed-several > .ed-btn { margin-top: 2px; }
+
+/* Rules for terms (renderTermRules). */
+.ed-rules-page { max-width: 60rem; }
+.ed-rules-table { border-collapse: collapse; width: 100%; margin: 8px 0 6px; font-size: 0.92rem; }
+.ed-rules-table th, .ed-rules-table td { text-align: left; padding: 6px 10px 6px 0; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.ed-rules-table thead th { font-weight: 600; color: var(--muted); font-size: 0.85rem; }
+.ed-rules-table select { font: inherit; }
+.ed-rules-how { display: inline-flex; gap: 6px; align-items: center; }
+.ed-rules-n.ed-input { width: 4.5em; padding: 1px 6px; margin: 0; min-height: 0; }
+.ed-rules-n[hidden] { display: none; }
+.ed-rules-effects li { margin: 4px 0; }
+.ed-rules-others { margin-top: 18px; }

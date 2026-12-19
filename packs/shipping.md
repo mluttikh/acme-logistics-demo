@@ -74,10 +74,10 @@ Shipments from our facilities to customers, returns from customers, and the part
 
 ## Properties
 
-- **contains unit** (acmeo:containsUnit): A shipping unit that is part of the shipment. From Shipment to Shipping unit.
+- **contains unit** (acmeo:containsUnit): A shipping unit that is part of the shipment. From Shipment to at least one Shipping unit (many-to-many).
 - **gross weight** (acmeo:grossWeight): The weight of the unit including packaging, in kilograms. From Shipping unit to number.
-- **has consignee** (acmeo:hasConsignee): The party that receives the shipment. From Shipment to Consignee.
-- **has shipper** (acmeo:hasShipper): The party that sends the shipment. From Shipment to Shipper.
+- **has consignee** (acmeo:hasConsignee): The party that receives the shipment. From Shipment to exactly one Consignee (many-to-one).
+- **has shipper** (acmeo:hasShipper): The party that sends the shipment. From Shipment to exactly one Shipper (many-to-one).
 - **tracking number** (acmeo:trackingNumber): The number customers use to follow the shipment. From Shipment to text.
 
 ## Code lists

@@ -11,7 +11,10 @@
  "@graph": [
   {
    "@id": "acmeo:hasCarrier",
-   "@type": "owl:ObjectProperty",
+   "@type": [
+    "owl:FunctionalProperty",
+    "owl:ObjectProperty"
+   ],
    "rdfs:label": {
     "@value": "has carrier",
     "@language": "en"

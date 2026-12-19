@@ -35,6 +35,7 @@
  "status": "draft",
  "deprecated": false,
  "replacedBy": null,
+ "replacements": [],
  "why": "",
  "paths": [
   [

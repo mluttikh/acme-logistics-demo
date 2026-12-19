@@ -1,18 +1,18 @@
 // The website's entity pages, made with the editor's own page (page.js) when the site is built: termloom
 // build calls load() once with the project, then render() for the pages, a few hundred at a time (engine.py).
 
-import { Vocabulary } from "./model.js?v=1e2921564a";
-import { Ontology } from "./ontology.js?v=1e2921564a";
-import { entity, pageHtml, entityJson, entityText } from "./page.js?v=1e2921564a";
-import { toJsonLd } from "./turtle.js?v=1e2921564a";
-import { lensFigure, lensModel, lensLayout, lensSvgFile, lensMermaid, edgesOf } from "./lens.js?v=1e2921564a";
-import { mapTree, mapData } from "./map.js?v=1e2921564a";
-import { beforeModel, changesBetween } from "./compare.js?v=1e2921564a";
-import { networkGraph, networkLayout, networkData } from "./network.js?v=1e2921564a";
-import { search as agentSearch, neighbours as agentNeighbours } from "./agent.js?v=1e2921564a";
-import { withhold, injection } from "./usage.js?v=1e2921564a";
-import { indexArticles, renderArticle, articlesFor, articleText, curieOf, moduleOfArticle } from "./articles.js?v=1e2921564a";
-import { rank } from "./find.js?v=1e2921564a";
+import { Vocabulary } from "./model.js?v=0b2726622f";
+import { Ontology } from "./ontology.js?v=0b2726622f";
+import { entity, pageHtml, entityJson, entityText } from "./page.js?v=0b2726622f";
+import { toJsonLd } from "./turtle.js?v=0b2726622f";
+import { lensFigure, lensModel, lensLayout, lensSvgFile, lensMermaid, edgesOf } from "./lens.js?v=0b2726622f";
+import { mapTree, mapData } from "./map.js?v=0b2726622f";
+import { beforeModel, changesBetween } from "./compare.js?v=0b2726622f";
+import { networkGraph, networkLayout, networkData } from "./network.js?v=0b2726622f";
+import { search as agentSearch, neighbours as agentNeighbours } from "./agent.js?v=0b2726622f";
+import { withhold, injection } from "./usage.js?v=0b2726622f";
+import { indexArticles, renderArticle, articlesFor, articleText, curieOf, moduleOfArticle } from "./articles.js?v=0b2726622f";
+import { rank } from "./find.js?v=0b2726622f";
 
 let V = null, O = null, urls = {}, site = "", diff = null, provenance = [];
 // The articles (articles.js): {index, texts: {path: text}, url: {id: "a/x.html"}, assets: {path: "a/x.png"},

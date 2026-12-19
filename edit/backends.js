@@ -1,4 +1,4 @@
-import { waitingItems } from "./waiting.js?v=1e2921564a";
+import { waitingItems } from "./waiting.js?v=0b2726622f";
 // Where the editor reads and writes files. Both backends offer the same calls:
 //   start()                 -> { user, canWrite, note }
 //   read(path)              -> { text, sha } or null if the file doesn't exist; a picture of an article: { base64, sha }
