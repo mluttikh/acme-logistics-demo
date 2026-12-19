@@ -9,48 +9,59 @@
   const list = document.getElementById("results");
   let active = -1;
 
-  function normalise(s) {
-    return (s || "").toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g, "");
+  // The combobox pattern (WAI-ARIA APG): focus stays in the box, aria-activedescendant names the current
+  // result, so a screen reader reads it while the arrow keys move.
+  function mark() {
+    const options = list.querySelectorAll('[role="option"]');
+    options.forEach((li, i) => {
+      li.id = "result-" + i;
+      li.setAttribute("aria-selected", String(i === active));
+      li.querySelector("a").classList.toggle("active", i === active);
+    });
+    if (options[active] && !list.hidden) input.setAttribute("aria-activedescendant", options[active].id);
+    else input.removeAttribute("aria-activedescendant");
+    input.setAttribute("aria-expanded", String(!list.hidden));
   }
-
-  function score(entry, q) {
-    const label = normalise(entry.l);
-    if (label === q) return 100;
-    if (label.startsWith(q)) return 80;
-    const others = (entry.s || []).concat(entry.o || []).map(normalise);
-    if (others.some((s) => s === q)) return 70;
-    if (others.some((s) => s.startsWith(q))) return 60;
-    if (label.includes(q)) return 50;
-    if (others.some((s) => s.includes(q))) return 40;
-    if (normalise(entry.d).includes(q)) return 20;
-    return 0;
-  }
+  function hide() { list.hidden = true; active = -1; mark(); }
 
   function escapeHtml(s) {
     return (s || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   }
 
-  function render(q) {
-    const index = window.TERMLOOM_INDEX || [];
-    const nq = normalise(q.trim());
-    if (!nq) { list.hidden = true; list.innerHTML = ""; return; }
-    const hits = index
-      .map((e) => ({ e, s: score(e, nq) }))
-      .filter((h) => h.s > 0)
-      .sort((a, b) => b.s - a.s || a.e.l.localeCompare(b.e.l))
-      .slice(0, 12);
+  // Finds as the editor's Finder does (assets/search.js), loading only the parts of the index it needs.
+  let asked = 0;
+  async function render(q) {
+    const mine = ++asked;
+    if (!q.trim()) { list.innerHTML = ""; hide(); return; }
+    let found;
+    try {
+      found = await window.TermloomSearch.search(q, 12);
+    } catch (e) {
+      found = { hits: [], error: true };
+    }
+    if (mine !== asked) return; // a later search is on its way
     active = -1;
-    if (!hits.length) {
-      list.innerHTML = '<li class="muted" style="padding:8px 10px">No matching terms. You can propose a new one from any related term page.</li>';
+    if (found.error) {
+      list.innerHTML = '<li class="muted" role="presentation" style="padding:8px 10px">Search isn\'t available here. The module pages list every term.</li>';
+    } else if (!found.hits.length) {
+      // Nothing found: the next step, not a dead end. Propose it as a new term (the GitHub form, with the
+      // name filled in), or browse.
+      const propose = input.dataset.propose
+        ? '<li role="option"><a tabindex="-1" href="' + escapeHtml(input.dataset.propose + "&title=" + encodeURIComponent("[new term] " + q.trim()) + "&label=" + encodeURIComponent(q.trim())) +
+          '" target="_blank" rel="noopener">Propose “' + escapeHtml(q.trim()) + '” as a new term<span class="r-meta">opens a short form on GitHub</span></a></li>'
+        : "";
+      list.innerHTML = '<li class="muted" role="presentation" style="padding:8px 10px">No term matches “' + escapeHtml(q.trim()) + '”.</li>' + propose +
+        '<li role="option"><a tabindex="-1" href="' + root + 'index.html#modules">Browse the modules<span class="r-meta">every term, module by module</span></a></li>';
     } else {
-      list.innerHTML = hits.map(({ e }) => {
-        const via = (e.s || []).concat(e.o || []).find((s) => normalise(s).includes(nq) && !normalise(e.l).includes(nq));
-        return '<li><a href="' + root + e.u + '">' + escapeHtml(e.l) +
-          '<span class="r-meta">' + escapeHtml(e.m) + (via ? " · also called " + escapeHtml(via) : "") + "</span>" +
-          '<span class="r-def">' + escapeHtml(e.d) + "</span></a></li>";
-      }).join("");
+      list.innerHTML = found.hits.map((e) => {
+        const via = e.via === "in the definition" ? "in the definition" : e.searchOnly ? "found by \u201c" + escapeHtml(e.via) + "\u201d" : e.via ? "also called " + escapeHtml(e.via) : "";
+        return '<li role="option"><a tabindex="-1" href="' + root + e.url + '">' + escapeHtml(e.name) +
+          '<span class="r-meta">' + escapeHtml(e.what) + (via ? " · " + via : "") + "</span>" +
+          '<span class="r-def">' + escapeHtml(e.definition) + "</span></a></li>";
+      }).join("") + (found.short ? '<li class="muted" role="presentation" style="padding:8px 10px">Type more letters to see more.</li>' : "");
     }
     list.hidden = false;
+    mark();
   }
 
   if (input && list) {
@@ -61,16 +72,17 @@
         if (!links.length) return;
         ev.preventDefault();
         active = (active + (ev.key === "ArrowDown" ? 1 : -1) + links.length) % links.length;
-        links.forEach((a, i) => a.classList.toggle("active", i === active));
+        mark();
+        links[active].scrollIntoView({ block: "nearest" });
       } else if (ev.key === "Enter") {
         const target = links[active >= 0 ? active : 0];
-        if (target) window.location.href = target.href;
+        if (target) target.click(); // a link that opens in a new tab still does
       } else if (ev.key === "Escape") {
-        list.hidden = true;
+        hide();
       }
     });
     document.addEventListener("click", (ev) => {
-      if (!ev.target.closest(".search")) list.hidden = true;
+      if (!ev.target.closest(".search") && !list.hidden) hide();
     });
     document.addEventListener("keydown", (ev) => {
       if (ev.key === "/" && document.activeElement !== input) { ev.preventDefault(); input.focus(); }
@@ -153,7 +165,7 @@
       const d = fbForm.dataset;
       const payload = {
         kind, fields, term: d.term, label: d.label, current: d.current, page: d.page, version: d.version,
-        name: data.get("name") || "", website: data.get("website") || "", started,
+        name: data.get("name") || "", email: data.get("email") || "", website: data.get("website") || "", started,
         turnstile: data.get("cf-turnstile-response") || "",
       };
       submit.disabled = true;
@@ -170,6 +182,8 @@
         const link = done.querySelector(".fb-done-link");
         link.hidden = !result.url;
         if (result.url) link.querySelector("a").href = result.url;
+        const told = done.querySelector(".fb-done-notify");
+        if (told) told.hidden = !result.notify;
         done.querySelector("[data-fb-close]").focus();
       } catch (e) {
         status.className = "fb-status error";
@@ -184,6 +198,52 @@
     const m = location.hash.match(/^#feedback-(comment|change|new)$/);
     if (m) open(m[1]);
   }
+})();
+
+// ---- the menu: one line, the rest under More ------------------------------------------------
+(function () {
+  const nav = document.querySelector(".site-nav");
+  if (!nav) return;
+  const list = nav.querySelector(".nav-list");
+  const more = nav.querySelector(".nav-more");
+  const extra = nav.querySelector(".nav-more-list");
+  const items = [...list.children];
+  // The page you are on and the reviews stay in view; the others go, last first.
+  const stays = (li) => li.classList.contains("nav-keep") || li.querySelector("[aria-current]");
+  function fit() {
+    for (const li of items) list.appendChild(li);
+    more.hidden = true;
+    if (list.scrollWidth <= list.clientWidth + 1) return;
+    more.hidden = false;
+    const movable = items.filter((li) => !stays(li));
+    while (list.scrollWidth > list.clientWidth + 1 && movable.length) extra.prepend(movable.pop());
+    if (!extra.children.length) more.hidden = true;
+  }
+  let queued = false;
+  const later = () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; fit(); }); } };
+  if (window.ResizeObserver) new ResizeObserver(later).observe(nav.parentElement);
+  else window.addEventListener("resize", later);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(later);
+  fit();
+  // The menus (Modules, More): one open at a time; a click elsewhere or Escape closes them.
+  const menus = [...nav.querySelectorAll(".nav-menu")];
+  for (const m of menus) m.addEventListener("toggle", () => { if (m.open) for (const o of menus) if (o !== m) o.open = false; });
+  document.addEventListener("click", (e) => { for (const m of menus) if (m.open && !m.contains(e.target)) m.open = false; });
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape") return;
+    for (const m of menus) if (m.open) { m.open = false; m.querySelector("summary").focus(); }
+  });
+})();
+
+// ---- the home page: filter the modules -------------------------------------------------------
+(function () {
+  const box = document.querySelector(".module-filter");
+  if (!box) return;
+  const cards = [...document.querySelectorAll("#modules .card")];
+  box.addEventListener("input", () => {
+    const q = box.value.trim().toLowerCase();
+    for (const c of cards) c.hidden = !!q && !c.textContent.toLowerCase().includes(q);
+  });
 })();
 
 // ---- review campaigns ---------------------------------------------------------------
@@ -217,12 +277,14 @@
       if (!mine) return;
       mine.hidden = !mark;
       if (mark) mine.textContent = mark.github ? `You opened "${mark.verdict}" on GitHub; submit the form there to send it.` : `✓ You answered: ${mark.verdict}`;
+      box.querySelectorAll("[data-answer]").forEach((b) => b.classList.toggle("chosen", !!mark && mark.verdict === b.dataset.answer));
     });
     document.querySelectorAll("[data-rv-progress]").forEach((p) => {
       const id = p.dataset.rvProgress + "|";
       const n = Object.keys(marks).filter((k) => k.startsWith(id) && !marks[k].github).length;
       p.hidden = n === 0;
-      p.textContent = `You have reviewed ${n} of ${p.dataset.total} terms on this device.`;
+      p.textContent = p.dataset.unit === "questions" ? `You have answered ${n} of ${p.dataset.total} questions on this device.`
+        : `You have reviewed ${n} of ${p.dataset.total} terms on this device.`;
     });
   }
   function mark(key, verdict, github) {
@@ -232,7 +294,7 @@
     show();
   }
   document.querySelectorAll("[data-rv-link]").forEach((a) => a.addEventListener("click", () => {
-    mark(a.closest("[data-rv-mark]").dataset.rvMark, a.dataset.rvLink, true);
+    mark(a.closest("[data-rv-mark]").dataset.rvMark, a.dataset.answer || a.dataset.rvLink, true);
   }));
   show();
 
@@ -248,15 +310,24 @@
 
   function sync() {
     const verdict = (form.querySelector("[name=verdict]:checked") || {}).value;
-    comment.required = !!verdict && verdict !== "Looks good";
+    comment.required = !!verdict && verdict !== "Looks good" && !(ctx && ctx.question);
     form.querySelector(".rv-hint").textContent = comment.required
-      ? "What should change, and why? Examples and sources help." : "Optional.";
+      ? "What should change, and why? Examples and sources help." : ctx && ctx.question && verdict !== "Looks good" ? "Optional: why? It helps the stewards." : "Optional.";
   }
   form.querySelectorAll("[name=verdict]").forEach((r) => r.addEventListener("change", sync));
 
   function open(b) {
     ctx = { ...b.dataset, key: b.closest("[data-rv-mark]").dataset.rvMark };
-    document.getElementById("rv-heading").textContent = `Review: ${ctx.label}`;
+    // On a preview: a verdict on the proposed change, which becomes a comment on the proposal.
+    const proposal = !!ctx.pull;
+    document.getElementById("rv-heading").textContent = proposal ? `What do you think of the change to ${ctx.label}?` : ctx.question || `Review: ${ctx.label}`;
+    // A review card: the answer is given already; the verdict it means goes along.
+    const answer = form.querySelector(".rv-answer");
+    answer.hidden = !ctx.question;
+    answer.querySelector("strong").textContent = ctx.answer || "";
+    form.querySelectorAll(".rv-choices, .rv-choices-legend").forEach((el) => { el.hidden = !!ctx.question; });
+    if (proposal && !ctx.term) document.getElementById("rv-heading").textContent = "What do you think of this proposal?";
+    form.querySelectorAll(".rv-unsure, .rv-email").forEach((el) => { el.hidden = proposal; });
     const current = form.querySelector(".fb-current");
     current.hidden = !ctx.definition;
     form.querySelector(".rv-definition").textContent = ctx.definition || "";
@@ -292,10 +363,13 @@
     const name = data.get("name") || "";
     try { localStorage.setItem("termloom-name", name); } catch (e) { /* ignore */ }
     const d = form.dataset;
-    const payload = {
-      kind: "review", term: ctx.term, label: ctx.label, page: d.site + ctx.url, version: d.version,
-      fields: { review: ctx.campaign, verdict, comment: comment.value },
+    const payload = ctx.pull ? {
+      kind: "proposal", pull: Number(ctx.pull), term: ctx.term, label: ctx.label, fields: { verdict, comment: comment.value },
       name, website: data.get("website") || "", started, turnstile: data.get("cf-turnstile-response") || "",
+    } : {
+      kind: "review", term: ctx.term, label: ctx.label, page: d.site + ctx.url, version: d.version,
+      fields: { review: ctx.campaign, verdict, comment: comment.value, ...(ctx.question ? { question: ctx.question } : {}) },
+      name, email: data.get("email") || "", website: data.get("website") || "", started, turnstile: data.get("cf-turnstile-response") || "",
     };
     submit.disabled = true;
     status.className = "fb-status";
@@ -304,7 +378,7 @@
       const r = await fetch(d.endpoint, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
       const result = await r.json().catch(() => ({}));
       if (!r.ok || !result.ok) throw new Error(result.error || "Your verdict could not be sent.");
-      mark(ctx.key, verdict, false);
+      mark(ctx.key, ctx.answer || verdict, false);
       comment.value = "";
       status.textContent = "";
       form.hidden = true;
@@ -320,4 +394,27 @@
       submit.disabled = false;
     }
   });
+})();
+
+// Diagrams in articles (```mermaid): Mermaid draws them, loaded only on a page that has one. From the address
+// the website names (body data-mermaid), checked against its hash when it comes from elsewhere; in strict mode,
+// which cleans the labels and turns off click handlers. Without JavaScript, or when it can't load, the diagram's
+// text stays readable.
+(function () {
+  "use strict";
+  const blocks = document.querySelectorAll("pre.mermaid");
+  const src = document.body.dataset.mermaid;
+  if (!blocks.length || !src) return;
+  const script = document.createElement("script");
+  script.src = src;
+  if (document.body.dataset.mermaidSri) {
+    script.integrity = document.body.dataset.mermaidSri;
+    script.crossOrigin = "anonymous";
+  }
+  script.onload = function () {
+    const dark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+    window.mermaid.initialize({ startOnLoad: false, securityLevel: "strict", theme: dark ? "dark" : "default" });
+    window.mermaid.run({ nodes: blocks }).catch(function () { /* the text stays */ });
+  };
+  document.head.appendChild(script);
 })();

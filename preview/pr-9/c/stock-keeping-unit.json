@@ -1,0 +1,77 @@
+{
+ "iri": "https://example.org/acme/def/stock-keeping-unit",
+ "page": "c/stock-keeping-unit.html",
+ "name": "Stock-keeping unit",
+ "kind": "term",
+ "id": "stock-keeping-unit",
+ "path": "vocab/warehousing/stock-keeping-unit.ttl",
+ "module": {
+  "id": "warehousing",
+  "title": "Warehousing"
+ },
+ "labels": {
+  "en": "Stock-keeping unit",
+  "nl": "Artikel"
+ },
+ "definitions": {
+  "en": "A distinct type of item tracked in inventory and identified by a unique code.",
+  "nl": "Een afzonderlijk soort artikel dat in de voorraad wordt bijgehouden en een unieke code heeft."
+ },
+ "synonyms": {
+  "en": [
+   "SKU",
+   "article"
+  ],
+  "nl": [
+   "SKU"
+  ]
+ },
+ "ai": [],
+ "examples": {
+  "texts": {},
+  "items": []
+ },
+ "scope": {},
+ "usage": {},
+ "notes": {},
+ "history": {},
+ "sources": [],
+ "status": "approved",
+ "deprecated": false,
+ "replacedBy": null,
+ "replacements": [],
+ "why": "",
+ "paths": [],
+ "broader": [],
+ "narrower": [],
+ "related": [
+  "https://example.org/acme/def/inventory"
+ ],
+ "codes": [],
+ "mappings": [
+  {
+   "kind": "See also",
+   "url": "https://en.wikipedia.org/wiki/Stock_keeping_unit"
+  }
+ ],
+ "classes": [],
+ "notConfusedWith": [],
+ "mentionedIn": [],
+ "memberOf": [],
+ "more": [],
+ "usedBy": [],
+ "nonExamples": [],
+ "stewards": [
+  "@mluttikh"
+ ],
+ "summary": [
+  {
+   "aspect": "is",
+   "text": "Stock-keeping unit is a top term of Warehousing."
+  },
+  {
+   "aspect": "is",
+   "text": "It is related to Inventory."
+  }
+ ]
+}

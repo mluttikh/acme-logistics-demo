@@ -1,0 +1,40 @@
+# Acme Logistics Vocabulary
+
+> Shared terms for shipping and warehousing at Acme Logistics, a fictional company used to demonstrate termloom.
+
+Every term, class, property and individual has a page (HTML) and the same as data next to it: <page>.json (what the page shows, with the summary in words), <page>.ttl (Turtle) and <page>.jsonld (JSON-LD). For example c/<id>.html, c/<id>.json.
+
+## Modules
+
+- [Shipping](https://mluttikh.github.io/acme-logistics-demo/preview/pr-9/m/shipping.html): 25 terms, 11 classes.
+- [Warehousing](https://mluttikh.github.io/acme-logistics-demo/preview/pr-9/m/warehousing.html): 16 terms.
+
+## Data
+
+- [Turtle (RDF)](https://mluttikh.github.io/acme-logistics-demo/preview/pr-9/downloads/acme.ttl): everything
+- [JSON-LD](https://mluttikh.github.io/acme-logistics-demo/preview/pr-9/downloads/acme.jsonld): everything
+- [SHACL rules](https://mluttikh.github.io/acme-logistics-demo/preview/pr-9/downloads/acme-shapes.ttl): everything
+- [Spreadsheet (CSV)](https://mluttikh.github.io/acme-logistics-demo/preview/pr-9/downloads/acme.csv): everything
+- [Articles (Turtle: schema:Article, about the terms)](https://mluttikh.github.io/acme-logistics-demo/preview/pr-9/downloads/articles.ttl): everything
+- [API](https://mluttikh.github.io/acme-logistics-demo/preview/pr-9/api/index.json): every module, with each term's page and data (JSON)
+- [Every term in words](https://mluttikh.github.io/acme-logistics-demo/preview/pr-9/llms-full.txt): names, definitions and how they connect, as text
+
+## Context packs
+
+Each module's approved vocabulary, compact (at most 10,000 bytes each): read the one for the domain at hand first.
+
+- [Shipping](https://mluttikh.github.io/acme-logistics-demo/preview/pr-9/packs/shipping.md) (JSON: https://mluttikh.github.io/acme-logistics-demo/preview/pr-9/packs/shipping.json)
+- [Warehousing](https://mluttikh.github.io/acme-logistics-demo/preview/pr-9/packs/warehousing.md) (JSON: https://mluttikh.github.io/acme-logistics-demo/preview/pr-9/packs/warehousing.json)
+
+## Data that uses the vocabulary
+
+- [Logistics data mart](https://mluttikh.github.io/acme-logistics-demo/preview/pr-9/data/logistics-mart.html): logistics-mart 1.0.0, 11 tables, 47 columns
+- [Where data uses each entity](https://mluttikh.github.io/acme-logistics-demo/preview/pr-9/api/data.json): for each IRI, the tables, columns and codes that use it (JSON)
+
+## Articles
+
+Longer explanations of terms, in Markdown. They explain the definitions; where they differ, the term's definition and usage rules hold.
+
+- [Decision: one term per container size](https://mluttikh.github.io/acme-logistics-demo/preview/pr-9/a/shipping/two-container-terms.md): Why the vocabulary has a term for each container size instead of one term with a size. About Container.
+- [Euro pallets in practice](https://mluttikh.github.io/acme-logistics-demo/preview/pr-9/a/shipping/euro-pallet.md): How big a Euro pallet is, how many fit in a trailer, and why we swap them. About Euro pallet.
+- [How goods flow through a warehouse](https://mluttikh.github.io/acme-logistics-demo/preview/pr-9/a/warehousing/flow-through-the-warehouse.md): The steps from the dock door in to the dock door out, and the shortcut a cross-dock takes. About Warehouse process.

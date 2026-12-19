@@ -1,0 +1,83 @@
+{
+ "iri": "https://example.org/acme/def/picking",
+ "page": "c/picking.html",
+ "name": "Picking",
+ "kind": "term",
+ "id": "picking",
+ "path": "vocab/warehousing/picking.ttl",
+ "module": {
+  "id": "warehousing",
+  "title": "Warehousing"
+ },
+ "labels": {
+  "en": "Picking",
+  "nl": "Orderpicken"
+ },
+ "definitions": {
+  "en": "Collecting goods from storage locations to fulfil an order, following a pick list.",
+  "nl": "Het verzamelen van goederen uit opslaglocaties om een order uit te leveren."
+ },
+ "synonyms": {
+  "en": [
+   "order picking"
+  ],
+  "nl": [
+   "verzamelen"
+  ]
+ },
+ "ai": [],
+ "examples": {
+  "texts": {},
+  "items": []
+ },
+ "scope": {},
+ "usage": {},
+ "notes": {},
+ "history": {},
+ "sources": [],
+ "status": "approved",
+ "deprecated": false,
+ "replacedBy": null,
+ "replacements": [],
+ "why": "",
+ "paths": [
+  [
+   "https://example.org/acme/def/warehouse-process"
+  ]
+ ],
+ "broader": [
+  "https://example.org/acme/def/warehouse-process"
+ ],
+ "narrower": [],
+ "related": [
+  "https://example.org/acme/def/fulfilment-centre",
+  "https://example.org/acme/def/storage-location"
+ ],
+ "codes": [],
+ "mappings": [
+  {
+   "kind": "See also",
+   "url": "https://en.wikipedia.org/wiki/Order_picking"
+  }
+ ],
+ "classes": [],
+ "notConfusedWith": [],
+ "mentionedIn": [],
+ "memberOf": [],
+ "more": [],
+ "usedBy": [],
+ "nonExamples": [],
+ "stewards": [
+  "@mluttikh"
+ ],
+ "summary": [
+  {
+   "aspect": "is",
+   "text": "Picking is a kind of Warehouse process."
+  },
+  {
+   "aspect": "is",
+   "text": "It is related to Fulfilment centre and Storage location."
+  }
+ ]
+}

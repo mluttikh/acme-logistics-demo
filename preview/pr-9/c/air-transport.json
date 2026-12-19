@@ -1,0 +1,73 @@
+{
+ "iri": "https://example.org/acme/def/air-transport",
+ "page": "c/air-transport.html",
+ "name": "Air transport",
+ "kind": "term",
+ "id": "air-transport",
+ "path": "vocab/shipping/air-transport.ttl",
+ "module": {
+  "id": "shipping",
+  "title": "Shipping"
+ },
+ "labels": {
+  "en": "Air transport",
+  "nl": "Luchtvervoer"
+ },
+ "definitions": {
+  "en": "Moving shipments by aircraft.",
+  "nl": "Het vervoeren van zendingen per vliegtuig."
+ },
+ "synonyms": {
+  "en": [
+   "air freight"
+  ]
+ },
+ "ai": [],
+ "examples": {
+  "texts": {},
+  "items": []
+ },
+ "scope": {},
+ "usage": {},
+ "notes": {},
+ "history": {},
+ "sources": [],
+ "status": "approved",
+ "deprecated": false,
+ "replacedBy": null,
+ "replacements": [],
+ "why": "",
+ "paths": [
+  [
+   "https://example.org/acme/def/transport-mode"
+  ]
+ ],
+ "broader": [
+  "https://example.org/acme/def/transport-mode"
+ ],
+ "narrower": [],
+ "related": [],
+ "codes": [
+  {
+   "code": "AIR",
+   "system": "https://example.org/acme/def/transport-codes"
+  }
+ ],
+ "mappings": [],
+ "classes": [],
+ "notConfusedWith": [],
+ "mentionedIn": [],
+ "memberOf": [],
+ "more": [],
+ "usedBy": [],
+ "nonExamples": [],
+ "stewards": [
+  "@mluttikh"
+ ],
+ "summary": [
+  {
+   "aspect": "is",
+   "text": "Air transport is a kind of Transport mode."
+  }
+ ]
+}

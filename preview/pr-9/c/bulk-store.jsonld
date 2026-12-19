@@ -1,0 +1,35 @@
+{
+ "@context": {
+  "acme": "https://example.org/acme/def/",
+  "adms": "http://www.w3.org/ns/adms#",
+  "admsstatus": "http://purl.org/adms/status/",
+  "skos": "http://www.w3.org/2004/02/skos/core#"
+ },
+ "@graph": [
+  {
+   "@id": "acme:bulk-store",
+   "@type": "skos:Concept",
+   "skos:prefLabel": {
+    "@value": "Bulk warehouse store",
+    "@language": "en"
+   },
+   "skos:altLabel": {
+    "@value": "bulk warehouse",
+    "@language": "en"
+   },
+   "skos:definition": {
+    "@value": "A warehouse for goods stored loose and unpackaged, such as grain, sand, coal or cement.",
+    "@language": "en"
+   },
+   "skos:broader": {
+    "@id": "acme:warehouse"
+   },
+   "skos:inScheme": {
+    "@id": "acme:warehousing"
+   },
+   "adms:status": {
+    "@id": "admsstatus:UnderDevelopment"
+   }
+  }
+ ]
+}

@@ -1,0 +1,1 @@
+TermloomShard("n/si",[[76,"Euro pallets in practice","Euro pallets in practice","Size","How many fit in a trailer","Not every pallet is a Euro pallet"],[107,"Decision: one term per container size","Decision: one term per container size","The question","What we decided","Why","What it means"]]);

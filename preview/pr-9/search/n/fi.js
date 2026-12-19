@@ -1,0 +1,1 @@
+TermloomShard("n/fi",[[61,"Last-mile delivery","Laatste-kilometerlevering","final-mile delivery"],[76,"Euro pallets in practice","Euro pallets in practice","Size","How many fit in a trailer","Not every pallet is a Euro pallet"]]);

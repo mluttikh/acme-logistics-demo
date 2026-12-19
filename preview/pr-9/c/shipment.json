@@ -1,0 +1,116 @@
+{
+ "iri": "https://example.org/acme/def/shipment",
+ "page": "c/shipment.html",
+ "name": "Shipment",
+ "kind": "term",
+ "id": "shipment",
+ "path": "vocab/shipping/shipment.ttl",
+ "module": {
+  "id": "shipping",
+  "title": "Shipping"
+ },
+ "labels": {
+  "en": "Shipment",
+  "nl": "Zending"
+ },
+ "definitions": {
+  "en": "A collection of goods transported together from one shipper to one consignee under a single transport contract.",
+  "nl": "Een verzameling goederen die samen worden vervoerd van één verzender naar één ontvanger onder één vervoerscontract."
+ },
+ "synonyms": {
+  "en": [
+   "consignment"
+  ]
+ },
+ "ai": [],
+ "examples": {
+  "texts": {
+   "en": [
+    "Forty cartons of coffee sent from the Rotterdam warehouse to one café chain."
+   ]
+  },
+  "items": []
+ },
+ "scope": {},
+ "usage": {
+  "en": [
+   "Count shipments, not parcels, for shipment volume, because one shipment can travel as several parcels."
+  ]
+ },
+ "notes": {},
+ "history": {},
+ "sources": [],
+ "status": "approved",
+ "deprecated": false,
+ "replacedBy": null,
+ "replacements": [],
+ "why": "",
+ "paths": [],
+ "broader": [],
+ "narrower": [
+  "https://example.org/acme/def/inbound-shipment",
+  "https://example.org/acme/def/outbound-shipment",
+  "https://example.org/acme/def/return-shipment"
+ ],
+ "related": [
+  "https://example.org/acme/def/carrier",
+  "https://example.org/acme/def/delivery"
+ ],
+ "codes": [],
+ "mappings": [],
+ "classes": [
+  "https://example.org/acme/def/ontology/Shipment"
+ ],
+ "notConfusedWith": [
+  {
+   "iri": "https://example.org/acme/def/parcel",
+   "name": "Parcel",
+   "from": [
+    "a usage rule of Shipment",
+    "the scope note of Parcel"
+   ]
+  }
+ ],
+ "mentionedIn": [
+  {
+   "iri": "https://example.org/acme/def/parcel",
+   "name": "Parcel",
+   "field": "scope"
+  },
+  {
+   "iri": "https://example.org/acme/def/proof-of-delivery",
+   "name": "Proof of delivery",
+   "field": "usage"
+  },
+  {
+   "iri": "https://example.org/acme/def/shipper",
+   "name": "Shipper",
+   "field": "usage"
+  }
+ ],
+ "memberOf": [],
+ "more": [],
+ "usedBy": [],
+ "nonExamples": [],
+ "stewards": [
+  "@mluttikh"
+ ],
+ "summary": [
+  {
+   "aspect": "is",
+   "text": "Shipment is a top term of Shipping."
+  },
+  {
+   "aspect": "has",
+   "text": "It has 3 narrower terms: Inbound shipment, Outbound shipment and Return shipment."
+  },
+  {
+   "aspect": "is",
+   "text": "It is related to Carrier and Delivery."
+  },
+  {
+   "aspect": "is",
+   "text": "In the ontology it is the class Shipment."
+  }
+ ]
+}
