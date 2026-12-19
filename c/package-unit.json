@@ -31,6 +31,9 @@
  "status": "deprecated",
  "deprecated": true,
  "replacedBy": "https://example.org/acme/def/shipping-unit",
+ "replacements": [
+  "https://example.org/acme/def/shipping-unit"
+ ],
  "why": "",
  "paths": [],
  "broader": [],

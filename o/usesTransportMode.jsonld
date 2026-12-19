@@ -11,7 +11,10 @@
  "@graph": [
   {
    "@id": "acmeo:usesTransportMode",
-   "@type": "owl:ObjectProperty",
+   "@type": [
+    "owl:FunctionalProperty",
+    "owl:ObjectProperty"
+   ],
    "rdfs:label": {
     "@value": "uses transport mode",
     "@language": "en"

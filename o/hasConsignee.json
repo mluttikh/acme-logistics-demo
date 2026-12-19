@@ -29,6 +29,7 @@
  "status": "approved",
  "deprecated": false,
  "replacedBy": null,
+ "replacements": [],
  "why": "",
  "paths": [],
  "terms": [],
@@ -53,6 +54,22 @@
  "same": [],
  "disjointProperties": [],
  "chains": [],
+ "relationship": {
+  "from": "https://example.org/acme/def/ontology/Shipment",
+  "to": "https://example.org/acme/def/ontology/Consignee",
+  "forward": {
+   "min": 1,
+   "max": 1
+  },
+  "reverse": {
+   "min": 0,
+   "max": null
+  },
+  "shape": "many-to-one",
+  "text": "Each Shipment links to exactly one Consignee; each Consignee is linked from any number of Shipments.",
+  "short": "exactly one Consignee per Shipment; any number of Shipments per Consignee",
+  "toWords": "exactly one Consignee"
+ },
  "usedBy": [
   {
    "how": "In the rules of",
@@ -69,6 +86,10 @@
   {
    "aspect": "is",
    "text": "has consignee links Shipment to Consignee."
+  },
+  {
+   "aspect": "has",
+   "text": "Each Shipment links to exactly one Consignee; each Consignee is linked from any number of Shipments (many-to-one)."
   }
  ]
 }

@@ -422,7 +422,8 @@ acmeo:grossWeight
     rdfs:range xsd:decimal .
 
 acmeo:hasCarrier
-    a owl:ObjectProperty ;
+    a owl:FunctionalProperty,
+        owl:ObjectProperty ;
     rdfs:label "has carrier"@en ;
     skos:definition "The party that transports the shipment."@en ;
     adms:status admsstatus:UnderDevelopment ;
@@ -467,7 +468,8 @@ acmeo:trackingNumber
     rdfs:range xsd:string .
 
 acmeo:usesTransportMode
-    a owl:ObjectProperty ;
+    a owl:FunctionalProperty,
+        owl:ObjectProperty ;
     rdfs:label "uses transport mode"@en ;
     skos:definition "How the shipment travels: by road, rail, sea or air."@en ;
     adms:status admsstatus:UnderDevelopment ;

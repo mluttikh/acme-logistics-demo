@@ -29,6 +29,7 @@
  "status": "draft",
  "deprecated": false,
  "replacedBy": null,
+ "replacements": [],
  "why": "",
  "paths": [],
  "terms": [],
@@ -49,10 +50,28 @@
  "superproperties": [],
  "subproperties": [],
  "inverse": [],
- "characteristics": [],
+ "characteristics": [
+  "at most one value"
+ ],
  "same": [],
  "disjointProperties": [],
  "chains": [],
+ "relationship": {
+  "from": "https://example.org/acme/def/ontology/Shipment",
+  "to": "https://example.org/acme/def/ontology/TransportMode",
+  "forward": {
+   "min": 0,
+   "max": 1
+  },
+  "reverse": {
+   "min": 0,
+   "max": null
+  },
+  "shape": "many-to-one",
+  "text": "Each Shipment links to at most one Transport mode; each Transport mode is linked from any number of Shipments.",
+  "short": "at most one Transport mode per Shipment; any number of Shipments per Transport mode",
+  "toWords": "at most one Transport mode"
+ },
  "usedBy": [
   {
    "how": "Checked by the SHACL rules",
@@ -75,6 +94,14 @@
   {
    "aspect": "is",
    "text": "uses transport mode links Shipment to Transport mode."
+  },
+  {
+   "aspect": "has",
+   "text": "Each Shipment links to at most one Transport mode; each Transport mode is linked from any number of Shipments (many-to-one)."
+  },
+  {
+   "aspect": "has",
+   "text": "It is at most one value."
   }
  ]
 }

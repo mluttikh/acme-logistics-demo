@@ -3,39 +3,41 @@
 // Locally (`termloom edit`) saves go to the project's files; on the website they become commits on a
 // personal branch, and "Submit for review" opens a pull request.
 
-import { Vocabulary, LINK_KINDS, slugify, isWebAddress } from "./model.js?v=1e2921564a";
-import { Ontology, KIND_NAMES, CHARACTERISTICS, classId, propertyId, classIndex } from "./ontology.js?v=1e2921564a";
-import { NS } from "./turtle.js?v=1e2921564a";
-import { expressionWords, ExpressionError, facetDatatype } from "./expressions.js?v=1e2921564a";
-import { Shapes, SEVERITIES } from "./shapes.js?v=1e2921564a";
-import { LocalBackend, GitHubBackend, ConflictError, blobSha, tokenUrl, checkToken } from "./backends.js?v=1e2921564a";
-import { exportSheet, columnHelp, writeXlsx, toCsv, readTable, planImport, sentence } from "./sheet.js?v=1e2921564a";
-import { mergePlan, deprecatePlan, moveBranchPlan, replacePlan, renamePlan, branchOf } from "./bulk.js?v=1e2921564a";
-import { lensView } from "./lensview.js?v=1e2921564a";
-import { kindOf } from "./lens.js?v=1e2921564a";
-import { mapTree } from "./map.js?v=1e2921564a";
-import { mapView } from "./mapview.js?v=1e2921564a";
-import { beforeModel, changesBetween } from "./compare.js?v=1e2921564a";
-import { consequences, proposalEffects } from "./consequences.js?v=1e2921564a";
-import { usesOf, usedBy, dataEffects, requests } from "./datause.js?v=1e2921564a";
-import { proposalChanges, leaveOut, overlaps, aboutComment, threads, reviewBody } from "./reviewroom.js?v=1e2921564a";
-import { Graph } from "./store.js?v=1e2921564a";
-import { readPattern, fillPattern } from "./patterns.js?v=1e2921564a";
-import { similarNames } from "./duplicates.js?v=1e2921564a";
-import { mentionsIn } from "./mentions.js?v=1e2921564a";
-import { LIMITS, length, injection } from "./usage.js?v=1e2921564a";
-import { MAX_EXPERTS, parse as parseExperts } from "./experts.js?v=1e2921564a";
-import { MATCH_KINDS, lookupSources, suggestLocal, lookupOutside, matchesOf, mappingPlan } from "./lookup.js?v=1e2921564a";
-import { $, h, clone, toast, notice, failed, plainError, day, markActive } from "./ui.js?v=1e2921564a";
-import { VirtualList, treeRows, pathsTo } from "./tree.js?v=1e2921564a";
-import { rank, reason } from "./find.js?v=1e2921564a";
-import { entity, pageHtml, historyHtml, summaryHtml, usedByHtml, moreHtml, PAGE_KINDS, termTexts } from "./page.js?v=1e2921564a";
-import { oneSided, whereWords } from "./contrasts.js?v=1e2921564a";
-import { definitionHelp } from "./define.js?v=1e2921564a";
+import { Vocabulary, LINK_KINDS, TEXT_FIELDS, slugify, isWebAddress, textsOf } from "./model.js?v=0b2726622f";
+import { FIELD_PATHS, SCREEN_FIELDS, screenRows, writeRules, impact } from "./termrules.js?v=0b2726622f";
+import { Ontology, KIND_NAMES, CHARACTERISTICS, classId, propertyId, classIndex } from "./ontology.js?v=0b2726622f";
+import { NS } from "./turtle.js?v=0b2726622f";
+import { expressionWords, ExpressionError, facetDatatype } from "./expressions.js?v=0b2726622f";
+import { Shapes, SEVERITIES } from "./shapes.js?v=0b2726622f";
+import { LocalBackend, GitHubBackend, ConflictError, blobSha, tokenUrl, checkToken } from "./backends.js?v=0b2726622f";
+import { exportSheet, columnHelp, writeXlsx, toCsv, readTable, planImport, sentence } from "./sheet.js?v=0b2726622f";
+import { mergePlan, deprecatePlan, moveBranchPlan, replacePlan, renamePlan, branchOf } from "./bulk.js?v=0b2726622f";
+import { lensView } from "./lensview.js?v=0b2726622f";
+import { kindOf } from "./lens.js?v=0b2726622f";
+import { mapTree } from "./map.js?v=0b2726622f";
+import { mapView } from "./mapview.js?v=0b2726622f";
+import { beforeModel, changesBetween } from "./compare.js?v=0b2726622f";
+import { consequences, proposalEffects } from "./consequences.js?v=0b2726622f";
+import { usesOf, usedBy, dataEffects, requests } from "./datause.js?v=0b2726622f";
+import { joinsOf, plural as pluralOf, relationship, relationshipText } from "./relationships.js?v=0b2726622f";
+import { proposalChanges, leaveOut, overlaps, aboutComment, threads, reviewBody } from "./reviewroom.js?v=0b2726622f";
+import { Graph } from "./store.js?v=0b2726622f";
+import { readPattern, fillPattern } from "./patterns.js?v=0b2726622f";
+import { similarNames } from "./duplicates.js?v=0b2726622f";
+import { mentionsIn } from "./mentions.js?v=0b2726622f";
+import { LIMITS, length, injection } from "./usage.js?v=0b2726622f";
+import { MAX_EXPERTS, parse as parseExperts } from "./experts.js?v=0b2726622f";
+import { MATCH_KINDS, lookupSources, suggestLocal, lookupOutside, matchesOf, mappingPlan } from "./lookup.js?v=0b2726622f";
+import { $, h, clone, toast, notice, failed, plainError, day, markActive } from "./ui.js?v=0b2726622f";
+import { VirtualList, treeRows, pathsTo } from "./tree.js?v=0b2726622f";
+import { rank, reason } from "./find.js?v=0b2726622f";
+import { entity, pageHtml, historyHtml, summaryHtml, usedByHtml, moreHtml, PAGE_KINDS, termTexts } from "./page.js?v=0b2726622f";
+import { oneSided, whereWords } from "./contrasts.js?v=0b2726622f";
+import { definitionHelp } from "./define.js?v=0b2726622f";
 import { setupArticles, articlesOn, isArticleFile, overlayArticle, loadStale, articleRows, drawArticleRow, articleHits, renderArticles,
-  newArticleDialog, openNewArticle, openArticle, articleSection, fillArticleSection, writeAction, describePath, undoGroup, articleChanges, articleTodo, renderArticleTodo, staleKnown } from "./articleview.js?v=1e2921564a";
-import { articlesLeftOut, articlesReviewLines } from "./articleedit.js?v=1e2921564a";
-import { FACETS, VALUE_NAMES, facetRows as tableRows, filterRows, facetCounts, queryOrder, queues, viewText, readView, viewPath, viewKind } from "./facets.js?v=1e2921564a";
+  newArticleDialog, openNewArticle, openArticle, articleSection, fillArticleSection, writeAction, describePath, undoGroup, articleChanges, articleTodo, renderArticleTodo, staleKnown } from "./articleview.js?v=0b2726622f";
+import { articlesLeftOut, articlesReviewLines } from "./articleedit.js?v=0b2726622f";
+import { FACETS, VALUE_NAMES, facetRows as tableRows, filterRows, facetCounts, queryOrder, queues, viewText, readView, viewPath, viewKind } from "./facets.js?v=0b2726622f";
 
 const TOKEN_KEY = "termloom-editor-token";
 
@@ -133,6 +135,7 @@ const HELP = {
   Individuals: "guides/engineers/ontology/#add-individuals",
   "Checks on data": "guides/engineers/shacl/",
   Workspace: "guides/stewards/editor/#the-workspace",
+  "Rules for terms": "guides/stewards/rules-for-terms/",
 };
 const helpLink = (key) => (HELP[key] ? h("a", { class: "ed-help", href: DOCS + HELP[key], target: "_blank", rel: "noopener" }, "How this works") : null);
 /** "How this works", in the same place on every section that has a guide: at the right of its heading. */
@@ -587,6 +590,7 @@ function route() {
   if (params.pattern !== undefined) return renderPattern(params.pattern, params.in || "");
   if (params.review !== undefined) return params.review ? renderReviewRoom(Number(params.review)) : renderProposals();
   if (params.signin !== undefined || hash === "signin") return renderSignIn();
+  if (params.rules !== undefined) return renderTermRules();
   if (params.module) return renderModule(params.module);
   renderWelcome();
 }
@@ -806,6 +810,45 @@ function refreshLive() {
   editor.summaryEl.innerHTML = html;
   editor.summaryEl.hidden = !html;
   drawAssist();
+  drawHowMany();
+}
+
+// The characteristics a relationship's form asks as "how many" (one side each), not as checkboxes.
+const HOW_MANY = ["functional", "inverseFunctional"];
+
+/** "How many" on a relationship's form: for each side, at most one or any number (the characteristics At most one
+ * value and Identifies), and under it the whole in words, with what the rules of the classes on each side add
+ * (relationships.js), and the foreign keys in data bound to it. The questions and the sentence follow the form
+ * (drawHowMany, from refreshLive); the choices are made once, so a choice keeps the focus. */
+function howManyField(form, ro) {
+  const choice = (k) => h("select", { disabled: ro, name: k, onchange: (e) => { form.characteristics[k] = e.target.value === "one"; markDirty(); } },
+    h("option", { value: "many", selected: !form.characteristics[k] }, "Any number"),
+    h("option", { value: "one", selected: !!form.characteristics[k] }, "At most one"));
+  const parts = { forward: h("span", {}), reverse: h("span", {}), words: h("p", { class: "ed-hint", "aria-live": "polite" }), data: h("p", { class: "ed-hint" }) };
+  editor.howMany = parts;
+  const box = h("fieldset", { class: "ed-checks ed-howmany", dataset: { field: "howMany" } }, h("legend", {}, "How many"),
+    h("label", { class: "ed-howmany-row" }, parts.forward, choice("functional")),
+    h("label", { class: "ed-howmany-row" }, parts.reverse, choice("inverseFunctional")),
+    parts.words, parts.data);
+  drawHowMany();
+  return box;
+}
+
+function drawHowMany() {
+  const parts = editor && editor.howMany;
+  if (!parts) return;
+  const { form } = editor;
+  const name = (v) => O.name(v) || v.split(/[/#]/).pop();
+  const rel = relationship(O.g, form.iri || "", { functional: !!form.characteristics.functional, inverseFunctional: !!form.characteristics.inverseFunctional,
+    domain: form.domain.filter(Boolean), range: form.range ? [form.range] : [] });
+  const from = rel.from ? name(rel.from) : "thing", to = rel.to ? name(rel.to) : "thing";
+  parts.forward.textContent = `How many ${pluralOf(to)} can one ${from} have through it?`;
+  parts.reverse.textContent = `How many ${pluralOf(from)} can have it to one ${to}?`;
+  parts.words.textContent = `${relationshipText(rel, name)} That is ${rel.shape}. The rules of the classes on each side count too, such as "exactly 1".`;
+  const joins = form.iri ? joinsOf(dataUse).filter((j) => j.is === form.iri) : [];
+  const kept = (j) => `${j.table}.${j.column} → ${j.joins} keeps at most one ${j.to ? name(j.to) : "row"} for each ${j.from ? name(j.from) : "row"} (${j.label})`;
+  parts.data.textContent = joins.length ? `In the data: ${[...new Set(joins.map(kept))].join("; ")}.` : "";
+  parts.data.hidden = !joins.length;
 }
 
 /** "Used by" on a form: what the rest of the project says about it (it doesn't change with the form). */
@@ -1136,14 +1179,14 @@ function readState(text) {
 function projectChecks() {
   if (checksRun && checksRun.version === V.version) return checksRun.promise;
   const shapeDirs = ((S.shapes && S.shapes.dirs) || []).map((d) => d + "/");
-  const files = {};
-  for (const [p, f] of V.files) if (!shapeDirs.some((d) => p.startsWith(d))) files[p] = f.text;
-  const payload = { settings: S, files, external: externalTexts, questions: questionResults, tests: testCards, provenance };
+  const files = {}, shapes = {};
+  for (const [p, f] of V.files) (shapeDirs.some((d) => p.startsWith(d)) ? shapes : files)[p] = f.text;
+  const payload = { settings: S, files, external: externalTexts, questions: questionResults, tests: testCards, provenance, shapes, data: dataUse };
   // One try in the worker; null when it fails (said in the console, so it can be looked into). A worker
   // that crashed is replaced, and a failure is tried once more before the page says so.
   const once = () => new Promise((resolve) => {
     try {
-      if (!checksWorker) checksWorker = new Worker("checks-worker.js?v=1e2921564a", { type: "module" });
+      if (!checksWorker) checksWorker = new Worker("checks-worker.js?v=0b2726622f", { type: "module" });
       const worker = checksWorker;
       const id = `${Date.now()}-${Math.random()}`;
       const done = (result, why) => {
@@ -1176,7 +1219,7 @@ function projectChecks() {
 }
 
 async function loadRules() {
-  if (!rulesInfo) rulesInfo = await fetch("rules.json?v=1e2921564a").then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
+  if (!rulesInfo) rulesInfo = await fetch("rules.json?v=0b2726622f").then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
   return rulesInfo;
 }
 
@@ -1233,7 +1276,8 @@ function renderWelcome() {
     S.modules.length > 8 ? h("input", { type: "search", class: "module-filter", placeholder: `Filter the ${S.modules.length} modules…`, "aria-label": "Filter the modules",
       oninput: (e) => { const q = e.target.value.trim().toLowerCase(); for (const c of e.target.nextElementSibling.children) c.hidden = !!q && !c.textContent.toLowerCase().includes(q); } }) : null,
     h("div", { class: "cards" }, S.modules.map((m) => h("a", { class: "card", href: `#module=${m.id}` },
-      h("h3", {}, m.title), h("p", { class: "muted" }, `${m.stageLabel || ""}${m.stageLabel ? " · " : ""}${counts[m.id] || 0} terms${O.classes(m.id).length ? `, ${O.classes(m.id).length} classes` : ""}${m.steward ? ` · steward ${m.steward}` : ""}`))))));
+      h("h3", {}, m.title), h("p", { class: "muted" }, `${m.stageLabel || ""}${m.stageLabel ? " · " : ""}${counts[m.id] || 0} terms${O.classes(m.id).length ? `, ${O.classes(m.id).length} classes` : ""}${m.steward ? ` · steward ${m.steward}` : ""}`)))),
+    h("p", { class: "ed-sub" }, h("a", { href: "#rules" }, "Rules for terms"), ": how many of each field a term may have, and which it needs.")));
   const rowsNow = currentRows(checksRun && checksRun.version === V.version && checksRun.done ? checksRun.done : null);
   drawSavedViews(saved, rowsNow);
   drawWaiting(wait);
@@ -1277,6 +1321,126 @@ function drawWaiting(box) {
         h("small", { class: "muted" }, ` · ${w.kind}${w.module ? ` · ${moduleTitle(w.module)}` : ""}`)))),
       items.length > shown.length ? h("p", { class: "muted small" }, `And ${items.length - shown.length} more.`) : "");
   });
+}
+
+// -- Rules for terms: how many of each field, from the vocabulary's shapes (termrules.js) --------------------
+
+/** The shape files, {path: {triples, prefixes}}. */
+function shapeFiles() {
+  const dirs = ((S.shapes && S.shapes.dirs) || ["shapes"]).map((d) => d + "/");
+  return Object.fromEntries([...V.files].filter(([p, f]) => !f.error && dirs.some((d) => p.startsWith(d))).map(([p, f]) => [p, f]));
+}
+
+/** How many texts or links each term has of the screen's fields, by language: {iri: {path: {lang: n}}}. */
+function fieldCounts() {
+  const paths = new Set(Object.values(FIELD_PATHS));
+  const shapes = new Set(Object.keys(shapeFiles()));
+  const out = {};
+  for (const t of V.terms.values()) out[t.iri] = {};
+  for (const [p, f] of V.files) {
+    if (shapes.has(p) || f.error) continue;
+    for (const [s, q, o] of f.triples) {
+      if (!paths.has(q.v) || !out[s.v]) continue;
+      const by = (out[s.v][q.v] ||= {});
+      const l = o.t === "lit" ? o.lang || "" : "";
+      by[l] = (by[l] || 0) + 1;
+    }
+  }
+  return out;
+}
+
+/** The Rules for terms screen: per field, how many a term may have, and whether it needs one, as the shapes say;
+ * saved in the shapes (through a pull request, on GitHub). */
+function renderTermRules() {
+  renderTree();
+  const files = shapeFiles();
+  const { rows: before, others } = screenRows(Object.fromEntries(Object.entries(files).map(([p, f]) => [p, f.triples])));
+  const wanted = before.map((r) => ({ ...r }));
+  const counts = fieldCounts();
+  const ro = !canWrite;
+  const effects = h("ul", { class: "ed-rules-effects", "aria-live": "polite" });
+  const problem = h("p", { class: "ed-error", role: "alert" });
+  const save = h("button", { class: "ed-btn primary", type: "submit", disabled: true }, "Save the rules");
+  const level = (value, onchange, disabled) => h("select", { disabled: ro || disabled, onchange }, [["error", "Error"], ["warning", "Warning"], ["info", "Note"]]
+    .map(([k, label]) => h("option", { value: k, selected: value === k }, label)));
+  const bad = () => wanted.find((w) => w.many === "max" && !(Number.isInteger(w.max) && w.max >= 1));
+  const update = () => {
+    const said = impact(counts, before, wanted);
+    effects.replaceChildren(...(said.length ? said.map((x) => h("li", {}, x.words))
+      : [h("li", { class: "muted" }, "Nothing yet: change a rule above to see what it means for the terms.")]));
+    const wrong = bad();
+    problem.textContent = wrong ? `${wrong.name}: give the most as a whole number, 1 or more.` : "";
+    save.disabled = ro || !said.length || !!wrong;
+  };
+  const row = (w) => {
+    if (w.fixed) {
+      const how = w.many === "one" ? "one per language" : w.many === "max" ? `at most ${w.max}` : "any number";
+      return h("tr", {}, h("th", { scope: "row" }, w.name), h("td", {}, how), h("td", {}, w.many === "any" ? "" : w.severity),
+        h("td", {}, w.required ? "yes" : "no"), h("td", {}, w.required ? w.requiredSeverity : ""), h("td", { class: "muted small" }, w.fixed));
+    }
+    const kinds = [...(w.kind === "text" || w.many === "one" ? [["one", "one per language"]] : []), ["any", w.kind === "text" ? "several" : "any number"], ["max", "at most…"]];
+    const most = h("input", { class: "ed-input ed-rules-n", type: "number", min: 1, step: 1, value: w.max ?? 1, disabled: ro, hidden: w.many !== "max", "aria-label": `${w.name}: at most how many`,
+      oninput: (e) => { w.max = Number(e.target.value); update(); } });
+    const ifMore = level(w.severity, (e) => { w.severity = e.target.value; update(); }, w.many === "any");
+    const ifMissing = level(w.requiredSeverity, (e) => { w.requiredSeverity = e.target.value; update(); }, !w.required);
+    const how = h("select", { disabled: ro, "aria-label": `${w.name}: how many`, onchange: (e) => {
+      w.many = e.target.value;
+      if (w.many === "max" && !w.max) w.max = 1;
+      most.hidden = w.many !== "max";
+      most.value = w.max ?? 1;
+      ifMore.disabled = ro || w.many === "any";
+      update();
+    } }, kinds.map(([k, label]) => h("option", { value: k, selected: w.many === k }, label)));
+    const need = h("input", { type: "checkbox", checked: w.required, disabled: ro, "aria-label": `${w.name}: required`,
+      onchange: (e) => {
+        w.required = e.target.checked;
+        // Newly required: a warning to start with, so that terms without one don't fail the checks at once.
+        if (w.required && !before.find((b) => b.field === w.field).required) { w.requiredSeverity = "warning"; ifMissing.value = "warning"; }
+        ifMissing.disabled = ro || !w.required;
+        update();
+      } });
+    return h("tr", {}, h("th", { scope: "row" }, w.name), h("td", {}, h("span", { class: "ed-rules-how" }, how, most)), h("td", {}, ifMore),
+      h("td", {}, need), h("td", {}, ifMissing), h("td", {}));
+  };
+  // The file with the rules for terms (sh:targetClass skos:Concept): where new rules go too.
+  const where = Object.keys(files).sort().find((p) => files[p].triples.some(([, q, o]) => q.v === "http://www.w3.org/ns/shacl#targetClass" && o.v === NS.skos + "Concept"))
+    || `${((S.shapes && S.shapes.dirs) || ["shapes"])[0]}/vocabulary.ttl`;
+  $("#ed-content").replaceChildren(h("form", { class: "ed-rules-page", onsubmit: async (e) => {
+    e.preventDefault();
+    if (save.disabled) return;
+    const ns = (S.shapes && S.shapes.ns) || S.baseIri + "shapes/";
+    const dir = ((S.shapes && S.shapes.dirs) || ["shapes"])[0];
+    const changes = writeRules(files, before, wanted, { ns, dir, write: (triples, prefixes) => V.write(triples, prefixes) });
+    if (!changes.length) return toast("Nothing to save.");
+    const names = impact(counts, before, wanted).map((x) => x.words.split(":")[0].toLowerCase());
+    save.disabled = true;
+    try {
+      for (const c of changes) { const live = await B.read(c.path); c.sha = live ? live.sha : null; }
+      await B.commit(changes, `Change the rules for terms: ${names.join(", ")}`, []);
+      for (const c of changes) V.setFile(c.path, c.text);
+      await refreshChanges();
+      toast(B.kind === "github" ? "Saved in your changes. Submit them for review to make the rules count." : "Rules saved.");
+      reportChecks(changes.map((c) => c.path));
+      renderTermRules();
+    } catch (ex) {
+      save.disabled = false;
+      failed("Could not save the rules", ex);
+    }
+  } },
+  h("h1", {}, "Rules for terms", helpLink("Rules for terms")),
+  h("p", { class: "ed-sub" }, "How many of each field a term may have, and which it needs. The form follows these rules, and so do the checks. ",
+    "They are SHACL rules in ", h("code", {}, where), ", so other tools read them too. ",
+    ro ? (B ? "You can't change this vocabulary." : "Sign in to change them.") : B.kind === "github" ? "A change goes into your changes, for review." : "A change is saved in that file."),
+  h("table", { class: "ed-rules-table" },
+    h("thead", {}, h("tr", {}, ["Field", "How many", "If more", "Required", "If missing", ""].map((x) => h("th", { scope: "col" }, x)))),
+    h("tbody", {}, wanted.map(row))),
+  h("p", { class: "muted small" }, "A missing value is a warning in the form at most, so a term can be saved before it is complete; the checks on a pull request report it as the rule says."),
+  h("h2", {}, "What this changes"), effects, problem,
+  h("div", { class: "ed-actions" }, save),
+  others.length ? h("details", { class: "ed-rules-others" }, h("summary", {}, `Other rules for terms (${others.length}), which this screen leaves as they are`),
+    h("ul", {}, others.map((o) => h("li", {}, o.id ? h("code", {}, o.id.replace(/^.*[/#]/, "")) : "A rule without a name", ": ", o.words))),
+    h("p", { class: "muted small" }, "Change them in the file; see ", h("a", { href: DOCS + "guides/engineers/shacl/", target: "_blank", rel: "noopener" }, "Write SHACL rules"), ".")) : null));
+  update();
 }
 
 // -- the Review room: a proposal's changes, accepted or left out one by one --------------------------
@@ -1904,7 +2068,7 @@ function quickAdd({ module: moduleId, name = "", broader = [], onAdded = null } 
       notes.replaceChildren(h("li", { class: "error" }, plainError(e)));
     }
   }
-  const broaderBox = picker(form, "broader", { onchange: update });
+  const broaderBox = picker(form, "broader", { onchange: update, self: "" }); // not the term open behind the panel
   panel.replaceChildren(h("form", { method: "dialog", onsubmit: (e) => { e.preventDefault(); submit(false); } },
     h("h2", { id: "ed-panel-title" }, `Add a term to ${moduleTitle(moduleId)}`),
     field("Name", "The preferred name, as people in the domain say it.", nameIn),
@@ -1938,7 +2102,11 @@ function renderForm() {
   const lang = S.defaultLanguage;
   const ro = editor.readOnly;
   const name = form.labels[lang] || "";
-  const others = S.languages.filter((l) => l !== lang);
+  // The project's other languages, and any other the term has texts in (or texts without a language): shown, so
+  // nothing in the file is out of sight.
+  const termLangs = new Set(["labels", "definitions", "scopeNotes", "synonyms", "searchNames", "usage", "examples", "history", "notes", "editorial"]
+    .flatMap((k) => [...Object.keys(form[k] || {}), ...(k in TEXT_FIELDS ? Object.keys(form.extra?.[k] || {}) : [])]));
+  const others = [...S.languages.filter((l) => l !== lang), ...[...termLangs].filter((l) => !S.languages.includes(l)).sort()];
   const moduleTitle = (S.modules.find((m) => m.id === form.module) || {}).title || form.module;
 
   const text = (field, l, opts = {}) => {
@@ -1947,6 +2115,10 @@ function renderForm() {
     return opts.long ? h("textarea", { ...props, rows: opts.rows || 3 }, form[field][l] || "") : h("input", props);
   };
   const field = (label, hint, control, key) => h("label", { class: "ed-field", dataset: key ? { field: key } : {} }, h("span", {}, label), hint ? h("span", { class: "ed-hint" }, hint) : null, control);
+  const extras = (key, l) => extraTexts(form, key, l, ro);
+  // The rules for terms (termrules.js, from the shapes): "required" beside a field's name, one box or a list.
+  const rules = V.rules;
+  const need = (key) => (rules[key] && rules[key].min ? h("span", { class: "ed-required" }, "required") : null);
 
   const idInput = h("input", { class: "ed-input", value: editor.id, disabled: ro || !form.isNew, name: "id",
     oninput: (e) => { editor.id = e.target.value.trim(); editor.idTouched = true; markDirty(); } });
@@ -1998,7 +2170,7 @@ function renderForm() {
 
   const statusHelp = { draft: "Still being worked on.", approved: "Agreed and ready to use.", deprecated: "No longer to be used.", withdrawn: "Taken back; it was never right." };
   const replaced = h("div", { hidden: form.status !== "deprecated" },
-    field("Replaced by", "The term to use instead.", picker(form, "replacedBy", { single: true, ro }), "replacedBy"));
+    field("Replaced by", "The term to use instead; for a term split in two, each of them.", picker(form, "replacedBy", { ro, max: V.rules.replacedBy.max }), "replacedBy"));
 
   const source = h("pre", { class: "ed-source" });
   // What the form has no field for, as the page lists it under "Other facts": kept as the file has it.
@@ -2046,24 +2218,28 @@ function renderForm() {
     form.isNew ? null : feedbackSection(form.iri),
     h("section", { class: "ed-section" }, h("h2", {}, "Name and definition"),
       field("Name", "The preferred name, as people in the domain say it.", text("labels", lang), "label"),
-      field("Other names", "Synonyms, abbreviations or spellings people also use. Press Enter after each.", chips(form, lang, ro), "synonyms"),
+      extras("labels", lang),
+      field(["Other names", need("synonyms")], "Synonyms, abbreviations or spellings people also use. Press Enter after each.", chips(form, lang, ro), "synonyms"),
       ro ? null : aiBox(form, "synonyms"),
-      show.searchNames(lang) && !(ro && !(form.searchNames[lang] || []).length) ? field("Search-only names", "Misspellings, old spellings and words people search with that aren't right as a name, such as \"palet\". Searches find the term by them; pages don't show them.",
+      show.searchNames(lang) && !(ro && !(form.searchNames[lang] || []).length) ? field(["Search-only names", need("searchNames")], "Misspellings, old spellings and words people search with that aren't right as a name, such as \"palet\". Searches find the term by them; pages don't show them.",
         chips(form, lang, ro, "searchNames", "Search-only names"), "searchNames") : null,
-      field("Definition", "One or two sentences: what kind of thing it is, and what makes it different.", text("definitions", lang, { long: true }), "definition"),
+      field(["Definition", need("definitions")], "One or two sentences: what kind of thing it is, and what makes it different.", text("definitions", lang, { long: true }), "definition"),
+      extras("definitions", lang),
       ro ? null : assistBox(),
       ro ? null : aiBox(form, "definition"),
       ro ? null : lookupBox(form),
-      ro && !form.sources.length ? null : field("Sources", "Where the definition comes from: a standard, a contract, a web page. A web address becomes a link.",
+      ro && !form.sources.length ? null : field(["Sources", need("sources")], "Where the definition comes from: a standard, a contract, a web page. A web address becomes a link.",
         sourceList(form, ro), "sources")),
     h("section", { class: "ed-section" }, h("h2", {}, "How to use"),
-      field("Scope", "What it covers and what it doesn't, and which term to use for the rest.", text("scopeNotes", lang, { long: true, rows: 2 }), "scope"),
-      h("div", { class: "ed-field", dataset: { field: "usage" } }, h("span", {}, "Usage rules"),
+      field(["Scope", need("scopeNotes")], rules.scopeNotes.single ? "What it covers and what it doesn't, and which term to use for the rest."
+        : "One point each: what it includes, what it excludes, and which term to use instead.", text("scopeNotes", lang, { long: true, rows: 2 }), "scope"),
+      extras("scopeNotes", lang),
+      h("div", { class: "ed-field", dataset: { field: "usage" } }, h("span", {}, "Usage rules", need("usage")),
         h("span", { class: "ed-hint" }, "How your organisation uses it: what to use for what, and why. One rule each, about 150 characters. AI assistants are told these; a steward approves them. ",
           h("a", { href: "https://mluttikh.github.io/termloom/guides/stewards/usage-rules/", target: "_blank", rel: "noopener" }, "How to write them")),
         usageRules(form, lang, ro), ro || form.isNew ? null : matchingNotes(form, lang)),
-      h("div", { class: "ed-field", dataset: { field: "examples" } }, h("span", {}, "Examples"),
-        h("span", { class: "ed-hint" }, "Short, concrete cases of it, one each, such as \"A Euro pallet with 40 cartons\". At most 5."),
+      h("div", { class: "ed-field", dataset: { field: "examples" } }, h("span", {}, "Examples", need("examples")),
+        h("span", { class: "ed-hint" }, `Short, concrete cases of it, one each, such as "A Euro pallet with 40 cartons". At most ${rules.examples.max ?? 5}.`),
         exampleList(form, lang, ro))),
     notesSection(form, lang, ro),
     ro && !form.codes.length ? null : h("section", { class: "ed-section" }, h("h2", {}, "Codes"),
@@ -2075,18 +2251,24 @@ function renderForm() {
       S.modules.length > 1 ? field("Module", form.isNew ? "" : "Moving a term keeps its identifier; its narrower terms stay where they are.",
         h("select", { disabled: ro, name: "module", onchange: (e) => { form.module = e.target.value; markDirty(); } },
           S.modules.map((m) => h("option", { value: m.id, selected: m.id === form.module }, m.title))), "module") : null,
-      show.broader ? field("Broader term", "The more general term this one is a kind or part of. Leave empty for a top term.", picker(form, "broader", { ro }), "broader") : null,
+      show.broader ? field([rules.broader.max === 1 ? "Broader term" : "Broader terms", need("broader")], rules.broader.max === 1
+        ? "The more general term this one is a kind or part of: one, as this vocabulary is a strict tree. Leave empty for a top term."
+        : "The more general term this one is a kind or part of. Leave empty for a top term.", picker(form, "broader", { ro, max: rules.broader.max }), "broader") : null,
       show.broader && !ro ? aiBox(form, "broader") : null,
       show.broader && !form.isNew ? narrowerList(form) : null,
-      show.related ? field("Related terms", "Terms in other branches that are closely connected.", picker(form, "related", { ro }), "related") : null) : null,
+      show.related ? field(["Related terms", need("related")], "Terms in other branches that are closely connected.", picker(form, "related", { ro, max: rules.related.max }), "related") : null) : null,
     form.isNew || !show.ontology ? null : ontologySection(form, ro),
     usedBySection(form),
     others.length ? h("section", { class: "ed-section" }, h("h2", {}, "Other languages"),
       ro ? null : aiBox(form, "translations"),
-      others.map((l) => h("div", { class: "ed-lang" }, h("h3", {}, langName(l)),
+      others.map((l) => h("div", { class: "ed-lang" }, h("h3", {}, l ? langName(l) : "Without a language"),
         h("div", { class: "ed-grid2" }, field("Name", "", text("labels", l)), field("Other names", "", chips(form, l, ro))),
+        extras("labels", l),
         show.searchNames(l) && !(ro && !(form.searchNames[l] || []).length) ? field("Search-only names", "", chips(form, l, ro, "searchNames", "Search-only names")) : null,
         field("Definition", "", text("definitions", l, { long: true, rows: 2 })),
+        extras("definitions", l),
+        ro && !(form.scopeNotes[l] || "").trim() ? null : field("Scope", "", text("scopeNotes", l, { long: true, rows: 2 })),
+        extras("scopeNotes", l),
         ro && !(form.usage[l] || []).length ? null : h("div", { class: "ed-field" }, h("span", {}, "Usage rules"), usageRules(form, l, ro)),
         ro && !(form.examples[l] || []).length ? null : h("div", { class: "ed-field" }, h("span", {}, "Examples"), exampleList(form, l, ro)),
         ...otherNotes(form, l, ro)))) : null,
@@ -2101,6 +2283,7 @@ function renderForm() {
         h("input", { class: "ed-input", name: "experts", disabled: ro, value: (form.experts || []).join("; "), placeholder: "@name",
           oninput: (e) => { form.experts = parseExperts(e.target.value); markDirty(); } }), "experts")),
     form.isNew ? null : historySection(editor.file.path),
+    keptSection(form, editor.file.triples || []),
     sourceBox,
     effectsBox(),
     problems,
@@ -2298,6 +2481,7 @@ function termSummaries(form, lang, others) {
     "Used by": () => "where it is used: check before changing what it means",
     "Other languages": () => others.map((l) => (has(form.labels[l]) ? l : `${l} missing`)).join(" · "),
     "Links to other vocabularies": () => (form.links.length ? plural(form.links.length, "link") : "none"),
+    "Also in the file": () => plural(form.kept.length, "statement"),
   };
 }
 
@@ -2365,7 +2549,7 @@ function updateFormState() {
   }
   // Each problem under its field (linked with aria-describedby), the rest in the list above Save. A field's
   // errors show once it was left or Save was tried, and then follow the typing.
-  const visible = (p) => editor.attempted || editor.touched?.has(p.field) || (p.level === "warning" && !editor.form.isNew);
+  const visible = (p) => p.now || editor.attempted || editor.touched?.has(p.field) || (p.level === "warning" && !editor.form.isNew);
   document.querySelectorAll(".ed-form .ed-field-msg").forEach((x) => x.remove());
   document.querySelectorAll(".ed-form [data-described]").forEach((x) => { x.removeAttribute("aria-describedby"); x.removeAttribute("data-described"); });
   document.querySelectorAll(".ed-form [aria-invalid]").forEach((el) => el.removeAttribute("aria-invalid"));
@@ -2711,6 +2895,10 @@ function textList(form, key, lang, ro, { what, limit, aim, patterns = null }) {
         ro ? null : h("button", { class: "ed-btn link", type: "button", "aria-label": `Remove ${what} ${i + 1}`, onclick: () => { list.splice(i, 1); draw(); markDirty(); } }, "Remove")));
     }));
     if (focus >= 0) rows.querySelectorAll("textarea")[focus]?.focus();
+    // The most the rules for terms allow (in all languages together): + Add goes at that many.
+    const max = (V.rules[key] || {}).max ?? null;
+    const adder = box.querySelector(":scope > .ed-usage-add");
+    if (adder) adder.hidden = max !== null && Object.values(form[key]).flat().length >= max;
   };
   const add = (value = "") => { list.push(value); draw(list.length - 1); markDirty(); };
   const name = () => (form.labels[lang] || form.labels[S.defaultLanguage] || "…").trim() || "…";
@@ -2720,7 +2908,106 @@ function textList(form, key, lang, ro, { what, limit, aim, patterns = null }) {
     h("button", { class: "ed-btn", type: "button", onclick: () => add() }, `+ Add ${what}`),
     patterns ? h("select", { "aria-label": `Start a ${what} from a pattern`, onchange: (e) => { const p = patterns[+e.target.value]; e.target.value = ""; if (p) add(p[1](name())); } },
       h("option", { value: "" }, "Start from a pattern…"), patterns.map(([label], i) => h("option", { value: String(i) }, label))) : null));
+  draw();
   return box;
+}
+
+/** A term's other names, definitions or scope notes in one language (form.extra: from a file, since the form
+ * has one box for them): one box each, with what to do about them. Vocabulary.checkExtra's message, at this
+ * box, says why it is there. Join puts them all in the field; "Use as …" swaps one with the field's; a name can
+ * become a synonym, a definition or scope note a note. */
+const EXTRA_WORDS = { labels: ["name", "names"], definitions: ["definition", "definitions"], scopeNotes: ["scope note", "scope notes"] };
+function extraTexts(form, key, lang, ro) {
+  // Several allowed (the rules for terms): the others are a list, with + Add, and no warning.
+  const rule = V.rules[key];
+  const several = !rule.single;
+  const list = form.extra?.[key]?.[lang] || [];
+  if (!list.length && (!several || ro)) return null;
+  const [one, many] = EXTRA_WORDS[key];
+  // Redraw, keeping the section open: it opened by itself for the warning, which is now gone.
+  const again = (focus) => {
+    renderForm();
+    markDirty();
+    const box = document.querySelector(`.ed-form [name="${key}-${lang}"]`);
+    for (let d = box?.closest("details"); d; d = d.parentElement?.closest("details")) d.open = true;
+    if (focus) box?.focus();
+  };
+  const take = (i) => {
+    const [x] = list.splice(i, 1);
+    if (!list.length) delete form.extra[key][lang];
+    return (x || "").trim();
+  };
+  const where = lang ? langName(lang) : "no language";
+  const rows = list.map((value, i) => {
+    const props = { class: "ed-input", disabled: ro, name: `${key}-${lang}-more-${i}`, lang: lang || null, "aria-label": `Another ${one} (${where})`,
+      oninput: (e) => { list[i] = e.target.value; markDirty(); } };
+    const input = key === "labels" ? h("input", { ...props, value }) : h("textarea", { ...props, rows: 2 }, value);
+    const act = (label, run) => h("button", { class: "ed-btn link", type: "button", onclick: run }, label);
+    if (several) {
+      return h("div", { class: "ed-extra-row" }, input, ro ? null : h("span", { class: "ed-extra-actions" },
+        act("Move to notes", () => { const x = take(i); if (x) ((form.notes ||= {})[lang] ||= []).push(x); again(); }),
+        act("Remove", () => { take(i); again(); })));
+    }
+    return h("div", { class: "ed-extra-row" }, input, ro ? null : h("span", { class: "ed-extra-actions" },
+      act(key === "labels" ? "Use as the name" : `Use as the ${one}`, () => {
+        const mine = form[key][lang] || "";
+        form[key][lang] = list[i];
+        list[i] = mine;
+        if (!mine.trim()) take(i);
+        again(true);
+      }),
+      key === "labels"
+        ? act("Make it a synonym", () => { const x = take(i); const syn = ((form.synonyms ||= {})[lang] ||= []); if (x && !syn.includes(x)) syn.push(x); again(); })
+        : act("Move to notes", () => { const x = take(i); if (x) ((form.notes ||= {})[lang] ||= []).push(x); again(); }),
+      act("Delete", () => { take(i); again(); })));
+  });
+  if (several) {
+    const total = Object.keys({ ...form[key], ...(form.extra?.[key] || {}) }).reduce((n, l) => n + textsOf(form, key, l).filter((x) => x.trim()).length, 0);
+    const add = ro || (rule.max !== null && total >= rule.max) ? null : h("button", { class: "ed-btn", type: "button", onclick: () => {
+      (((form.extra ||= {})[key] ||= {})[lang] ||= []).push("");
+      renderForm();
+      markDirty();
+      const box = document.querySelector(`.ed-form [name="${key}-${lang}-more-${form.extra[key][lang].length - 1}"]`);
+      for (let d = box?.closest("details"); d; d = d.parentElement?.closest("details")) d.open = true; // as again()
+      box?.focus();
+    } }, `+ Add ${one}`);
+    return h("div", { class: "ed-field ed-several", dataset: { field: `extra-${key}-${lang}` } }, ...rows, add);
+  }
+  const join = ro || key === "labels" ? null : h("button", { class: "ed-btn", type: "button", onclick: () => {
+    form[key][lang] = [form[key][lang] || "", ...list].map((x) => x.trim()).filter(Boolean).join(" ");
+    delete form.extra[key][lang];
+    again(true);
+  } }, "Join into one");
+  return h("div", { class: "ed-field ed-extra", dataset: { field: `extra-${key}-${lang}` } },
+    h("span", {}, `More ${many} (${where})`), ...rows, join);
+}
+
+/** What a term's file says about it that the form has no field for, in words (form.kept: a definition with a
+ * source of its own, a text with a datatype, a second status, …): saved as it is. */
+const KEPT_NAMES = {
+  [NS.skos + "prefLabel"]: "Name", [NS.skos + "altLabel"]: "Other name", [NS.skos + "hiddenLabel"]: "Search-only name",
+  [NS.skos + "definition"]: "Definition", [NS.skos + "scopeNote"]: "Scope note", [NS.skos + "example"]: "Example",
+  [NS.skos + "note"]: "Note", [NS.skos + "historyNote"]: "History note", [NS.skos + "editorialNote"]: "Note for editors",
+  [NS.cmnsav + "usageNote"]: "Usage rule", [NS.dcterms + "source"]: "Source", [NS.dcat + "contactPoint"]: "Expert",
+  [NS.skos + "broader"]: "Broader term", [NS.skos + "related"]: "Related term", [NS.skos + "topConceptOf"]: "Top term of",
+  [NS.adms + "status"]: "Status", [NS.owl + "deprecated"]: "Deprecated", [NS.dcterms + "isReplacedBy"]: "Replaced by",
+  [NS.skos + "notation"]: "Code", [NS.rdfs + "seeAlso"]: "See also",
+};
+function keptWords([, p, o], triples) {
+  const name = KEPT_NAMES[p.v] || LINK_KINDS[p.v] || p.v;
+  const iriName = (v) => (V.terms.has(v) ? V.label(v) : O.items.has(v) ? O.name(v) : v);
+  if (o.t === "lit") return `${name}: "${o.v}"${o.lang ? ` (${langName(o.lang)})` : o.dt ? ` (${o.dt.replace(/^.*[#/]/, "")})` : ""}`;
+  if (o.t === "iri") return `${name}: ${iriName(o.v)}`;
+  // A note as a thing of its own (SKOS Primer 4.2): its text in rdf:value, with more about it (source, date).
+  const value = triples.find(([s, q]) => s.t === "bnode" && s.v === o.v && q.v === NS.rdf + "value")?.[2];
+  return value && value.t === "lit" ? `${name}: "${value.v}"${value.lang ? ` (${langName(value.lang)})` : ""}, with more about it in the file`
+    : `${name}: a description of its own, in the file`;
+}
+function keptSection(form, triples) {
+  if (!form.kept || !form.kept.length) return null;
+  return h("section", { class: "ed-section" }, h("h2", {}, "Also in the file"),
+    h("p", { class: "ed-hint" }, "Statements this form has no field for, in words. They are saved as they are; change them in the file."),
+    h("ul", { class: "ed-kept" }, form.kept.map((k) => h("li", {}, keptWords(k, triples)))));
 }
 
 /** Other terms whose scope note or usage rules set them apart from this one, while this one doesn't name them
@@ -2746,9 +3033,11 @@ function matchingNotes(form, lang) {
 }
 
 /** Choose terms (broader, related, replacedBy), or classes and properties (`source`), by typing part of
- * their name. Classes and properties of other ontologies can be given as prefix:name or a full IRI. */
+ * their name. Classes and properties of other ontologies can be given as prefix:name or a full IRI. It
+ * leaves out the entity it is for (`self`): by default the one open in the editor; a box of another form,
+ * such as the new term of the Add a term panel, says its own ("" for one not made yet). */
 const CREATE = "\u0000create"; // the picker's "+ Add …" option
-function picker(form, key, { single = false, ro = false, source = SOURCES.term, onchange = null, repeat = false } = {}) {
+function picker(form, key, { single = false, ro = false, source = SOURCES.term, onchange = null, repeat = false, max = null, self: own = null } = {}) {
   const box = h("div", { class: "ed-chips" });
   const values = () => (single ? (form[key] ? [form[key]] : []) : form[key]);
   const input = h("input", { type: "text", disabled: ro, placeholder: source.placeholder, autocomplete: "off", role: "combobox", "aria-autocomplete": "list", "aria-expanded": "false" });
@@ -2779,7 +3068,7 @@ function picker(form, key, { single = false, ro = false, source = SOURCES.term, 
     markActive(input, menu, -1);
   }
   function suggest() {
-    const self = editor ? editor.form.iri || (editor.onto ? S.ontologyNs : S.baseIri) + editor.id : "";
+    const self = own !== null ? own : editor ? editor.form.iri || (editor.onto ? S.ontologyNs : S.baseIri) + editor.id : "";
     hits = source.find(input.value).filter((i) => (repeat || i !== self) && (repeat || !values().includes(i)));
     // A term that doesn't exist yet can be made from here, in a short panel, and is linked at once.
     const typed = input.value.trim();
@@ -2812,7 +3101,7 @@ function picker(form, key, { single = false, ro = false, source = SOURCES.term, 
     box.replaceChildren(...values().map((i, n) => h("span", { class: "ed-chip" },
       source.href(i) ? h("a", { href: source.href(i) }, source.label(i)) : source.label(i),
       ro ? null : h("button", { type: "button", "aria-label": `Remove ${source.label(i)}`, onclick: () => set(values().filter((_, m) => m !== n)) }, "×"))),
-    ...(single && values().length ? [] : [input]), menu);
+    ...((single && values().length) || (max !== null && values().length >= max) ? [] : [input]), menu);
   }
   draw();
   box.redraw = draw; // after a change made elsewhere, such as a one-click fix
@@ -3526,6 +3815,7 @@ function actions() {
   add("New individual", () => go(`newindividual=${module}`), "", canWrite && O.classes().length > 0);
   add("Workspace: what needs doing", () => go(""));
   add("Find and filter every term, class and property", () => go("facets="));
+  add("Rules for terms: how many of each field a term may have", () => go("rules"));
   add("Your changes", showChanges, "", !!B);
   add("Review room: proposed changes waiting for a review", () => go("review"), "", !!(B && B.proposals));
   add("Filter the tree in the sidebar", () => $("#ed-search").focus());
@@ -3795,6 +4085,7 @@ function openNewItem(moduleId, kind, opts) {
 }
 
 function renderItemForm() {
+  if (editor) editor.howMany = null; // made again by howManyField for a relationship
   const { form } = editor;
   const lang = S.defaultLanguage;
   const ro = editor.readOnly;
@@ -3917,8 +4208,9 @@ function renderItemForm() {
       field("Used for", "The classes this property describes. Anything that has it is then a member of these.", picker(form, "domain", { ro, source: SOURCES.class }), "domain"),
       field(form.kind === "datatype" ? "Kind of value" : "Links to", form.kind === "datatype" ? "" : "The class of the things it links to.", rangeControl, "range"),
       form.kind === "datatype" ? limitsBox : null,
+      form.kind === "object" ? howManyField(form, ro) : null,
       h("fieldset", { class: "ed-checks", dataset: { field: "characteristics" } }, h("legend", {}, "Characteristics"),
-        Object.entries(CHARACTERISTICS).filter(([, c]) => c.kinds.includes(form.kind)).map(([k, c]) => h("label", { class: "ed-check" },
+        Object.entries(CHARACTERISTICS).filter(([k, c]) => c.kinds.includes(form.kind) && !(form.kind === "object" && HOW_MANY.includes(k))).map(([k, c]) => h("label", { class: "ed-check" },
           h("input", { type: "checkbox", checked: !!form.characteristics[k], disabled: ro, onchange: (e) => { form.characteristics[k] = e.target.checked; markDirty(); } }),
           h("span", {}, h("strong", {}, c.label), " ", h("span", { class: "ed-hint" }, c.hint))))),
       field("Is a kind of", "Broader properties: whatever has this property also has these.", picker(form, "superproperties", { ro, source: SOURCES.property }), "superproperties"),

@@ -3,14 +3,15 @@
 // one term per file, only skos:broader stored, skos:topConceptOf when a term has no broader term,
 // status as an ADMS status, owl:deprecated true for deprecated terms.
 
-import { NS, iri, lit, parse, serialize, prefixesFor, termKey, compareStrings } from "./turtle.js?v=1e2921564a";
-import { Graph, Lookup } from "./store.js?v=1e2921564a";
-import { rank } from "./find.js?v=1e2921564a";
-import { NOTATION, codesFrom, codeLiteral, codeSystems, systemOf, systemName } from "./codes.js?v=1e2921564a";
-import { LIMITS, length, injection } from "./usage.js?v=1e2921564a";
-import { writingProblems } from "./writing.js?v=1e2921564a";
-import { ALLOWED } from "./aiready.js?v=1e2921564a";
-import { MAX_EXPERTS, handle as expertHandle, iriOf as expertIri } from "./experts.js?v=1e2921564a";
+import { NS, iri, lit, parse, serialize, prefixesFor, termKey, compareStrings } from "./turtle.js?v=0b2726622f";
+import { Graph, Lookup } from "./store.js?v=0b2726622f";
+import { rank } from "./find.js?v=0b2726622f";
+import { NOTATION, codesFrom, codeLiteral, codeSystems, systemOf, systemName } from "./codes.js?v=0b2726622f";
+import { LIMITS, length, injection } from "./usage.js?v=0b2726622f";
+import { writingProblems } from "./writing.js?v=0b2726622f";
+import { ALLOWED } from "./aiready.js?v=0b2726622f";
+import { MAX_EXPERTS, handle as expertHandle, iriOf as expertIri } from "./experts.js?v=0b2726622f";
+import { termRules } from "./termrules.js?v=0b2726622f";
 
 const SKOS = (n) => NS.skos + n;
 const RDF_TYPE = NS.rdf + "type";
@@ -38,7 +39,10 @@ export const LINK_KINDS = {
   [SKOS("narrowMatch")]: "Narrower match",
   [SKOS("relatedMatch")]: "Related match",
 };
-const TEXT_FIELDS = { labels: SKOS("prefLabel"), definitions: SKOS("definition"), scopeNotes: SKOS("scopeNote") };
+// One text per language: the name (SKOS allows one), the definition and the scope note (the vocabulary's rule;
+// SKOS allows more). A term that has more anyway keeps the first (in sorted order) in the field and the others in
+// form.extra[field][lang], which the form shows with a warning: nothing in the file is out of sight.
+export const TEXT_FIELDS = { labels: SKOS("prefLabel"), definitions: SKOS("definition"), scopeNotes: SKOS("scopeNote") };
 const EXAMPLE = SKOS("example"); // an example: one per text, any number per language
 // Notes, by who reads them: one per text, any number per language. skos:changeNote isn't one of them: Git
 // records changes, so the form shows a term's change notes without editing them (they stay in form.kept).
@@ -73,6 +77,45 @@ export function closureOf(triples, subject) {
   }
   return out;
 }
+
+/** {language: text} of literals, the first in sorted order where a language has several (as forms and pages
+ * show them). */
+export function firstByLanguage(literals) {
+  const out = {};
+  for (const o of literals) {
+    const l = o.lang || "";
+    if (!(l in out) || compareStrings(o.v, out[l]) < 0) out[l] = o.v;
+  }
+  return out;
+}
+
+/** A form's replacements as a list (a form from before several replacements were possible has one text). */
+export const replacements = (form) => (Array.isArray(form.replacedBy) ? form.replacedBy : form.replacedBy ? [form.replacedBy] : []).filter(Boolean);
+
+/** A text field's texts in one language: the field's, then the others the term has (form.extra). */
+/** The fields the rules for terms (termrules.js) are checked on in the form: [one, many, the problem's field]. */
+const RULE_WORDS = {
+  definitions: ["definition", "definitions", "definition"], scopeNotes: ["scope note", "scope notes", "scope"],
+  synonyms: ["other name", "other names", "synonyms"], searchNames: ["search-only name", "search-only names", "searchNames"],
+  examples: ["example", "examples", "examples"], usage: ["usage rule", "usage rules", "usage"], notes: ["note", "notes", "notes"],
+  history: ["history note", "history notes", "history"], editorial: ["note for editors", "notes for editors", "editorial"],
+  sources: ["source", "sources", "sources"], broader: ["broader term", "broader terms", "broader"],
+  related: ["related term", "related terms", "related"], replacedBy: ["replacement", "replacements", "replacedBy"],
+};
+const filledIn = (form, field, lang) => textsOf(form, field, lang).some((x) => x.trim());
+/** How many values a form has for a field, in all languages together. */
+function countOf(form, field) {
+  const filled = (xs) => xs.filter((x) => String(x).trim()).length;
+  if (field in TEXT_FIELDS) {
+    const langs = new Set([...Object.keys(form[field] || {}), ...Object.keys(form.extra?.[field] || {})]);
+    return [...langs].reduce((n, l) => n + filled(textsOf(form, field, l)), 0);
+  }
+  if (field === "sources") return (form.sources || []).filter((s) => s.value.trim()).length;
+  if (field === "replacedBy") return replacements(form).length;
+  const v = form[field];
+  return Array.isArray(v) ? filled(v) : Object.values(v || {}).reduce((n, xs) => n + filled(xs), 0);
+}
+export const textsOf = (form, field, lang) => [form[field]?.[lang] || "", ...(form.extra?.[field]?.[lang] || [])];
 
 export function slugify(text) {
   return text.normalize("NFKD").replace(/[̀-ͯ]/g, "").replace(/[^\x00-\x7f]/g, "")
@@ -182,10 +225,10 @@ export class Vocabulary {
       id: s.startsWith(this.s.baseIri) ? s.slice(this.s.baseIri.length) : s,
       path,
       module: module ? module.id : "",
-      labels: Object.fromEntries(texts(SKOS("prefLabel")).map(([, , o]) => [o.lang || "", o.v])),
+      labels: firstByLanguage(texts(SKOS("prefLabel")).map(([, , o]) => o)),
       synonyms: texts(SKOS("altLabel")).map(([, , o]) => o.v),
       searchNames: texts(SKOS("hiddenLabel")).map(([, , o]) => o.v),
-      definition: (texts(SKOS("definition")).find(([, , o]) => (o.lang || "") === this.s.defaultLanguage) || [, , { v: "" }])[2].v,
+      definition: firstByLanguage(texts(SKOS("definition")).map(([, , o]) => o))[this.s.defaultLanguage] || "",
       broader: iris(SKOS("broader")),
       codes: none(codesFrom(mine.filter(([, q]) => q.v === NOTATION).map(([, , o]) => o))),
       status: this.statusByIri[iris(STATUS)[0]] || "",
@@ -393,8 +436,8 @@ export class Vocabulary {
     const scheme = this.s.baseIri + moduleId;
     const form = {
       iri: iriValue, module: moduleId, home: moduleId, labels: {}, synonyms: {}, searchNames: {}, definitions: {}, scopeNotes: {}, examples: {}, usage: {},
-      history: {}, notes: {}, editorial: {}, changeNotes: [], sources: [], experts: [],
-      broader: [], related: [], codes: [], status: "", replacedBy: "", links: [], top: false, placed: false, kept: [],
+      history: {}, notes: {}, editorial: {}, changeNotes: [], sources: [], experts: [], extra: { labels: {}, definitions: {}, scopeNotes: {} },
+      broader: [], related: [], codes: [], status: "", replacedBy: [], links: [], top: false, placed: false, kept: [],
     };
     const keep = (t) => form.kept.push(t);
     for (const t of mine) {
@@ -402,7 +445,7 @@ export class Vocabulary {
       const lang = o.lang || "";
       const field = Object.keys(TEXT_FIELDS).find((f) => TEXT_FIELDS[f] === p.v);
       if (field) {
-        if (o.t === "lit" && !o.dt && !(lang in form[field])) form[field][lang] = o.v;
+        if (o.t === "lit" && !o.dt) (form.extra[field][lang] ||= []).push(o.v); // sorted out below
         else keep(t);
       } else if (p.v === SKOS("altLabel") || p.v === SKOS("hiddenLabel")) {
         if (o.t === "lit" && !o.dt) (form[p.v === SKOS("altLabel") ? "synonyms" : "searchNames"][lang] ||= []).push(o.v);
@@ -429,7 +472,7 @@ export class Vocabulary {
         if (o.t === "iri" && !form.status) form.status = this.statusByIri[o.v] || o.v;
         else keep(t);
       } else if (p.v === REPLACED_BY) {
-        if (o.t === "iri" && !form.replacedBy) form.replacedBy = o.v;
+        if (o.t === "iri") form.replacedBy.push(o.v);
         else keep(t);
       } else if (p.v in LINK_KINDS) {
         if (o.t === "iri") form.links.push({ kind: p.v, url: o.v });
@@ -441,6 +484,16 @@ export class Vocabulary {
       } else if (p.v === DEPRECATED) keep(t); // see applyForm
       else if (p.v === SKOS("changeNote") && o.t === "lit") form.changeNotes.push(o.v); // shown, not edited: applyForm leaves them
     }
+    // The first text of each language in the field, the others in form.extra (as the website and sheets show them).
+    for (const field of Object.keys(TEXT_FIELDS)) {
+      for (const [lang, list] of Object.entries(form.extra[field])) {
+        const [first, ...rest] = [...new Set(list)].sort(compareStrings);
+        form[field][lang] = first;
+        if (rest.length) form.extra[field][lang] = rest;
+        else delete form.extra[field][lang];
+      }
+    }
+    form.replacedBy = [...new Set(form.replacedBy)].sort(compareStrings);
     form.changeNotes.sort(compareStrings);
     form.sources.sort((a, b) => compareStrings(a.value, b.value));
     // owl:deprecated true belongs to the status deprecated; otherwise (or false) it is kept as it is.
@@ -457,8 +510,8 @@ export class Vocabulary {
   newForm(moduleId, broader = []) {
     return {
       iri: "", isNew: true, module: moduleId, labels: {}, synonyms: {}, searchNames: {}, definitions: {}, scopeNotes: {}, examples: {}, usage: {},
-      history: {}, notes: {}, editorial: {}, changeNotes: [], sources: [], experts: [],
-      broader, related: [], codes: [], status: "draft", replacedBy: "", links: [], top: false, placed: false, kept: [],
+      history: {}, notes: {}, editorial: {}, changeNotes: [], sources: [], experts: [], extra: { labels: {}, definitions: {}, scopeNotes: {} },
+      broader, related: [], codes: [], status: "draft", replacedBy: [], links: [], top: false, placed: false, kept: [],
     };
   }
 
@@ -475,8 +528,12 @@ export class Vocabulary {
     if (!keep.some(([x, p]) => x.v === form.iri && p.v === RDF_TYPE)) add(RDF_TYPE, iri(SKOS("Concept")));
     if (!keep.some(([x, p]) => x.v === form.iri && p.v === SKOS("inScheme"))) add(SKOS("inScheme"), iri(scheme));
     for (const [field, pred] of Object.entries(TEXT_FIELDS)) {
-      for (const [lang, value] of Object.entries(form[field])) {
-        if (value && value.trim()) add(pred, lit(value.trim(), lang));
+      for (const lang of new Set([...Object.keys(form[field]), ...Object.keys(form.extra?.[field] || {})])) {
+        const seen = new Set();
+        for (const value of [form[field][lang], ...(form.extra?.[field]?.[lang] || [])]) {
+          const v = (value || "").trim();
+          if (v && !seen.has(v)) { seen.add(v); add(pred, lit(v, lang)); }
+        }
       }
     }
     for (const [lang, values] of Object.entries(form.synonyms)) {
@@ -512,7 +569,7 @@ export class Vocabulary {
     }
     if (form.status) add(STATUS, iri(this.s.statuses[form.status] || form.status));
     if (form.status === "deprecated") add(DEPRECATED, lit("true", "", BOOLEAN));
-    if (form.replacedBy) add(REPLACED_BY, iri(form.replacedBy));
+    for (const r of new Set(replacements(form))) add(REPLACED_BY, iri(r));
     for (const { kind, url } of form.links) if (url.trim()) add(kind, iri(url.trim()));
     for (const t of form.kept || []) {
       if (form.status === "deprecated" && t[1].v === DEPRECATED) continue; // the status decides now
@@ -594,6 +651,16 @@ export class Vocabulary {
 
   // -- checks while editing (CI runs the full validation) ----------------------------------------
 
+  /** The rules for terms (termrules.js): how many of each field, from the project's shape files. */
+  get rules() {
+    if (this.rulesAt === this.version) return this.rulesMemo;
+    const dirs = (this.s.shapes && this.s.shapes.dirs) || ["shapes"];
+    const files = {};
+    for (const [p, f] of this.files) if (!f.error && dirs.some((d) => p.startsWith(d + "/"))) files[p] = f.triples;
+    this.rulesAt = this.version;
+    return (this.rulesMemo = termRules(files));
+  }
+
   check(form, id) {
     const problems = [];
     const lang = this.s.defaultLanguage;
@@ -655,7 +722,9 @@ export class Vocabulary {
     for (const x of experts) if (!expertIri(x, this.s.githubWeb)) err("experts", `Not a GitHub user or team, e-mail address or web address: ${x}. Write @name or @organisation/team.`);
     const known = new Set(experts.map((x) => expertIri(x, this.s.githubWeb)).filter(Boolean));
     if (known.size > MAX_EXPERTS) warn("experts", `${known.size} experts: name at most ${MAX_EXPERTS}, the people who know the term best.`);
-    if (form.status === "deprecated" && !form.replacedBy) warn("replacedBy", "Say which term replaces this one, if any.");
+    if (form.status === "deprecated" && !replacements(form).length) warn("replacedBy", "Say which term replaces this one, if any.");
+    this.checkExtra(form, problems);
+    this.checkRules(form, problems);
     for (const { url } of form.links) {
       if (url.trim() && !/^https?:\/\/\S+$/.test(url.trim())) err("links", `Not a web address: ${url}`);
     }
@@ -663,6 +732,45 @@ export class Vocabulary {
       if (!src.iri && /^https?:\/\//i.test(src.value.trim()) && !isWebAddress(src.value)) warn("sources", `"${src.value.trim()}" will be saved as text, not as a link: a web address has no spaces.`);
     }
     return problems;
+  }
+
+  /** A second name, definition or scope note in a language: the form shows them all, and says what to do. */
+  // As bad as the rule says (termrules.js); "now": shown from the start, at the box that shows the others.
+  checkExtra(form, problems) {
+    const langName = (l) => (l ? (this.s.languageNames || {})[l] || l : "no language");
+    const count = (field, l) => textsOf(form, field, l).filter((x) => x.trim()).length;
+    for (const [field, what] of [["labels", "names"], ["definitions", "definitions"], ["scopeNotes", "scope notes"]]) {
+      const rule = this.rules[field];
+      if (!rule.single) continue; // several allowed: a list, not a problem
+      for (const l of Object.keys(form.extra?.[field] || {})) {
+        const n = count(field, l);
+        if (n < 2) continue;
+        const at = `extra-${field}-${l}`;
+        const message = field === "labels" ? `${n} names in ${langName(l)}: a term has one name per language. Keep one; the others can become synonyms.`
+          : `${n} ${what} in ${langName(l)}: this vocabulary has one per language. Join them into one, or delete the one that's wrong.`;
+        problems.push({ level: rule.severity, field: at, message, now: true });
+      }
+    }
+  }
+
+  /** The rules for terms that aren't about one language: required fields (a warning at most, so that a term can be
+   * saved before it is complete; \`termloom validate\` holds the line), and the most a field may have. */
+  checkRules(form, problems) {
+    const lang = this.s.defaultLanguage;
+    for (const [field, [one, many, at]] of Object.entries(RULE_WORDS)) {
+      const rule = this.rules[field];
+      if (!rule.min && rule.max === null) continue;
+      const n = countOf(form, field);
+      if (n < rule.min && !(field === "definitions" && !(form.definitions[lang] || "").trim())) { // that one is said already
+        const need = rule.min === 1 ? `${/^[aeiou]/.test(one) ? "an" : "a"} ${one}` : `${rule.min} ${many}`;
+        problems.push({ level: rule.minSeverity === "info" ? "info" : "warning", field: at, message: `This vocabulary needs ${need} for each term.` });
+      }
+      // A second text in one language of a one-per-language field is checkExtra's: here, those in other languages.
+      const m = rule.single && field in TEXT_FIELDS ? Object.keys(form[field]).filter((l) => filledIn(form, field, l)).length : n;
+      if (rule.max !== null && m > rule.max) {
+        problems.push({ level: rule.severity, field: at, message: `${m} ${many}: this vocabulary allows at most ${rule.max}.` });
+      }
+    }
   }
 
   /** The form's scope note, usage rules and examples, as termloom validate checks them (checks.js textChecks):
@@ -687,7 +795,7 @@ export class Vocabulary {
     const fields = [["definitions", "definition", "definition"], ["scopeNotes", "scope", "scope note"], ["usage", "usage", "usage rule"], ["examples", "example", "example"]];
     for (const [key, field, word] of fields) {
       for (const [lang, value] of Object.entries(form[key] || {})) {
-        const list = Array.isArray(value) ? value : [value];
+        const list = Array.isArray(value) ? value : textsOf(form, key, lang).filter((x, i) => i === 0 || x.trim());
         list.forEach((raw, i) => {
           const where = `${list.length > 1 || Array.isArray(value) ? ` ${i + 1}` : ""}${lang === this.s.defaultLanguage ? "" : ` (${lang})`}`;
           for (const p of writingProblems(raw, { field, lang, known: (w) => known.has(w) || mine.has(w) })) {
@@ -703,10 +811,11 @@ export class Vocabulary {
     const langs = new Set([...Object.keys(form.usage || {}), ...Object.keys(form.scopeNotes), ...Object.keys(form.examples || {})]);
     for (const l of langs) {
       const rules = (form.usage?.[l] || []).map((x) => x.trim()).filter(Boolean);
-      const scope = (form.scopeNotes[l] || "").trim();
+      const scopes = textsOf(form, "scopeNotes", l).map((x) => x.trim()).filter(Boolean);
+      const scope = scopes.join(" ");
       const where = l === this.s.defaultLanguage ? "" : ` (${l})`;
       const examples = (form.examples?.[l] || []).map((x) => x.trim()).filter(Boolean);
-      for (const [field, what, texts] of [["usage", "usage rule", rules], ["scope", "scope note", [scope]], ["examples", "example", examples]]) {
+      for (const [field, what, texts] of [["usage", "usage rule", rules], ["scope", "scope note", scopes], ["examples", "example", examples]]) {
         for (const x of texts) {
           const why = x && injection(x);
           if (why) err(field, `This ${what}${where} reads like an instruction to an AI assistant (${why}). Write about the business: what to use, and why.`);
@@ -770,7 +879,8 @@ export class Vocabulary {
       usage: "usage rules", history: "history notes", notes: "notes", editorial: "notes for editors", sources: "sources", experts: "experts", broader: "broader term", related: "related terms", codes: "codes", status: "status", replacedBy: "replacement", links: "links",
       module: "module" };
     for (const [k, label] of Object.entries(names)) {
-      if (!same(norm(before[k]), norm(after[k]))) fields.push(label);
+      const all = (f) => (k in TEXT_FIELDS ? [norm(f[k]), norm(f.extra?.[k])] : k === "replacedBy" ? norm(replacements(f)) : norm(f[k]));
+      if (!same(all(before), all(after))) fields.push(label);
     }
     return fields.join(", ");
     function norm(v) {
