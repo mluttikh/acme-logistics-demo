@@ -8,15 +8,15 @@
 // On this computer the snapshot has the articles' texts; on the website only their index, and a text is read when its
 // article is opened (design D13).
 
-import { $, h, toast, notice, failed, day, darkTheme } from "./ui.js?v=afbe520a91";
-import { blobSha, ConflictError, articleFile, isPicture } from "./backends.js?v=afbe520a91";
-import { rank } from "./find.js?v=afbe520a91";
-import { articlesHtml } from "./page.js?v=afbe520a91";
+import { $, h, toast, notice, failed, day, darkTheme } from "./ui.js?v=b77bd58f05";
+import { blobSha, ConflictError, articleFile, isPicture } from "./backends.js?v=b77bd58f05";
+import { rank } from "./find.js?v=b77bd58f05";
+import { articlesHtml } from "./page.js?v=b77bd58f05";
 import { indexArticles, indexFrom, updateArticle, draftArticle, renderArticle, articlesFor, moduleOfArticle, pageOf,
-  isArticlePath, resolveLink, svgProblem, curieOf, PICTURE_LIMIT, PICTURE_WARN, readFrontMatter, namesToDefine, nameKeys } from "./articles.js?v=afbe520a91";
+  isArticlePath, resolveLink, svgProblem, curieOf, PICTURE_LIMIT, PICTURE_WARN, readFrontMatter, namesToDefine, nameKeys } from "./articles.js?v=b77bd58f05";
 import { TOOLS, applyTool, linkQuery, linkChoices, completeLink, pictureExtension, pictureTarget, composeArticle,
-  fieldsOf, articlePathFor, newArticleText, textDiff, relinkText } from "./articleedit.js?v=afbe520a91";
-import { caretPoint } from "./caret.js?v=afbe520a91";
+  fieldsOf, articlePathFor, newArticleText, textDiff, relinkText } from "./articleedit.js?v=b77bd58f05";
+import { caretPoint } from "./caret.js?v=b77bd58f05";
 
 let E = null; // what app.js shares: {S, V, O, B(), canWrite(), go, pageHash, changed(), refreshChanges, renderTree,
 // setEditor, dialog, closeButton, moreMenu, moduleTitle, MOD}

@@ -3,7 +3,7 @@
 // save is proportional to the file, not to the ontology. An overlay (`g.with(removed, added)`) is the
 // store as it would be after an edit, without copying it: how the checks see an unsaved form.
 
-import { NS, termKey } from "./turtle.js?v=afbe520a91";
+import { NS, termKey } from "./turtle.js?v=b77bd58f05";
 
 const RDF_FIRST = NS.rdf + "first";
 const RDF_REST = NS.rdf + "rest";
