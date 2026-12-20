@@ -2,7 +2,7 @@
 // (WAI-ARIA's combobox with a listbox), in place of the plain <select>. The select stays, hidden, and keeps the
 // value: choosing sets it and sends its change event, so everything that listens to it works as before.
 
-import { h } from "./ui.js?v=b77bd58f05";
+import { h } from "./ui.js?v=035233a8b5";
 
 /** The switcher for `select`; `describe(value)` says a little more about each (such as its number of terms).
  * Returns { el, sync }: sync() after the select's value is set by code. */
