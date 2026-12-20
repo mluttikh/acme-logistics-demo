@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Editor</title>
-<link rel="stylesheet" href="../assets/tokens.css?v=936ae775d3">
-<link rel="stylesheet" href="../assets/style.css?v=936ae775d3">
-<link rel="stylesheet" href="editor.css?v=936ae775d3">
+<link rel="stylesheet" href="../assets/tokens.css?v=5a2d57ceb9">
+<link rel="stylesheet" href="../assets/style.css?v=5a2d57ceb9">
+<link rel="stylesheet" href="editor.css?v=5a2d57ceb9">
 <script>(function () {
   var root = document.documentElement, dark = [], locked = false;
   root.classList.add("js");
@@ -41,14 +41,14 @@
   });
   apply();
 })();</script>
-<script type="module" src="app.js?v=936ae775d3"></script>
+<script type="module" src="app.js?v=5a2d57ceb9"></script>
 </head>
 <body class="ed">
 <header class="ed-top">
   <a class="brand" id="ed-title" href="../index.html">Editor</a>
   <span class="ed-pill" id="ed-mode" hidden></span>
   <span class="ed-spacer"></span>
-  <a class="ed-btn" id="ed-home" href="#" data-icon="layout-dashboard">Workspace</a>
+  <a class="ed-btn" id="ed-home" href="#" data-icon="layout-dashboard">Workspace <span class="ed-count" hidden></span></a>
   <button type="button" class="ed-find" id="ed-palette-btn" aria-haspopup="dialog" data-icon="search"><span>Find a term, class or action…</span> <kbd>⌘K</kbd></button>
   <a class="ed-btn" id="ed-reviews" href="#review" data-icon="git-pull-request" hidden title="Proposed changes waiting for a review">Reviews <span class="ed-count">0</span></a>
   <button type="button" class="ed-btn" id="ed-changes" data-icon="file-diff" hidden>Changes <span class="ed-count">0</span></button>
