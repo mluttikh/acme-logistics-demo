@@ -3,6 +3,7 @@
 AddType text/turtle .ttl
 AddType application/ld+json .jsonld
 AddType application/json .json
+AddType text/markdown .md
 <IfModule mod_rewrite.c>
 RewriteEngine On
 RewriteCond %{HTTP_ACCEPT} text/turtle
@@ -11,6 +12,8 @@ RewriteCond %{HTTP_ACCEPT} application/ld\+json
 RewriteRule ^([coi])/([^/.]+)$ $1/$2.jsonld [L]
 RewriteCond %{HTTP_ACCEPT} application/json
 RewriteRule ^([coi])/([^/.]+)$ $1/$2.json [L]
+RewriteCond %{HTTP_ACCEPT} text/markdown
+RewriteRule ^([coi])/([^/.]+)$ $1/$2.md [L]
 RewriteRule ^([coi])/([^/.]+)$ $1/$2.html [L]
 </IfModule>
 # The term picker on other sites reads the data (api/): let it.

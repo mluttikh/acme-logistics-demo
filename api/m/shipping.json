@@ -12,7 +12,8 @@
    "page": "c/air-transport.html",
    "json": "c/air-transport.json",
    "ttl": "c/air-transport.ttl",
-   "jsonld": "c/air-transport.jsonld"
+   "jsonld": "c/air-transport.jsonld",
+   "md": "c/air-transport.md"
   },
   {
    "iri": "https://example.org/acme/def/carrier",
@@ -23,7 +24,8 @@
    "page": "c/carrier.html",
    "json": "c/carrier.json",
    "ttl": "c/carrier.ttl",
-   "jsonld": "c/carrier.jsonld"
+   "jsonld": "c/carrier.jsonld",
+   "md": "c/carrier.md"
   },
   {
    "iri": "https://example.org/acme/def/consignee",
@@ -34,7 +36,8 @@
    "page": "c/consignee.html",
    "json": "c/consignee.json",
    "ttl": "c/consignee.ttl",
-   "jsonld": "c/consignee.jsonld"
+   "jsonld": "c/consignee.jsonld",
+   "md": "c/consignee.md"
   },
   {
    "iri": "https://example.org/acme/def/container",
@@ -45,7 +48,8 @@
    "page": "c/container.html",
    "json": "c/container.json",
    "ttl": "c/container.ttl",
-   "jsonld": "c/container.jsonld"
+   "jsonld": "c/container.jsonld",
+   "md": "c/container.md"
   },
   {
    "iri": "https://example.org/acme/def/delivery",
@@ -56,7 +60,8 @@
    "page": "c/delivery.html",
    "json": "c/delivery.json",
    "ttl": "c/delivery.ttl",
-   "jsonld": "c/delivery.jsonld"
+   "jsonld": "c/delivery.jsonld",
+   "md": "c/delivery.md"
   },
   {
    "iri": "https://example.org/acme/def/euro-pallet",
@@ -67,7 +72,8 @@
    "page": "c/euro-pallet.html",
    "json": "c/euro-pallet.json",
    "ttl": "c/euro-pallet.ttl",
-   "jsonld": "c/euro-pallet.jsonld"
+   "jsonld": "c/euro-pallet.jsonld",
+   "md": "c/euro-pallet.md"
   },
   {
    "iri": "https://example.org/acme/def/forty-foot-container",
@@ -78,7 +84,8 @@
    "page": "c/forty-foot-container.html",
    "json": "c/forty-foot-container.json",
    "ttl": "c/forty-foot-container.ttl",
-   "jsonld": "c/forty-foot-container.jsonld"
+   "jsonld": "c/forty-foot-container.jsonld",
+   "md": "c/forty-foot-container.md"
   },
   {
    "iri": "https://example.org/acme/def/inbound-shipment",
@@ -89,7 +96,8 @@
    "page": "c/inbound-shipment.html",
    "json": "c/inbound-shipment.json",
    "ttl": "c/inbound-shipment.ttl",
-   "jsonld": "c/inbound-shipment.jsonld"
+   "jsonld": "c/inbound-shipment.jsonld",
+   "md": "c/inbound-shipment.md"
   },
   {
    "iri": "https://example.org/acme/def/last-mile-delivery",
@@ -100,7 +108,8 @@
    "page": "c/last-mile-delivery.html",
    "json": "c/last-mile-delivery.json",
    "ttl": "c/last-mile-delivery.ttl",
-   "jsonld": "c/last-mile-delivery.jsonld"
+   "jsonld": "c/last-mile-delivery.jsonld",
+   "md": "c/last-mile-delivery.md"
   },
   {
    "iri": "https://example.org/acme/def/outbound-shipment",
@@ -111,7 +120,8 @@
    "page": "c/outbound-shipment.html",
    "json": "c/outbound-shipment.json",
    "ttl": "c/outbound-shipment.ttl",
-   "jsonld": "c/outbound-shipment.jsonld"
+   "jsonld": "c/outbound-shipment.jsonld",
+   "md": "c/outbound-shipment.md"
   },
   {
    "iri": "https://example.org/acme/def/package-unit",
@@ -122,7 +132,8 @@
    "page": "c/package-unit.html",
    "json": "c/package-unit.json",
    "ttl": "c/package-unit.ttl",
-   "jsonld": "c/package-unit.jsonld"
+   "jsonld": "c/package-unit.jsonld",
+   "md": "c/package-unit.md"
   },
   {
    "iri": "https://example.org/acme/def/pallet",
@@ -133,7 +144,8 @@
    "page": "c/pallet.html",
    "json": "c/pallet.json",
    "ttl": "c/pallet.ttl",
-   "jsonld": "c/pallet.jsonld"
+   "jsonld": "c/pallet.jsonld",
+   "md": "c/pallet.md"
   },
   {
    "iri": "https://example.org/acme/def/parcel",
@@ -144,7 +156,8 @@
    "page": "c/parcel.html",
    "json": "c/parcel.json",
    "ttl": "c/parcel.ttl",
-   "jsonld": "c/parcel.jsonld"
+   "jsonld": "c/parcel.jsonld",
+   "md": "c/parcel.md"
   },
   {
    "iri": "https://example.org/acme/def/party",
@@ -155,7 +168,8 @@
    "page": "c/party.html",
    "json": "c/party.json",
    "ttl": "c/party.ttl",
-   "jsonld": "c/party.jsonld"
+   "jsonld": "c/party.jsonld",
+   "md": "c/party.md"
   },
   {
    "iri": "https://example.org/acme/def/proof-of-delivery",
@@ -166,7 +180,8 @@
    "page": "c/proof-of-delivery.html",
    "json": "c/proof-of-delivery.json",
    "ttl": "c/proof-of-delivery.ttl",
-   "jsonld": "c/proof-of-delivery.jsonld"
+   "jsonld": "c/proof-of-delivery.jsonld",
+   "md": "c/proof-of-delivery.md"
   },
   {
    "iri": "https://example.org/acme/def/rail-transport",
@@ -177,7 +192,8 @@
    "page": "c/rail-transport.html",
    "json": "c/rail-transport.json",
    "ttl": "c/rail-transport.ttl",
-   "jsonld": "c/rail-transport.jsonld"
+   "jsonld": "c/rail-transport.jsonld",
+   "md": "c/rail-transport.md"
   },
   {
    "iri": "https://example.org/acme/def/return-shipment",
@@ -188,7 +204,8 @@
    "page": "c/return-shipment.html",
    "json": "c/return-shipment.json",
    "ttl": "c/return-shipment.ttl",
-   "jsonld": "c/return-shipment.jsonld"
+   "jsonld": "c/return-shipment.jsonld",
+   "md": "c/return-shipment.md"
   },
   {
    "iri": "https://example.org/acme/def/road-transport",
@@ -199,7 +216,8 @@
    "page": "c/road-transport.html",
    "json": "c/road-transport.json",
    "ttl": "c/road-transport.ttl",
-   "jsonld": "c/road-transport.jsonld"
+   "jsonld": "c/road-transport.jsonld",
+   "md": "c/road-transport.md"
   },
   {
    "iri": "https://example.org/acme/def/sea-transport",
@@ -210,7 +228,8 @@
    "page": "c/sea-transport.html",
    "json": "c/sea-transport.json",
    "ttl": "c/sea-transport.ttl",
-   "jsonld": "c/sea-transport.jsonld"
+   "jsonld": "c/sea-transport.jsonld",
+   "md": "c/sea-transport.md"
   },
   {
    "iri": "https://example.org/acme/def/shipment",
@@ -221,7 +240,8 @@
    "page": "c/shipment.html",
    "json": "c/shipment.json",
    "ttl": "c/shipment.ttl",
-   "jsonld": "c/shipment.jsonld"
+   "jsonld": "c/shipment.jsonld",
+   "md": "c/shipment.md"
   },
   {
    "iri": "https://example.org/acme/def/shipper",
@@ -232,7 +252,8 @@
    "page": "c/shipper.html",
    "json": "c/shipper.json",
    "ttl": "c/shipper.ttl",
-   "jsonld": "c/shipper.jsonld"
+   "jsonld": "c/shipper.jsonld",
+   "md": "c/shipper.md"
   },
   {
    "iri": "https://example.org/acme/def/shipping-unit",
@@ -243,7 +264,8 @@
    "page": "c/shipping-unit.html",
    "json": "c/shipping-unit.json",
    "ttl": "c/shipping-unit.ttl",
-   "jsonld": "c/shipping-unit.jsonld"
+   "jsonld": "c/shipping-unit.jsonld",
+   "md": "c/shipping-unit.md"
   },
   {
    "iri": "https://example.org/acme/def/transport-mode",
@@ -254,7 +276,8 @@
    "page": "c/transport-mode.html",
    "json": "c/transport-mode.json",
    "ttl": "c/transport-mode.ttl",
-   "jsonld": "c/transport-mode.jsonld"
+   "jsonld": "c/transport-mode.jsonld",
+   "md": "c/transport-mode.md"
   },
   {
    "iri": "https://example.org/acme/def/twenty-foot-container",
@@ -265,7 +288,8 @@
    "page": "c/twenty-foot-container.html",
    "json": "c/twenty-foot-container.json",
    "ttl": "c/twenty-foot-container.ttl",
-   "jsonld": "c/twenty-foot-container.jsonld"
+   "jsonld": "c/twenty-foot-container.jsonld",
+   "md": "c/twenty-foot-container.md"
   }
  ],
  "classes": [
@@ -278,7 +302,8 @@
    "page": "o/Carrier.html",
    "json": "o/Carrier.json",
    "ttl": "o/Carrier.ttl",
-   "jsonld": "o/Carrier.jsonld"
+   "jsonld": "o/Carrier.jsonld",
+   "md": "o/Carrier.md"
   },
   {
    "iri": "https://example.org/acme/def/ontology/Consignee",
@@ -289,7 +314,8 @@
    "page": "o/Consignee.html",
    "json": "o/Consignee.json",
    "ttl": "o/Consignee.ttl",
-   "jsonld": "o/Consignee.jsonld"
+   "jsonld": "o/Consignee.jsonld",
+   "md": "o/Consignee.md"
   },
   {
    "iri": "https://example.org/acme/def/ontology/Container",
@@ -300,7 +326,8 @@
    "page": "o/Container.html",
    "json": "o/Container.json",
    "ttl": "o/Container.ttl",
-   "jsonld": "o/Container.jsonld"
+   "jsonld": "o/Container.jsonld",
+   "md": "o/Container.md"
   },
   {
    "iri": "https://example.org/acme/def/ontology/Pallet",
@@ -311,7 +338,8 @@
    "page": "o/Pallet.html",
    "json": "o/Pallet.json",
    "ttl": "o/Pallet.ttl",
-   "jsonld": "o/Pallet.jsonld"
+   "jsonld": "o/Pallet.jsonld",
+   "md": "o/Pallet.md"
   },
   {
    "iri": "https://example.org/acme/def/ontology/Parcel",
@@ -322,7 +350,8 @@
    "page": "o/Parcel.html",
    "json": "o/Parcel.json",
    "ttl": "o/Parcel.ttl",
-   "jsonld": "o/Parcel.jsonld"
+   "jsonld": "o/Parcel.jsonld",
+   "md": "o/Parcel.md"
   },
   {
    "iri": "https://example.org/acme/def/ontology/Party",
@@ -333,7 +362,8 @@
    "page": "o/Party.html",
    "json": "o/Party.json",
    "ttl": "o/Party.ttl",
-   "jsonld": "o/Party.jsonld"
+   "jsonld": "o/Party.jsonld",
+   "md": "o/Party.md"
   },
   {
    "iri": "https://example.org/acme/def/ontology/RoadShipment",
@@ -344,7 +374,8 @@
    "page": "o/RoadShipment.html",
    "json": "o/RoadShipment.json",
    "ttl": "o/RoadShipment.ttl",
-   "jsonld": "o/RoadShipment.jsonld"
+   "jsonld": "o/RoadShipment.jsonld",
+   "md": "o/RoadShipment.md"
   },
   {
    "iri": "https://example.org/acme/def/ontology/Shipment",
@@ -355,7 +386,8 @@
    "page": "o/Shipment.html",
    "json": "o/Shipment.json",
    "ttl": "o/Shipment.ttl",
-   "jsonld": "o/Shipment.jsonld"
+   "jsonld": "o/Shipment.jsonld",
+   "md": "o/Shipment.md"
   },
   {
    "iri": "https://example.org/acme/def/ontology/Shipper",
@@ -366,7 +398,8 @@
    "page": "o/Shipper.html",
    "json": "o/Shipper.json",
    "ttl": "o/Shipper.ttl",
-   "jsonld": "o/Shipper.jsonld"
+   "jsonld": "o/Shipper.jsonld",
+   "md": "o/Shipper.md"
   },
   {
    "iri": "https://example.org/acme/def/ontology/ShippingUnit",
@@ -377,7 +410,8 @@
    "page": "o/ShippingUnit.html",
    "json": "o/ShippingUnit.json",
    "ttl": "o/ShippingUnit.ttl",
-   "jsonld": "o/ShippingUnit.jsonld"
+   "jsonld": "o/ShippingUnit.jsonld",
+   "md": "o/ShippingUnit.md"
   },
   {
    "iri": "https://example.org/acme/def/ontology/TransportMode",
@@ -388,7 +422,8 @@
    "page": "o/TransportMode.html",
    "json": "o/TransportMode.json",
    "ttl": "o/TransportMode.ttl",
-   "jsonld": "o/TransportMode.jsonld"
+   "jsonld": "o/TransportMode.jsonld",
+   "md": "o/TransportMode.md"
   }
  ],
  "properties": [
@@ -401,7 +436,8 @@
    "page": "o/containsUnit.html",
    "json": "o/containsUnit.json",
    "ttl": "o/containsUnit.ttl",
-   "jsonld": "o/containsUnit.jsonld"
+   "jsonld": "o/containsUnit.jsonld",
+   "md": "o/containsUnit.md"
   },
   {
    "iri": "https://example.org/acme/def/ontology/grossWeight",
@@ -412,7 +448,8 @@
    "page": "o/grossWeight.html",
    "json": "o/grossWeight.json",
    "ttl": "o/grossWeight.ttl",
-   "jsonld": "o/grossWeight.jsonld"
+   "jsonld": "o/grossWeight.jsonld",
+   "md": "o/grossWeight.md"
   },
   {
    "iri": "https://example.org/acme/def/ontology/hasCarrier",
@@ -423,7 +460,8 @@
    "page": "o/hasCarrier.html",
    "json": "o/hasCarrier.json",
    "ttl": "o/hasCarrier.ttl",
-   "jsonld": "o/hasCarrier.jsonld"
+   "jsonld": "o/hasCarrier.jsonld",
+   "md": "o/hasCarrier.md"
   },
   {
    "iri": "https://example.org/acme/def/ontology/hasConsignee",
@@ -434,7 +472,8 @@
    "page": "o/hasConsignee.html",
    "json": "o/hasConsignee.json",
    "ttl": "o/hasConsignee.ttl",
-   "jsonld": "o/hasConsignee.jsonld"
+   "jsonld": "o/hasConsignee.jsonld",
+   "md": "o/hasConsignee.md"
   },
   {
    "iri": "https://example.org/acme/def/ontology/hasShipper",
@@ -445,7 +484,8 @@
    "page": "o/hasShipper.html",
    "json": "o/hasShipper.json",
    "ttl": "o/hasShipper.ttl",
-   "jsonld": "o/hasShipper.jsonld"
+   "jsonld": "o/hasShipper.jsonld",
+   "md": "o/hasShipper.md"
   },
   {
    "iri": "https://example.org/acme/def/ontology/shippedOn",
@@ -456,7 +496,8 @@
    "page": "o/shippedOn.html",
    "json": "o/shippedOn.json",
    "ttl": "o/shippedOn.ttl",
-   "jsonld": "o/shippedOn.jsonld"
+   "jsonld": "o/shippedOn.jsonld",
+   "md": "o/shippedOn.md"
   },
   {
    "iri": "https://example.org/acme/def/ontology/trackingNumber",
@@ -467,7 +508,8 @@
    "page": "o/trackingNumber.html",
    "json": "o/trackingNumber.json",
    "ttl": "o/trackingNumber.ttl",
-   "jsonld": "o/trackingNumber.jsonld"
+   "jsonld": "o/trackingNumber.jsonld",
+   "md": "o/trackingNumber.md"
   },
   {
    "iri": "https://example.org/acme/def/ontology/usesTransportMode",
@@ -478,7 +520,8 @@
    "page": "o/usesTransportMode.html",
    "json": "o/usesTransportMode.json",
    "ttl": "o/usesTransportMode.ttl",
-   "jsonld": "o/usesTransportMode.jsonld"
+   "jsonld": "o/usesTransportMode.jsonld",
+   "md": "o/usesTransportMode.md"
   }
  ],
  "individuals": [
@@ -491,7 +534,8 @@
    "page": "i/air.html",
    "json": "i/air.json",
    "ttl": "i/air.ttl",
-   "jsonld": "i/air.jsonld"
+   "jsonld": "i/air.jsonld",
+   "md": "i/air.md"
   },
   {
    "iri": "https://example.org/acme/id/rail",
@@ -502,7 +546,8 @@
    "page": "i/rail.html",
    "json": "i/rail.json",
    "ttl": "i/rail.ttl",
-   "jsonld": "i/rail.jsonld"
+   "jsonld": "i/rail.jsonld",
+   "md": "i/rail.md"
   },
   {
    "iri": "https://example.org/acme/id/road",
@@ -513,7 +558,8 @@
    "page": "i/road.html",
    "json": "i/road.json",
    "ttl": "i/road.ttl",
-   "jsonld": "i/road.jsonld"
+   "jsonld": "i/road.jsonld",
+   "md": "i/road.md"
   },
   {
    "iri": "https://example.org/acme/id/sea",
@@ -524,7 +570,8 @@
    "page": "i/sea.html",
    "json": "i/sea.json",
    "ttl": "i/sea.ttl",
-   "jsonld": "i/sea.jsonld"
+   "jsonld": "i/sea.jsonld",
+   "md": "i/sea.md"
   }
  ],
  "questions": [
