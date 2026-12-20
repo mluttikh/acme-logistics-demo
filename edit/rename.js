@@ -1,9 +1,9 @@
 // Change the identifier of a term, class, property or individual, for `termloom rename` (engine.py runs it):
 // the same plan as the editor's "Change identifier…" (bulk.js renamePlan), on the project's module files.
 
-import { Vocabulary } from "./model.js?v=2a5ad0081d";
-import { Ontology } from "./ontology.js?v=2a5ad0081d";
-import { renamePlan } from "./bulk.js?v=2a5ad0081d";
+import { Vocabulary } from "./model.js?v=49e7b9249a";
+import { Ontology } from "./ontology.js?v=49e7b9249a";
+import { renamePlan } from "./bulk.js?v=49e7b9249a";
 
 /** The IRI `text` names: a full IRI, prefix:name, or the identifier of one term or ontology entity. */
 function resolve(V, O, text) {

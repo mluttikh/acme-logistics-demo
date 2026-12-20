@@ -9,8 +9,8 @@
 //   lensLayout(model)                where: layers, broader ones above (a layered, Sugiyama-style layout)
 //   lensSvg(model, layout, options)  the picture, with every node a link to its page
 //   lensList(model, options)         the same as a list, for screen readers and keyboards
-import { NS } from "./turtle.js?v=2a5ad0081d";
-import { nameOf } from "./page.js?v=2a5ad0081d";
+import { NS } from "./turtle.js?v=49e7b9249a";
+import { nameOf } from "./page.js?v=49e7b9249a";
 
 const RDF_TYPE = NS.rdf + "type";
 const SKOS = (x) => NS.skos + x;

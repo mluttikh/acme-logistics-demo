@@ -6,9 +6,9 @@
 //   changesBetween(A, B, paths)     Map key -> "added" | "removed" | "changed", for the entities in `paths`
 //
 // Pure, without the DOM: the site build runs it in V8.
-import { Vocabulary } from "./model.js?v=2a5ad0081d";
-import { Ontology } from "./ontology.js?v=2a5ad0081d";
-import { kindOf } from "./lens.js?v=2a5ad0081d";
+import { Vocabulary } from "./model.js?v=49e7b9249a";
+import { Ontology } from "./ontology.js?v=49e7b9249a";
+import { kindOf } from "./lens.js?v=49e7b9249a";
 
 /** The project before: V's files, with `before` ({path: text, or null for a file that wasn't there})
  * instead. The external ontologies are O's. */
