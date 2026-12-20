@@ -1,5 +1,7 @@
 // Small helpers for building the editor's screens: elements, messages and copies of plain data.
 
+import { iconSvg } from "./icons.js?v=936ae775d3";
+
 export const $ = (sel) => document.querySelector(sel);
 
 /** An element: h("a", { href, onclick }, "text", child, [more children]). */
@@ -14,7 +16,35 @@ export function h(tag, attrs = {}, ...children) {
     else el.setAttribute(k, v === true ? "" : v);
   }
   for (const c of children.flat()) if (c !== null && c !== undefined && c !== false) el.append(c.nodeType ? c : String(c));
+  if ((tag === "input" && !NOT_TEXT.has(el.type)) || tag === "textarea") noFill(el);
   return el;
+}
+
+// Boxes that aren't for text; and the token box (a password), which a password manager may keep.
+const NOT_TEXT = new Set(["password", "checkbox", "radio", "file", "hidden", "range", "color", "button", "submit"]);
+
+/** Password managers leave the box alone: none of the editor's boxes is a sign-in, but a box called "name" or
+ *  "id" in a form looks like one to them, and they put their icon in it (autocomplete="off" they ignore). Each
+ *  has its own marker: LastPass, 1Password, Bitwarden, Dashlane. */
+export function noFill(el) {
+  el.setAttribute("data-lpignore", "true");
+  el.setAttribute("data-1p-ignore", "");
+  el.setAttribute("data-bwignore", "");
+  el.setAttribute("data-form-type", "other");
+  return el;
+}
+
+/** An icon before words (after them with end: true), such as the pencil of Edit. The words name the control,
+ *  so screen readers skip the icon; never use one alone. The names are in scripts/vendor_js.py. */
+export function icon(name, { end = false } = {}) {
+  const t = document.createElement("template");
+  t.innerHTML = iconSvg(name, end ? "icon icon-end" : "icon");
+  return t.content.firstChild;
+}
+
+/** The icons the page's own HTML asks for (data-icon="search"), put before the words. */
+export function placeIcons(root = document) {
+  for (const el of root.querySelectorAll("[data-icon]")) if (!el.querySelector(":scope > .icon")) el.prepend(icon(el.dataset.icon));
 }
 
 export const clone = (x) => JSON.parse(JSON.stringify(x));
@@ -113,4 +143,10 @@ export function markActive(input, list, active) {
   if (current && !list.hidden) input.setAttribute("aria-activedescendant", current.id);
   else input.removeAttribute("aria-activedescendant");
   input.setAttribute("aria-expanded", String(!list.hidden && options.length > 0));
+}
+
+// The theme in use: the one chosen with the theme switch (index.html's script), or the computer's.
+export function darkTheme() {
+  const chosen = document.documentElement.getAttribute("data-theme");
+  return chosen ? chosen === "dark" : typeof matchMedia === "function" && matchMedia("(prefers-color-scheme: dark)").matches;
 }

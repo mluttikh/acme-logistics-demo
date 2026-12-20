@@ -5,19 +5,53 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Editor</title>
-<link rel="stylesheet" href="../assets/style.css?v=7345b650fa">
-<link rel="stylesheet" href="editor.css?v=7345b650fa">
-<script type="module" src="app.js?v=7345b650fa"></script>
+<link rel="stylesheet" href="../assets/tokens.css?v=936ae775d3">
+<link rel="stylesheet" href="../assets/style.css?v=936ae775d3">
+<link rel="stylesheet" href="editor.css?v=936ae775d3">
+<script>(function () {
+  var root = document.documentElement, dark = [], locked = false;
+  root.classList.add("js");
+  for (var i = 0; i < document.styleSheets.length; i++) {
+    var sheet = document.styleSheets[i], rules;
+    try { rules = sheet.cssRules; } catch (e) { locked = locked || /(tokens|style|editor)\.css/.test(sheet.href); continue; }
+    for (var j = 0; j < rules.length; j++) {
+      var m = rules[j].media;
+      if (m && /prefers-color-scheme:\s*dark/.test(m.mediaText)) dark.push([m, m.mediaText]);
+    }
+  }
+  function apply() {
+    var t;
+    try { t = localStorage.getItem("termloom-theme"); } catch (e) {}
+    if (locked || (t !== "light" && t !== "dark")) t = "";
+    dark.forEach(function (d) { d[0].mediaText = t ? (t === "dark" ? "all" : "not all") : d[1]; });
+    if (t) root.setAttribute("data-theme", t); else root.removeAttribute("data-theme");
+    root.style.colorScheme = t;
+    return t;
+  }
+  window.termloomTheme = function (theme) {
+    if (theme === undefined) return apply();
+    try { if (theme) localStorage.setItem("termloom-theme", theme); else localStorage.removeItem("termloom-theme"); } catch (e) {}
+    theme = apply();
+    dispatchEvent(new Event("termloom-theme"));
+    return theme;
+  };
+  window.termloomTheme.locked = locked; /* pages opened from a file: the browser keeps their rules from scripts */
+  addEventListener("storage", function (e) {
+    if (e.key === "termloom-theme") { apply(); dispatchEvent(new Event("termloom-theme")); }
+  });
+  apply();
+})();</script>
+<script type="module" src="app.js?v=936ae775d3"></script>
 </head>
 <body class="ed">
 <header class="ed-top">
   <a class="brand" id="ed-title" href="../index.html">Editor</a>
   <span class="ed-pill" id="ed-mode" hidden></span>
   <span class="ed-spacer"></span>
-  <a class="ed-btn" id="ed-home" href="#">Workspace</a>
-  <button type="button" class="ed-find" id="ed-palette-btn" aria-haspopup="dialog"><span>Find a term, class or action…</span> <kbd>⌘K</kbd></button>
-  <a class="ed-btn" id="ed-reviews" href="#review" hidden title="Proposed changes waiting for a review">Reviews <span class="ed-count">0</span></a>
-  <button type="button" class="ed-btn" id="ed-changes" hidden>Changes <span class="ed-count">0</span></button>
+  <a class="ed-btn" id="ed-home" href="#" data-icon="layout-dashboard">Workspace</a>
+  <button type="button" class="ed-find" id="ed-palette-btn" aria-haspopup="dialog" data-icon="search"><span>Find a term, class or action…</span> <kbd>⌘K</kbd></button>
+  <a class="ed-btn" id="ed-reviews" href="#review" data-icon="git-pull-request" hidden title="Proposed changes waiting for a review">Reviews <span class="ed-count">0</span></a>
+  <button type="button" class="ed-btn" id="ed-changes" data-icon="file-diff" hidden>Changes <span class="ed-count">0</span></button>
   <span class="ed-user" id="ed-user"></span>
 </header>
 <div class="ed-notice" id="ed-notice" role="status" hidden></div>
@@ -29,23 +63,30 @@
       <button type="button" id="ed-tab-onto" aria-pressed="false">Ontology</button>
       <button type="button" id="ed-tab-articles" aria-pressed="false" hidden>Articles</button>
     </div>
-    <input id="ed-search" type="search" placeholder="Filter this tree…" autocomplete="off" aria-label="Filter this tree">
+    <input id="ed-search" type="search" placeholder="Filter this tree…" autocomplete="off" aria-label="Filter this tree" data-lpignore="true" data-1p-ignore data-bwignore data-form-type="other">
     <div class="ed-side-actions">
       <button type="button" class="ed-btn" id="ed-new">+ New term</button>
-      <button type="button" class="ed-btn" id="ed-table">Table view</button>
-      <button type="button" class="ed-btn" id="ed-board">Board</button>
+      <button type="button" class="ed-btn" id="ed-table" data-icon="table-2">Table view</button>
+      <button type="button" class="ed-btn" id="ed-board" data-icon="square-kanban">Board</button>
       <button type="button" class="ed-btn" id="ed-new-class" hidden>+ New class</button>
       <button type="button" class="ed-btn" id="ed-new-property" hidden>+ New property</button>
       <button type="button" class="ed-btn" id="ed-new-article" hidden>+ New article</button>
-      <button type="button" class="ed-btn" id="ed-map">Map</button>
+      <button type="button" class="ed-btn" id="ed-map" data-icon="network">Map</button>
     </div>
     <nav id="ed-tree" class="ed-tree"></nav>
     <p id="ed-tree-foot" class="ed-tree-foot"></p>
   </aside>
   <main id="ed-content" class="ed-content"><p class="muted">Loading the vocabulary…</p></main>
+  <aside id="ed-inspector" class="ed-inspector" aria-label="About this item" hidden></aside>
 </div>
 <dialog id="ed-dialog" class="ed-dialog"></dialog>
 <dialog id="ed-palette" class="ed-dialog ed-palette" aria-label="Find or do"></dialog>
+<footer class="ed-statusbar" id="ed-statusbar" aria-label="Status" hidden>
+  <span id="ed-sb-where"></span>
+  <span id="ed-sb-save"></span>
+  <span class="ed-spacer"></span>
+  <a id="ed-sb-checks" hidden></a>
+</footer>
 <div class="ed-toast" id="ed-toast" role="status" aria-live="polite" hidden></div>
 </body>
 </html>

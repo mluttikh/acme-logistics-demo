@@ -9,15 +9,16 @@
 // `entity(V, O, key, {lang})` collects what the page shows, as plain data; `pageHtml(data, ctx)` makes the
 // HTML. Both are pure: no document, no fetch, so they run in the browser, in V8 and in Node.js alike.
 
-import { mentionsIn, linkMentions } from "./mentions.js?v=7345b650fa";
-import { contrastIndex, notConfusedWith, whereWords } from "./contrasts.js?v=7345b650fa";
-import { NS, compareStrings } from "./turtle.js?v=7345b650fa";
-import { handle as expertHandle, stewardHref } from "./experts.js?v=7345b650fa";
-import { LINK_KINDS } from "./model.js?v=7345b650fa";
-import { CHARACTERISTICS, KIND_NAMES, classIndex } from "./ontology.js?v=7345b650fa";
-import { pathsTo } from "./tree.js?v=7345b650fa";
-import { codesOf } from "./codes.js?v=7345b650fa";
-import { countWords, relationship, relationshipShort, relationshipText } from "./relationships.js?v=7345b650fa";
+import { mentionsIn, linkMentions } from "./mentions.js?v=936ae775d3";
+import { contrastIndex, notConfusedWith, whereWords } from "./contrasts.js?v=936ae775d3";
+import { NS, compareStrings } from "./turtle.js?v=936ae775d3";
+import { handle as expertHandle, stewardHref } from "./experts.js?v=936ae775d3";
+import { LINK_KINDS } from "./model.js?v=936ae775d3";
+import { CHARACTERISTICS, KIND_NAMES, classIndex } from "./ontology.js?v=936ae775d3";
+import { pathsTo } from "./tree.js?v=936ae775d3";
+import { codesOf } from "./codes.js?v=936ae775d3";
+import { iconSvg } from "./icons.js?v=936ae775d3";
+import { countWords, relationship, relationshipShort, relationshipText } from "./relationships.js?v=936ae775d3";
 
 const RDF_TYPE = NS.rdf + "type";
 const SKOS = (x) => NS.skos + x;
@@ -71,6 +72,14 @@ export function aiSentences(records, { name = (k) => k, langName = (l) => l, lan
 /** The page's name for each kind: in words, with the OWL name for those who know it. */
 export const PAGE_KINDS = { term: "Term", ...KIND_NAMES, object: "Relationship (object property)", datatype: "Value (datatype property)",
   annotation: "Annotation property" };
+// The icon beside what a page is about, and beside a status: for recognising them at a glance (the words say it).
+const KIND_ICONS = { term: "tag", class: "box", individual: "circle-dot", object: "arrow-right-left", datatype: "type", annotation: "sticky-note" };
+export const STATUS_ICONS = { approved: "circle-check", draft: "circle-dashed", deprecated: "archive", withdrawn: "ban" };
+
+/** A status as a badge, with its icon. */
+export function statusBadge(status) {
+  return `<span class="badge s-${esc(status)}">${STATUS_ICONS[status] ? iconSvg(STATUS_ICONS[status]) : ""}${esc(status.charAt(0).toUpperCase() + status.slice(1))}</span>`;
+}
 const WHAT = { term: "term", class: "class", individual: "individual" };
 const what = (kind) => WHAT[kind] || "property";
 
@@ -453,11 +462,14 @@ function summary(d) {
     return parts;
   };
   const self = { key: d.key };
+  // A term's broader, narrower and related terms: said in words for the JSON and llms-full.txt, and
+  // marked `listed`, as the page shows them once, in its lists under Connections.
+  const listed = (...args) => { say(...args); out[out.length - 1].listed = true; };
   if (d.kind === "term") {
-    if (d.broader.length) say("is", self, " is a kind of ", and(d.broader), ".");
-    else if (d.module) say("is", self, ` is a top term of ${d.module.title}.`);
-    if (d.narrower.length) say("has", `It has ${d.narrower.length} narrower term${d.narrower.length === 1 ? "" : "s"}: `, and(d.narrower), ".");
-    if (d.related.length) say("is", "It is related to ", and(d.related), ".");
+    if (d.broader.length) listed("is", self, " is a kind of ", and(d.broader), ".");
+    else if (d.module) listed("is", self, ` is a top term of ${d.module.title}.`);
+    if (d.narrower.length) listed("has", `It has ${d.narrower.length} narrower term${d.narrower.length === 1 ? "" : "s"}: `, and(d.narrower), ".");
+    if (d.related.length) listed("is", "It is related to ", and(d.related), ".");
     if (d.classes.length) say("is", "In the ontology it is the class ", and(d.classes), ".");
   } else if (d.kind === "class") {
     if (d.superclasses.length) say("is", "Every ", self, " is a ", and(d.superclasses), ".");
@@ -575,12 +587,23 @@ function kit(d, ctx) {
   return { V, O, lang, main, langName, name, link, parts, links, list, pick, fallback, langAttr, label };
 }
 
-/** The summary in plain words, by aspect ("" without one). */
-export function summaryHtml(d, ctx) {
-  if (!d.summary.length) return "";
+/** The summary in plain words, by aspect ("" without one). On the page (`all` false) without what its lists
+ * show; a form's read-back has no lists, so says it all. */
+export function summaryHtml(d, ctx, { all = false } = {}) {
+  const said = all ? d.summary : d.summary.filter((x) => !x.listed);
+  if (!said.length) return "";
   const { parts } = kit(d, ctx);
   const aspects = { is: "What it is", has: "What it has", not: "What it is not" };
-  return `<section class="summary" aria-label="In short"><ul>${d.summary.map((x) => `<li class="aspect-${x.aspect}" title="${aspects[x.aspect]}">${parts(x.parts)}</li>`).join("")}</ul></section>`;
+  return `<section class="summary" aria-label="In short"><ul>${said.map((x) => `<li class="aspect-${x.aspect}" title="${aspects[x.aspect]}">${parts(x.parts)}</li>`).join("")}</ul></section>`;
+}
+
+/** Whether a term's page shows its connections as a picture too: when it has more than one broader term,
+ * or more than five connections (broader, narrower, related, classes, collections). Otherwise the lists say
+ * it all, and the picture would only repeat them. */
+export function pictureHelps(d) {
+  if (d.kind !== "term") return true;
+  const n = d.broader.length + d.narrower.length + d.related.length + d.classes.length + (d.memberOf || []).length;
+  return d.broader.length > 1 || n > 5;
 }
 
 /** What uses it, by how ("" when nothing does). */
@@ -592,7 +615,7 @@ export function usedByHtml(d, ctx, { heading = true } = {}) {
 
 export function pageHtml(d, ctx) {
   const { V, O, lang, langName, name, link, parts, links, list, pick, fallback, langAttr, label } = kit(d, ctx);
-  const status = d.status ? ` <span class="badge s-${esc(d.status)}">${esc(d.status)}</span>` : "";
+  const status = d.status ? ` ${statusBadge(d.status)}` : "";
   const out = [];
   const w = what(d.kind);
 
@@ -607,7 +630,7 @@ export function pageHtml(d, ctx) {
   // In short); then how to use it; then reference, lighter and partly folded.
   out.push('<div class="card-top">');
   const [title, titleLang] = pick(d.labels);
-  out.push(`<p class="kind">${esc(PAGE_KINDS[d.kind] || "Property")}</p>`);
+  out.push(`<p class="kind">${KIND_ICONS[d.kind] ? iconSvg(KIND_ICONS[d.kind]) : ""}${esc(PAGE_KINDS[d.kind] || "Property")}</p>`);
   out.push(`<h1${langAttr(titleLang)}>${esc(title || d.id)}${status}</h1>`);
   if (titleLang !== null && titleLang !== lang && titleLang !== "") out.push(`<p class="fallback muted small">No ${esc(langName(lang))} name yet; showing the ${esc(langName(titleLang))} one.</p>`);
   // Under the name: when it last changed and who looks after it, with a jump to whom to ask (the trust signals
@@ -656,12 +679,15 @@ export function pageHtml(d, ctx) {
   }
   const [syns, synLang] = pick(d.synonyms);
   if (syns && syns.length) out.push(`<p${langAttr(synLang)}>${label("Other names", [...syns].sort((a, b) => a.toLowerCase().localeCompare(b.toLowerCase())).map((x) => `<span class="chip">${esc(x)}</span>`).join(""))}</p>`);
-  if (d.summary.length) out.push(summaryHtml(d, ctx));
+  out.push(summaryHtml(d, ctx));
   out.push("</div>");
-  out.push(`<div class="part part-use"><p class="part-head">Using this ${esc(w)}</p>`);
   // How to use it: what it covers (scope) and the usage rules, with the names of other terms in them linked.
+  // The part's heading only above them: never straight on top of Connections.
   const [scope, scopeLang] = pick(d.scope);
   const [rules, rulesLang] = pick(d.usage);
+  const [exs, exLang] = pick(d.examples.texts);
+  const using = scope || (rules && rules.length) || (exs && exs.length) || d.examples.items.length || d.nonExamples.length;
+  out.push(`<div class="part part-use">${using ? `<p class="part-head">Using this ${esc(w)}</p>` : ""}`);
   if (scope || (rules && rules.length)) {
     const kind = d.kind === "term" ? "term" : "class";
     const linked = (text, l) => linkMentions(text, mentionsIn(V, O, text, { lang: l || V.s.defaultLanguage, kind, self: d.key }), (k) => ctx.href(k), esc);
@@ -675,7 +701,6 @@ export function pageHtml(d, ctx) {
 
   // Examples: what the item gives as examples and, for a class, its individuals; non-examples: classes
   // beside it that nothing can be at the same time.
-  const [exs, exLang] = pick(d.examples.texts);
   if ((exs && exs.length) || d.examples.items.length || d.nonExamples.length) {
     out.push('<section class="examples"><h2>Examples</h2>');
     if (exs && exs.length) out.push(`<ul${langAttr(exLang)}>${exs.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`);
@@ -691,7 +716,7 @@ export function pageHtml(d, ctx) {
       ? `<ul class="refs">${d.narrower.map((k) => `<li>${link(k)}${(d.narrowerCodes[k] || []).map((c) => ` <code class="code" title="${esc(c.system ? V.systemName(c.system, lang) : "Code")}">${esc(c.code)}</code>`).join("")}</li>`).join("")}</ul>`
       : list(d.narrower);
     out.push(`<div class="grid3"><div><h3>Broader</h3>${list(d.broader, "Top term of its module")}</div><div><h3>Narrower</h3>${narrower}</div><div><h3>Related</h3>${list(d.related)}</div></div>`);
-    if (d.classes.length) out.push(`<p>${label("Modelled as class", links(d.classes))}</p>`);
+    // Its class is said in In short; the picture only where it shows what the lists can't (pictureHelps).
     if (d.memberOf && d.memberOf.length) out.push(`<p>${label("Member of", links(d.memberOf))}</p>`);
     const apart = new Set((d.notConfusedWith || []).map((x) => x.key)); // already said in the hatnote
     const plain = d.mentionedIn.filter((m) => !apart.has(m.iri));

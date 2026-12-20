@@ -8,15 +8,15 @@
 // On this computer the snapshot has the articles' texts; on the website only their index, and a text is read when its
 // article is opened (design D13).
 
-import { $, h, toast, notice, failed, day } from "./ui.js?v=7345b650fa";
-import { blobSha, ConflictError, articleFile, isPicture } from "./backends.js?v=7345b650fa";
-import { rank } from "./find.js?v=7345b650fa";
-import { articlesHtml } from "./page.js?v=7345b650fa";
+import { $, h, toast, notice, failed, day, darkTheme } from "./ui.js?v=936ae775d3";
+import { blobSha, ConflictError, articleFile, isPicture } from "./backends.js?v=936ae775d3";
+import { rank } from "./find.js?v=936ae775d3";
+import { articlesHtml } from "./page.js?v=936ae775d3";
 import { indexArticles, indexFrom, updateArticle, draftArticle, renderArticle, articlesFor, moduleOfArticle, pageOf,
-  isArticlePath, resolveLink, svgProblem, curieOf, PICTURE_LIMIT, PICTURE_WARN, readFrontMatter, namesToDefine, nameKeys } from "./articles.js?v=7345b650fa";
+  isArticlePath, resolveLink, svgProblem, curieOf, PICTURE_LIMIT, PICTURE_WARN, readFrontMatter, namesToDefine, nameKeys } from "./articles.js?v=936ae775d3";
 import { TOOLS, applyTool, linkQuery, linkChoices, completeLink, pictureExtension, pictureTarget, composeArticle,
-  fieldsOf, articlePathFor, newArticleText, textDiff, relinkText } from "./articleedit.js?v=7345b650fa";
-import { caretPoint } from "./caret.js?v=7345b650fa";
+  fieldsOf, articlePathFor, newArticleText, textDiff, relinkText } from "./articleedit.js?v=936ae775d3";
+import { caretPoint } from "./caret.js?v=936ae775d3";
 
 let E = null; // what app.js shares: {S, V, O, B(), canWrite(), go, pageHash, changed(), refreshChanges, renderTree,
 // setEditor, dialog, closeButton, moreMenu, moduleTitle, MOD}
@@ -156,7 +156,7 @@ function drawDiagrams(box) {
     const s = h("script", { src: m.src });
     if (m.sri) { s.integrity = m.sri; s.crossOrigin = "anonymous"; }
     s.onload = () => {
-      window.mermaid.initialize({ startOnLoad: false, securityLevel: "strict", theme: matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "default" });
+      window.mermaid.initialize({ startOnLoad: false, securityLevel: "strict", theme: darkTheme() ? "dark" : "default" });
       resolve(window.mermaid);
     };
     s.onerror = () => { mermaidLoad = null; reject(new Error("Mermaid couldn't be loaded")); };
@@ -803,7 +803,7 @@ export function articleChanges(list, review = null) {
         }
       }
       return h("section", { class: "ed-review-entity article" },
-        h("h3", {}, title, h("span", { class: "ed-badge" }, "article"), h("small", { class: "muted" }, ` ${x.path} · ${kind}`)),
+        h("h3", {}, title, h("span", { class: "badge" }, "article"), h("small", { class: "muted" }, ` ${x.path} · ${kind}`)),
         review ? review.decide(x, title) : null,
         h("div", { class: "ed-art-review" }, diff, shown),
         review ? review.thread(x, title) : null);
