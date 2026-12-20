@@ -2,7 +2,7 @@
 // is listed as you type (suggest.js), and sent as one suggestion: through the feedback form when the site has
 // the feedback bot, else through GitHub's form. Bundled as assets/suggest.js; runs when the page loads.
 
-import { SEVERAL, changeLines, fieldsOf } from "./suggest.js?v=7ce37a2c95";
+import { SEVERAL, changeLines, fieldsOf } from "./suggest.js?v=0246645023";
 
 const LIMIT = 4000; // what the feedback bot and GitHub's form take
 
