@@ -2,8 +2,8 @@
 // and find and replace in names, synonyms and definitions. Each returns the file changes ({ path, text },
 // text null to delete) for one commit, plus words for the person to check first. Nothing is saved here.
 
-import { NS, iri, lit, termKey } from "./turtle.js?v=195fd2a90f";
-import { closureOf } from "./model.js?v=195fd2a90f";
+import { NS, iri, lit, termKey } from "./turtle.js?v=4faf621fae";
+import { closureOf } from "./model.js?v=4faf621fae";
 
 const SKOS = (n) => NS.skos + n;
 const STATUS = NS.adms + "status";
