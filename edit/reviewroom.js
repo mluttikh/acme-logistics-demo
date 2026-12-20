@@ -12,8 +12,8 @@
 //   changesKey(entity)                                  a short key that changes when the entity's changes do
 //
 // Pure, without the DOM.
-import { parse, serialize, prefixesFor, compareStrings } from "./turtle.js?v=b77bd58f05";
-import { closureOf } from "./model.js?v=b77bd58f05";
+import { parse, serialize, prefixesFor, compareStrings } from "./turtle.js?v=035233a8b5";
+import { closureOf } from "./model.js?v=035233a8b5";
 
 const NS = {
   rdf: "http://www.w3.org/1999/02/22-rdf-syntax-ns#", rdfs: "http://www.w3.org/2000/01/rdf-schema#",

@@ -3,15 +3,15 @@
 // one term per file, only skos:broader stored, skos:topConceptOf when a term has no broader term,
 // status as an ADMS status, owl:deprecated true for deprecated terms.
 
-import { NS, iri, lit, parse, serialize, prefixesFor, termKey, compareStrings } from "./turtle.js?v=b77bd58f05";
-import { Graph, Lookup } from "./store.js?v=b77bd58f05";
-import { rank } from "./find.js?v=b77bd58f05";
-import { NOTATION, codesFrom, codeLiteral, codeSystems, systemOf, systemName } from "./codes.js?v=b77bd58f05";
-import { LIMITS, length, injection } from "./usage.js?v=b77bd58f05";
-import { writingProblems } from "./writing.js?v=b77bd58f05";
-import { ALLOWED } from "./aiready.js?v=b77bd58f05";
-import { MAX_EXPERTS, handle as expertHandle, iriOf as expertIri } from "./experts.js?v=b77bd58f05";
-import { termRules } from "./termrules.js?v=b77bd58f05";
+import { NS, iri, lit, parse, serialize, prefixesFor, termKey, compareStrings } from "./turtle.js?v=035233a8b5";
+import { Graph, Lookup } from "./store.js?v=035233a8b5";
+import { rank } from "./find.js?v=035233a8b5";
+import { NOTATION, codesFrom, codeLiteral, codeSystems, systemOf, systemName } from "./codes.js?v=035233a8b5";
+import { LIMITS, length, injection } from "./usage.js?v=035233a8b5";
+import { writingProblems } from "./writing.js?v=035233a8b5";
+import { ALLOWED } from "./aiready.js?v=035233a8b5";
+import { MAX_EXPERTS, handle as expertHandle, iriOf as expertIri } from "./experts.js?v=035233a8b5";
+import { termRules } from "./termrules.js?v=035233a8b5";
 
 const SKOS = (n) => NS.skos + n;
 const RDF_TYPE = NS.rdf + "type";
