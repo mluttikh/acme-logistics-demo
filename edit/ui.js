@@ -1,6 +1,6 @@
 // Small helpers for building the editor's screens: elements, messages and copies of plain data.
 
-import { iconSvg } from "./icons.js?v=0246645023";
+import { iconSvg } from "./icons.js?v=2e9e7654c5";
 
 export const $ = (sel) => document.querySelector(sel);
 
