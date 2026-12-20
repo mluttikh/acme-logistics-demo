@@ -1,19 +1,19 @@
 // The website's entity pages, made with the editor's own page (page.js) when the site is built: termloom
 // build calls load() once with the project, then render() for the pages, a few hundred at a time (engine.py).
 
-import { Vocabulary } from "./model.js?v=0246645023";
-import { Ontology } from "./ontology.js?v=0246645023";
-import { entity, pageHtml, entityJson, entityText, pictureHelps } from "./page.js?v=0246645023";
-import { toJsonLd } from "./turtle.js?v=0246645023";
-import { lensFigure, lensModel, lensLayout, lensSvgFile, lensMermaid, edgesOf } from "./lens.js?v=0246645023";
-import { mapTree, mapData } from "./map.js?v=0246645023";
-import { beforeModel, changesBetween } from "./compare.js?v=0246645023";
-import { networkGraph, networkLayout, networkData } from "./network.js?v=0246645023";
-import { search as agentSearch, neighbours as agentNeighbours } from "./agent.js?v=0246645023";
-import { withhold, injection } from "./usage.js?v=0246645023";
-import { indexArticles, renderArticle, articlesFor, articleText, curieOf, moduleOfArticle } from "./articles.js?v=0246645023";
-import { rank } from "./find.js?v=0246645023";
-import { similarNames } from "./duplicates.js?v=0246645023";
+import { Vocabulary } from "./model.js?v=2e9e7654c5";
+import { Ontology } from "./ontology.js?v=2e9e7654c5";
+import { entity, pageHtml, entityJson, entityText } from "./page.js?v=2e9e7654c5";
+import { toJsonLd } from "./turtle.js?v=2e9e7654c5";
+import { lensFigure, lensModel, lensLayout, lensSvgFile, lensMermaid, edgesOf } from "./lens.js?v=2e9e7654c5";
+import { mapTree, mapData } from "./map.js?v=2e9e7654c5";
+import { beforeModel, changesBetween } from "./compare.js?v=2e9e7654c5";
+import { networkGraph, networkLayout, networkData } from "./network.js?v=2e9e7654c5";
+import { search as agentSearch, neighbours as agentNeighbours } from "./agent.js?v=2e9e7654c5";
+import { withhold, injection } from "./usage.js?v=2e9e7654c5";
+import { indexArticles, renderArticle, articlesFor, articleText, curieOf, moduleOfArticle } from "./articles.js?v=2e9e7654c5";
+import { rank } from "./find.js?v=2e9e7654c5";
+import { similarNames } from "./duplicates.js?v=2e9e7654c5";
 
 let V = null, O = null, urls = {}, site = "", diff = null, provenance = [], chats = [];
 // The articles (articles.js): {index, texts: {path: text}, url: {id: "a/x.html"}, assets: {path: "a/x.png"},
@@ -158,8 +158,8 @@ export function unload() {
  * The entities a page shows (other than itself), and the broader classes of the classes among them: if one
  * of them changes, the page may change too (an incremental build renders it again).
  */
-function dependencies(d) {
-  const out = new Set();
+function dependencies(d, seen = new Set()) {
+  const out = new Set([...seen].filter((k) => k !== d.key && urls[k]));
   const walk = (x) => {
     if (typeof x === "string") { if (x !== d.key && urls[x]) out.add(x); }
     else if (Array.isArray(x)) for (const y of x) walk(y);
@@ -197,6 +197,7 @@ export function render({ pages }) {
     if (!d) return null;
     const file = V.files.get(d.path);
     const section = articleSection(p.key);
+    const seen = new Set(); // what its picture shows: its siblings too (deps)
     const html = pageHtml(d, {
       V, O, href,
       home: { href: "../index.html", label: "Home" },
@@ -204,7 +205,7 @@ export function render({ pages }) {
       history: p.history || [], historyMore: p.repo ? p.repo.history : "",
       repo: p.repo || null, file: p.file || "", source: file?.text || "",
       formats: urls[p.key] ? formatsOf(d, urls[p.key]) : null,
-      slots: { connections: diff || pictureHelps(d) ? lensFigure(V, O, p.key, { href, ...(diff || {}) }) : "", ...(p.slots || {}) },
+      slots: { connections: lensFigure(V, O, p.key, { href, context: true, seen, ...(diff || {}) }), ...(p.slots || {}) },
       articles: section,
     });
     const page = urls[p.key] || "";
@@ -217,7 +218,7 @@ export function render({ pages }) {
       json: JSON.stringify(entityJson(d, { V, O, page }), null, 1) + "\n",
       jsonld: JSON.stringify(toJsonLd([...(file ? file.triples : []), ...about], { ...V.s.prefixes, ...(file?.prefixes || {}), schema: SCHEMA() }), null, 1) + "\n",
       text: entityText(d, { V, O, page: page && site + page }),
-      deps: dependencies(d),
+      deps: dependencies(d, seen),
     };
   });
 }
