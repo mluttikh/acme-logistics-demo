@@ -61,6 +61,11 @@
  "stewards": [
   "@mluttikh"
  ],
+ "where": [
+  "Shipping",
+  "Shipping unit",
+  "Container"
+ ],
  "summary": [
   {
    "aspect": "is",

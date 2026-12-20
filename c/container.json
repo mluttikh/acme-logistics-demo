@@ -80,6 +80,10 @@
  "stewards": [
   "@mluttikh"
  ],
+ "where": [
+  "Shipping",
+  "Shipping unit"
+ ],
  "summary": [
   {
    "aspect": "is",

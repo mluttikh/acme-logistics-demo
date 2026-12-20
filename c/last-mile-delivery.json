@@ -66,6 +66,10 @@
  "stewards": [
   "@mluttikh"
  ],
+ "where": [
+  "Shipping",
+  "Delivery"
+ ],
  "summary": [
   {
    "aspect": "is",

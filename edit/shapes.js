@@ -6,8 +6,8 @@
 // has no field for (sh:uniqueLang, sh:name, ...) is kept with it, and a property shape the form can't edit
 // (a path that isn't one property, a nested shape, ...) is kept as it is, shown in words.
 
-import { NS, iri, lit, bnode, termKey, compareStrings } from "./turtle.js?v=e0199cb875";
-import { closureOf } from "./model.js?v=e0199cb875";
+import { NS, iri, lit, bnode, termKey, compareStrings } from "./turtle.js?v=e61005cdfa";
+import { closureOf } from "./model.js?v=e61005cdfa";
 
 const SH = (n) => NS.sh + n;
 const RDF_TYPE = NS.rdf + "type";

@@ -9,16 +9,16 @@
 // `entity(V, O, key, {lang})` collects what the page shows, as plain data; `pageHtml(data, ctx)` makes the
 // HTML. Both are pure: no document, no fetch, so they run in the browser, in V8 and in Node.js alike.
 
-import { mentionsIn, linkMentions } from "./mentions.js?v=e0199cb875";
-import { contrastIndex, notConfusedWith, whereWords } from "./contrasts.js?v=e0199cb875";
-import { NS, compareStrings } from "./turtle.js?v=e0199cb875";
-import { handle as expertHandle, stewardHref } from "./experts.js?v=e0199cb875";
-import { LINK_KINDS } from "./model.js?v=e0199cb875";
-import { CHARACTERISTICS, KIND_NAMES, classIndex } from "./ontology.js?v=e0199cb875";
-import { pathsTo } from "./tree.js?v=e0199cb875";
-import { codesOf } from "./codes.js?v=e0199cb875";
-import { iconSvg } from "./icons.js?v=e0199cb875";
-import { countWords, relationship, relationshipShort, relationshipText } from "./relationships.js?v=e0199cb875";
+import { mentionsIn, linkMentions } from "./mentions.js?v=e61005cdfa";
+import { contrastIndex, notConfusedWith, whereWords } from "./contrasts.js?v=e61005cdfa";
+import { NS, compareStrings } from "./turtle.js?v=e61005cdfa";
+import { handle as expertHandle, stewardHref } from "./experts.js?v=e61005cdfa";
+import { LINK_KINDS } from "./model.js?v=e61005cdfa";
+import { CHARACTERISTICS, KIND_NAMES, classIndex } from "./ontology.js?v=e61005cdfa";
+import { pathsTo } from "./tree.js?v=e61005cdfa";
+import { codesOf } from "./codes.js?v=e61005cdfa";
+import { iconSvg } from "./icons.js?v=e61005cdfa";
+import { countWords, relationship, relationshipShort, relationshipText } from "./relationships.js?v=e61005cdfa";
 
 const RDF_TYPE = NS.rdf + "type";
 const SKOS = (x) => NS.skos + x;
@@ -948,7 +948,8 @@ export function entityJson(d, { V, O, page = "" }) {
   rest.experts = rest.experts.map((x) => x.handle);
   if (!rest.experts.length) delete rest.experts;
   if (d.module && d.module.steward) rest.stewards = [d.module.steward];
-  return { iri: key, page, name: nameOf(V, O, key, lang), ...rest, module, summary: summary.map((s) => ({ aspect: s.aspect, text: sentence(V, O, s.parts, lang) })) };
+  const where = [module ? module.title : "", ...(d.paths[0] || []).map(names)].filter(Boolean); // the website's hover cards
+  return { iri: key, page, name: nameOf(V, O, key, lang), ...rest, module, where, summary: summary.map((s) => ({ aspect: s.aspect, text: sentence(V, O, s.parts, lang) })) };
 }
 
 /**
