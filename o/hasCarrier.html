@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>has carrier · Acme Logistics Vocabulary</title>
-<link rel="stylesheet" href="../assets/tokens.css?v=035233a8b5">
-<link rel="stylesheet" href="../assets/style.css?v=035233a8b5">
+<link rel="stylesheet" href="../assets/tokens.css?v=e0199cb875">
+<link rel="stylesheet" href="../assets/style.css?v=e0199cb875">
 <script>(function () {
   var root = document.documentElement, dark = [], locked = false;
   root.classList.add("js");
@@ -38,13 +38,13 @@
     if (e.key === "termloom-theme") { apply(); dispatchEvent(new Event("termloom-theme")); }
   });
   apply();
-})();</script><script src="../assets/search.js?v=035233a8b5" defer></script>
-<script src="../m/shipping.tree.js" defer></script><script src="../assets/app.js?v=035233a8b5" defer></script>
+})();</script><script src="../assets/search.js?v=e0199cb875" defer></script>
+<script src="../m/shipping.tree.js" defer></script><script src="../assets/app.js?v=e0199cb875" defer></script>
 <link rel="alternate" type="text/turtle" href="hasCarrier.ttl">
 <link rel="alternate" type="application/ld+json" href="hasCarrier.jsonld">
 <link rel="alternate" type="application/json" href="hasCarrier.json">
 </head>
-<body class="has-side" data-root="../" data-v="035233a8b5" data-mermaid="https://cdn.jsdelivr.net/npm/mermaid@12.4.1/dist/mermaid.min.js" data-mermaid-sri="sha384-z0cuOi4jvuyyFKlaE/uufTDT1IuX+FasUgwIYWcQpTQbzihEruzZs4waB7YMxREO">
+<body class="has-side" data-root="../" data-v="e0199cb875" data-mermaid="https://cdn.jsdelivr.net/npm/mermaid@12.4.1/dist/mermaid.min.js" data-mermaid-sri="sha384-z0cuOi4jvuyyFKlaE/uufTDT1IuX+FasUgwIYWcQpTQbzihEruzZs4waB7YMxREO">
 <header class="top">
   <div class="wrap top-inner">
     <a class="brand" href="../index.html">Acme Logistics Vocabulary</a><nav class="site-nav" aria-label="Sections">
@@ -82,13 +82,14 @@
 <div class="concept">
   <div>
   <article class="entity entity-object" data-key="https://example.org/acme/def/ontology/hasCarrier"><nav class="crumbs" aria-label="Where it sits"><div><a href="../index.html">Home</a> › <a href="../m/shipping.html#classes">Shipping</a></div></nav>
-<div class="card-top">
+<div class="card-top"><div class="card-lead">
 <p class="kind"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m16 3 4 4-4 4"/><path d="M20 7H4"/><path d="m8 21-4-4 4-4"/><path d="M4 17h16"/></svg>Relationship (object property)</p>
 <h1 lang="en">has carrier <span class="badge s-draft"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10.1 2.182a10 10 0 0 1 3.8 0"/><path d="M13.9 21.818a10 10 0 0 1-3.8 0"/><path d="M17.609 3.721a10 10 0 0 1 2.69 2.7"/><path d="M2.182 13.9a10 10 0 0 1 0-3.8"/><path d="M20.279 17.609a10 10 0 0 1-2.7 2.69"/><path d="M21.818 10.1a10 10 0 0 1 0 3.8"/><path d="M3.721 6.391a10 10 0 0 1 2.7-2.69"/><path d="M6.391 20.279a10 10 0 0 1-2.69-2.7"/></svg>Draft</span></h1>
-<p class="meta muted small">Changed 19 December 2026 · steward <a href="https://github.com/mluttikh" rel="noopener">@mluttikh</a> · <a href="#ask">Ask a question</a></p>
 <p class="definition" lang="en">The <a class="mention" href="../o/Party.html">party</a> that transports the <a class="mention" href="../o/Shipment.html">shipment</a>.</p>
 <p class="fb-jump">Is this right? <a href="#fb-title">Ask or comment</a> · <a href="#fb-title">Suggest a change</a></p>
 <section class="summary" aria-label="In short"><ul><li class="aspect-is" title="What it is"><strong>has carrier</strong> links <a href="../o/Shipment.html" title="A collection of goods transported together from one shipper to one consignee under a single transport contract.">Shipment</a> to <a href="../o/Carrier.html" title="A company that physically transports shipments on our behalf.">Carrier</a>.</li><li class="aspect-has" title="What it has">Each Shipment links to at most one Carrier; each Carrier is linked from any number of Shipments (many-to-one).</li><li class="aspect-has" title="What it has">It is at most one value.</li></ul></section>
+</div>
+<aside class="facts-box" aria-label="About this property"><dl><dt>Module</dt><dd><a href="../m/shipping.html#classes">Shipping</a></dd><dt>Steward</dt><dd><a href="https://github.com/mluttikh" rel="noopener">@mluttikh</a></dd><dt>Changed</dt><dd>19 December 2026</dd><dt>Short form</dt><dd><code>acmeo:hasCarrier</code> <button type="button" class="copy js-only" data-copy="https://example.org/acme/def/ontology/hasCarrier" title="Copy the full identifier">Copy</button></dd><dt>As data</dt><dd><a href="hasCarrier.ttl">Turtle</a> · <a href="hasCarrier.jsonld">JSON-LD</a> · <a href="hasCarrier.json">JSON</a></dd></dl><p class="facts-actions"><a href="#ask">Ask a question</a> · <a href="https://github.com/mluttikh/acme-logistics-demo/blob/main/vocab/shipping/_ontology/hasCarrier.ttl" rel="noopener">View on GitHub</a></p></aside>
 </div>
 <div class="part part-use">
 <h2>Connections</h2><figure class="graph-wrap lens-wrap"><svg class="lens" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 434 96" width="434" height="96" aria-hidden="true" data-focus="https://example.org/acme/def/ontology/hasCarrier"><defs><marker id="lens-up" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11 Z" class="lens-head-open"/></marker><marker id="lens-to" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" class="lens-head"/></marker></defs><path d="M96,47 C131,47 131,47 166,47" class="lens-e lens-domain" marker-end="url(#lens-to)"/><path d="M268,47 C303,47 303,47 338,47" class="lens-e lens-range" marker-end="url(#lens-to)"/><a href="../o/hasCarrier.html" tabindex="-1"><g class="lens-n lens-object lens-focus" transform="translate(166,30)" data-key="https://example.org/acme/def/ontology/hasCarrier"><title>has carrier (relationship)</title><rect x="0" y="0" width="102" height="34" rx="7"/><text x="51" y="17" text-anchor="middle" dominant-baseline="central">has carrier</text></g></a><a href="../o/Shipment.html" tabindex="-1"><g class="lens-n lens-class" transform="translate(12,30)" data-key="https://example.org/acme/def/ontology/Shipment"><title>Shipment (class)</title><rect x="0" y="0" width="84" height="34" rx="17"/><text x="42" y="17" text-anchor="middle" dominant-baseline="central">Shipment</text></g></a><a href="../o/Carrier.html" tabindex="-1"><g class="lens-n lens-class" transform="translate(338,30)" data-key="https://example.org/acme/def/ontology/Carrier"><title>Carrier (class)</title><rect x="0" y="0" width="84" height="34" rx="17"/><text x="42" y="17" text-anchor="middle" dominant-baseline="central">Carrier</text></g></a></svg><figcaption><details class="lens-words"><summary>The picture in words</summary><ul class="lens-list"><li><a href="../o/Shipment.html">Shipment</a> can have <a href="../o/hasCarrier.html">has carrier</a></li><li><a href="../o/hasCarrier.html">has carrier</a> has as its value <a href="../o/Carrier.html">Carrier</a></li></ul></details></figcaption></figure>
@@ -102,7 +103,7 @@
 <p class="ask muted small" id="ask"><span class="label">Ask about this property</span> <a href="https://github.com/mluttikh" rel="noopener">@mluttikh</a> (steward of Shipping)</p>
 </div>
 <div class="part part-ref"><p class="part-head">Reference</p>
-<section class="history"><h2>History</h2><ol class="history"><li><span class="muted small">19 December 2026</span> Rules for terms, and how many carriers a shipment has <span class="muted small">· mluttikh</span></li><li><span class="muted small">5 December 2026</span> Shipping becomes an ontology: classes, properties and rules next to the terms <span class="muted small">· mluttikh</span></li></ol><p class="muted small">Contributors: mluttikh. <a href="https://github.com/mluttikh/acme-logistics-demo/commits/main/vocab/shipping/_ontology/hasCarrier.ttl">All changes</a></p></section>
+<details class="ref-fold history"><summary><h2>History</h2> <span class="muted small">last changed 19 December 2026</span></summary><ol class="history"><li><span class="muted small">19 December 2026</span> Rules for terms, and how many carriers a shipment has <span class="muted small">· mluttikh</span></li><li><span class="muted small">5 December 2026</span> Shipping becomes an ontology: classes, properties and rules next to the terms <span class="muted small">· mluttikh</span></li></ol><p class="muted small">Contributors: mluttikh. <a href="https://github.com/mluttikh/acme-logistics-demo/commits/main/vocab/shipping/_ontology/hasCarrier.ttl">All changes</a></p></details>
 <details class="expert"><summary>Technical details</summary><p><span class="label">Identifier</span> <code class="iri">https://example.org/acme/def/ontology/hasCarrier</code> <button type="button" class="copy js-only" data-copy="https://example.org/acme/def/ontology/hasCarrier">Copy</button></p><p><span class="label">Short form</span> <code>acmeo:hasCarrier</code> · <span class="label">File</span> <code>vocab/shipping/_ontology/hasCarrier.ttl</code></p><p><a href="https://github.com/mluttikh/acme-logistics-demo/blob/main/vocab/shipping/_ontology/hasCarrier.ttl">View on GitHub</a> · <a href="https://github.com/mluttikh/acme-logistics-demo/commits/main/vocab/shipping/_ontology/hasCarrier.ttl">Change history</a> · <a href="https://github.com/mluttikh/acme-logistics-demo/edit/main/vocab/shipping/_ontology/hasCarrier.ttl">Edit file</a></p><pre class="source"><code>@prefix acme: &lt;https://example.org/acme/def/&gt; .
 @prefix acmeo: &lt;https://example.org/acme/def/ontology/&gt; .
 @prefix adms: &lt;http://www.w3.org/ns/adms#&gt; .
