@@ -13,7 +13,7 @@
 //   d/<key>    words of definitions starting with <key>: {word: [ids]}
 // A key is the first two letters of a word; one with too many entries is split into keys one letter longer
 // (its own words stay under it), and one that can't be split is written in pages, best first.
-import { Query, normalize, words } from "./find.js?v=2a5ad0081d";
+import { Query, normalize, words } from "./find.js?v=49e7b9249a";
 
 export const CHUNK = 32; // entries per e/ file: a page of results loads a few small files
 const MAX_NAMES = 800; // candidates per n/ file before it is split
