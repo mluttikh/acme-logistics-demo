@@ -3,11 +3,11 @@
 // Mirrors src/termloom/ontology.py (identifiers, datatypes in words, describe, values), consistency.py
 // (classes that can never have members) and validate.py (_individual_checks).
 
-import { NS, iri, lit, bnode, parse, termKey, compareStrings } from "./turtle.js?v=5a2d57ceb9";
-import { closureOf } from "./model.js?v=5a2d57ceb9";
-import { Graph, Lookup } from "./store.js?v=5a2d57ceb9";
-import { rank } from "./find.js?v=5a2d57ceb9";
-import { readExpression, writeExpression, expressionText, parseExpression, incomplete, restrictionsIn, facetWords, partsOf, facetDatatype } from "./expressions.js?v=5a2d57ceb9";
+import { NS, iri, lit, bnode, parse, termKey, compareStrings } from "./turtle.js?v=2d74b29311";
+import { closureOf } from "./model.js?v=2d74b29311";
+import { Graph, Lookup } from "./store.js?v=2d74b29311";
+import { rank } from "./find.js?v=2d74b29311";
+import { readExpression, writeExpression, expressionText, parseExpression, incomplete, restrictionsIn, facetWords, partsOf, facetDatatype } from "./expressions.js?v=2d74b29311";
 
 const RDF_TYPE = NS.rdf + "type";
 const RDF_FIRST = NS.rdf + "first";
