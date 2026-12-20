@@ -3,43 +3,43 @@
 // Locally (`termloom edit`) saves go to the project's files; on the website they become commits on a
 // personal branch, and "Submit for review" opens a pull request.
 
-import { Vocabulary, LINK_KINDS, TEXT_FIELDS, slugify, isWebAddress, textsOf } from "./model.js?v=195fd2a90f";
-import { FIELD_PATHS, SCREEN_FIELDS, screenRows, writeRules, impact } from "./termrules.js?v=195fd2a90f";
-import { Ontology, KIND_NAMES, CHARACTERISTICS, classId, propertyId, classIndex } from "./ontology.js?v=195fd2a90f";
-import { NS } from "./turtle.js?v=195fd2a90f";
-import { expressionWords, ExpressionError, facetDatatype } from "./expressions.js?v=195fd2a90f";
-import { Shapes, SEVERITIES } from "./shapes.js?v=195fd2a90f";
-import { LocalBackend, GitHubBackend, ConflictError, blobSha, tokenUrl, checkToken, refusal, moduleRequest } from "./backends.js?v=195fd2a90f";
-import { exportSheet, columnHelp, writeXlsx, toCsv, readTable, planImport, sentence } from "./sheet.js?v=195fd2a90f";
-import { mergePlan, deprecatePlan, moveBranchPlan, replacePlan, renamePlan, branchOf } from "./bulk.js?v=195fd2a90f";
-import { lensView } from "./lensview.js?v=195fd2a90f";
-import { kindOf } from "./lens.js?v=195fd2a90f";
-import { mapTree } from "./map.js?v=195fd2a90f";
-import { mapView } from "./mapview.js?v=195fd2a90f";
-import { beforeModel, changesBetween } from "./compare.js?v=195fd2a90f";
-import { consequences, proposalEffects } from "./consequences.js?v=195fd2a90f";
-import { usesOf, usedBy, dataEffects, requests } from "./datause.js?v=195fd2a90f";
-import { joinsOf, plural as pluralOf, relationship, relationshipText } from "./relationships.js?v=195fd2a90f";
-import { proposalChanges, leaveOut, overlaps, aboutComment, threads, reviewBody } from "./reviewroom.js?v=195fd2a90f";
-import { Graph } from "./store.js?v=195fd2a90f";
-import { readPattern, fillPattern } from "./patterns.js?v=195fd2a90f";
-import { similarNames } from "./duplicates.js?v=195fd2a90f";
-import { mentionsIn } from "./mentions.js?v=195fd2a90f";
-import { LIMITS, length, injection } from "./usage.js?v=195fd2a90f";
-import { MAX_EXPERTS, handle as expertHandle, iriOf as expertIri } from "./experts.js?v=195fd2a90f";
-import { MATCH_KINDS, lookupSources, suggestLocal, lookupOutside, matchesOf, mappingPlan } from "./lookup.js?v=195fd2a90f";
-import { moduleSwitcher } from "./switcher.js?v=195fd2a90f";
-import { inboxItems, stillOpen, asksCount } from "./inbox.js?v=195fd2a90f";
-import { $, h, icon, placeIcons, clone, toast, notice, failed, plainError, day, markActive } from "./ui.js?v=195fd2a90f";
-import { VirtualList, treeRows, pathsTo } from "./tree.js?v=195fd2a90f";
-import { rank, reason } from "./find.js?v=195fd2a90f";
-import { entity, pageHtml, pictureHelps, historyHtml, summaryHtml, usedByHtml, moreHtml, PAGE_KINDS, termTexts } from "./page.js?v=195fd2a90f";
-import { oneSided, whereWords } from "./contrasts.js?v=195fd2a90f";
-import { definitionHelp } from "./define.js?v=195fd2a90f";
+import { Vocabulary, LINK_KINDS, TEXT_FIELDS, slugify, isWebAddress, textsOf } from "./model.js?v=4faf621fae";
+import { FIELD_PATHS, SCREEN_FIELDS, screenRows, writeRules, impact } from "./termrules.js?v=4faf621fae";
+import { Ontology, KIND_NAMES, CHARACTERISTICS, classId, propertyId, classIndex } from "./ontology.js?v=4faf621fae";
+import { NS } from "./turtle.js?v=4faf621fae";
+import { expressionWords, ExpressionError, facetDatatype } from "./expressions.js?v=4faf621fae";
+import { Shapes, SEVERITIES } from "./shapes.js?v=4faf621fae";
+import { LocalBackend, GitHubBackend, ConflictError, blobSha, tokenUrl, checkToken, refusal, moduleRequest } from "./backends.js?v=4faf621fae";
+import { exportSheet, columnHelp, writeXlsx, toCsv, readTable, planImport, sentence } from "./sheet.js?v=4faf621fae";
+import { mergePlan, deprecatePlan, moveBranchPlan, replacePlan, renamePlan, branchOf } from "./bulk.js?v=4faf621fae";
+import { lensView } from "./lensview.js?v=4faf621fae";
+import { kindOf } from "./lens.js?v=4faf621fae";
+import { mapTree } from "./map.js?v=4faf621fae";
+import { mapView } from "./mapview.js?v=4faf621fae";
+import { beforeModel, changesBetween } from "./compare.js?v=4faf621fae";
+import { consequences, proposalEffects } from "./consequences.js?v=4faf621fae";
+import { usesOf, usedBy, dataEffects, requests } from "./datause.js?v=4faf621fae";
+import { joinsOf, plural as pluralOf, relationship, relationshipText } from "./relationships.js?v=4faf621fae";
+import { proposalChanges, leaveOut, overlaps, aboutComment, threads, reviewBody } from "./reviewroom.js?v=4faf621fae";
+import { Graph } from "./store.js?v=4faf621fae";
+import { readPattern, fillPattern } from "./patterns.js?v=4faf621fae";
+import { similarNames } from "./duplicates.js?v=4faf621fae";
+import { mentionsIn } from "./mentions.js?v=4faf621fae";
+import { LIMITS, length, injection } from "./usage.js?v=4faf621fae";
+import { MAX_EXPERTS, handle as expertHandle, iriOf as expertIri } from "./experts.js?v=4faf621fae";
+import { MATCH_KINDS, lookupSources, suggestLocal, lookupOutside, matchesOf, mappingPlan } from "./lookup.js?v=4faf621fae";
+import { moduleSwitcher } from "./switcher.js?v=4faf621fae";
+import { inboxItems, stillOpen, asksCount } from "./inbox.js?v=4faf621fae";
+import { $, h, icon, placeIcons, clone, toast, notice, failed, plainError, day, markActive } from "./ui.js?v=4faf621fae";
+import { VirtualList, treeRows, pathsTo } from "./tree.js?v=4faf621fae";
+import { rank, reason } from "./find.js?v=4faf621fae";
+import { entity, pageHtml, pictureHelps, historyHtml, summaryHtml, usedByHtml, moreHtml, PAGE_KINDS, termTexts } from "./page.js?v=4faf621fae";
+import { oneSided, whereWords } from "./contrasts.js?v=4faf621fae";
+import { definitionHelp } from "./define.js?v=4faf621fae";
 import { setupArticles, articlesOn, isArticleFile, overlayArticle, loadStale, articleRows, drawArticleRow, articleHits, renderArticles,
-  newArticleDialog, openNewArticle, openArticle, articleSection, fillArticleSection, writeAction, describePath, undoGroup, articleChanges, articleTodo, renderArticleTodo, staleKnown } from "./articleview.js?v=195fd2a90f";
-import { articlesLeftOut, articlesReviewLines } from "./articleedit.js?v=195fd2a90f";
-import { FACETS, VALUE_NAMES, facetRows as tableRows, filterRows, facetCounts, queryOrder, queues, viewText, readView, viewPath, viewKind } from "./facets.js?v=195fd2a90f";
+  newArticleDialog, openNewArticle, openArticle, articleSection, fillArticleSection, writeAction, describePath, undoGroup, articleChanges, articleTodo, renderArticleTodo, staleKnown } from "./articleview.js?v=4faf621fae";
+import { articlesLeftOut, articlesReviewLines } from "./articleedit.js?v=4faf621fae";
+import { FACETS, VALUE_NAMES, facetRows as tableRows, filterRows, facetCounts, queryOrder, queues, viewText, readView, viewPath, viewKind } from "./facets.js?v=4faf621fae";
 
 const TOKEN_KEY = "termloom-editor-token";
 
@@ -413,6 +413,50 @@ function setLayout(on) {
   refreshInbox();
   toast(on ? "This is the new layout, a preview. ⌘K, then “old layout”, goes back." : "Back to the old layout.");
 }
+
+// -- Essentials or Full view (new layout): each person's choice, never automatic ---------------------------
+
+/** Essentials shows what most people need to describe a term: its name and definition, connections, how to use
+ * it, examples and status. It hides the parts below unless they hold something, and the structural actions say
+ * "available in Full view" rather than going away. What's hidden lists them all; the palette still finds them.
+ * Full, the default, shows everything. docs/contributing (Where things go) asks each new field or action to say
+ * which view it is in. */
+const VIEW_KEY = "termloom.editor.view";
+const essentials = () => { try { return isShell() && localStorage.getItem(VIEW_KEY) === "essentials"; } catch { return false; } };
+/** What Essentials hides: [its name, what it is, the section's title on the form (if it is one)]. */
+const ESSENTIALS_HIDES = [
+  ["In the ontology", "The classes that model the term, for data and AI. Shown when it has one.", "In the ontology"],
+  ["Used by", "What refers to the term: other terms, classes and data. Check it before changing what a term means.", "Used by"],
+  ["Technical details", "The identifier, the file and the term as it will be saved (Turtle).", "Technical details"],
+  ["Module", "Moving a term to another module.", null],
+  ["Merge, move a branch, change the identifier, delete", "The structural actions. They stay in More actions, marked \"Full view\", and say where to find them.", null],
+];
+function setView(ess) {
+  try { if (ess) localStorage.setItem(VIEW_KEY, "essentials"); else localStorage.removeItem(VIEW_KEY); } catch { /* private mode */ }
+  route();
+  toast(ess ? "Essentials view: fewer fields and actions. What's hidden says which." : "Full view: every field and action.",
+    { action: { label: "Undo", run: () => setView(!ess) } });
+}
+/** The switch, for the Workspace's Your work. */
+function viewSwitch() {
+  const ess = essentials();
+  const b = (on, label) => h("button", { type: "button", class: on === ess ? "on" : "", "aria-pressed": String(on === ess), onclick: () => { if (on !== ess) setView(on); } }, label);
+  return h("div", { class: "ed-view-switch" }, h("div", { class: "ed-tabs", role: "group", "aria-label": "View" }, b(false, "Full"), b(true, "Essentials")),
+    h("p", { class: "muted small" }, ess ? ["Fewer fields and actions. ", h("button", { type: "button", class: "ed-btn link small", onclick: whatsHidden }, "What's hidden")]
+      : "Every field and action. Essentials shows what most people need."));
+}
+/** Every feature Essentials hides, with what it is, and the way back. */
+function whatsHidden() {
+  dialog(h("h2", {}, "What's hidden in Essentials"),
+    h("p", {}, "Essentials shows a term's name and definition, connections, how to use it, examples and status. These are out of the way:"),
+    h("dl", { class: "ed-hidden-list" }, ESSENTIALS_HIDES.flatMap(([name, what]) => [h("dt", {}, name), h("dd", {}, what)])),
+    h("p", { class: "muted small" }, "A part that holds something for the open term still shows. The palette (", h("kbd", {}, `${MOD}K`), ") finds every action in both views."),
+    h("div", { class: "ed-actions" }, h("button", { type: "button", class: "ed-btn primary", onclick: () => { $("#ed-dialog").close(); setView(false); } }, "Switch to Full view"), closeButton("Close")));
+}
+/** A structural action in Essentials: said, with the way to it, rather than left out. */
+const fullOnly = (what) => () => dialog(h("h2", {}, `${what}: in Full view`),
+  h("p", {}, `${what} changes the structure of the vocabulary, so it is in Full view. The palette (${MOD}K) also finds it.`),
+  h("div", { class: "ed-actions" }, h("button", { type: "button", class: "ed-btn primary", onclick: () => { $("#ed-dialog").close(); setView(false); } }, "Switch to Full view"), closeButton("Close")));
 
 /** The status bar's right end: how many terms, classes and properties of the module have problems, as a link to
  * them (the checks run in a worker, so this comes a moment later). */
@@ -1700,7 +1744,7 @@ function projectChecks() {
   // that crashed is replaced, and a failure is tried once more before the page says so.
   const once = () => new Promise((resolve) => {
     try {
-      if (!checksWorker) checksWorker = new Worker("checks-worker.js?v=195fd2a90f", { type: "module" });
+      if (!checksWorker) checksWorker = new Worker("checks-worker.js?v=4faf621fae", { type: "module" });
       const worker = checksWorker;
       const id = `${Date.now()}-${Math.random()}`;
       const done = (result, why) => {
@@ -1733,7 +1777,7 @@ function projectChecks() {
 }
 
 async function loadRules() {
-  if (!rulesInfo) rulesInfo = await fetch("rules.json?v=195fd2a90f").then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
+  if (!rulesInfo) rulesInfo = await fetch("rules.json?v=4faf621fae").then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
   return rulesInfo;
 }
 
@@ -1892,6 +1936,7 @@ function renderInbox() {
         h("ul", { class: "ed-ws-modules" }, S.modules.map((m) => h("li", {}, h("a", { href: `#module=${m.id}` }, m.title),
           h("small", { class: "muted" }, ` · ${m.stageLabel ? m.stageLabel.toLowerCase() + ", " : ""}${counts[m.id] || 0} terms${m.steward ? ` · ${m.steward}` : ""}`)))),
         canAddModule() ? h("p", {}, h("button", { type: "button", class: "ed-btn link", onclick: newModuleDialog }, S.mode === "local" ? "+ New module" : "+ Ask for a new module")) : null,
+        h("h3", {}, "View"), viewSwitch(),
         h("p", { class: "small" }, h("a", { href: "#rules" }, "Rules for terms"), ": how many of each field a term may have."),
         h("p", { class: "small" }, h("button", { type: "button", class: "ed-btn link", onclick: () => setLayout(false) }, "Go back to the old layout"))))));
   drawSavedViews(saved, currentRows(checksRun && checksRun.version === V.version && checksRun.done ? checksRun.done : null));
@@ -3037,6 +3082,7 @@ function renderForm() {
         form.isNew ? null : moreMenu(termActions(form.iri, (run) => run)))));
   foldSections($(".ed-form"), termSummaries(form, lang, others));
   if (isShell() && !ro) addFieldMenu($(".ed-form"), form, lang, sourceBox);
+  if (essentials()) essentialsForm($(".ed-form"), form, sourceBox);
   addHelp($(".ed-form"));
   trackVisits($(".ed-form"));
   const hint = $(".ed-form [data-field=status] + .ed-hint");
@@ -3044,6 +3090,23 @@ function renderForm() {
   updateFormState();
   renderTree();
   if (pendingAction && !form.isNew) { const run = pendingAction; pendingAction = null; run(); }
+}
+
+/** Essentials (new layout): the parts of the form ESSENTIALS_HIDES names are out of the way, unless they hold
+ * something for this term, and a line says so, with What's hidden and the way to Full view. */
+function essentialsForm(formEl, form, sourceBox) {
+  const holds = { "In the ontology": O.classesOfTerm(form.iri).length > 0 };
+  const hid = [];
+  for (const sec of formEl.querySelectorAll(":scope > .ed-section")) {
+    const title = sec.querySelector(":scope > h2, :scope > summary > h2, :scope > summary > strong")?.firstChild?.textContent;
+    const hide = ESSENTIALS_HIDES.find(([, , t]) => t && t === title);
+    if (hide && !holds[title]) { sec.hidden = true; hid.push(hide[0]); }
+  }
+  const moduleField = formEl.querySelector('[data-field="module"]');
+  if (moduleField && !form.isNew) { moduleField.hidden = true; hid.push("Module"); }
+  formEl.insertBefore(h("p", { class: "ed-ess-line muted small" }, `Essentials view: ${hid.join(", ") || "nothing here"} ${hid.length === 1 ? "is" : "are"} out of the way. `,
+    h("button", { type: "button", class: "ed-btn link small", onclick: whatsHidden }, "What's hidden"), " · ",
+    h("button", { type: "button", class: "ed-btn link small", onclick: () => setView(false) }, "Full view")), sourceBox.nextSibling);
 }
 
 /** What + Add field offers (new layout): { name, section, field, adds (the button that adds one) }; `whole`: the
@@ -3174,14 +3237,17 @@ function peek(list, at) {
 function termActions(v, wrap) {
   const t = V.terms.get(v);
   const live = t && !["deprecated", "withdrawn"].includes(t.status);
+  // In Essentials the structural ones stay in the menu and say where they are (fullOnly).
+  const ess = essentials();
+  const full = (label, what, run) => (ess ? { label: `${label} · Full view`, run: fullOnly(what) } : { label, run });
   return [
-    canWrite ? { label: "Merge into another term…", run: wrap(askMerge) } : null,
+    canWrite ? full("Merge into another term…", "Merging two terms", wrap(askMerge)) : null,
     canWrite && S.modules.length > 1 && V.childrenOf(v).some((k) => V.terms.get(k).module === t.module)
-      ? { label: "Move with its narrower terms…", run: wrap(askMoveBranch) } : null,
+      ? full("Move with its narrower terms…", "Moving a branch", wrap(askMoveBranch)) : null,
     canWrite && live ? { label: "Deprecate…", run: wrap(askDeprecate) } : null,
-    canWrite && live ? { label: "Change identifier…", run: wrap(askRename) } : null,
+    canWrite && live ? full("Change identifier…", "Changing the identifier", wrap(askRename)) : null,
     { label: "Copy link", run: copyLink },
-    canWrite ? { label: "Delete term…", run: wrap(askDelete), danger: true } : null,
+    canWrite ? { ...full("Delete term…", "Deleting a term", wrap(askDelete)), danger: !ess } : null,
   ];
 }
 
@@ -4725,6 +4791,8 @@ function actions() {
   for (const m of S.modules) if (m.id !== module) add(`Go to module ${m.title}`, () => go(`module=${m.id}`), "", true, { rare: true });
   add("Keyboard shortcuts", showShortcuts, "?", true, { also: "keys hotkeys help" });
   add(isShell() ? "Go back to the old layout" : "Try the new layout (a preview)", () => setLayout(!isShell()), "", true, { also: "layout shell status bar design preview old new", rare: true });
+  add(essentials() ? "Full view: every field and action" : "Essentials view: fewer fields and actions", () => setView(!essentials()), "", isShell(), { also: "simple simpler advanced expert basic view mode", rare: true });
+  add("What's hidden in Essentials", whatsHidden, "", essentials(), { also: "hidden missing where", rare: true });
   if (window.termloomTheme && !window.termloomTheme.locked) {
     const theme = window.termloomTheme();
     add("Theme: light mode", () => window.termloomTheme("light"), "", theme !== "light", { also: "colours appearance", rare: true });
