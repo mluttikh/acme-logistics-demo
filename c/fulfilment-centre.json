@@ -62,6 +62,11 @@
  "stewards": [
   "@mluttikh"
  ],
+ "where": [
+  "Warehousing",
+  "Warehouse",
+  "Distribution centre"
+ ],
  "summary": [
   {
    "aspect": "is",
