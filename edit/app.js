@@ -3,43 +3,43 @@
 // Locally (`termloom edit`) saves go to the project's files; on the website they become commits on a
 // personal branch, and "Submit for review" opens a pull request.
 
-import { Vocabulary, LINK_KINDS, TEXT_FIELDS, slugify, isWebAddress, textsOf } from "./model.js?v=4faf621fae";
-import { FIELD_PATHS, SCREEN_FIELDS, screenRows, writeRules, impact } from "./termrules.js?v=4faf621fae";
-import { Ontology, KIND_NAMES, CHARACTERISTICS, classId, propertyId, classIndex } from "./ontology.js?v=4faf621fae";
-import { NS } from "./turtle.js?v=4faf621fae";
-import { expressionWords, ExpressionError, facetDatatype } from "./expressions.js?v=4faf621fae";
-import { Shapes, SEVERITIES } from "./shapes.js?v=4faf621fae";
-import { LocalBackend, GitHubBackend, ConflictError, blobSha, tokenUrl, checkToken, refusal, moduleRequest } from "./backends.js?v=4faf621fae";
-import { exportSheet, columnHelp, writeXlsx, toCsv, readTable, planImport, sentence } from "./sheet.js?v=4faf621fae";
-import { mergePlan, deprecatePlan, moveBranchPlan, replacePlan, renamePlan, branchOf } from "./bulk.js?v=4faf621fae";
-import { lensView } from "./lensview.js?v=4faf621fae";
-import { kindOf } from "./lens.js?v=4faf621fae";
-import { mapTree } from "./map.js?v=4faf621fae";
-import { mapView } from "./mapview.js?v=4faf621fae";
-import { beforeModel, changesBetween } from "./compare.js?v=4faf621fae";
-import { consequences, proposalEffects } from "./consequences.js?v=4faf621fae";
-import { usesOf, usedBy, dataEffects, requests } from "./datause.js?v=4faf621fae";
-import { joinsOf, plural as pluralOf, relationship, relationshipText } from "./relationships.js?v=4faf621fae";
-import { proposalChanges, leaveOut, overlaps, aboutComment, threads, reviewBody } from "./reviewroom.js?v=4faf621fae";
-import { Graph } from "./store.js?v=4faf621fae";
-import { readPattern, fillPattern } from "./patterns.js?v=4faf621fae";
-import { similarNames } from "./duplicates.js?v=4faf621fae";
-import { mentionsIn } from "./mentions.js?v=4faf621fae";
-import { LIMITS, length, injection } from "./usage.js?v=4faf621fae";
-import { MAX_EXPERTS, handle as expertHandle, iriOf as expertIri } from "./experts.js?v=4faf621fae";
-import { MATCH_KINDS, lookupSources, suggestLocal, lookupOutside, matchesOf, mappingPlan } from "./lookup.js?v=4faf621fae";
-import { moduleSwitcher } from "./switcher.js?v=4faf621fae";
-import { inboxItems, stillOpen, asksCount } from "./inbox.js?v=4faf621fae";
-import { $, h, icon, placeIcons, clone, toast, notice, failed, plainError, day, markActive } from "./ui.js?v=4faf621fae";
-import { VirtualList, treeRows, pathsTo } from "./tree.js?v=4faf621fae";
-import { rank, reason } from "./find.js?v=4faf621fae";
-import { entity, pageHtml, pictureHelps, historyHtml, summaryHtml, usedByHtml, moreHtml, PAGE_KINDS, termTexts } from "./page.js?v=4faf621fae";
-import { oneSided, whereWords } from "./contrasts.js?v=4faf621fae";
-import { definitionHelp } from "./define.js?v=4faf621fae";
+import { Vocabulary, LINK_KINDS, TEXT_FIELDS, slugify, isWebAddress, textsOf } from "./model.js?v=db526cdcd2";
+import { FIELD_PATHS, SCREEN_FIELDS, screenRows, writeRules, impact } from "./termrules.js?v=db526cdcd2";
+import { Ontology, KIND_NAMES, CHARACTERISTICS, classId, propertyId, classIndex } from "./ontology.js?v=db526cdcd2";
+import { NS } from "./turtle.js?v=db526cdcd2";
+import { expressionWords, ExpressionError, facetDatatype } from "./expressions.js?v=db526cdcd2";
+import { Shapes, SEVERITIES } from "./shapes.js?v=db526cdcd2";
+import { LocalBackend, GitHubBackend, ConflictError, blobSha, tokenUrl, checkToken, refusal, moduleRequest } from "./backends.js?v=db526cdcd2";
+import { exportSheet, columnHelp, writeXlsx, toCsv, readTable, planImport, sentence } from "./sheet.js?v=db526cdcd2";
+import { mergePlan, deprecatePlan, moveBranchPlan, replacePlan, renamePlan, branchOf } from "./bulk.js?v=db526cdcd2";
+import { lensView } from "./lensview.js?v=db526cdcd2";
+import { kindOf } from "./lens.js?v=db526cdcd2";
+import { mapTree } from "./map.js?v=db526cdcd2";
+import { mapView } from "./mapview.js?v=db526cdcd2";
+import { beforeModel, changesBetween } from "./compare.js?v=db526cdcd2";
+import { consequences, proposalEffects } from "./consequences.js?v=db526cdcd2";
+import { usesOf, usedBy, dataEffects, requests } from "./datause.js?v=db526cdcd2";
+import { joinsOf, plural as pluralOf, relationship, relationshipText } from "./relationships.js?v=db526cdcd2";
+import { proposalChanges, leaveOut, overlaps, aboutComment, threads, reviewBody } from "./reviewroom.js?v=db526cdcd2";
+import { Graph } from "./store.js?v=db526cdcd2";
+import { readPattern, fillPattern } from "./patterns.js?v=db526cdcd2";
+import { similarNames } from "./duplicates.js?v=db526cdcd2";
+import { mentionsIn } from "./mentions.js?v=db526cdcd2";
+import { LIMITS, length, injection } from "./usage.js?v=db526cdcd2";
+import { MAX_EXPERTS, handle as expertHandle, iriOf as expertIri } from "./experts.js?v=db526cdcd2";
+import { MATCH_KINDS, lookupSources, suggestLocal, lookupOutside, matchesOf, mappingPlan } from "./lookup.js?v=db526cdcd2";
+import { moduleSwitcher } from "./switcher.js?v=db526cdcd2";
+import { inboxItems, stillOpen, asksCount } from "./inbox.js?v=db526cdcd2";
+import { $, h, icon, placeIcons, clone, toast, notice, failed, plainError, day, markActive } from "./ui.js?v=db526cdcd2";
+import { VirtualList, treeRows, pathsTo } from "./tree.js?v=db526cdcd2";
+import { rank, reason } from "./find.js?v=db526cdcd2";
+import { entity, pageHtml, pictureHelps, historyHtml, summaryHtml, usedByHtml, moreHtml, PAGE_KINDS, termTexts } from "./page.js?v=db526cdcd2";
+import { oneSided, whereWords } from "./contrasts.js?v=db526cdcd2";
+import { definitionHelp } from "./define.js?v=db526cdcd2";
 import { setupArticles, articlesOn, isArticleFile, overlayArticle, loadStale, articleRows, drawArticleRow, articleHits, renderArticles,
-  newArticleDialog, openNewArticle, openArticle, articleSection, fillArticleSection, writeAction, describePath, undoGroup, articleChanges, articleTodo, renderArticleTodo, staleKnown } from "./articleview.js?v=4faf621fae";
-import { articlesLeftOut, articlesReviewLines } from "./articleedit.js?v=4faf621fae";
-import { FACETS, VALUE_NAMES, facetRows as tableRows, filterRows, facetCounts, queryOrder, queues, viewText, readView, viewPath, viewKind } from "./facets.js?v=4faf621fae";
+  newArticleDialog, openNewArticle, openArticle, articleSection, fillArticleSection, writeAction, describePath, undoGroup, articleChanges, articleTodo, renderArticleTodo, staleKnown } from "./articleview.js?v=db526cdcd2";
+import { articlesLeftOut, articlesReviewLines } from "./articleedit.js?v=db526cdcd2";
+import { FACETS, VALUE_NAMES, facetRows as tableRows, filterRows, facetCounts, queryOrder, queues, viewText, readView, viewPath, viewKind } from "./facets.js?v=db526cdcd2";
 
 const TOKEN_KEY = "termloom-editor-token";
 
@@ -249,6 +249,7 @@ async function connect() {
     }
     const token = sessionStorage.getItem(TOKEN_KEY);
     B = token ? new GitHubBackend(S, token) : null;
+    if (B) B.step = (text) => { if (isShell()) saveStatus(text); }; // slow steps, said in the status bar
   }
   if (!B) {
     canWrite = false;
@@ -869,6 +870,52 @@ function askLeave(hash) {
       h("button", { class: "ed-btn", type: "button", onclick: () => { $("#ed-dialog").close(); editor.dirty = false; go(hash); } }, "Discard changes"),
       closeButton("Keep editing")));
   (canSave ? saveAndGo : $("#ed-dialog").querySelector("button")).focus();
+}
+
+// -- the split Save (new layout, on GitHub): save, or save and submit for review ------------------------
+
+const SAVE_KEY = "termloom.editor.saveThen";
+const submitAfter = () => { try { return localStorage.getItem(SAVE_KEY) === "submit"; } catch { return false; } };
+/** Whether Save can go on to submitting: the new layout, on GitHub, with changes not yet submitted. */
+const splitSave = () => isShell() && !!B && B.kind === "github" && !B.pull;
+
+/** Saves with `run` (save or saveItem); with "Save and submit…" chosen, then shows the changes to check and
+ * submit, once it saved (or there was nothing to save). */
+async function saveThen(run) {
+  const then = splitSave() && submitAfter();
+  await run();
+  if (then && !isDirty()) showChanges();
+}
+
+/** The form's Save, with its choice beside it in the new layout on GitHub: Save (into your changes) or Save and
+ * submit… (then check your changes and submit them); the last choice is remembered. In review, Save says
+ * where the change goes: to the proposal. */
+function saveButtons(saveBtn, run) {
+  if (!isShell() || !B || B.kind !== "github") return [saveBtn];
+  const base = saveBtn.textContent; // Save, or Add term
+  if (B.pull) {
+    if (base === "Save") saveBtn.textContent = `Save to proposal #${B.pull.number}`;
+    saveBtn.title = "Adds this change to your proposal, which waits for a review. Nothing is published until a maintainer approves it.";
+    editor.saveLabel = saveBtn.textContent;
+    return [saveBtn];
+  }
+  const label = () => { saveBtn.textContent = submitAfter() ? `${base} and submit…` : base; editor.saveLabel = saveBtn.textContent; };
+  label();
+  const menu = h("details", { class: "ed-menu ed-save-menu" });
+  const choose = (submit) => {
+    try { if (submit) localStorage.setItem(SAVE_KEY, "submit"); else localStorage.removeItem(SAVE_KEY); } catch { /* private mode */ }
+    menu.open = false;
+    label();
+    saveThen(run);
+  };
+  const item = (submit, text, sub) => h("button", { type: "button", class: "ed-menu-item", role: "menuitemradio", "aria-checked": String(submitAfter() === submit),
+    onclick: () => choose(submit) }, h("span", {}, text), h("small", { class: "muted" }, sub));
+  menu.append(h("summary", { class: "ed-btn primary ed-save-more", "aria-label": "Save options" }),
+    h("div", { class: "ed-menu-list", role: "menu" },
+      item(false, base, "Keep it in your changes, to submit later"),
+      item(true, `${base} and submit…`, "Then check your changes and submit them for review")));
+  menu.addEventListener("toggle", () => menu.querySelectorAll("[role=menuitemradio]").forEach((b, i) => b.setAttribute("aria-checked", String(submitAfter() === (i === 1)))));
+  return [h("span", { class: "ed-split" }, saveBtn, menu)];
 }
 
 /** Save what is open: a term's or class's form, or an article. */
@@ -1744,7 +1791,7 @@ function projectChecks() {
   // that crashed is replaced, and a failure is tried once more before the page says so.
   const once = () => new Promise((resolve) => {
     try {
-      if (!checksWorker) checksWorker = new Worker("checks-worker.js?v=4faf621fae", { type: "module" });
+      if (!checksWorker) checksWorker = new Worker("checks-worker.js?v=db526cdcd2", { type: "module" });
       const worker = checksWorker;
       const id = `${Date.now()}-${Math.random()}`;
       const done = (result, why) => {
@@ -1777,7 +1824,7 @@ function projectChecks() {
 }
 
 async function loadRules() {
-  if (!rulesInfo) rulesInfo = await fetch("rules.json?v=4faf621fae").then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
+  if (!rulesInfo) rulesInfo = await fetch("rules.json?v=db526cdcd2").then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
   return rulesInfo;
 }
 
@@ -2974,7 +3021,7 @@ function renderForm() {
 
   const problems = h("ul", { class: "ed-problems", "aria-live": "polite" });
   editor.problemsEl = problems;
-  const saveBtn = h("button", { class: "ed-btn primary", type: "button", onclick: (e) => { slowWay(e, "save"); save(); } }, form.isNew ? "Add term" : "Save");
+  const saveBtn = h("button", { class: "ed-btn primary", type: "button", onclick: (e) => { slowWay(e, "save"); saveThen(save); } }, form.isNew ? "Add term" : "Save");
   const status = h("span", { class: "ed-status", role: "status" }, savedNote(form.iri));
   editor.saveBtn = saveBtn;
   editor.saveLabel = saveBtn.textContent;
@@ -3075,7 +3122,7 @@ function renderForm() {
     effectsBox(),
     problems,
     ro ? h("p", { class: "muted" }, B ? "You can't change this term here." : ["Viewing only. ", h("a", { href: "#signin" }, "Sign in"), " to make changes."])
-      : h("div", { class: "ed-actions" }, saveBtn,
+      : h("div", { class: "ed-actions" }, ...saveButtons(saveBtn, save),
         h("button", { class: "ed-btn", type: "button", onclick: discard }, form.isNew ? "Cancel" : "Undo changes"),
         form.isNew || !atStage(form.module, "taxonomy") ? null : h("button", { class: "ed-btn", type: "button", onclick: () => quickAdd({ module: form.module, broader: [form.iri] }) }, "+ Narrower term"),
         status,
@@ -5152,7 +5199,7 @@ function renderItemForm() {
   editor.sourceBox = sourceBox;
   const problems = h("ul", { class: "ed-problems", "aria-live": "polite" });
   editor.problemsEl = problems;
-  const saveBtn = h("button", { class: "ed-btn primary", type: "button", onclick: (e) => { slowWay(e, "save"); saveItem(); } }, form.isNew ? `Add ${what(form.kind)}` : "Save");
+  const saveBtn = h("button", { class: "ed-btn primary", type: "button", onclick: (e) => { slowWay(e, "save"); saveThen(saveItem); } }, form.isNew ? `Add ${what(form.kind)}` : "Save");
   const status = h("span", { class: "ed-status", role: "status" }, savedNote(form.iri));
   editor.saveBtn = saveBtn;
   editor.saveLabel = saveBtn.textContent;
@@ -5287,7 +5334,7 @@ function renderItemForm() {
     form.isNew ? null : onPage(feedbackSection(form.iri)),
     ...sections, form.isNew ? null : onPage(historySection(editor.file.path)), sourceBox, effectsBox(), problems,
     ro ? h("p", { class: "muted" }, B ? `You can't change this ${what(form.kind)} here.` : ["Viewing only. ", h("a", { href: "#signin" }, "Sign in"), " to make changes."])
-      : h("div", { class: "ed-actions" }, saveBtn,
+      : h("div", { class: "ed-actions" }, ...saveButtons(saveBtn, saveItem),
         h("button", { class: "ed-btn", type: "button", onclick: discard }, form.isNew ? "Cancel" : "Undo changes"),
         form.isNew || !isClass ? null : h("button", { class: "ed-btn", type: "button", onclick: () => go(`newclass=${form.module}&under=${encodeURIComponent(editor.id)}`) }, "+ Narrower class"),
         form.isNew || !isClass ? null : h("button", { class: "ed-btn", type: "button", onclick: () => go(`newproperty=${form.module}&domain=${encodeURIComponent(editor.id)}`) }, "+ Property"),
@@ -5878,6 +5925,9 @@ async function showChanges() {
     }
   }
   const hidden = new Set(movedFrom.values());
+  // Before submitting (new layout, on GitHub): what changed in each, with Change beside it (GOV.UK's check
+  // your answers).
+  const checking = splitSave() && changed.size > 0;
   const items = [...changed.entries()].filter(([path]) => !hidden.has(path)).map(([path, st]) => {
     const t = byPath.get(path);
     const label = t ? labelOf(t) : fileId(path);
@@ -5887,10 +5937,15 @@ async function showChanges() {
       onclick: async () => { undoBtn.disabled = true; await undo(path); } }, "Undo") : null;
     const other = !t && describePath(path);
     return h("li", {}, t ? h("a", { href: hrefOf(t), onclick: () => dlg.close() }, label) : other && other.href ? h("a", { href: other.href, onclick: () => dlg.close() }, label) : h("span", {}, label),
-      h("span", { class: "muted small" }, ` · ${kind}`), undoBtn);
+      h("span", { class: "muted small" }, ` · ${kind}`),
+      checking && t && !isRemoved(st) ? h("a", { class: "small ed-change-link", href: `${hrefOf(t)}&edit`, onclick: () => dlg.close(), "aria-label": `Change ${label}` }, "Change") : null,
+      undoBtn,
+      checking && t && kind === "changed" ? h("small", { class: "ed-change-what muted", dataset: { path } }) : null);
   });
   const close = h("button", { class: "ed-btn", type: "button", onclick: () => dlg.close() }, "Close");
-  const parts = [h("h2", {}, "Your changes"), items.length ? h("ul", { class: "ed-changes" }, items) : h("p", { class: "muted" }, "No changes yet.")];
+  const parts = [h("h2", {}, checking ? "Check your changes" : "Your changes"),
+    checking ? h("p", { class: "small muted" }, "What you changed, before you submit it. Change opens it; Undo puts back the published version.") : null,
+    items.length ? h("ul", { class: "ed-changes" }, items) : h("p", { class: "muted" }, "No changes yet.")];
   if (B.kind === "local") {
     parts.push(h("p", { class: "small muted" }, "These changes are in your project folder. Commit them with Git and open a pull request, as usual."));
     parts.push(h("div", { class: "ed-actions" }, close));
@@ -5936,15 +5991,19 @@ async function showChanges() {
         const closes = answered.filter((a) => a.box.checked).map((a) => `Closes #${a.f.number}`).join("\n");
         await B.submit(title.value.trim() || "Vocabulary changes",
           `${body.value.trim() ? body.value.trim() + "\n\n" : ""}${list}\n\n${closes ? closes + "\n\n" : ""}_Made with the termloom editor. The checks and a preview website follow in a few minutes._`);
+        saveStatus("");
         await refreshChanges();
         showChanges();
       } catch (e) {
+        saveStatus("");
         submit.disabled = false;
         submit.textContent = "Submit for review";
         failed("Could not submit", e);
       }
     } }, "Submit for review");
     parts.push(h("p", { class: "small" }, "When you're done, submit your changes. The maintainers review them, and the checks and a preview website show what changes."),
+      checking ? h("p", { class: "ed-not-published" }, h("strong", {}, "Nothing is published until a maintainer approves it."),
+        " Until then you can change or undo anything here, and the website shows the published version.") : null,
       h("label", { class: "ed-field" }, h("span", {}, "Title"), title),
       h("label", { class: "ed-field" }, h("span", {}, "Description"), h("span", { class: "ed-hint" }, "Optional."), body),
       answered.length ? h("fieldset", { class: "ed-field ed-answers" }, h("legend", {}, "This answers feedback"),
@@ -5952,8 +6011,34 @@ async function showChanges() {
         answered.map(({ f, box }) => h("label", { class: "ed-check" }, box, ` #${f.number} ${f.title}`))) : null,
       h("div", { class: "ed-actions" }, submit, close));
   } else parts.push(h("div", { class: "ed-actions" }, close));
-  dlg.replaceChildren(...parts);
+  dlg.replaceChildren(...parts.filter(Boolean)); // a part left out is null, not the word
   if (!dlg.open) dlg.showModal();
+  if (checking) changeWords(dlg);
+}
+
+/** In Check your changes: which fields of each changed term or class differ from the published version. */
+async function changeWords(dlg) {
+  const slots = [...dlg.querySelectorAll(".ed-change-what")];
+  if (!slots.length) return;
+  try {
+    await changesNow();
+  } catch { return; }
+  const was = beforeCache && beforeCache.was;
+  if (!was || !dlg.open) return;
+  for (const slot of slots) {
+    const path = slot.dataset.path;
+    const t = [...V.terms.values(), ...O.items.values()].find((x) => x.path === path);
+    if (!t) continue;
+    let words = "";
+    if (V.terms.has(t.iri) && was.V.terms.has(t.iri)) {
+      const b = was.V.terms.get(t.iri);
+      words = Vocabulary.describe(was.V.toForm(t.iri, was.V.files.get(b.path).triples, b.module), V.toForm(t.iri, V.files.get(path).triples, t.module));
+    } else if (O.items.has(t.iri) && was.O.items.has(t.iri)) {
+      const b = was.O.items.get(t.iri);
+      words = changedFields(was.O.toForm(t.iri, was.V.files.get(b.path).triples, b.module), O.toForm(t.iri, V.files.get(path).triples, t.module)).join(", ");
+    }
+    slot.textContent = words ? `Changed: ${words}` : "";
+  }
 }
 
 /** Put back the official version of a changed file, and of the other changed files with the same terms
