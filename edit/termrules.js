@@ -13,7 +13,7 @@
 // an error, as in SHACL). sh:deactivated true turns a shape off. Where the shapes say nothing about how many,
 // the defaults below hold.
 
-import { NS, termKey, iri, lit, compareStrings } from "./turtle.js?v=82d414d6c5";
+import { NS, termKey, iri, lit, compareStrings } from "./turtle.js?v=2a5ad0081d";
 
 const SH = (n) => NS.sh + n;
 const SKOS = (n) => NS.skos + n;
