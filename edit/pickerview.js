@@ -15,7 +15,7 @@
 // window.termloom.picker(input, options) does the same from a script; window.termloom.find(text, options)
 // gives the terms for a text.
 
-import { pickerIndex, pickerFind, resolve, describe, nameIn } from "./picker.js?v=7345b650fa";
+import { pickerIndex, pickerFind, resolve, describe, nameIn } from "./picker.js?v=936ae775d3";
 
 const SCRIPT = document.currentScript && document.currentScript.src;
 const ROOT = SCRIPT ? new URL("../", SCRIPT).href : new URL("./", location.href).href;
@@ -104,6 +104,8 @@ export function picker(input, given = {}) {
   const status = el("span", { class: "tl-picker-sr", role: "status", "aria-live": "polite" });
   wrap.append(input, hidden, list, status);
   Object.assign(input, { autocomplete: "off", spellcheck: false });
+  // No password manager's icon in it (each has its own marker: LastPass, 1Password, Bitwarden, Dashlane).
+  for (const [k, v] of [["data-lpignore", "true"], ["data-1p-ignore", ""], ["data-bwignore", ""], ["data-form-type", "other"]]) input.setAttribute(k, v);
   input.setAttribute("role", "combobox");
   input.setAttribute("aria-autocomplete", "list");
   input.setAttribute("aria-expanded", "false");

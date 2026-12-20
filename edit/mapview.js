@@ -13,7 +13,7 @@
 //   without narrower ones), Escape zooms out, Home goes back to the whole map. Every move is said in
 //   words (an aria-live region). The map is never the only way: the module pages list every term.
 // - Zooming is animated, unless the system asks for reduced motion.
-import { mapLayout, mapColours, MODES, KINDS, MULTI, NO_DEFINITION, NO_NAME } from "./map.js?v=7345b650fa";
+import { mapLayout, mapColours, MODES, KINDS, MULTI, NO_DEFINITION, NO_NAME } from "./map.js?v=936ae775d3";
 
 const ONE = { terms: "term", classes: "class" };
 const MAX_COLUMNS = 5; // depths shown side by side
@@ -67,7 +67,7 @@ export function mapView(tree, { start = 0, today = new Date().toISOString().slic
   const root = el("section", { class: "map" });
   const select = el("select", { class: "map-mode", "aria-label": "Colour by" }, ...modes.map((m) => el("option", { value: m }, MODES[m].name)));
   select.value = mode;
-  const find = el("input", { type: "search", class: "map-find", placeholder: `Find in the map`, "aria-label": "Find in the map", autocomplete: "off" });
+  const find = el("input", { type: "search", class: "map-find", placeholder: `Find in the map`, "aria-label": "Find in the map", autocomplete: "off", "data-lpignore": "true", "data-1p-ignore": "", "data-bwignore": "", "data-form-type": "other" }); // no password manager's icon
   const found = el("span", { class: "map-found muted small", "aria-live": "polite" });
   const legend = el("ul", { class: "map-legend", "aria-label": "Colours" });
   const removedNote = (tree.removed || []).length
@@ -405,7 +405,9 @@ export function mapView(tree, { start = 0, today = new Date().toISOString().slic
     draw();
   }
   if (typeof ResizeObserver === "function") new ResizeObserver(resize).observe(stage);
-  if (typeof matchMedia === "function") matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", () => { readColours(); renderLegend(); uploadColours(); draw(); });
+  const recolour = () => { readColours(); renderLegend(); uploadColours(); draw(); };
+  if (typeof matchMedia === "function") matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", recolour);
+  if (typeof addEventListener === "function") addEventListener("termloom-theme", recolour); // the theme switch
 
   // Once it is in the page (its colours come from the page's style).
   requestAnimationFrame(() => {

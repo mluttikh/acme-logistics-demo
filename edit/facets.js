@@ -5,8 +5,8 @@
 // Counting follows faceted search: the counts of a facet's values are those of the rows that pass every
 // other facet's filter, so choosing a second value of the same facet adds to what is shown.
 
-import { rank } from "./find.js?v=7345b650fa";
-import { AI_CHECKS } from "./aiready.js?v=7345b650fa";
+import { rank } from "./find.js?v=936ae775d3";
+import { AI_CHECKS } from "./aiready.js?v=936ae775d3";
 
 /** The facets, in the order the table shows them. `values` lists the values in a fixed order, if any. */
 export const FACETS = [
@@ -228,9 +228,9 @@ export function queues(rows, rules = {}, { languages = [] } = {}) {
     q("errors", "Errors to fix", "Problems that stop a change from being accepted.", { severity: ["error"] }),
     q("warnings", "Warnings", "Worth a look; they don't stop a change.", { severity: ["warning"] }),
     q("definitions", "No definition yet", "Terms, classes and properties without a definition in the main language.", { definition: ["missing"] }),
-    q("alone", "On their own", "Terms and classes with no broader and no narrower ones.", { place: ["alone"] }),
+    q("alone", "Not linked to other terms", "Terms and classes with no broader and no narrower ones.", { place: ["alone"] }),
     q("drafts", "Drafts", "Not approved yet.", { status: ["draft"] }),
-    q("ai", "Not ready for AI", "Terms, classes and properties that miss a check of readiness for data and AI.", { ready: AI_CHECKS.map((c) => c.key) }),
+    q("ai", "Missing details for data and AI", "Terms, classes and properties that miss a check of readiness for data and AI.", { ready: AI_CHECKS.map((c) => c.key) }),
     q("feedback", "Open feedback", "Questions and suggestions from readers of the website.", { feedback: ["open"] }),
     q("changed", "Your changes", "What you changed in this session.", { changed: ["changed"] }),
   ];
