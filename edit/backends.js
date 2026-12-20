@@ -1,4 +1,4 @@
-import { waitingItems } from "./waiting.js?v=afbe520a91";
+import { waitingItems } from "./waiting.js?v=b77bd58f05";
 // Where the editor reads and writes files. Both backends offer the same calls:
 //   start()                 -> { user, canWrite, note }
 //   read(path)              -> { text, sha } or null if the file doesn't exist; a picture of an article: { base64, sha }
@@ -214,8 +214,8 @@ export class LocalBackend {
   }
 
   /** ai: the AI drafts used on the form, for termloom to record where the saved text came from. */
-  async commit(changes, message, ai = []) {
-    return this.call("POST", "commit", { changes, message, ...(ai.length ? { ai } : {}) });
+  async commit(changes, message, ai = [], discarded = []) {
+    return this.call("POST", "commit", { changes, message, ...(ai.length ? { ai } : {}), ...(discarded.length ? { discarded } : {}) });
   }
 
   async original(path) {
