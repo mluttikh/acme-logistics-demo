@@ -3,43 +3,43 @@
 // Locally (`termloom edit`) saves go to the project's files; on the website they become commits on a
 // personal branch, and "Submit for review" opens a pull request.
 
-import { Vocabulary, LINK_KINDS, TEXT_FIELDS, slugify, isWebAddress, textsOf } from "./model.js?v=6fdd78c013";
-import { FIELD_PATHS, SCREEN_FIELDS, screenRows, writeRules, impact } from "./termrules.js?v=6fdd78c013";
-import { Ontology, KIND_NAMES, CHARACTERISTICS, classId, propertyId, classIndex } from "./ontology.js?v=6fdd78c013";
-import { NS } from "./turtle.js?v=6fdd78c013";
-import { expressionWords, ExpressionError, facetDatatype } from "./expressions.js?v=6fdd78c013";
-import { Shapes, SEVERITIES } from "./shapes.js?v=6fdd78c013";
-import { LocalBackend, GitHubBackend, ConflictError, blobSha, tokenUrl, checkToken, refusal, moduleRequest } from "./backends.js?v=6fdd78c013";
-import { exportSheet, columnHelp, writeXlsx, toCsv, readTable, planImport, sentence } from "./sheet.js?v=6fdd78c013";
-import { mergePlan, deprecatePlan, moveBranchPlan, replacePlan, renamePlan, branchOf } from "./bulk.js?v=6fdd78c013";
-import { lensView } from "./lensview.js?v=6fdd78c013";
-import { kindOf } from "./lens.js?v=6fdd78c013";
-import { mapTree } from "./map.js?v=6fdd78c013";
-import { mapView } from "./mapview.js?v=6fdd78c013";
-import { beforeModel, changesBetween } from "./compare.js?v=6fdd78c013";
-import { consequences, proposalEffects } from "./consequences.js?v=6fdd78c013";
-import { usesOf, usedBy, dataEffects, requests } from "./datause.js?v=6fdd78c013";
-import { joinsOf, plural as pluralOf, relationship, relationshipText } from "./relationships.js?v=6fdd78c013";
-import { proposalChanges, leaveOut, overlaps, aboutComment, threads, reviewBody, wordDiff, proposalSummary, changesKey } from "./reviewroom.js?v=6fdd78c013";
-import { Graph } from "./store.js?v=6fdd78c013";
-import { readPattern, fillPattern } from "./patterns.js?v=6fdd78c013";
-import { similarNames } from "./duplicates.js?v=6fdd78c013";
-import { mentionsIn } from "./mentions.js?v=6fdd78c013";
-import { LIMITS, length, injection } from "./usage.js?v=6fdd78c013";
-import { MAX_EXPERTS, handle as expertHandle, iriOf as expertIri } from "./experts.js?v=6fdd78c013";
-import { MATCH_KINDS, lookupSources, suggestLocal, lookupOutside, matchesOf, mappingPlan } from "./lookup.js?v=6fdd78c013";
-import { moduleSwitcher } from "./switcher.js?v=6fdd78c013";
-import { inboxItems, stillOpen, asksCount } from "./inbox.js?v=6fdd78c013";
-import { $, h, icon, placeIcons, clone, toast, notice, failed, plainError, day, markActive } from "./ui.js?v=6fdd78c013";
-import { VirtualList, treeRows, pathsTo } from "./tree.js?v=6fdd78c013";
-import { rank, reason } from "./find.js?v=6fdd78c013";
-import { entity, pageHtml, pictureHelps, historyHtml, summaryHtml, usedByHtml, moreHtml, PAGE_KINDS, termTexts } from "./page.js?v=6fdd78c013";
-import { oneSided, whereWords } from "./contrasts.js?v=6fdd78c013";
-import { definitionHelp } from "./define.js?v=6fdd78c013";
+import { Vocabulary, LINK_KINDS, TEXT_FIELDS, slugify, isWebAddress, textsOf } from "./model.js?v=7ce37a2c95";
+import { FIELD_PATHS, SCREEN_FIELDS, screenRows, writeRules, impact } from "./termrules.js?v=7ce37a2c95";
+import { Ontology, KIND_NAMES, CHARACTERISTICS, classId, propertyId, classIndex } from "./ontology.js?v=7ce37a2c95";
+import { NS } from "./turtle.js?v=7ce37a2c95";
+import { expressionWords, ExpressionError, facetDatatype } from "./expressions.js?v=7ce37a2c95";
+import { Shapes, SEVERITIES } from "./shapes.js?v=7ce37a2c95";
+import { LocalBackend, GitHubBackend, ConflictError, blobSha, tokenUrl, checkToken, refusal, moduleRequest } from "./backends.js?v=7ce37a2c95";
+import { exportSheet, columnHelp, writeXlsx, toCsv, readTable, planImport, sentence } from "./sheet.js?v=7ce37a2c95";
+import { mergePlan, deprecatePlan, moveBranchPlan, replacePlan, renamePlan, branchOf } from "./bulk.js?v=7ce37a2c95";
+import { lensView } from "./lensview.js?v=7ce37a2c95";
+import { kindOf } from "./lens.js?v=7ce37a2c95";
+import { mapTree } from "./map.js?v=7ce37a2c95";
+import { mapView } from "./mapview.js?v=7ce37a2c95";
+import { beforeModel, changesBetween } from "./compare.js?v=7ce37a2c95";
+import { consequences, proposalEffects } from "./consequences.js?v=7ce37a2c95";
+import { usesOf, usedBy, dataEffects, requests } from "./datause.js?v=7ce37a2c95";
+import { joinsOf, plural as pluralOf, relationship, relationshipText } from "./relationships.js?v=7ce37a2c95";
+import { proposalChanges, leaveOut, overlaps, aboutComment, threads, reviewBody, wordDiff, proposalSummary, changesKey } from "./reviewroom.js?v=7ce37a2c95";
+import { Graph } from "./store.js?v=7ce37a2c95";
+import { readPattern, fillPattern } from "./patterns.js?v=7ce37a2c95";
+import { similarNames } from "./duplicates.js?v=7ce37a2c95";
+import { mentionsIn } from "./mentions.js?v=7ce37a2c95";
+import { LIMITS, length, injection } from "./usage.js?v=7ce37a2c95";
+import { MAX_EXPERTS, handle as expertHandle, iriOf as expertIri } from "./experts.js?v=7ce37a2c95";
+import { MATCH_KINDS, lookupSources, suggestLocal, lookupOutside, matchesOf, mappingPlan } from "./lookup.js?v=7ce37a2c95";
+import { moduleSwitcher } from "./switcher.js?v=7ce37a2c95";
+import { inboxItems, stillOpen, asksCount } from "./inbox.js?v=7ce37a2c95";
+import { $, h, icon, placeIcons, clone, toast, notice, failed, plainError, day, markActive } from "./ui.js?v=7ce37a2c95";
+import { VirtualList, treeRows, pathsTo } from "./tree.js?v=7ce37a2c95";
+import { rank, reason } from "./find.js?v=7ce37a2c95";
+import { entity, pageHtml, pictureHelps, historyHtml, summaryHtml, usedByHtml, moreHtml, PAGE_KINDS, termTexts } from "./page.js?v=7ce37a2c95";
+import { oneSided, whereWords } from "./contrasts.js?v=7ce37a2c95";
+import { definitionHelp } from "./define.js?v=7ce37a2c95";
 import { setupArticles, articlesOn, isArticleFile, overlayArticle, loadStale, articleRows, drawArticleRow, articleHits, renderArticles,
-  newArticleDialog, openNewArticle, openArticle, articleSection, fillArticleSection, writeAction, describePath, undoGroup, articleChanges, articleTodo, renderArticleTodo, staleKnown } from "./articleview.js?v=6fdd78c013";
-import { articlesLeftOut, articlesReviewLines } from "./articleedit.js?v=6fdd78c013";
-import { FACETS, VALUE_NAMES, facetRows as tableRows, filterRows, facetCounts, queryOrder, queues, viewText, readView, viewPath, viewKind } from "./facets.js?v=6fdd78c013";
+  newArticleDialog, openNewArticle, openArticle, articleSection, fillArticleSection, writeAction, describePath, undoGroup, articleChanges, articleTodo, renderArticleTodo, staleKnown } from "./articleview.js?v=7ce37a2c95";
+import { articlesLeftOut, articlesReviewLines } from "./articleedit.js?v=7ce37a2c95";
+import { FACETS, VALUE_NAMES, facetRows as tableRows, filterRows, facetCounts, queryOrder, queues, viewText, readView, viewPath, viewKind } from "./facets.js?v=7ce37a2c95";
 
 const TOKEN_KEY = "termloom-editor-token";
 
@@ -1791,7 +1791,7 @@ function projectChecks() {
   // that crashed is replaced, and a failure is tried once more before the page says so.
   const once = () => new Promise((resolve) => {
     try {
-      if (!checksWorker) checksWorker = new Worker("checks-worker.js?v=6fdd78c013", { type: "module" });
+      if (!checksWorker) checksWorker = new Worker("checks-worker.js?v=7ce37a2c95", { type: "module" });
       const worker = checksWorker;
       const id = `${Date.now()}-${Math.random()}`;
       const done = (result, why) => {
@@ -1824,7 +1824,7 @@ function projectChecks() {
 }
 
 async function loadRules() {
-  if (!rulesInfo) rulesInfo = await fetch("rules.json?v=6fdd78c013").then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
+  if (!rulesInfo) rulesInfo = await fetch("rules.json?v=7ce37a2c95").then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
   return rulesInfo;
 }
 
