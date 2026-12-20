@@ -33,13 +33,13 @@
 // to http(s), mailto, the same page and files in the folder, pictures only from the folder, formulas with KaTeX's
 // trust: false, diagrams left as text for Mermaid's strict mode in the browser, and every text escaped.
 
-import { markdownit } from "./markdownit.js?v=5a2d57ceb9";
-import { mdfootnote } from "./mdfootnote.js?v=5a2d57ceb9";
-import { katex } from "./katex.js?v=5a2d57ceb9";
-import { mentionsIn } from "./mentions.js?v=5a2d57ceb9";
-import { injection } from "./usage.js?v=5a2d57ceb9";
-import { Vocabulary } from "./model.js?v=5a2d57ceb9";
-import { Ontology } from "./ontology.js?v=5a2d57ceb9";
+import { markdownit } from "./markdownit.js?v=2d74b29311";
+import { mdfootnote } from "./mdfootnote.js?v=2d74b29311";
+import { katex } from "./katex.js?v=2d74b29311";
+import { mentionsIn } from "./mentions.js?v=2d74b29311";
+import { injection } from "./usage.js?v=2d74b29311";
+import { Vocabulary } from "./model.js?v=2d74b29311";
+import { Ontology } from "./ontology.js?v=2d74b29311";
 
 const ERROR = "error", WARNING = "warning", INFO = "info";
 const ORDER = { error: 0, warning: 1, info: 2 };
