@@ -1,19 +1,19 @@
 // The website's entity pages, made with the editor's own page (page.js) when the site is built: termloom
 // build calls load() once with the project, then render() for the pages, a few hundred at a time (engine.py).
 
-import { Vocabulary } from "./model.js?v=2e9e7654c5";
-import { Ontology } from "./ontology.js?v=2e9e7654c5";
-import { entity, pageHtml, entityJson, entityText } from "./page.js?v=2e9e7654c5";
-import { toJsonLd } from "./turtle.js?v=2e9e7654c5";
-import { lensFigure, lensModel, lensLayout, lensSvgFile, lensMermaid, edgesOf } from "./lens.js?v=2e9e7654c5";
-import { mapTree, mapData } from "./map.js?v=2e9e7654c5";
-import { beforeModel, changesBetween } from "./compare.js?v=2e9e7654c5";
-import { networkGraph, networkLayout, networkData } from "./network.js?v=2e9e7654c5";
-import { search as agentSearch, neighbours as agentNeighbours } from "./agent.js?v=2e9e7654c5";
-import { withhold, injection } from "./usage.js?v=2e9e7654c5";
-import { indexArticles, renderArticle, articlesFor, articleText, curieOf, moduleOfArticle } from "./articles.js?v=2e9e7654c5";
-import { rank } from "./find.js?v=2e9e7654c5";
-import { similarNames } from "./duplicates.js?v=2e9e7654c5";
+import { Vocabulary } from "./model.js?v=82d414d6c5";
+import { Ontology } from "./ontology.js?v=82d414d6c5";
+import { entity, pageHtml, entityJson, entityText } from "./page.js?v=82d414d6c5";
+import { toJsonLd } from "./turtle.js?v=82d414d6c5";
+import { BAND, lensFigure, lensModel, lensLayout, lensSvgFile, lensMermaid, edgesOf } from "./lens.js?v=82d414d6c5";
+import { mapTree, mapData } from "./map.js?v=82d414d6c5";
+import { beforeModel, changesBetween } from "./compare.js?v=82d414d6c5";
+import { networkGraph, networkLayout, networkData } from "./network.js?v=82d414d6c5";
+import { search as agentSearch, neighbours as agentNeighbours } from "./agent.js?v=82d414d6c5";
+import { withhold, injection } from "./usage.js?v=82d414d6c5";
+import { indexArticles, renderArticle, articlesFor, articleText, curieOf, moduleOfArticle } from "./articles.js?v=82d414d6c5";
+import { rank } from "./find.js?v=82d414d6c5";
+import { similarNames } from "./duplicates.js?v=82d414d6c5";
 
 let V = null, O = null, urls = {}, site = "", diff = null, provenance = [], chats = [];
 // The articles (articles.js): {index, texts: {path: text}, url: {id: "a/x.html"}, assets: {path: "a/x.png"},
@@ -205,7 +205,7 @@ export function render({ pages }) {
       history: p.history || [], historyMore: p.repo ? p.repo.history : "",
       repo: p.repo || null, file: p.file || "", source: file?.text || "",
       formats: urls[p.key] ? formatsOf(d, urls[p.key]) : null,
-      slots: { connections: lensFigure(V, O, p.key, { href, context: true, seen, ...(diff || {}) }), ...(p.slots || {}) },
+      slots: { connections: lensFigure(V, O, p.key, { href, context: true, band: BAND, seen, ...(diff || {}) }), ...(p.slots || {}) },
       articles: section,
     });
     const page = urls[p.key] || "";

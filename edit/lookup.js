@@ -2,7 +2,7 @@
 // service involved), and, only if the project switched them on (lookups in ontology.yaml), Wikidata and
 // Skosmos vocabularies. Those receive the name being looked up, and only when someone clicks.
 
-import { NS, iri } from "./turtle.js?v=2e9e7654c5";
+import { NS, iri } from "./turtle.js?v=82d414d6c5";
 
 const SKOS = (n) => NS.skos + n;
 export const MATCH_KINDS = [

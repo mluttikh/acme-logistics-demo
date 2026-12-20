@@ -3,43 +3,43 @@
 // Locally (`termloom edit`) saves go to the project's files; on the website they become commits on a
 // personal branch, and "Submit for review" opens a pull request.
 
-import { Vocabulary, LINK_KINDS, TEXT_FIELDS, slugify, isWebAddress, textsOf } from "./model.js?v=2e9e7654c5";
-import { FIELD_PATHS, SCREEN_FIELDS, screenRows, writeRules, impact } from "./termrules.js?v=2e9e7654c5";
-import { Ontology, KIND_NAMES, CHARACTERISTICS, classId, propertyId, classIndex } from "./ontology.js?v=2e9e7654c5";
-import { NS } from "./turtle.js?v=2e9e7654c5";
-import { expressionWords, ExpressionError, facetDatatype } from "./expressions.js?v=2e9e7654c5";
-import { Shapes, SEVERITIES } from "./shapes.js?v=2e9e7654c5";
-import { LocalBackend, GitHubBackend, ConflictError, blobSha, tokenUrl, checkToken, refusal, moduleRequest } from "./backends.js?v=2e9e7654c5";
-import { exportSheet, columnHelp, writeXlsx, toCsv, readTable, planImport, sentence } from "./sheet.js?v=2e9e7654c5";
-import { mergePlan, deprecatePlan, moveBranchPlan, replacePlan, renamePlan, branchOf } from "./bulk.js?v=2e9e7654c5";
-import { lensView } from "./lensview.js?v=2e9e7654c5";
-import { kindOf } from "./lens.js?v=2e9e7654c5";
-import { mapTree } from "./map.js?v=2e9e7654c5";
-import { mapView } from "./mapview.js?v=2e9e7654c5";
-import { beforeModel, changesBetween } from "./compare.js?v=2e9e7654c5";
-import { consequences, proposalEffects } from "./consequences.js?v=2e9e7654c5";
-import { usesOf, usedBy, dataEffects, requests } from "./datause.js?v=2e9e7654c5";
-import { joinsOf, plural as pluralOf, relationship, relationshipText } from "./relationships.js?v=2e9e7654c5";
-import { proposalChanges, leaveOut, overlaps, aboutComment, threads, reviewBody, wordDiff, proposalSummary, changesKey } from "./reviewroom.js?v=2e9e7654c5";
-import { Graph } from "./store.js?v=2e9e7654c5";
-import { readPattern, fillPattern } from "./patterns.js?v=2e9e7654c5";
-import { similarNames } from "./duplicates.js?v=2e9e7654c5";
-import { mentionsIn } from "./mentions.js?v=2e9e7654c5";
-import { LIMITS, length, injection } from "./usage.js?v=2e9e7654c5";
-import { MAX_EXPERTS, handle as expertHandle, iriOf as expertIri } from "./experts.js?v=2e9e7654c5";
-import { MATCH_KINDS, lookupSources, suggestLocal, lookupOutside, matchesOf, mappingPlan } from "./lookup.js?v=2e9e7654c5";
-import { moduleSwitcher } from "./switcher.js?v=2e9e7654c5";
-import { inboxItems, stillOpen, asksCount } from "./inbox.js?v=2e9e7654c5";
-import { $, h, icon, placeIcons, clone, toast, notice, failed, plainError, day, markActive } from "./ui.js?v=2e9e7654c5";
-import { VirtualList, treeRows, pathsTo } from "./tree.js?v=2e9e7654c5";
-import { rank, reason } from "./find.js?v=2e9e7654c5";
-import { entity, pageHtml, historyHtml, summaryHtml, usedByHtml, moreHtml, PAGE_KINDS, termTexts } from "./page.js?v=2e9e7654c5";
-import { oneSided, whereWords } from "./contrasts.js?v=2e9e7654c5";
-import { definitionHelp } from "./define.js?v=2e9e7654c5";
+import { Vocabulary, LINK_KINDS, TEXT_FIELDS, slugify, isWebAddress, textsOf } from "./model.js?v=82d414d6c5";
+import { FIELD_PATHS, SCREEN_FIELDS, screenRows, writeRules, impact } from "./termrules.js?v=82d414d6c5";
+import { Ontology, KIND_NAMES, CHARACTERISTICS, classId, propertyId, classIndex } from "./ontology.js?v=82d414d6c5";
+import { NS } from "./turtle.js?v=82d414d6c5";
+import { expressionWords, ExpressionError, facetDatatype } from "./expressions.js?v=82d414d6c5";
+import { Shapes, SEVERITIES } from "./shapes.js?v=82d414d6c5";
+import { LocalBackend, GitHubBackend, ConflictError, blobSha, tokenUrl, checkToken, refusal, moduleRequest } from "./backends.js?v=82d414d6c5";
+import { exportSheet, columnHelp, writeXlsx, toCsv, readTable, planImport, sentence } from "./sheet.js?v=82d414d6c5";
+import { mergePlan, deprecatePlan, moveBranchPlan, replacePlan, renamePlan, branchOf } from "./bulk.js?v=82d414d6c5";
+import { lensView } from "./lensview.js?v=82d414d6c5";
+import { BAND, kindOf } from "./lens.js?v=82d414d6c5";
+import { mapTree } from "./map.js?v=82d414d6c5";
+import { mapView } from "./mapview.js?v=82d414d6c5";
+import { beforeModel, changesBetween } from "./compare.js?v=82d414d6c5";
+import { consequences, proposalEffects } from "./consequences.js?v=82d414d6c5";
+import { usesOf, usedBy, dataEffects, requests } from "./datause.js?v=82d414d6c5";
+import { joinsOf, plural as pluralOf, relationship, relationshipText } from "./relationships.js?v=82d414d6c5";
+import { proposalChanges, leaveOut, overlaps, aboutComment, threads, reviewBody, wordDiff, proposalSummary, changesKey } from "./reviewroom.js?v=82d414d6c5";
+import { Graph } from "./store.js?v=82d414d6c5";
+import { readPattern, fillPattern } from "./patterns.js?v=82d414d6c5";
+import { similarNames } from "./duplicates.js?v=82d414d6c5";
+import { mentionsIn } from "./mentions.js?v=82d414d6c5";
+import { LIMITS, length, injection } from "./usage.js?v=82d414d6c5";
+import { MAX_EXPERTS, handle as expertHandle, iriOf as expertIri } from "./experts.js?v=82d414d6c5";
+import { MATCH_KINDS, lookupSources, suggestLocal, lookupOutside, matchesOf, mappingPlan } from "./lookup.js?v=82d414d6c5";
+import { moduleSwitcher } from "./switcher.js?v=82d414d6c5";
+import { inboxItems, stillOpen, asksCount } from "./inbox.js?v=82d414d6c5";
+import { $, h, icon, placeIcons, clone, toast, notice, failed, plainError, day, markActive } from "./ui.js?v=82d414d6c5";
+import { VirtualList, treeRows, pathsTo } from "./tree.js?v=82d414d6c5";
+import { rank, reason } from "./find.js?v=82d414d6c5";
+import { entity, pageHtml, historyHtml, summaryHtml, usedByHtml, moreHtml, PAGE_KINDS, termTexts } from "./page.js?v=82d414d6c5";
+import { oneSided, whereWords } from "./contrasts.js?v=82d414d6c5";
+import { definitionHelp } from "./define.js?v=82d414d6c5";
 import { setupArticles, articlesOn, isArticleFile, overlayArticle, loadStale, articleRows, drawArticleRow, articleHits, renderArticles,
-  newArticleDialog, openNewArticle, openArticle, articleSection, fillArticleSection, writeAction, describePath, undoGroup, articleChanges, articleTodo, renderArticleTodo, staleKnown } from "./articleview.js?v=2e9e7654c5";
-import { articlesLeftOut, articlesReviewLines } from "./articleedit.js?v=2e9e7654c5";
-import { FACETS, VALUE_NAMES, facetRows as tableRows, filterRows, facetCounts, queryOrder, queues, viewText, readView, viewPath, viewKind } from "./facets.js?v=2e9e7654c5";
+  newArticleDialog, openNewArticle, openArticle, articleSection, fillArticleSection, writeAction, describePath, undoGroup, articleChanges, articleTodo, renderArticleTodo, staleKnown } from "./articleview.js?v=82d414d6c5";
+import { articlesLeftOut, articlesReviewLines } from "./articleedit.js?v=82d414d6c5";
+import { FACETS, VALUE_NAMES, facetRows as tableRows, filterRows, facetCounts, queryOrder, queues, viewText, readView, viewPath, viewKind } from "./facets.js?v=82d414d6c5";
 
 const TOKEN_KEY = "termloom-editor-token";
 
@@ -597,6 +597,9 @@ const compact = () => { try { return localStorage.getItem(DENSITY_KEY) === "comp
 function applyDensity() {
   if (compact()) document.documentElement.dataset.density = "compact"; else delete document.documentElement.dataset.density;
 }
+/** The Connections picture on a page: always (the default), or a Show the picture button, each person's choice. */
+const PICTURES_KEY = "termloom.editor.pictures";
+const picturesOnRequest = () => { try { return localStorage.getItem(PICTURES_KEY) === "request"; } catch { return false; } };
 function setDensity(on) {
   try { if (on) localStorage.setItem(DENSITY_KEY, "compact"); else localStorage.removeItem(DENSITY_KEY); } catch { /* private mode */ }
   applyDensity();
@@ -1093,8 +1096,9 @@ function renderPage(v) {
   });
   fillArticleSection(article, v, { editable });
   const slot = article.querySelector(".lens-slot");
-  const lens = slot && lensView(V, O, v, { href: pageCtx().href, go: (k) => go(pageHash(k)), diff: changed.size ? changesNow : null, context: true, ...pictureSaving() });
-  if (lens) slot.replaceWith(lens);
+  const lens = slot && lensView(V, O, v, { href: pageCtx().href, go: (k) => go(pageHash(k)), diff: changed.size ? changesNow : null, context: true, band: BAND, ...pictureSaving() });
+  if (lens && picturesOnRequest()) slot.replaceWith(h("button", { class: "ed-btn small", type: "button", onclick: (e) => e.currentTarget.replaceWith(lens) }, "Show the picture"));
+  else if (lens) slot.replaceWith(lens);
   else if (slot) { if (slot.previousElementSibling?.textContent === "Connections" && kind !== "term") slot.previousElementSibling.remove(); slot.remove(); }
   for (const b of article.querySelectorAll("button.copy")) b.addEventListener("click", () => { navigator.clipboard?.writeText(b.dataset.copy); toast("Copied."); });
   const site = kind === "term" ? termUrl(d.id) : `${S.siteUrl || "../"}${kind === "individual" ? "i" : "o"}/${encodeURIComponent(d.id)}.html`;
@@ -1808,7 +1812,7 @@ function projectChecks() {
   // that crashed is replaced, and a failure is tried once more before the page says so.
   const once = () => new Promise((resolve) => {
     try {
-      if (!checksWorker) checksWorker = new Worker("checks-worker.js?v=2e9e7654c5", { type: "module" });
+      if (!checksWorker) checksWorker = new Worker("checks-worker.js?v=82d414d6c5", { type: "module" });
       const worker = checksWorker;
       const id = `${Date.now()}-${Math.random()}`;
       const done = (result, why) => {
@@ -1841,7 +1845,7 @@ function projectChecks() {
 }
 
 async function loadRules() {
-  if (!rulesInfo) rulesInfo = await fetch("rules.json?v=2e9e7654c5").then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
+  if (!rulesInfo) rulesInfo = await fetch("rules.json?v=82d414d6c5").then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
   return rulesInfo;
 }
 
@@ -2228,6 +2232,8 @@ function renderSettings(query = "") {
   const common = [
     choice("Density", "Compact puts more rows on the screen in the tree, the table and the board; Read mode and forms stay as they are.",
       [["comfortable", "Comfortable"], ["compact", "Compact"]], compact() ? "compact" : "comfortable", (v) => setDensity(v === "compact")),
+    choice("Connections picture", "Always shows the picture of what a term, class or property is connected to on its page; On request shows a Show the picture button instead. The lists under it stay.",
+      [["always", "Always"], ["request", "On request"]], picturesOnRequest() ? "request" : "always", (v) => keep(PICTURES_KEY, v === "request", "request")),
     choice("Form view", "Essentials shows the fields most people need; What's hidden lists the rest. Full shows every field and action.",
       [["full", "Full"], ["essentials", "Essentials"]], essentials() ? "essentials" : "full", (v) => setView(v === "essentials"), newOnly),
     choice("Layout", "The new layout, a preview, puts everything in fixed places, with a status bar at the bottom.",
