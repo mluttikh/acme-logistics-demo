@@ -7,4 +7,5 @@ A record confirming that the consignee received the shipment, such as a signatur
 - Proof of delivery is a kind of Delivery.
 - Also called: POD.
 - Usage: Use Proof of delivery, not Delivery, as the evidence that the consignee received a shipment, because the delivery is the handover itself and the proof is its record.
+- Member of: Customer tracking.
 - Not to be confused with: Delivery.

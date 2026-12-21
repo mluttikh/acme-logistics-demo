@@ -1,1 +1,1 @@
-TermloomShard("n/go",[[17,"Dispatch","Expeditie","goods-out","shipping","uitslag"],[26,"Receiving","Ontvangst","goods receipt","goods-in","goederenontvangst"],[100,"How goods flow through a warehouse","How goods flow through a warehouse"]]);
+TermloomShard("n/go",[[17,"Dispatch","Expeditie","goods-out","shipping","uitslag"],[26,"Receiving","Ontvangst","goods receipt","goods-in","goederenontvangst"],[103,"How goods flow through a warehouse","How goods flow through a warehouse"]]);

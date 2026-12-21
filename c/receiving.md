@@ -7,3 +7,4 @@ Accepting and checking goods that arrive at the warehouse.
 - Receiving is a kind of Warehouse process.
 - It is related to Inbound shipment.
 - Also called: goods receipt, goods-in.
+- Member of: Warehouse flow.

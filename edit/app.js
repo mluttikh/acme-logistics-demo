@@ -3,43 +3,43 @@
 // Locally (`termloom edit`) saves go to the project's files; on the website they become commits on a
 // personal branch, and "Submit for review" opens a pull request.
 
-import { Vocabulary, LINK_KINDS, TEXT_FIELDS, slugify, isWebAddress, textsOf } from "./model.js?v=49e7b9249a";
-import { FIELD_PATHS, SCREEN_FIELDS, screenRows, writeRules, impact } from "./termrules.js?v=49e7b9249a";
-import { Ontology, KIND_NAMES, CHARACTERISTICS, classId, propertyId, classIndex } from "./ontology.js?v=49e7b9249a";
-import { NS } from "./turtle.js?v=49e7b9249a";
-import { expressionWords, ExpressionError, facetDatatype } from "./expressions.js?v=49e7b9249a";
-import { Shapes, SEVERITIES } from "./shapes.js?v=49e7b9249a";
-import { LocalBackend, GitHubBackend, ConflictError, blobSha, tokenUrl, checkToken, refusal, moduleRequest } from "./backends.js?v=49e7b9249a";
-import { exportSheet, columnHelp, writeXlsx, toCsv, readTable, planImport, sentence } from "./sheet.js?v=49e7b9249a";
-import { mergePlan, deprecatePlan, moveBranchPlan, replacePlan, renamePlan, branchOf } from "./bulk.js?v=49e7b9249a";
-import { lensView } from "./lensview.js?v=49e7b9249a";
-import { BAND, kindOf } from "./lens.js?v=49e7b9249a";
-import { mapTree } from "./map.js?v=49e7b9249a";
-import { mapView } from "./mapview.js?v=49e7b9249a";
-import { beforeModel, changesBetween } from "./compare.js?v=49e7b9249a";
-import { consequences, proposalEffects } from "./consequences.js?v=49e7b9249a";
-import { usesOf, usedBy, dataEffects, requests } from "./datause.js?v=49e7b9249a";
-import { joinsOf, plural as pluralOf, relationship, relationshipText } from "./relationships.js?v=49e7b9249a";
-import { proposalChanges, leaveOut, overlaps, aboutComment, threads, reviewBody, wordDiff, proposalSummary, changesKey } from "./reviewroom.js?v=49e7b9249a";
-import { Graph } from "./store.js?v=49e7b9249a";
-import { readPattern, fillPattern } from "./patterns.js?v=49e7b9249a";
-import { similarNames } from "./duplicates.js?v=49e7b9249a";
-import { mentionsIn } from "./mentions.js?v=49e7b9249a";
-import { LIMITS, length, injection } from "./usage.js?v=49e7b9249a";
-import { MAX_EXPERTS, handle as expertHandle, iriOf as expertIri } from "./experts.js?v=49e7b9249a";
-import { MATCH_KINDS, lookupSources, suggestLocal, lookupOutside, matchesOf, mappingPlan } from "./lookup.js?v=49e7b9249a";
-import { moduleSwitcher } from "./switcher.js?v=49e7b9249a";
-import { inboxItems, stillOpen, asksCount } from "./inbox.js?v=49e7b9249a";
-import { $, h, icon, placeIcons, clone, toast, notice, failed, plainError, day, markActive } from "./ui.js?v=49e7b9249a";
-import { VirtualList, treeRows, pathsTo } from "./tree.js?v=49e7b9249a";
-import { rank, reason } from "./find.js?v=49e7b9249a";
-import { entity, pageHtml, historyHtml, summaryHtml, usedByHtml, moreHtml, PAGE_KINDS, termTexts } from "./page.js?v=49e7b9249a";
-import { oneSided, whereWords } from "./contrasts.js?v=49e7b9249a";
-import { definitionHelp } from "./define.js?v=49e7b9249a";
+import { Vocabulary, LINK_KINDS, TEXT_FIELDS, slugify, isWebAddress, textsOf } from "./model.js?v=b212168e03";
+import { FIELD_PATHS, SCREEN_FIELDS, screenRows, writeRules, impact } from "./termrules.js?v=b212168e03";
+import { Ontology, KIND_NAMES, CHARACTERISTICS, classId, propertyId, classIndex } from "./ontology.js?v=b212168e03";
+import { NS } from "./turtle.js?v=b212168e03";
+import { expressionWords, ExpressionError, facetDatatype } from "./expressions.js?v=b212168e03";
+import { Shapes, SEVERITIES } from "./shapes.js?v=b212168e03";
+import { LocalBackend, GitHubBackend, ConflictError, blobSha, tokenUrl, checkToken, refusal, moduleRequest } from "./backends.js?v=b212168e03";
+import { exportSheet, columnHelp, writeXlsx, toCsv, readTable, planImport, sentence } from "./sheet.js?v=b212168e03";
+import { mergePlan, deprecatePlan, moveBranchPlan, replacePlan, renamePlan, branchOf } from "./bulk.js?v=b212168e03";
+import { lensView } from "./lensview.js?v=b212168e03";
+import { BAND, kindOf } from "./lens.js?v=b212168e03";
+import { mapTree } from "./map.js?v=b212168e03";
+import { mapView } from "./mapview.js?v=b212168e03";
+import { beforeModel, changesBetween } from "./compare.js?v=b212168e03";
+import { consequences, proposalEffects } from "./consequences.js?v=b212168e03";
+import { usesOf, usedBy, dataEffects, requests } from "./datause.js?v=b212168e03";
+import { joinsOf, plural as pluralOf, relationship, relationshipText } from "./relationships.js?v=b212168e03";
+import { proposalChanges, leaveOut, overlaps, aboutComment, threads, reviewBody, wordDiff, proposalSummary, changesKey } from "./reviewroom.js?v=b212168e03";
+import { Graph } from "./store.js?v=b212168e03";
+import { readPattern, fillPattern } from "./patterns.js?v=b212168e03";
+import { similarNames } from "./duplicates.js?v=b212168e03";
+import { mentionsIn } from "./mentions.js?v=b212168e03";
+import { LIMITS, length, injection } from "./usage.js?v=b212168e03";
+import { MAX_EXPERTS, handle as expertHandle, iriOf as expertIri } from "./experts.js?v=b212168e03";
+import { MATCH_KINDS, lookupSources, suggestLocal, lookupOutside, matchesOf, mappingPlan } from "./lookup.js?v=b212168e03";
+import { moduleSwitcher } from "./switcher.js?v=b212168e03";
+import { inboxItems, stillOpen, asksCount } from "./inbox.js?v=b212168e03";
+import { $, h, icon, placeIcons, clone, toast, notice, failed, plainError, day, markActive } from "./ui.js?v=b212168e03";
+import { VirtualList, treeRows, pathsTo } from "./tree.js?v=b212168e03";
+import { rank, reason } from "./find.js?v=b212168e03";
+import { entity, pageHtml, historyHtml, summaryHtml, usedByHtml, moreHtml, PAGE_KINDS, termTexts } from "./page.js?v=b212168e03";
+import { oneSided, whereWords } from "./contrasts.js?v=b212168e03";
+import { definitionHelp } from "./define.js?v=b212168e03";
 import { setupArticles, articlesOn, isArticleFile, overlayArticle, loadStale, articleRows, drawArticleRow, articleHits, renderArticles,
-  newArticleDialog, openNewArticle, openArticle, articleSection, fillArticleSection, writeAction, describePath, undoGroup, articleChanges, articleTodo, renderArticleTodo, staleKnown } from "./articleview.js?v=49e7b9249a";
-import { articlesLeftOut, articlesReviewLines } from "./articleedit.js?v=49e7b9249a";
-import { FACETS, VALUE_NAMES, facetRows as tableRows, filterRows, facetCounts, queryOrder, queues, viewText, readView, viewPath, viewKind } from "./facets.js?v=49e7b9249a";
+  newArticleDialog, openNewArticle, openArticle, articleSection, fillArticleSection, writeAction, describePath, undoGroup, articleChanges, articleTodo, renderArticleTodo, staleKnown } from "./articleview.js?v=b212168e03";
+import { articlesLeftOut, articlesReviewLines } from "./articleedit.js?v=b212168e03";
+import { FACETS, VALUE_NAMES, facetRows as tableRows, filterRows, facetCounts, queryOrder, queues, viewText, readView, viewPath, viewKind } from "./facets.js?v=b212168e03";
 
 const TOKEN_KEY = "termloom-editor-token";
 
@@ -975,7 +975,7 @@ function route() {
   lastHash = hash;
   $("#ed-sb-save").textContent = "";
   queueMicrotask(statusChecks); // once the page has set the module
-  if (!/(?:^|&)(?:term|class|individual)=/.test(hash)) renderInspector(null);
+  if (!/(?:^|&)(?:term|group|class|individual)=/.test(hash)) renderInspector(null);
   // key=value pairs; a bare key ("&edit") has the value "".
   const params = Object.fromEntries(hash.split("&").filter(Boolean).map((kv) => { const [k, v = ""] = kv.split("=").map(decodeURIComponent); return [k, v]; }));
   editor = null;
@@ -994,7 +994,7 @@ function route() {
     renderTree();
     return openArticle(params.article);
   }
-  if (onto || params.term || params.new || params.table || params.board || params.mapping || params.module || params.map) setSide(onto ? "ontology" : "terms");
+  if (onto || params.term || params.group || params.new || params.table || params.board || params.mapping || params.module || params.map) setSide(onto ? "ontology" : "terms");
   if (params.module) setModule(params.module);
   if (params.onto) { setModule(params.onto); return renderOntoWelcome(params.onto); }
   if (params.map !== undefined) { if (params.map) setModule(params.map); return renderMap(params.map, params.classes !== undefined ? "classes" : "terms"); }
@@ -1018,6 +1018,12 @@ function route() {
   if (params.newindividual) {
     setModule(params.newindividual);
     return openNewItem(params.newindividual, "individual", { type: params.type ? S.ontologyNs + params.type : "" });
+  }
+  if (params.group) { // a group of terms (skos:Collection): its page
+    const x = V.groups.get(S.baseIri + params.group) || V.groups.get(params.group);
+    if (x && x.module) setModule(x.module);
+    if (!x) return renderMessage("Group not found", `There is no group "${params.group}".`);
+    return renderPage(x.iri);
   }
   if (params.term) {
     const t = V.terms.get(S.baseIri + params.term) || V.terms.get(params.term);
@@ -1072,6 +1078,7 @@ function modeOf(params) {
 /** The address of an entity's page in the editor (without a mode: the person's choice applies). */
 function pageHash(v) {
   if (V.terms.has(v)) return `term=${encodeURIComponent(V.terms.get(v).id)}`;
+  if (V.groups.has(v)) return `group=${encodeURIComponent(V.groups.get(v).id)}`;
   const item = O.items.get(v);
   return item ? `${item.kind === "individual" ? "individual" : "class"}=${encodeURIComponent(item.id)}` : "";
 }
@@ -1085,11 +1092,11 @@ function renderPage(v) {
   renderTree();
   const d = entity(V, O, v, { provenance, editorial: true }); // editors read their notes here; the website doesn't show them
   const kind = d.kind;
-  const editable = canWrite && (kind === "term" ? V.terms.get(v).editable : O.items.get(v).editable && ["class", "object", "datatype", "individual"].includes(kind));
+  const editable = canWrite && (kind === "term" ? V.terms.get(v).editable : kind === "group" ? false : O.items.get(v).editable && ["class", "object", "datatype", "individual"].includes(kind));
   const article = h("div", { class: "ed-page" });
   article.innerHTML = pageHtml(d, {
     ...pageCtx(),
-    moduleHref: (m) => `#${kind === "term" ? "module" : "onto"}=${encodeURIComponent(m.id)}`,
+    moduleHref: (m) => `#${kind === "term" || kind === "group" ? "module" : "onto"}=${encodeURIComponent(m.id)}`,
     history: null, file: d.path, source: V.files.get(d.path)?.text || "",
     slots: { connections: '<div class="lens-slot"></div>' },
     articles: articleSection(v),
@@ -1101,7 +1108,7 @@ function renderPage(v) {
   else if (lens) slot.replaceWith(lens);
   else if (slot) { if (slot.previousElementSibling?.textContent === "Connections" && kind !== "term") slot.previousElementSibling.remove(); slot.remove(); }
   for (const b of article.querySelectorAll("button.copy")) b.addEventListener("click", () => { navigator.clipboard?.writeText(b.dataset.copy); toast("Copied."); });
-  const site = kind === "term" ? termUrl(d.id) : `${S.siteUrl || "../"}${kind === "individual" ? "i" : "o"}/${encodeURIComponent(d.id)}.html`;
+  const site = kind === "term" ? termUrl(d.id) : `${S.siteUrl || "../"}${kind === "individual" ? "i" : kind === "group" ? "g" : "o"}/${encodeURIComponent(d.id)}.html`;
   const bar = h("div", { class: "ed-page-bar" },
     editable ? h("button", { class: "ed-btn primary", type: "button", title: "Edit (E)", onclick: (e) => { slowWay(e, "edit"); go(`${pageHash(v)}&edit`); } }, icon("pencil"), "Edit") : null,
     moreMenu(kind === "term" && editable ? [writeAction(v), ...termActions(v, (run) => inForm(v, run))] : [editable ? writeAction(v) : null, { label: "Copy link", run: copyLink }]),
@@ -1565,7 +1572,19 @@ function renderModule(id) {
   });
   parts.push(sheetSection(id), patternSection(id));
   parts.splice(3, 0, guidanceSection(id));
+  const groups = groupsSection(id);
+  if (groups) parts.splice(4, 0, groups);
   $("#ed-content").replaceChildren(h("div", { class: "ed-welcome" }, ...parts));
+}
+
+/** The module's groups of terms (groups.js): each with how many members, and whether in order; read here,
+ * edited in their files (the group form comes next). */
+function groupsSection(id) {
+  const mine = V.groupList(id);
+  if (!mine.length) return null;
+  return h("section", { class: "ed-section" }, h("h2", {}, "Groups of terms"),
+    h("ul", {}, mine.map((x) => h("li", {}, h("a", { href: `#group=${encodeURIComponent(x.id)}` }, x.labels[S.defaultLanguage] || Object.values(x.labels)[0] || x.id),
+      h("span", { class: "muted small" }, ` ${x.members.length} term${x.members.length === 1 ? "" : "s"}${x.ordered ? ", in order" : ""}`)))));
 }
 
 /** A module's guidance (cmns-av:usageNote on its scheme): what holds across its terms, for people and AI
@@ -1812,7 +1831,7 @@ function projectChecks() {
   // that crashed is replaced, and a failure is tried once more before the page says so.
   const once = () => new Promise((resolve) => {
     try {
-      if (!checksWorker) checksWorker = new Worker("checks-worker.js?v=49e7b9249a", { type: "module" });
+      if (!checksWorker) checksWorker = new Worker("checks-worker.js?v=b212168e03", { type: "module" });
       const worker = checksWorker;
       const id = `${Date.now()}-${Math.random()}`;
       const done = (result, why) => {
@@ -1845,7 +1864,7 @@ function projectChecks() {
 }
 
 async function loadRules() {
-  if (!rulesInfo) rulesInfo = await fetch("rules.json?v=49e7b9249a").then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
+  if (!rulesInfo) rulesInfo = await fetch("rules.json?v=b212168e03").then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
   return rulesInfo;
 }
 

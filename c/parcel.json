@@ -77,7 +77,12 @@
    "field": "usage"
   }
  ],
- "memberOf": [],
+ "memberOf": [
+  {
+   "iri": "https://example.org/acme/def/customer-tracking",
+   "name": "Customer tracking"
+  }
+ ],
  "more": [],
  "usedBy": [],
  "nonExamples": [],

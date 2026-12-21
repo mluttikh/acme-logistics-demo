@@ -120,6 +120,7 @@ Handing over packed shipping units to a carrier.
 - Also called: goods-out, shipping.
 - Usage: Use the dispatch date, not the delivery date, for warehouse throughput, because dispatch is the handover to the carrier at our facility.
 - Scope: Covers handing packed units to a carrier at our facility. For the handover to the consignee, see Delivery.
+- Member of: Customer tracking, Warehouse flow.
 - Not to be confused with: Delivery.
 
 ## Distribution centre
@@ -194,6 +195,7 @@ The final stage of delivery, from a local hub to the consignee's address.
 - Last-mile delivery is a kind of Delivery.
 - It is related to Parcel.
 - Also called: final-mile delivery.
+- Member of: Customer tracking.
 
 ## Outbound shipment
 
@@ -221,6 +223,7 @@ Placing picked goods in shipping units and preparing them for dispatch.
 
 - Packing is a kind of Warehouse process.
 - It is related to Parcel and Shipping unit.
+- Member of: Warehouse flow.
 
 ## Pallet
 
@@ -258,6 +261,7 @@ A shipping unit small enough for one person to lift, usually sent through a parc
 - In the ontology it is the class Parcel.
 - Also called: package.
 - Scope: Covers one packed piece. For everything sent to one consignee at one time, which can travel as several parcels, see Shipment.
+- Member of: Customer tracking.
 - Not to be confused with: Shipment.
 
 ## Party
@@ -279,6 +283,7 @@ Collecting goods from storage locations to fulfil an order.
 - Picking is a kind of Warehouse process.
 - It is related to Fulfilment centre and Storage location.
 - Also called: order picking.
+- Member of: Warehouse flow.
 
 ## Proof of delivery
 
@@ -289,6 +294,7 @@ A record confirming that the consignee received the shipment, such as a signatur
 - Proof of delivery is a kind of Delivery.
 - Also called: POD.
 - Usage: Use Proof of delivery, not Delivery, as the evidence that the consignee received a shipment, because the delivery is the handover itself and the proof is its record.
+- Member of: Customer tracking.
 - Not to be confused with: Delivery.
 
 ## Put-away
@@ -300,6 +306,7 @@ Moving received goods to the storage location where they will be kept.
 - Put-away is a kind of Warehouse process.
 - It is related to Storage location.
 - Also called: putaway.
+- Member of: Warehouse flow.
 
 ## Rail transport
 
@@ -320,6 +327,7 @@ Accepting and checking goods that arrive at the warehouse.
 - Receiving is a kind of Warehouse process.
 - It is related to Inbound shipment.
 - Also called: goods receipt, goods-in.
+- Member of: Warehouse flow.
 
 ## Return shipment
 
@@ -374,6 +382,7 @@ A collection of goods transported together from one shipper to one consignee und
 - Also called: consignment.
 - Usage: Count shipments, not parcels, for shipment volume, because one shipment can travel as several parcels.
 - Example: Forty cartons of coffee sent from the Rotterdam warehouse to one café chain.
+- Member of: Customer tracking.
 - Not to be confused with: Parcel.
 
 ## Shipper
@@ -667,4 +676,28 @@ Individual in Shipping, approved. Page: https://mluttikh.github.io/acme-logistic
 Transport by ship.
 
 - Sea is a Transport mode.
+
+## Customer tracking
+
+Group of terms in Shipping. Page: https://mluttikh.github.io/acme-logistics-demo/g/customer-tracking.html. IRI: <https://example.org/acme/def/customer-tracking>
+
+The terms the tracking page shows customers, from shipping and from the warehouse.
+
+- Customer tracking is a group of 5 members: Dispatch, Last-mile delivery, Parcel, Proof of delivery and Shipment.
+
+## Load carriers
+
+Group of terms in Shipping. Page: https://mluttikh.github.io/acme-logistics-demo/g/load-carriers.html. IRI: <https://example.org/acme/def/load-carriers>
+
+The things goods are stacked on or packed in for transport, as the warehouse system lists them.
+
+- Load carriers is a group of 3 members: Container, Euro pallet and Pallet.
+
+## Warehouse flow
+
+Group of terms in Warehousing. Page: https://mluttikh.github.io/acme-logistics-demo/g/warehouse-flow.html. IRI: <https://example.org/acme/def/warehouse-flow>
+
+The steps an order goes through in a warehouse, in the order they happen.
+
+- Warehouse flow is a group of 5 members, in this order: Receiving, Put-away, Picking, Packing and Dispatch.
 

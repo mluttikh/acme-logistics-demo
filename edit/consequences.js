@@ -10,13 +10,13 @@
 //
 // Each line has the steps of why (the shortest first), each linked to what it is about. Only what the
 // files say counts, as for the checks (no full OWL reasoner): fast enough to run as you type. Pure.
-import { NS, compareStrings, parse } from "./turtle.js?v=49e7b9249a";
-import { Graph } from "./store.js?v=49e7b9249a";
-import { classIndex, ownRules, unsatisfiable } from "./ontology.js?v=49e7b9249a";
-import { Reasoner } from "./el.js?v=49e7b9249a";
-import { runTests, nameIndex, withNames, OUTCOMES } from "./testcards.js?v=49e7b9249a";
-import { dataEffects } from "./datause.js?v=49e7b9249a";
-import { lostLinks, whereWords } from "./contrasts.js?v=49e7b9249a";
+import { NS, compareStrings, parse } from "./turtle.js?v=b212168e03";
+import { Graph } from "./store.js?v=b212168e03";
+import { classIndex, ownRules, unsatisfiable } from "./ontology.js?v=b212168e03";
+import { Reasoner } from "./el.js?v=b212168e03";
+import { runTests, nameIndex, withNames, OUTCOMES } from "./testcards.js?v=b212168e03";
+import { dataEffects } from "./datause.js?v=b212168e03";
+import { lostLinks, whereWords } from "./contrasts.js?v=b212168e03";
 
 const THING = NS.owl + "Thing";
 const RDF_TYPE = NS.rdf + "type";

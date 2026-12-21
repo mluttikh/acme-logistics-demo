@@ -1,0 +1,73 @@
+{
+ "iri": "https://example.org/acme/def/load-carriers",
+ "page": "g/load-carriers.html",
+ "name": "Load carriers",
+ "kind": "group",
+ "id": "load-carriers",
+ "path": "vocab/shipping/_groups/load-carriers.ttl",
+ "module": {
+  "id": "shipping",
+  "title": "Shipping"
+ },
+ "labels": {
+  "en": "Load carriers",
+  "nl": "Ladingdragers"
+ },
+ "definitions": {
+  "en": "The things goods are stacked on or packed in for transport, as the warehouse system lists them."
+ },
+ "synonyms": {},
+ "ai": [],
+ "examples": {
+  "texts": {},
+  "items": []
+ },
+ "scope": {},
+ "usage": {},
+ "notes": {},
+ "history": {},
+ "sources": [],
+ "status": "",
+ "deprecated": false,
+ "replacedBy": null,
+ "replacements": [],
+ "why": "",
+ "paths": [],
+ "ordered": false,
+ "members": [
+  {
+   "iri": "https://example.org/acme/def/container",
+   "name": "Container",
+   "kind": "term",
+   "module": "shipping"
+  },
+  {
+   "iri": "https://example.org/acme/def/euro-pallet",
+   "name": "Euro pallet",
+   "kind": "term",
+   "module": "shipping"
+  },
+  {
+   "iri": "https://example.org/acme/def/pallet",
+   "name": "Pallet",
+   "kind": "term",
+   "module": "shipping"
+  }
+ ],
+ "memberOf": [],
+ "terms": [],
+ "usedBy": [],
+ "nonExamples": [],
+ "stewards": [
+  "@mluttikh"
+ ],
+ "where": [
+  "Shipping"
+ ],
+ "summary": [
+  {
+   "aspect": "has",
+   "text": "Load carriers is a group of 3 members: Container, Euro pallet and Pallet."
+  }
+ ]
+}

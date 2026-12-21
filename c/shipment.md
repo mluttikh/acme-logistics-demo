@@ -11,4 +11,5 @@ A collection of goods transported together from one shipper to one consignee und
 - Also called: consignment.
 - Usage: Count shipments, not parcels, for shipment volume, because one shipment can travel as several parcels.
 - Example: Forty cartons of coffee sent from the Rotterdam warehouse to one café chain.
+- Member of: Customer tracking.
 - Not to be confused with: Parcel.

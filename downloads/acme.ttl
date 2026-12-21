@@ -127,6 +127,17 @@ acme:cross-dock
     rdfs:seeAlso <https://en.wikipedia.org/wiki/Cross-docking> ;
     adms:status admsstatus:Completed .
 
+acme:customer-tracking
+    a skos:Collection ;
+    skos:prefLabel "Customer tracking"@en,
+        "Volgen door klanten"@nl ;
+    skos:definition "The terms the tracking page shows customers, from shipping and from the warehouse."@en ;
+    skos:member acme:dispatch,
+        acme:last-mile-delivery,
+        acme:parcel,
+        acme:proof-of-delivery,
+        acme:shipment .
+
 acme:delivery
     a skos:Concept ;
     skos:prefLabel "Delivery"@en,
@@ -806,6 +817,18 @@ acme:warehouse
     skos:inScheme acme:warehousing ;
     rdfs:seeAlso <https://en.wikipedia.org/wiki/Warehouse> ;
     adms:status admsstatus:Completed .
+
+acme:warehouse-flow
+    a skos:OrderedCollection ;
+    skos:prefLabel "Warehouse flow"@en,
+        "Magazijnstroom"@nl ;
+    skos:definition "The steps an order goes through in a warehouse, in the order they happen."@en ;
+    skos:member acme:dispatch,
+        acme:packing,
+        acme:picking,
+        acme:put-away,
+        acme:receiving ;
+    skos:memberList ( acme:receiving acme:put-away acme:picking acme:packing acme:dispatch ) .
 
 acme:warehouse-process
     a skos:Concept ;

@@ -1,1 +1,1 @@
-TermloomShard("d/wa",{"warehouse":[26,54,59,63,79,108]});
+TermloomShard("d/wa",{"warehouse":[26,39,51,56,57,62,66,82,111]});
