@@ -7,3 +7,4 @@ Collecting goods from storage locations to fulfil an order.
 - Picking is a kind of Warehouse process.
 - It is related to Fulfilment centre and Storage location.
 - Also called: order picking.
+- Member of: Warehouse flow.

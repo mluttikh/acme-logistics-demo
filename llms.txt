@@ -2,7 +2,7 @@
 
 > Shared terms for shipping and warehousing at Acme Logistics, a fictional company used to demonstrate termloom.
 
-Every term, class, property and individual has a page (HTML) and the same as data next to it: <page>.md (the page in words, as Markdown), <page>.json (what the page shows, with the summary in words), <page>.ttl (Turtle) and <page>.jsonld (JSON-LD). For example c/<id>.html, c/<id>.md.
+Every term, group of terms, class, property and individual has a page (HTML) and the same as data next to it: <page>.md (the page in words, as Markdown), <page>.json (what the page shows, with the summary in words), <page>.ttl (Turtle) and <page>.jsonld (JSON-LD). For example c/<id>.html, c/<id>.md.
 
 ## Modules
 

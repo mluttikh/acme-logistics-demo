@@ -9,4 +9,5 @@ Handing over packed shipping units to a carrier.
 - Also called: goods-out, shipping.
 - Usage: Use the dispatch date, not the delivery date, for warehouse throughput, because dispatch is the handover to the carrier at our facility.
 - Scope: Covers handing packed units to a carrier at our facility. For the handover to the consignee, see Delivery.
+- Member of: Customer tracking, Warehouse flow.
 - Not to be confused with: Delivery.

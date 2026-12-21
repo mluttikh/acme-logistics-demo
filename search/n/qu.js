@@ -1,1 +1,1 @@
-TermloomShard("n/qu",[[105,"Decision: one term per container size","Decision: one term per container size","The question","What we decided","Why","What it means"],[115,"mart.fct_inventory_snapshot.quantity_on_hand","quantity_on_hand"]]);
+TermloomShard("n/qu",[[108,"Decision: one term per container size","Decision: one term per container size","The question","What we decided","Why","What it means"],[118,"mart.fct_inventory_snapshot.quantity_on_hand","quantity_on_hand"]]);

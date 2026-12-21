@@ -7,3 +7,4 @@ Moving received goods to the storage location where they will be kept.
 - Put-away is a kind of Warehouse process.
 - It is related to Storage location.
 - Also called: putaway.
+- Member of: Warehouse flow.

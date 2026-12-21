@@ -7,3 +7,4 @@ The final stage of delivery, from a local hub to the consignee's address.
 - Last-mile delivery is a kind of Delivery.
 - It is related to Parcel.
 - Also called: final-mile delivery.
+- Member of: Customer tracking.

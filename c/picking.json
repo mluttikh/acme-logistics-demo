@@ -63,7 +63,12 @@
  "classes": [],
  "notConfusedWith": [],
  "mentionedIn": [],
- "memberOf": [],
+ "memberOf": [
+  {
+   "iri": "https://example.org/acme/def/warehouse-flow",
+   "name": "Warehouse flow"
+  }
+ ],
  "more": [],
  "usedBy": [],
  "nonExamples": [],

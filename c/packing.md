@@ -6,3 +6,4 @@ Placing picked goods in shipping units and preparing them for dispatch.
 
 - Packing is a kind of Warehouse process.
 - It is related to Parcel and Shipping unit.
+- Member of: Warehouse flow.

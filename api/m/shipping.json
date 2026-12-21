@@ -574,6 +574,32 @@
    "md": "i/sea.md"
   }
  ],
+ "groups": [
+  {
+   "iri": "https://example.org/acme/def/customer-tracking",
+   "id": "customer-tracking",
+   "name": "Customer tracking",
+   "kind": "group",
+   "status": null,
+   "page": "g/customer-tracking.html",
+   "json": "g/customer-tracking.json",
+   "ttl": "g/customer-tracking.ttl",
+   "jsonld": "g/customer-tracking.jsonld",
+   "md": "g/customer-tracking.md"
+  },
+  {
+   "iri": "https://example.org/acme/def/load-carriers",
+   "id": "load-carriers",
+   "name": "Load carriers",
+   "kind": "group",
+   "status": null,
+   "page": "g/load-carriers.html",
+   "json": "g/load-carriers.json",
+   "ttl": "g/load-carriers.ttl",
+   "jsonld": "g/load-carriers.jsonld",
+   "md": "g/load-carriers.md"
+  }
+ ],
  "questions": [
   {
    "question": "Which kinds of shipping unit are there?",

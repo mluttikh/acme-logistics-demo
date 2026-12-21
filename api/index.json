@@ -12,7 +12,8 @@
    "terms": 24,
    "classes": 11,
    "properties": 8,
-   "individuals": 4
+   "individuals": 4,
+   "groups": 2
   },
   {
    "id": "warehousing",
@@ -22,7 +23,8 @@
    "terms": 15,
    "classes": 0,
    "properties": 0,
-   "individuals": 0
+   "individuals": 0,
+   "groups": 1
   }
  ],
  "downloads": [

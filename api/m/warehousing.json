@@ -187,5 +187,19 @@
  "classes": [],
  "properties": [],
  "individuals": [],
+ "groups": [
+  {
+   "iri": "https://example.org/acme/def/warehouse-flow",
+   "id": "warehouse-flow",
+   "name": "Warehouse flow",
+   "kind": "group",
+   "status": null,
+   "page": "g/warehouse-flow.html",
+   "json": "g/warehouse-flow.json",
+   "ttl": "g/warehouse-flow.ttl",
+   "jsonld": "g/warehouse-flow.jsonld",
+   "md": "g/warehouse-flow.md"
+  }
+ ],
  "questions": []
 }

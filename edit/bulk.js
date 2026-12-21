@@ -2,8 +2,8 @@
 // and find and replace in names, synonyms and definitions. Each returns the file changes ({ path, text },
 // text null to delete) for one commit, plus words for the person to check first. Nothing is saved here.
 
-import { NS, iri, lit, termKey } from "./turtle.js?v=49e7b9249a";
-import { closureOf } from "./model.js?v=49e7b9249a";
+import { NS, iri, lit, termKey } from "./turtle.js?v=b212168e03";
+import { closureOf } from "./model.js?v=b212168e03";
 
 const SKOS = (n) => NS.skos + n;
 const STATUS = NS.adms + "status";
@@ -16,7 +16,7 @@ export function writable(V, path) {
   const m = V.moduleOfPath(path);
   if (!m || !path.endsWith(".ttl")) return false;
   const parts = path.slice(m.path.length + 1).split("/");
-  return !parts[0].startsWith("_") || (["_ontology", "_individuals"].includes(parts[0]) && parts.length === 2) || (parts.length === 1 && parts[0] === "_ontology.ttl");
+  return !parts[0].startsWith("_") || (["_ontology", "_individuals", "_groups"].includes(parts[0]) && parts.length === 2) || (parts.length === 1 && parts[0] === "_ontology.ttl");
 }
 
 /** The files being changed: read from V the first time, then kept here. */

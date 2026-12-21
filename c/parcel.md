@@ -9,4 +9,5 @@ A shipping unit small enough for one person to lift, usually sent through a parc
 - In the ontology it is the class Parcel.
 - Also called: package.
 - Scope: Covers one packed piece. For everything sent to one consignee at one time, which can travel as several parcels, see Shipment.
+- Member of: Customer tracking.
 - Not to be confused with: Shipment.
