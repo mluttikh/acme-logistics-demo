@@ -1,1 +1,1 @@
-TermloomShard("d/ba",{"back":[50,86],"bay":[109]});
+TermloomShard("d/ba",{"back":[52,89],"bay":[112]});

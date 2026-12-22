@@ -4,10 +4,50 @@
   "use strict";
   const root = document.body.dataset.root || "";
 
+  // ---- theme: light, dark or as the computer is set (base.html's script applies it) ----------------------
+  const themeSwitch = document.querySelector(".theme-switch");
+  if (themeSwitch) {
+    if (!window.termloomTheme || window.termloomTheme.locked) themeSwitch.hidden = true;
+    else {
+      const show = () => {
+        const t = window.termloomTheme();
+        themeSwitch.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.themeChoice === t)));
+      };
+      themeSwitch.addEventListener("click", (e) => {
+        const b = e.target.closest("button");
+        if (b) window.termloomTheme(b.dataset.themeChoice);
+      });
+      addEventListener("termloom-theme", show);
+      show();
+    }
+  }
+
+  // The top bar's theme button: System, Light, Dark in turn (the footer has all three side by side).
+  const toggle = document.querySelector(".theme-toggle");
+  if (toggle && window.termloomTheme && !window.termloomTheme.locked) {
+    const ORDER = ["", "light", "dark"], NAMES = { "": "System", light: "Light", dark: "Dark" };
+    const show = () => {
+      const t = window.termloomTheme();
+      const next = ORDER[(ORDER.indexOf(t) + 1) % ORDER.length];
+      toggle.dataset.themeNow = t;
+      toggle.title = `Theme: ${NAMES[t]}. Switch to ${NAMES[next]}`;
+    };
+    toggle.hidden = false;
+    toggle.addEventListener("click", () => window.termloomTheme(ORDER[(ORDER.indexOf(window.termloomTheme()) + 1) % ORDER.length]));
+    addEventListener("termloom-theme", show);
+    show();
+  }
+
   // ---- search ---------------------------------------------------------------
   const input = document.getElementById("q");
   const list = document.getElementById("results");
+  const pop = list && list.closest(".search-pop");
+  const facets = pop && pop.querySelector(".search-facets");
+  const byModule = document.getElementById("q-module");
+  const byStatus = document.getElementById("q-status");
   let active = -1;
+  let shown = []; // the last search's hits, before the filters
+  const LIMIT = 30;
 
   // The combobox pattern (WAI-ARIA APG): focus stays in the box, aria-activedescendant names the current
   // result, so a screen reader reads it while the arrow keys move.
@@ -18,29 +58,74 @@
       li.setAttribute("aria-selected", String(i === active));
       li.querySelector("a").classList.toggle("active", i === active);
     });
-    if (options[active] && !list.hidden) input.setAttribute("aria-activedescendant", options[active].id);
+    if (options[active] && !pop.hidden) input.setAttribute("aria-activedescendant", options[active].id);
     else input.removeAttribute("aria-activedescendant");
-    input.setAttribute("aria-expanded", String(!list.hidden));
+    input.setAttribute("aria-expanded", String(!pop.hidden));
   }
-  function hide() { list.hidden = true; active = -1; mark(); }
+  function hide() { pop.hidden = true; active = -1; mark(); }
 
   function escapeHtml(s) {
     return (s || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   }
 
+  // Results grouped by what they are, in the order of their best hit; each with where it sits, how it was
+  // found and the start of its definition. Approved is the usual status, so only the others are shown.
+  const GROUPS = { term: "Terms", group: "Groups of terms", ontology: "In the ontology", data: "In the data", article: "Articles" };
+  const STATUS = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+  function hitHtml(e) {
+    const via = e.via === "in the definition" ? "in the definition" : e.searchOnly ? "found by \u201c" + escapeHtml(e.via) + "\u201d" : e.via ? "also called " + escapeHtml(e.via) : "";
+    const where = (e.group || "term") === "term" && e.module ? [e.module, e.where].filter(Boolean).join(" \u203a ") : e.what;
+    return '<li role="option"><a tabindex="-1" href="' + root + e.url + '"><span class="r-name">' + escapeHtml(e.name) + "</span>" +
+      (e.status && e.status !== "approved" ? ' <span class="badge s-' + escapeHtml(e.status) + '">' + escapeHtml(STATUS(e.status)) + "</span>" : "") +
+      '<span class="r-meta">' + escapeHtml(where || "") + (via ? '<span class="r-via"> · ' + via + "</span>" : "") + "</span>" +
+      (e.definition ? '<span class="r-def">' + escapeHtml(e.definition) + "</span>" : "") + "</a></li>";
+  }
+  // The filters: a module and a status, offered when the hits have more than one of either.
+  function facet(select, values, all, label) {
+    const counts = new Map();
+    for (const v of values) if (v) counts.set(v, (counts.get(v) || 0) + 1);
+    const keep = counts.has(select.value) ? select.value : "";
+    select.innerHTML = '<option value="">' + all + "</option>" +
+      [...counts].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1))
+        .map(([v, n]) => '<option value="' + escapeHtml(v) + '">' + escapeHtml(label(v)) + " (" + n + ")</option>").join("");
+    select.value = keep;
+    select.hidden = counts.size < 2 && !keep;
+    return !select.hidden;
+  }
+  function draw(short) {
+    const module = byModule.value, status = byStatus.value;
+    const hits = shown.filter((e) => (!module || e.module === module) && (!status || e.status === status));
+    const order = [];
+    const groups = new Map();
+    for (const e of hits) {
+      const g = GROUPS[e.group] ? e.group : "term";
+      if (!groups.has(g)) { groups.set(g, []); order.push(g); }
+      groups.get(g).push(e);
+    }
+    const one = order.length === 1 && order[0] === "term";
+    list.innerHTML = order.map((g, i) => one ? groups.get(g).map(hitHtml).join("") :
+      '<li role="presentation" class="r-group"><span id="r-group-' + i + '">' + GROUPS[g] + "</span>" +
+      '<ul role="group" aria-labelledby="r-group-' + i + '">' + groups.get(g).map(hitHtml).join("") + "</ul></li>").join("") +
+      (hits.length < shown.length ? '<li class="muted r-note" role="presentation">' + (shown.length - hits.length) + " more without the filters.</li>" : "") +
+      (short ? '<li class="muted r-note" role="presentation">Type more letters to see more.</li>' : "");
+    active = -1;
+    mark();
+  }
   // Finds as the editor's Finder does (assets/search.js), loading only the parts of the index it needs.
-  let asked = 0;
+  let asked = 0, lastShort = false;
   async function render(q) {
     const mine = ++asked;
-    if (!q.trim()) { list.innerHTML = ""; hide(); return; }
+    if (!q.trim()) { list.innerHTML = ""; shown = []; hide(); return; }
     let found;
     try {
-      found = await window.TermloomSearch.search(q, 12);
+      found = await window.TermloomSearch.search(q, LIMIT);
     } catch (e) {
       found = { hits: [], error: true };
     }
     if (mine !== asked) return; // a later search is on its way
     active = -1;
+    shown = found.hits || [];
+    facets.hidden = true;
     if (found.error) {
       list.innerHTML = '<li class="muted" role="presentation" style="padding:8px 10px">Search isn\'t available here. The module pages list every term.</li>';
     } else if (!found.hits.length) {
@@ -53,19 +138,19 @@
       list.innerHTML = '<li class="muted" role="presentation" style="padding:8px 10px">No term matches “' + escapeHtml(q.trim()) + '”.</li>' + propose +
         '<li role="option"><a tabindex="-1" href="' + root + 'index.html#modules">Browse the modules<span class="r-meta">every term, module by module</span></a></li>';
     } else {
-      list.innerHTML = found.hits.map((e) => {
-        const via = e.via === "in the definition" ? "in the definition" : e.searchOnly ? "found by \u201c" + escapeHtml(e.via) + "\u201d" : e.via ? "also called " + escapeHtml(e.via) : "";
-        return '<li role="option"><a tabindex="-1" href="' + root + e.url + '">' + escapeHtml(e.name) +
-          '<span class="r-meta">' + escapeHtml(e.what) + (via ? " · " + via : "") + "</span>" +
-          '<span class="r-def">' + escapeHtml(e.definition) + "</span></a></li>";
-      }).join("") + (found.short ? '<li class="muted" role="presentation" style="padding:8px 10px">Type more letters to see more.</li>' : "");
+      const a = facet(byModule, shown.map((e) => e.module), "All modules", (v) => v);
+      const b = facet(byStatus, shown.map((e) => e.status), "Any status", STATUS);
+      facets.hidden = !(a || b);
+      lastShort = found.short;
+      draw(found.short);
     }
-    list.hidden = false;
+    pop.hidden = false;
     mark();
   }
 
-  if (input && list) {
+  if (input && list && pop) {
     input.addEventListener("input", () => render(input.value));
+    for (const select of [byModule, byStatus]) select.addEventListener("change", () => draw(lastShort));
     input.addEventListener("keydown", (ev) => {
       const links = list.querySelectorAll("a");
       if (ev.key === "ArrowDown" || ev.key === "ArrowUp") {
@@ -82,10 +167,11 @@
       }
     });
     document.addEventListener("click", (ev) => {
-      if (!ev.target.closest(".search") && !list.hidden) hide();
+      if (!ev.target.closest(".search") && !pop.hidden) hide();
     });
     document.addEventListener("keydown", (ev) => {
       if (ev.key === "/" && document.activeElement !== input) { ev.preventDefault(); input.focus(); }
+      if (ev.key.toLowerCase() === "k" && (ev.metaKey || ev.ctrlKey) && !ev.altKey) { ev.preventDefault(); input.focus(); input.select(); }
     });
   }
 
@@ -98,16 +184,40 @@
   });
 
   // ---- copy buttons ------------------------------------------------------------
-  document.querySelectorAll("[data-copy]").forEach((btn) => {
+  // data-copy: its text; data-copy-url: the file at that address (the page as Markdown). "Copied" where the
+  // button says what it does (in a menu item: its hint), for a moment.
+  const flash = (btn, words) => {
+    const at = btn.querySelector(".pa-hint") || btn;
+    const old = at.textContent;
+    at.textContent = words;
+    setTimeout(() => { at.textContent = old; }, 1400);
+  };
+  document.querySelectorAll("[data-copy], [data-copy-url]").forEach((btn) => {
     btn.addEventListener("click", async () => {
       try {
-        await navigator.clipboard.writeText(btn.dataset.copy);
-        const old = btn.textContent;
-        btn.textContent = "Copied";
-        setTimeout(() => { btn.textContent = old; }, 1200);
-      } catch (e) { /* clipboard not available, e.g. on file:// in some browsers */ }
+        let text = btn.dataset.copy;
+        if (text === undefined) {
+          const r = await fetch(btn.dataset.copyUrl);
+          if (!r.ok) throw new Error(r.statusText);
+          text = await r.text();
+        }
+        await navigator.clipboard.writeText(text);
+        flash(btn, "Copied");
+      } catch (e) {
+        // No clipboard, or a site opened from disk (no fetch): open the file instead, to copy from there.
+        if (btn.dataset.copyUrl) location.href = btn.dataset.copyUrl;
+      }
     });
   });
+  // ---- the page's actions menu (a <details>): closes on Escape and a click elsewhere ----
+  const menus = document.querySelectorAll("details.page-actions");
+  if (menus.length) {
+    document.addEventListener("click", (ev) => { menus.forEach((m) => { if (m.open && !m.contains(ev.target)) m.open = false; }); });
+    document.addEventListener("keydown", (ev) => {
+      if (ev.key !== "Escape") return;
+      menus.forEach((m) => { if (m.open) { m.open = false; m.querySelector("summary").focus(); } });
+    });
+  }
   // ---- feedback form (only on sites with feedback.endpoint) ----------------------
   const dialog = document.getElementById("fb-dialog");
   const fbForm = document.getElementById("fb-form");
@@ -412,9 +522,264 @@
     script.crossOrigin = "anonymous";
   }
   script.onload = function () {
-    const dark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+    const chosen = document.documentElement.getAttribute("data-theme");
+    const dark = chosen ? chosen === "dark" : window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
     window.mermaid.initialize({ startOnLoad: false, securityLevel: "strict", theme: dark ? "dark" : "default" });
     window.mermaid.run({ nodes: blocks }).catch(function () { /* the text stays */ });
   };
   document.head.appendChild(script);
+})();
+
+// ---- beside an entity's page: its module's tree, opened at the page ---------------------------------
+(function () {
+  const nav = document.querySelector(".side-tree");
+  if (!nav) return;
+  const data = (window.termloomTrees || {})[nav.dataset.module];
+  const rows = data && data[nav.dataset.kind];
+  if (!rows || !rows.length) { nav.remove(); document.querySelector("main.with-side")?.classList.remove("with-side"); return; }
+  const root = document.body.dataset.root || "";
+  const kids = rows.map(() => []), tops = [];
+  rows.forEach((r, i) => { if (r[2].length) r[2].forEach((p) => kids[p].push(i)); else tops.push(i); });
+  const here = rows.findIndex((r) => r[1] === nav.dataset.current);
+  // Open: everything above the page, along every path to it.
+  const open = new Set();
+  for (const stack = here >= 0 ? [...rows[here][2]] : []; stack.length;) {
+    const p = stack.pop();
+    if (open.has(p)) continue;
+    open.add(p);
+    stack.push(...rows[p][2]);
+  }
+  if (here >= 0 && kids[here].length) open.add(here); // and the page's own narrower ones
+  let n = 0;
+  function list(items, seen) {
+    const ul = document.createElement("ul");
+    for (const i of items) {
+      if (seen.has(i)) continue; // a loop in the hierarchy: shown once
+      const li = document.createElement("li");
+      const row = document.createElement("div");
+      row.className = "row";
+      const a = document.createElement("a");
+      a.href = root + rows[i][1];
+      a.textContent = rows[i][0];
+      if (i === here) a.setAttribute("aria-current", "page");
+      if (kids[i].length) {
+        const id = "side-tree-" + (n++);
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "twisty";
+        b.setAttribute("aria-label", (open.has(i) ? "Close " : "Open ") + rows[i][0]);
+        b.setAttribute("aria-controls", id);
+        const toggle = (show) => {
+          b.setAttribute("aria-expanded", String(show));
+          b.setAttribute("aria-label", (show ? "Close " : "Open ") + rows[i][0]);
+          let sub = li.querySelector(":scope > ul");
+          if (show && !sub) { sub = list(kids[i], new Set([...seen, i])); sub.id = id; li.append(sub); }
+          if (sub) sub.hidden = !show;
+        };
+        b.addEventListener("click", () => toggle(b.getAttribute("aria-expanded") !== "true"));
+        row.append(b, a);
+        li.append(row);
+        toggle(open.has(i));
+      } else {
+        row.append(a);
+        row.classList.add("leaf");
+        li.append(row);
+      }
+      ul.append(li);
+    }
+    return ul;
+  }
+  nav.append(list(tops.length ? tops : rows.map((_, i) => i), new Set()));
+  const current = nav.querySelector('[aria-current="page"]');
+  if (current) current.scrollIntoView({ block: "center" }); // within the tree, which scrolls on its own
+  window.scrollTo(0, 0);
+})();
+
+// ---- on an entity's page: beside it, the fact box and On this page ---------------------------------
+(function () {
+  const page = document.querySelector(".concept");
+  if (!page) return;
+  const aside = page.querySelector(":scope > aside");
+  const facts = page.querySelector(".facts-box");
+  const heads = [...page.querySelectorAll(":scope > div:first-child h2")];
+  const slug = (t) => t.toLowerCase().normalize("NFKD").replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-|-$/g, "") || "part";
+  let rail = null, links = [], pinned = -1;
+  if (heads.length >= 3) {
+    const used = new Set([...document.querySelectorAll("[id]")].map((e) => e.id));
+    rail = document.createElement("nav");
+    rail.className = "rail";
+    rail.setAttribute("aria-label", "On this page");
+    const title = document.createElement("p");
+    title.className = "rail-head";
+    title.textContent = "On this page";
+    const ol = document.createElement("ol");
+    links = heads.map((h) => {
+      if (!h.id) {
+        let id = slug(h.textContent), k = 2;
+        while (used.has(id)) id = slug(h.textContent) + "-" + k++;
+        used.add(id);
+        h.id = id;
+      }
+      const li = document.createElement("li");
+      const a = document.createElement("a");
+      a.href = "#" + h.id;
+      a.textContent = (h.firstChild && h.firstChild.textContent || h.textContent).trim();
+      a.addEventListener("click", () => {
+        const d = h.closest("details");
+        if (d) d.open = true; // a folded part opens
+        pinned = heads.indexOf(h); // the part you chose, even if the page can't scroll it to the top
+        mark();
+      });
+      li.append(a);
+      ol.append(li);
+      return a;
+    });
+    rail.append(title, ol);
+  }
+  if (!rail && !facts && !aside) return;
+  const side = document.createElement("div");
+  side.className = "concept-side";
+  if (aside) aside.replaceWith(side); else page.append(side);
+  if (rail) side.append(rail);
+  if (aside) side.append(aside);
+  // The fact box: beside the page where there is room for it, in the card where there isn't.
+  if (facts) {
+    const home = facts.parentElement, wide = matchMedia("(min-width: 861px)");
+    const place = () => { if (wide.matches) side.prepend(facts); else home.append(facts); };
+    wide.addEventListener("change", place);
+    place();
+  }
+  if (!rail) return;
+  // The part you are reading: the one you chose, until you scroll yourself; else the last heading near the top
+  // (under the top bar), or, at the very end of the page, the last one in view.
+  let queued = false;
+  function mark() {
+    queued = false;
+    let at = pinned;
+    if (at < 0) {
+      const top = (document.querySelector(".top")?.offsetHeight || 0) + 60;
+      at = 0;
+      heads.forEach((h, i) => { if (h.getBoundingClientRect().top < top) at = i; });
+      if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) {
+        heads.forEach((h, i) => { const r = h.getBoundingClientRect(); if (r.top < innerHeight && r.bottom > 0 && h.offsetParent !== null) at = i; });
+      }
+    }
+    links.forEach((a, i) => { if (i === at) a.setAttribute("aria-current", "location"); else a.removeAttribute("aria-current"); });
+  }
+  const unpin = () => { pinned = -1; };
+  addEventListener("wheel", unpin, { passive: true });
+  addEventListener("touchmove", unpin, { passive: true });
+  addEventListener("keydown", (e) => { if (["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "].includes(e.key)) unpin(); });
+  addEventListener("scroll", () => { if (!queued) { queued = true; requestAnimationFrame(mark); } }, { passive: true });
+  const start = heads.findIndex((h) => location.hash && h.id === decodeURIComponent(location.hash.slice(1)));
+  if (start >= 0) pinned = start; // opened at a part
+  mark();
+})();
+
+// ---- hover cards: a term's name, status, where it sits and the start of its definition, on its links -------
+// From the page's .json, so only on a website (a browser doesn't let a page opened from disk read files). On
+// hover after a moment, or on keyboard focus; the pointer can move onto the card; Escape closes it; no card on
+// touch screens (WCAG 1.4.13).
+(function () {
+  if (!/^https?:$/.test(location.protocol)) return;
+  const main = document.querySelector("main");
+  if (!main) return;
+  const PAGE = /\/(c|o|i)\/[^/]+\.html$/;
+  const SKIP = ".side-tree, .rail, .facts-box, .hovercard";
+  const mouse = matchMedia("(hover: hover) and (pointer: fine)");
+  const cache = new Map();
+  const card = document.createElement("div");
+  card.className = "hovercard";
+  card.id = "hovercard";
+  card.setAttribute("role", "tooltip");
+  card.hidden = true;
+  document.body.append(card);
+  // The Connections picture's boxes say their name in an SVG <title>, the browser's own tooltip: with a mouse
+  // the card says more, so the tooltip goes (two pop-ups at once). Without this script it stays.
+  if (mouse.matches) for (const t of main.querySelectorAll("svg.lens a g > title")) t.remove();
+  let showing = null, timer = 0, hiding = 0;
+
+  const target = (el) => {
+    const a = el && el.closest && el.closest("a[href]");
+    if (!a || !main.contains(a) || a.closest(SKIP)) return null;
+    const url = new URL(a.getAttribute("href"), location.href);
+    if (url.origin !== location.origin || !PAGE.test(url.pathname) || url.pathname === location.pathname) return null;
+    return a;
+  };
+  const data = (a) => {
+    const url = new URL(a.getAttribute("href"), location.href);
+    const json = url.pathname.replace(/\.html$/, ".json");
+    if (!cache.has(json)) cache.set(json, fetch(json).then((r) => (r.ok ? r.json() : null)).catch(() => null));
+    return cache.get(json);
+  };
+  const lang = document.documentElement.lang || "";
+  const firstSentence = (t) => {
+    const text = String(t || "").trim();
+    const m = text.match(/^.+?[.!?](?=\s|$)/);
+    const s = m ? m[0] : text;
+    return s.length > 220 ? s.slice(0, 217).replace(/\s+\S*$/, "") + "…" : s;
+  };
+  const el = (tag, cls, text) => { const x = document.createElement(tag); if (cls) x.className = cls; if (text) x.textContent = text; return x; };
+  const fill = (d) => {
+    const defs = d.definitions || {};
+    const def = defs[lang] || Object.values(defs)[0] || "";
+    const parts = [];
+    if (d.where && d.where.length) parts.push(el("p", "hc-where", d.where.join(" › ")));
+    const name = el("p", "hc-name", d.name || "");
+    if (d.status) { name.append(" "); name.append(el("span", "badge s-" + d.status, d.status.charAt(0).toUpperCase() + d.status.slice(1))); }
+    parts.push(name);
+    if (d.deprecated) parts.push(el("p", "hc-note", "No longer in use."));
+    parts.push(def ? el("p", "hc-def", firstSentence(Array.isArray(def) ? def[0] : def)) : el("p", "hc-def muted", "No definition yet."));
+    card.replaceChildren(...parts);
+  };
+  const place = (a) => {
+    const r = a.getBoundingClientRect();
+    card.style.left = "0px"; card.style.top = "0px";
+    const w = card.offsetWidth, h = card.offsetHeight;
+    const left = Math.max(8, Math.min(r.left, innerWidth - w - 8));
+    const below = r.bottom + 8 + h <= innerHeight;
+    card.style.left = left + scrollX + "px";
+    card.style.top = (below ? r.bottom + 8 : r.top - h - 8) + scrollY + "px";
+  };
+  async function show(a) {
+    clearTimeout(hiding);
+    const d = await data(a);
+    if (!d || (showing && showing !== a) || !a.isConnected) return;
+    fill(d);
+    card.hidden = false;
+    place(a);
+    showing = a;
+    a.setAttribute("aria-describedby", "hovercard");
+  }
+  function hide() {
+    clearTimeout(timer);
+    card.hidden = true;
+    if (showing) showing.removeAttribute("aria-describedby");
+    showing = null;
+  }
+  const later = () => { clearTimeout(hiding); hiding = setTimeout(hide, 200); };
+
+  main.addEventListener("pointerover", (e) => {
+    if (!mouse.matches || e.pointerType === "touch") return;
+    const a = target(e.target);
+    if (!a || a === showing) return;
+    clearTimeout(timer);
+    if (showing) hide();
+    timer = setTimeout(() => show(a), 350);
+  });
+  main.addEventListener("pointerout", (e) => {
+    const a = target(e.target);
+    if (!a) return;
+    clearTimeout(timer);
+    if (a === showing && !card.contains(e.relatedTarget)) later();
+  });
+  card.addEventListener("pointerenter", () => clearTimeout(hiding));
+  card.addEventListener("pointerleave", later);
+  main.addEventListener("focusin", (e) => {
+    const a = target(e.target);
+    if (a && a.matches(":focus-visible")) { if (showing && showing !== a) hide(); show(a); }
+  });
+  main.addEventListener("focusout", (e) => { if (target(e.target) === showing) hide(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && showing) hide(); });
+  addEventListener("scroll", () => { if (showing) place(showing); }, { passive: true });
 })();
