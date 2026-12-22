@@ -87,12 +87,25 @@
    "field": "usage"
   }
  ],
- "memberOf": [],
+ "memberOf": [
+  {
+   "iri": "https://example.org/acme/def/customer-tracking",
+   "name": "Customer tracking"
+  },
+  {
+   "iri": "https://example.org/acme/def/warehouse-flow",
+   "name": "Warehouse flow"
+  }
+ ],
  "more": [],
  "usedBy": [],
  "nonExamples": [],
  "stewards": [
   "@mluttikh"
+ ],
+ "where": [
+  "Warehousing",
+  "Warehouse process"
  ],
  "summary": [
   {

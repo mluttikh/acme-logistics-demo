@@ -10,7 +10,9 @@ const __m_network = (() => {
 //   networkGraph(V, O, {edgesOf, dates})  the dots and links (edgesOf: lens.js's, the same connections as
 //                                 the Connections picture): {names, keys, kind, module, status, flags,
 //                                 changed, modules, edges (Uint32Array of pairs), degree}
-//   networkLayout(graph)          positions: Float32Array [x0, y0, x1, y1, …], ForceAtlas2, deterministic
+//   networkLayout(graph)          positions: Float32Array [x0, y0, x1, y1, …], ForceAtlas2, deterministic;
+//                                 what isn't linked to the main picture packed under it (packApart)
+//   networkPieces(graph)          {piece: Int32Array, main}: which linked piece each dot is in, and the largest
 //   networkColours(graph, mode)   {category: Uint8Array, counts}: NETWORK_MODES
 //   networkData(graph, urls)      what the website keeps: the graph with page addresses, positions rounded
 //
@@ -190,7 +192,63 @@ function networkLayout(graph, { iterations = 0, seed = 1 } = {}) {
       prev[2 * i] = force[2 * i]; prev[2 * i + 1] = force[2 * i + 1];
     }
   }
+  packApart(graph, pos);
   return Float32Array.from(pos);
+}
+
+/** Which piece each dot is in (dots linked to each other, directly or through others), and the largest
+ *  piece (-1 when no piece has two dots). */
+function networkPieces(graph) {
+  const n = graph.names.length, E = graph.edges;
+  const up = Int32Array.from({ length: n }, (_, i) => i);
+  const root = (i) => { while (up[i] !== i) { up[i] = up[up[i]]; i = up[i]; } return i; };
+  for (let e = 0; e < E.length; e += 2) { const a = root(E[e]), b = root(E[e + 1]); if (a !== b) up[Math.max(a, b)] = Math.min(a, b); }
+  const piece = new Int32Array(n), size = new Map();
+  for (let i = 0; i < n; i++) { piece[i] = root(i); size.set(piece[i], (size.get(piece[i]) || 0) + 1); }
+  let main = -1, most = 1;
+  for (const [p, k] of size) if (k > most || (k === most && main >= 0 && p < main)) { main = p; most = k; }
+  return { piece, main };
+}
+
+/**
+ * What isn't linked to the main picture goes close under it, in rows: the pieces of a few linked dots first
+ * (each keeps its shape), then the dots on their own. Nothing holds those in the layout, so the forces push
+ * them far out, and fitting the view to them left most of it empty.
+ */
+function packApart(graph, pos) {
+  const n = graph.names.length;
+  const { piece, main } = networkPieces(graph);
+  const pieces = new Map();
+  for (let i = 0; i < n; i++) if (piece[i] !== main) (pieces.get(piece[i]) || pieces.set(piece[i], []).get(piece[i])).push(i);
+  if (!pieces.size) return;
+  const box = (dots) => {
+    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    for (const i of dots) { const x = pos[2 * i], y = pos[2 * i + 1]; x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+    return { x0, y0, x1, y1 };
+  };
+  const mainDots = [];
+  for (let i = 0; i < n; i++) if (piece[i] === main) mainDots.push(i);
+  const m = mainDots.length ? box(mainDots) : { x0: 0, y0: 0, x1: 0, y1: 0 };
+  // The space between dots in the main picture (its middle link length), so that the rows look like a part of it.
+  const lengths = [];
+  for (let e = 0; e < graph.edges.length; e += 2) {
+    const a = graph.edges[e], b = graph.edges[e + 1];
+    if (piece[a] === main) lengths.push(Math.hypot(pos[2 * a] - pos[2 * b], pos[2 * a + 1] - pos[2 * b + 1]));
+  }
+  lengths.sort((a, b) => a - b);
+  const step = lengths.length ? Math.max(lengths[lengths.length >> 1], 1) : 40;
+  const width = Math.max(m.x1 - m.x0, 12 * step);
+  // Bigger pieces first; the dots on their own in the graph's order (by module, then name).
+  const list = [...pieces.values()].sort((a, b) => b.length - a.length || a[0] - b[0]);
+  let x = m.x0, y = mainDots.length ? m.y1 + 2 * step : 0, row = 0;
+  for (const dots of list) {
+    const b = box(dots);
+    // A name is drawn to the right of its dot: room for it.
+    const w = b.x1 - b.x0 + 3 * step, h = Math.max(b.y1 - b.y0 + step, 0.6 * step);
+    if (x > m.x0 && x + w > m.x0 + width) { x = m.x0; y += row; row = 0; }
+    for (const i of dots) { pos[2 * i] += x - b.x0; pos[2 * i + 1] += y - b.y0; }
+    x += w; row = Math.max(row, h);
+  }
 }
 
 /** Each dot's colour category for `mode` (NETWORK_MODES), and how many there are of each. */
@@ -220,11 +278,11 @@ function networkData(graph, positions, urls = {}) {
   return { ...rest, urls: keys.map((k) => urls[k] || ""), edges: [...edges], xy: [...positions].map((v) => Math.round(v * 10) / 10) };
 }
 
-return { ALONE, NETWORK_MODES, networkGraph, networkLayout, networkColours, networkData };
+return { ALONE, NETWORK_MODES, networkGraph, networkLayout, networkPieces, networkColours, networkData };
 })();
 const __m_networkview = (() => {
 "use strict";
-const { networkColours, NETWORK_MODES, ALONE, NO_DEFINITION, DRAFT } = __m_network;
+const { networkColours, NETWORK_MODES, ALONE, NO_DEFINITION, DRAFT, networkPieces } = __m_network;
 // The Network on screen: network.js's dots and links drawn with WebGL (one draw call for the links, one
 // for the dots; moving around only changes the camera), a 2D canvas over it for names and the selection,
 // and a 2D canvas alone where WebGL isn't there. The website's network.html uses it.
@@ -260,6 +318,9 @@ function networkView(graph, xy, { href = () => null, open = null, today = new Da
   const neighbours = Array.from({ length: n }, () => []);
   for (let e = 0; e < E.length; e += 2) { const a = E[e], b = E[e + 1]; degree[a]++; degree[b]++; neighbours[a].push(b); neighbours[b].push(a); }
   for (const list of neighbours) list.sort((a, b) => degree[b] - degree[a] || (graph.names[a] < graph.names[b] ? -1 : 1));
+  // What isn't linked to the main picture: the layout put it in rows under it (network.js packApart).
+  const { piece, main } = networkPieces(graph);
+  const apart = main < 0 ? [] : [...piece.keys()].filter((i) => piece[i] !== main);
   const el = (tag, attrs = {}, ...kids) => {
     const e = document.createElement(tag);
     for (const [k, v] of Object.entries(attrs)) if (v !== null && v !== undefined) e.setAttribute(k, v);
@@ -275,7 +336,7 @@ function networkView(graph, xy, { href = () => null, open = null, today = new Da
   const picked = new Set();
   const root = el("section", { class: "net" });
   const select = el("select", { class: "map-mode", "aria-label": "Colour by" }, ...modes.map((m) => el("option", { value: m }, NETWORK_MODES[m].name)));
-  const find = el("input", { type: "search", class: "map-find", placeholder: "Find in the network", "aria-label": "Find in the network", autocomplete: "off" });
+  const find = el("input", { type: "search", class: "map-find", placeholder: "Find in the network", "aria-label": "Find in the network", autocomplete: "off", "data-lpignore": "true", "data-1p-ignore": "", "data-bwignore": "", "data-form-type": "other" }); // no password manager's icon
   const found = el("span", { class: "map-found muted small", "aria-live": "polite" });
   const zoomOut = el("button", { type: "button", class: "lens-chip", "aria-label": "Zoom out" }, "−");
   const fitBtn = el("button", { type: "button", class: "lens-chip" }, "Fit");
@@ -476,11 +537,20 @@ function networkView(graph, xy, { href = () => null, open = null, today = new Da
       }
       for (const j of neighbours[selected]) label(graph.names[j], sx(xy[2 * j]) + radius(j) + 4, sy(xy[2 * j + 1]));
     }
+    if (apart.length) { // above the rows: what they are
+      let ax = Infinity, ay = Infinity;
+      for (const i of apart) { ax = Math.min(ax, xy[2 * i]); ay = Math.min(ay, xy[2 * i + 1]); }
+      const alone = apart.every((i) => graph.flags[i] & ALONE);
+      label(alone ? "Not linked to others" : "Not linked to the rest", sx(ax) - 4, sy(ay) - 22, { bold: true }); // clear of the first name
+    }
     const fit = fitView().k;
     if (view.k < fit * 1.6 && graph.modules.length > 1) {
       // The modules, at the middle of their dots.
       const sum = graph.modules.map(() => [0, 0, 0]);
-      for (let i = 0; i < n; i++) { const s = sum[graph.module[i]]; s[0] += xy[2 * i]; s[1] += xy[2 * i + 1]; s[2]++; }
+      for (let i = 0; i < n; i++) {
+        if (main >= 0 && piece[i] !== main) continue; // the rows under it would pull the name away
+        const s = sum[graph.module[i]]; s[0] += xy[2 * i]; s[1] += xy[2 * i + 1]; s[2]++;
+      }
       graph.modules.forEach((m, j) => { if (sum[j][2]) label(m.title, sx(sum[j][0] / sum[j][2]), sy(sum[j][1] / sum[j][2]), { bold: true }); });
     }
     if (view.k >= fit * 1.6 || n <= 150) {
@@ -606,7 +676,7 @@ function networkView(graph, xy, { href = () => null, open = null, today = new Da
   };
   const all = [...Array(n).keys()];
   words.append(...[el("h2", {}, "What needs attention, in words"),
-    listOf("On their own: no connections to the others", all.filter((i) => graph.flags[i] & ALONE)) || el("p", { class: "small" }, "Every one is connected to another."),
+    listOf("Not linked to others: no connections to the rest", all.filter((i) => graph.flags[i] & ALONE)) || el("p", { class: "small" }, "Every one is connected to another."),
     listOf("Without a definition", all.filter((i) => graph.flags[i] & NO_DEFINITION)),
     listOf("Not approved yet", all.filter((i) => graph.flags[i] & DRAFT))].filter(Boolean));
 
@@ -619,7 +689,9 @@ function networkView(graph, xy, { href = () => null, open = null, today = new Da
     draw();
   }
   if (typeof ResizeObserver === "function") new ResizeObserver(resize).observe(stage);
-  if (typeof matchMedia === "function") matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", () => { readColours(); renderLegend(); uploadColours(); draw(); });
+  const recolour = () => { readColours(); renderLegend(); uploadColours(); draw(); };
+  if (typeof matchMedia === "function") matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", recolour);
+  if (typeof addEventListener === "function") addEventListener("termloom-theme", recolour); // the theme switch
   requestAnimationFrame(() => { readColours(); renderLegend(); resize(); uploadColours(); draw(); });
   root.netState = () => ({ selected, browsing, view: { ...view }, mode, webgl: !!glState });
   root.netPaint = paint;

@@ -1,1 +1,1 @@
-TermloomShard("d/eu",{"euro":[75]});
+TermloomShard("d/eu",{"euro":[78]});

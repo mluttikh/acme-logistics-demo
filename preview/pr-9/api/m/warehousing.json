@@ -12,7 +12,8 @@
    "page": "c/bulk-store.html",
    "json": "c/bulk-store.json",
    "ttl": "c/bulk-store.ttl",
-   "jsonld": "c/bulk-store.jsonld"
+   "jsonld": "c/bulk-store.jsonld",
+   "md": "c/bulk-store.md"
   },
   {
    "iri": "https://example.org/acme/def/cross-dock",
@@ -23,7 +24,8 @@
    "page": "c/cross-dock.html",
    "json": "c/cross-dock.json",
    "ttl": "c/cross-dock.ttl",
-   "jsonld": "c/cross-dock.jsonld"
+   "jsonld": "c/cross-dock.jsonld",
+   "md": "c/cross-dock.md"
   },
   {
    "iri": "https://example.org/acme/def/dispatch",
@@ -34,7 +36,8 @@
    "page": "c/dispatch.html",
    "json": "c/dispatch.json",
    "ttl": "c/dispatch.ttl",
-   "jsonld": "c/dispatch.jsonld"
+   "jsonld": "c/dispatch.jsonld",
+   "md": "c/dispatch.md"
   },
   {
    "iri": "https://example.org/acme/def/distribution-centre",
@@ -45,7 +48,8 @@
    "page": "c/distribution-centre.html",
    "json": "c/distribution-centre.json",
    "ttl": "c/distribution-centre.ttl",
-   "jsonld": "c/distribution-centre.jsonld"
+   "jsonld": "c/distribution-centre.jsonld",
+   "md": "c/distribution-centre.md"
   },
   {
    "iri": "https://example.org/acme/def/fulfilment-centre",
@@ -56,7 +60,8 @@
    "page": "c/fulfilment-centre.html",
    "json": "c/fulfilment-centre.json",
    "ttl": "c/fulfilment-centre.ttl",
-   "jsonld": "c/fulfilment-centre.jsonld"
+   "jsonld": "c/fulfilment-centre.jsonld",
+   "md": "c/fulfilment-centre.md"
   },
   {
    "iri": "https://example.org/acme/def/inventory",
@@ -67,7 +72,8 @@
    "page": "c/inventory.html",
    "json": "c/inventory.json",
    "ttl": "c/inventory.ttl",
-   "jsonld": "c/inventory.jsonld"
+   "jsonld": "c/inventory.jsonld",
+   "md": "c/inventory.md"
   },
   {
    "iri": "https://example.org/acme/def/packing",
@@ -78,7 +84,8 @@
    "page": "c/packing.html",
    "json": "c/packing.json",
    "ttl": "c/packing.ttl",
-   "jsonld": "c/packing.jsonld"
+   "jsonld": "c/packing.jsonld",
+   "md": "c/packing.md"
   },
   {
    "iri": "https://example.org/acme/def/pallet-rack-location",
@@ -89,7 +96,8 @@
    "page": "c/pallet-rack-location.html",
    "json": "c/pallet-rack-location.json",
    "ttl": "c/pallet-rack-location.ttl",
-   "jsonld": "c/pallet-rack-location.jsonld"
+   "jsonld": "c/pallet-rack-location.jsonld",
+   "md": "c/pallet-rack-location.md"
   },
   {
    "iri": "https://example.org/acme/def/picking",
@@ -100,7 +108,8 @@
    "page": "c/picking.html",
    "json": "c/picking.json",
    "ttl": "c/picking.ttl",
-   "jsonld": "c/picking.jsonld"
+   "jsonld": "c/picking.jsonld",
+   "md": "c/picking.md"
   },
   {
    "iri": "https://example.org/acme/def/put-away",
@@ -111,7 +120,8 @@
    "page": "c/put-away.html",
    "json": "c/put-away.json",
    "ttl": "c/put-away.ttl",
-   "jsonld": "c/put-away.jsonld"
+   "jsonld": "c/put-away.jsonld",
+   "md": "c/put-away.md"
   },
   {
    "iri": "https://example.org/acme/def/receiving",
@@ -122,7 +132,8 @@
    "page": "c/receiving.html",
    "json": "c/receiving.json",
    "ttl": "c/receiving.ttl",
-   "jsonld": "c/receiving.jsonld"
+   "jsonld": "c/receiving.jsonld",
+   "md": "c/receiving.md"
   },
   {
    "iri": "https://example.org/acme/def/shelf-location",
@@ -133,7 +144,8 @@
    "page": "c/shelf-location.html",
    "json": "c/shelf-location.json",
    "ttl": "c/shelf-location.ttl",
-   "jsonld": "c/shelf-location.jsonld"
+   "jsonld": "c/shelf-location.jsonld",
+   "md": "c/shelf-location.md"
   },
   {
    "iri": "https://example.org/acme/def/stock-keeping-unit",
@@ -141,10 +153,11 @@
    "name": "Stock-keeping unit",
    "kind": "term",
    "status": "approved",
-   "page": "c/stock-keeping-unit.html",
-   "json": "c/stock-keeping-unit.json",
-   "ttl": "c/stock-keeping-unit.ttl",
-   "jsonld": "c/stock-keeping-unit.jsonld"
+   "page": "../../c/stock-keeping-unit.html",
+   "json": "../../c/stock-keeping-unit.json",
+   "ttl": "../../c/stock-keeping-unit.ttl",
+   "jsonld": "../../c/stock-keeping-unit.jsonld",
+   "md": "../../c/stock-keeping-unit.md"
   },
   {
    "iri": "https://example.org/acme/def/storage-location",
@@ -155,7 +168,8 @@
    "page": "c/storage-location.html",
    "json": "c/storage-location.json",
    "ttl": "c/storage-location.ttl",
-   "jsonld": "c/storage-location.jsonld"
+   "jsonld": "c/storage-location.jsonld",
+   "md": "c/storage-location.md"
   },
   {
    "iri": "https://example.org/acme/def/warehouse",
@@ -166,7 +180,8 @@
    "page": "c/warehouse.html",
    "json": "c/warehouse.json",
    "ttl": "c/warehouse.ttl",
-   "jsonld": "c/warehouse.jsonld"
+   "jsonld": "c/warehouse.jsonld",
+   "md": "c/warehouse.md"
   },
   {
    "iri": "https://example.org/acme/def/warehouse-process",
@@ -177,11 +192,26 @@
    "page": "c/warehouse-process.html",
    "json": "c/warehouse-process.json",
    "ttl": "c/warehouse-process.ttl",
-   "jsonld": "c/warehouse-process.jsonld"
+   "jsonld": "c/warehouse-process.jsonld",
+   "md": "c/warehouse-process.md"
   }
  ],
  "classes": [],
  "properties": [],
  "individuals": [],
+ "groups": [
+  {
+   "iri": "https://example.org/acme/def/warehouse-flow",
+   "id": "warehouse-flow",
+   "name": "Warehouse flow",
+   "kind": "group",
+   "status": null,
+   "page": "g/warehouse-flow.html",
+   "json": "g/warehouse-flow.json",
+   "ttl": "g/warehouse-flow.ttl",
+   "jsonld": "g/warehouse-flow.jsonld",
+   "md": "g/warehouse-flow.md"
+  }
+ ],
  "questions": []
 }

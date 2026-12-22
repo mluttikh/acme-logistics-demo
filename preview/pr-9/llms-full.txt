@@ -43,7 +43,7 @@ What happens inside our warehouses: receiving, storing, picking, packing and dis
 
 ## Air transport
 
-Term in Shipping, approved. Page: https://mluttikh.github.io/acme-logistics-demo/preview/pr-9/c/air-transport.html. IRI: <https://example.org/acme/def/air-transport>
+Term in Shipping, approved. Page: https://mluttikh.github.io/acme-logistics-demo/c/air-transport.html. IRI: <https://example.org/acme/def/air-transport>
 
 Moving shipments by aircraft.
 
@@ -62,7 +62,7 @@ A warehouse for goods stored loose and unpackaged, such as grain, sand, coal or 
 
 ## Carrier
 
-Term in Shipping, approved. Page: https://mluttikh.github.io/acme-logistics-demo/preview/pr-9/c/carrier.html. IRI: <https://example.org/acme/def/carrier>
+Term in Shipping, approved. Page: https://mluttikh.github.io/acme-logistics-demo/c/carrier.html. IRI: <https://example.org/acme/def/carrier>
 
 A company that physically transports shipments on our behalf.
 
@@ -73,7 +73,7 @@ A company that physically transports shipments on our behalf.
 
 ## Consignee
 
-Term in Shipping, approved. Page: https://mluttikh.github.io/acme-logistics-demo/preview/pr-9/c/consignee.html. IRI: <https://example.org/acme/def/consignee>
+Term in Shipping, approved. Page: https://mluttikh.github.io/acme-logistics-demo/c/consignee.html. IRI: <https://example.org/acme/def/consignee>
 
 The party to whom a shipment is delivered.
 
@@ -84,7 +84,7 @@ The party to whom a shipment is delivered.
 
 ## Container
 
-Term in Shipping, approved. Page: https://mluttikh.github.io/acme-logistics-demo/preview/pr-9/c/container.html. IRI: <https://example.org/acme/def/container>
+Term in Shipping, approved. Page: https://mluttikh.github.io/acme-logistics-demo/c/container.html. IRI: <https://example.org/acme/def/container>
 
 A standardised, reusable steel box used to move goods between ships, trains and trucks without unpacking them.
 
@@ -106,7 +106,7 @@ A facility where incoming goods are moved directly to outbound vehicles with lit
 
 ## Delivery
 
-Term in Shipping, approved. Page: https://mluttikh.github.io/acme-logistics-demo/preview/pr-9/c/delivery.html. IRI: <https://example.org/acme/def/delivery>
+Term in Shipping, approved. Page: https://mluttikh.github.io/acme-logistics-demo/c/delivery.html. IRI: <https://example.org/acme/def/delivery>
 
 The handover of a shipment to the consignee at the agreed place and time.
 
@@ -129,6 +129,7 @@ Handing over packed shipping units to a carrier.
 - Also called: goods-out, shipping.
 - Usage: Use the dispatch date, not the delivery date, for warehouse throughput, because dispatch is the handover to the carrier at our facility.
 - Scope: Covers handing packed units to a carrier at our facility. For the handover to the consignee, see Delivery.
+- Member of: Customer tracking, Warehouse flow.
 - Not to be confused with: Delivery.
 
 ## Distribution centre
@@ -143,7 +144,7 @@ A warehouse designed for fast throughput of goods to customers or stores rather 
 
 ## Euro pallet
 
-Term in Shipping, approved. Page: https://mluttikh.github.io/acme-logistics-demo/preview/pr-9/c/euro-pallet.html. IRI: <https://example.org/acme/def/euro-pallet>
+Term in Shipping, approved. Page: https://mluttikh.github.io/acme-logistics-demo/c/euro-pallet.html. IRI: <https://example.org/acme/def/euro-pallet>
 
 A pallet of 1200 by 800 millimetres that conforms to the EPAL standard.
 
@@ -155,7 +156,7 @@ A pallet of 1200 by 800 millimetres that conforms to the EPAL standard.
 
 ## Forty-foot container
 
-Term in Shipping, approved. Page: https://mluttikh.github.io/acme-logistics-demo/preview/pr-9/c/forty-foot-container.html. IRI: <https://example.org/acme/def/forty-foot-container>
+Term in Shipping, approved. Page: https://mluttikh.github.io/acme-logistics-demo/c/forty-foot-container.html. IRI: <https://example.org/acme/def/forty-foot-container>
 
 A container 40 feet long, equal to two twenty-foot equivalent units.
 
@@ -174,7 +175,7 @@ A distribution centre that picks and packs individual customer orders, typically
 
 ## Inbound shipment
 
-Term in Shipping, approved. Page: https://mluttikh.github.io/acme-logistics-demo/preview/pr-9/c/inbound-shipment.html. IRI: <https://example.org/acme/def/inbound-shipment>
+Term in Shipping, approved. Page: https://mluttikh.github.io/acme-logistics-demo/c/inbound-shipment.html. IRI: <https://example.org/acme/def/inbound-shipment>
 
 A shipment that arrives at one of our facilities from a supplier.
 
@@ -196,17 +197,18 @@ The quantity of goods held in stock at a given moment.
 
 ## Last-mile delivery
 
-Term in Shipping, draft. Page: https://mluttikh.github.io/acme-logistics-demo/preview/pr-9/c/last-mile-delivery.html. IRI: <https://example.org/acme/def/last-mile-delivery>
+Term in Shipping, draft. Page: https://mluttikh.github.io/acme-logistics-demo/c/last-mile-delivery.html. IRI: <https://example.org/acme/def/last-mile-delivery>
 
 The final stage of delivery, from a local hub to the consignee's address.
 
 - Last-mile delivery is a kind of Delivery.
 - It is related to Parcel.
 - Also called: final-mile delivery.
+- Member of: Customer tracking.
 
 ## Outbound shipment
 
-Term in Shipping, approved. Page: https://mluttikh.github.io/acme-logistics-demo/preview/pr-9/c/outbound-shipment.html. IRI: <https://example.org/acme/def/outbound-shipment>
+Term in Shipping, approved. Page: https://mluttikh.github.io/acme-logistics-demo/c/outbound-shipment.html. IRI: <https://example.org/acme/def/outbound-shipment>
 
 A shipment that leaves one of our facilities for a customer.
 
@@ -215,7 +217,7 @@ A shipment that leaves one of our facilities for a customer.
 
 ## Package unit
 
-Term in Shipping, deprecated. Page: https://mluttikh.github.io/acme-logistics-demo/preview/pr-9/c/package-unit.html. IRI: <https://example.org/acme/def/package-unit>
+Term in Shipping, deprecated. Page: https://mluttikh.github.io/acme-logistics-demo/c/package-unit.html. IRI: <https://example.org/acme/def/package-unit>
 
 Former name for a shipping unit.
 
@@ -230,10 +232,11 @@ Placing picked goods in shipping units and preparing them for dispatch.
 
 - Packing is a kind of Warehouse process.
 - It is related to Parcel and Shipping unit.
+- Member of: Warehouse flow.
 
 ## Pallet
 
-Term in Shipping, approved. Page: https://mluttikh.github.io/acme-logistics-demo/preview/pr-9/c/pallet.html. IRI: <https://example.org/acme/def/pallet>
+Term in Shipping, approved. Page: https://mluttikh.github.io/acme-logistics-demo/c/pallet.html. IRI: <https://example.org/acme/def/pallet>
 
 A flat transport structure that supports goods so that they can be lifted by a forklift or pallet jack.
 
@@ -258,7 +261,7 @@ A storage location in a pallet racking system that holds one pallet.
 
 ## Parcel
 
-Term in Shipping, approved. Page: https://mluttikh.github.io/acme-logistics-demo/preview/pr-9/c/parcel.html. IRI: <https://example.org/acme/def/parcel>
+Term in Shipping, approved. Page: https://mluttikh.github.io/acme-logistics-demo/c/parcel.html. IRI: <https://example.org/acme/def/parcel>
 
 A shipping unit small enough for one person to lift, usually sent through a parcel carrier.
 
@@ -267,11 +270,12 @@ A shipping unit small enough for one person to lift, usually sent through a parc
 - In the ontology it is the class Parcel.
 - Also called: package.
 - Scope: Covers one packed piece. For everything sent to one consignee at one time, which can travel as several parcels, see Shipment.
+- Member of: Customer tracking.
 - Not to be confused with: Shipment.
 
 ## Party
 
-Term in Shipping, approved. Page: https://mluttikh.github.io/acme-logistics-demo/preview/pr-9/c/party.html. IRI: <https://example.org/acme/def/party>
+Term in Shipping, approved. Page: https://mluttikh.github.io/acme-logistics-demo/c/party.html. IRI: <https://example.org/acme/def/party>
 
 A person or organisation that plays a role in a shipment.
 
@@ -288,16 +292,18 @@ Collecting goods from storage locations to fulfil an order, following a pick lis
 - Picking is a kind of Warehouse process.
 - It is related to Fulfilment centre and Storage location.
 - Also called: order picking.
+- Member of: Warehouse flow.
 
 ## Proof of delivery
 
-Term in Shipping, approved. Page: https://mluttikh.github.io/acme-logistics-demo/preview/pr-9/c/proof-of-delivery.html. IRI: <https://example.org/acme/def/proof-of-delivery>
+Term in Shipping, approved. Page: https://mluttikh.github.io/acme-logistics-demo/c/proof-of-delivery.html. IRI: <https://example.org/acme/def/proof-of-delivery>
 
 A record confirming that the consignee received the shipment, such as a signature or photo.
 
 - Proof of delivery is a kind of Delivery.
 - Also called: POD.
 - Usage: Use Proof of delivery, not Delivery, as the evidence that the consignee received a shipment, because the delivery is the handover itself and the proof is its record.
+- Member of: Customer tracking.
 - Not to be confused with: Delivery.
 
 ## Put-away
@@ -309,10 +315,11 @@ Moving received goods to the storage location where they will be kept.
 - Put-away is a kind of Warehouse process.
 - It is related to Storage location.
 - Also called: putaway.
+- Member of: Warehouse flow.
 
 ## Rail transport
 
-Term in Shipping, draft. Page: https://mluttikh.github.io/acme-logistics-demo/preview/pr-9/c/rail-transport.html. IRI: <https://example.org/acme/def/rail-transport>
+Term in Shipping, draft. Page: https://mluttikh.github.io/acme-logistics-demo/c/rail-transport.html. IRI: <https://example.org/acme/def/rail-transport>
 
 Moving shipments by train on a railway network.
 
@@ -329,10 +336,11 @@ Accepting and checking goods that arrive at the warehouse.
 - Receiving is a kind of Warehouse process.
 - It is related to Inbound shipment.
 - Also called: goods receipt, goods-in.
+- Member of: Warehouse flow.
 
 ## Return shipment
 
-Term in Shipping, approved. Page: https://mluttikh.github.io/acme-logistics-demo/preview/pr-9/c/return-shipment.html. IRI: <https://example.org/acme/def/return-shipment>
+Term in Shipping, approved. Page: https://mluttikh.github.io/acme-logistics-demo/c/return-shipment.html. IRI: <https://example.org/acme/def/return-shipment>
 
 A shipment sent back by a customer to one of our facilities.
 
@@ -343,7 +351,7 @@ A shipment sent back by a customer to one of our facilities.
 
 ## Road transport
 
-Term in Shipping, approved. Page: https://mluttikh.github.io/acme-logistics-demo/preview/pr-9/c/road-transport.html. IRI: <https://example.org/acme/def/road-transport>
+Term in Shipping, approved. Page: https://mluttikh.github.io/acme-logistics-demo/c/road-transport.html. IRI: <https://example.org/acme/def/road-transport>
 
 Moving shipments by truck or van over public roads.
 
@@ -353,7 +361,7 @@ Moving shipments by truck or van over public roads.
 
 ## Sea transport
 
-Term in Shipping, approved. Page: https://mluttikh.github.io/acme-logistics-demo/preview/pr-9/c/sea-transport.html. IRI: <https://example.org/acme/def/sea-transport>
+Term in Shipping, approved. Page: https://mluttikh.github.io/acme-logistics-demo/c/sea-transport.html. IRI: <https://example.org/acme/def/sea-transport>
 
 Moving shipments by ship across seas and oceans.
 
@@ -372,7 +380,7 @@ A storage location on a shelf, used for small items or cartons.
 
 ## Shipment
 
-Term in Shipping, approved. Page: https://mluttikh.github.io/acme-logistics-demo/preview/pr-9/c/shipment.html. IRI: <https://example.org/acme/def/shipment>
+Term in Shipping, approved. Page: https://mluttikh.github.io/acme-logistics-demo/c/shipment.html. IRI: <https://example.org/acme/def/shipment>
 
 A collection of goods transported together from one shipper to one consignee under a single transport contract.
 
@@ -383,11 +391,12 @@ A collection of goods transported together from one shipper to one consignee und
 - Also called: consignment.
 - Usage: Count shipments, not parcels, for shipment volume, because one shipment can travel as several parcels.
 - Example: Forty cartons of coffee sent from the Rotterdam warehouse to one café chain.
+- Member of: Customer tracking.
 - Not to be confused with: Parcel.
 
 ## Shipper
 
-Term in Shipping, approved. Page: https://mluttikh.github.io/acme-logistics-demo/preview/pr-9/c/shipper.html. IRI: <https://example.org/acme/def/shipper>
+Term in Shipping, approved. Page: https://mluttikh.github.io/acme-logistics-demo/c/shipper.html. IRI: <https://example.org/acme/def/shipper>
 
 The party that sends a shipment.
 
@@ -398,7 +407,7 @@ The party that sends a shipment.
 
 ## Shipping unit
 
-Term in Shipping, approved. Page: https://mluttikh.github.io/acme-logistics-demo/preview/pr-9/c/shipping-unit.html. IRI: <https://example.org/acme/def/shipping-unit>
+Term in Shipping, approved. Page: https://mluttikh.github.io/acme-logistics-demo/c/shipping-unit.html. IRI: <https://example.org/acme/def/shipping-unit>
 
 A physical unit in which goods are handled and transported as one piece.
 
@@ -410,7 +419,7 @@ A physical unit in which goods are handled and transported as one piece.
 
 ## Stock-keeping unit
 
-Term in Warehousing, approved. Page: https://mluttikh.github.io/acme-logistics-demo/preview/pr-9/c/stock-keeping-unit.html. IRI: <https://example.org/acme/def/stock-keeping-unit>
+Term in Warehousing, approved. Page: https://mluttikh.github.io/acme-logistics-demo/c/stock-keeping-unit.html. IRI: <https://example.org/acme/def/stock-keeping-unit>
 
 A distinct type of item tracked in inventory and identified by a unique code.
 
@@ -431,7 +440,7 @@ An addressable place in a warehouse where goods can be stored.
 
 ## Transport mode
 
-Term in Shipping, approved. Page: https://mluttikh.github.io/acme-logistics-demo/preview/pr-9/c/transport-mode.html. IRI: <https://example.org/acme/def/transport-mode>
+Term in Shipping, approved. Page: https://mluttikh.github.io/acme-logistics-demo/c/transport-mode.html. IRI: <https://example.org/acme/def/transport-mode>
 
 The means by which a shipment is moved from one place to another.
 
@@ -443,7 +452,7 @@ The means by which a shipment is moved from one place to another.
 
 ## Twenty-foot container
 
-Term in Shipping, approved. Page: https://mluttikh.github.io/acme-logistics-demo/preview/pr-9/c/twenty-foot-container.html. IRI: <https://example.org/acme/def/twenty-foot-container>
+Term in Shipping, approved. Page: https://mluttikh.github.io/acme-logistics-demo/c/twenty-foot-container.html. IRI: <https://example.org/acme/def/twenty-foot-container>
 
 A container 20 feet (6.06 m) long on the outside, counted as one twenty-foot equivalent unit (TEU).
 
@@ -471,7 +480,7 @@ An activity performed on goods inside a warehouse.
 
 ## Carrier
 
-Class in Shipping, approved. Page: https://mluttikh.github.io/acme-logistics-demo/preview/pr-9/o/Carrier.html. IRI: <https://example.org/acme/def/ontology/Carrier>
+Class in Shipping, approved. Page: https://mluttikh.github.io/acme-logistics-demo/o/Carrier.html. IRI: <https://example.org/acme/def/ontology/Carrier>
 
 A company that physically transports shipments on our behalf.
 
@@ -479,7 +488,7 @@ A company that physically transports shipments on our behalf.
 
 ## Consignee
 
-Class in Shipping, approved. Page: https://mluttikh.github.io/acme-logistics-demo/preview/pr-9/o/Consignee.html. IRI: <https://example.org/acme/def/ontology/Consignee>
+Class in Shipping, approved. Page: https://mluttikh.github.io/acme-logistics-demo/o/Consignee.html. IRI: <https://example.org/acme/def/ontology/Consignee>
 
 The party to whom a shipment is delivered.
 
@@ -487,7 +496,7 @@ The party to whom a shipment is delivered.
 
 ## Container
 
-Class in Shipping, approved. Page: https://mluttikh.github.io/acme-logistics-demo/preview/pr-9/o/Container.html. IRI: <https://example.org/acme/def/ontology/Container>
+Class in Shipping, approved. Page: https://mluttikh.github.io/acme-logistics-demo/o/Container.html. IRI: <https://example.org/acme/def/ontology/Container>
 
 A standardised, reusable steel box used to move goods between ships, trains and trucks without unpacking them.
 
@@ -497,7 +506,7 @@ A standardised, reusable steel box used to move goods between ships, trains and 
 
 ## Pallet
 
-Class in Shipping, approved. Page: https://mluttikh.github.io/acme-logistics-demo/preview/pr-9/o/Pallet.html. IRI: <https://example.org/acme/def/ontology/Pallet>
+Class in Shipping, approved. Page: https://mluttikh.github.io/acme-logistics-demo/o/Pallet.html. IRI: <https://example.org/acme/def/ontology/Pallet>
 
 A flat transport structure that supports goods so that they can be lifted by a forklift or pallet jack.
 
@@ -507,7 +516,7 @@ A flat transport structure that supports goods so that they can be lifted by a f
 
 ## Parcel
 
-Class in Shipping, approved. Page: https://mluttikh.github.io/acme-logistics-demo/preview/pr-9/o/Parcel.html. IRI: <https://example.org/acme/def/ontology/Parcel>
+Class in Shipping, approved. Page: https://mluttikh.github.io/acme-logistics-demo/o/Parcel.html. IRI: <https://example.org/acme/def/ontology/Parcel>
 
 A shipping unit small enough for one person to lift, usually sent through a parcel carrier.
 
@@ -517,7 +526,7 @@ A shipping unit small enough for one person to lift, usually sent through a parc
 
 ## Party
 
-Class in Shipping, approved. Page: https://mluttikh.github.io/acme-logistics-demo/preview/pr-9/o/Party.html. IRI: <https://example.org/acme/def/ontology/Party>
+Class in Shipping, approved. Page: https://mluttikh.github.io/acme-logistics-demo/o/Party.html. IRI: <https://example.org/acme/def/ontology/Party>
 
 A person or organisation that plays a role in a shipment.
 
@@ -526,7 +535,7 @@ A person or organisation that plays a role in a shipment.
 
 ## Road shipment
 
-Class in Shipping, draft. Page: https://mluttikh.github.io/acme-logistics-demo/preview/pr-9/o/RoadShipment.html. IRI: <https://example.org/acme/def/ontology/RoadShipment>
+Class in Shipping, draft. Page: https://mluttikh.github.io/acme-logistics-demo/o/RoadShipment.html. IRI: <https://example.org/acme/def/ontology/RoadShipment>
 
 A shipment that travels by road, such as by truck.
 
@@ -538,7 +547,7 @@ A shipment that travels by road, such as by truck.
 
 ## Shipment
 
-Class in Shipping, approved. Page: https://mluttikh.github.io/acme-logistics-demo/preview/pr-9/o/Shipment.html. IRI: <https://example.org/acme/def/ontology/Shipment>
+Class in Shipping, approved. Page: https://mluttikh.github.io/acme-logistics-demo/o/Shipment.html. IRI: <https://example.org/acme/def/ontology/Shipment>
 
 A collection of goods transported together from one shipper to one consignee under a single transport contract.
 
@@ -551,7 +560,7 @@ A collection of goods transported together from one shipper to one consignee und
 
 ## Shipper
 
-Class in Shipping, approved. Page: https://mluttikh.github.io/acme-logistics-demo/preview/pr-9/o/Shipper.html. IRI: <https://example.org/acme/def/ontology/Shipper>
+Class in Shipping, approved. Page: https://mluttikh.github.io/acme-logistics-demo/o/Shipper.html. IRI: <https://example.org/acme/def/ontology/Shipper>
 
 The party that sends a shipment.
 
@@ -559,7 +568,7 @@ The party that sends a shipment.
 
 ## Shipping unit
 
-Class in Shipping, approved. Page: https://mluttikh.github.io/acme-logistics-demo/preview/pr-9/o/ShippingUnit.html. IRI: <https://example.org/acme/def/ontology/ShippingUnit>
+Class in Shipping, approved. Page: https://mluttikh.github.io/acme-logistics-demo/o/ShippingUnit.html. IRI: <https://example.org/acme/def/ontology/ShippingUnit>
 
 A physical unit in which goods are handled and transported as one piece.
 
@@ -568,7 +577,7 @@ A physical unit in which goods are handled and transported as one piece.
 
 ## Transport mode
 
-Class in Shipping, draft. Page: https://mluttikh.github.io/acme-logistics-demo/preview/pr-9/o/TransportMode.html. IRI: <https://example.org/acme/def/ontology/TransportMode>
+Class in Shipping, draft. Page: https://mluttikh.github.io/acme-logistics-demo/o/TransportMode.html. IRI: <https://example.org/acme/def/ontology/TransportMode>
 
 The means by which a shipment is moved from one place to another.
 
@@ -576,7 +585,7 @@ The means by which a shipment is moved from one place to another.
 
 ## contains unit
 
-Relationship (object property) in Shipping, approved. Page: https://mluttikh.github.io/acme-logistics-demo/preview/pr-9/o/containsUnit.html. IRI: <https://example.org/acme/def/ontology/containsUnit>
+Relationship (object property) in Shipping, approved. Page: https://mluttikh.github.io/acme-logistics-demo/o/containsUnit.html. IRI: <https://example.org/acme/def/ontology/containsUnit>
 
 A shipping unit that is part of the shipment.
 
@@ -585,7 +594,7 @@ A shipping unit that is part of the shipment.
 
 ## gross weight
 
-Value (datatype property) in Shipping, approved. Page: https://mluttikh.github.io/acme-logistics-demo/preview/pr-9/o/grossWeight.html. IRI: <https://example.org/acme/def/ontology/grossWeight>
+Value (datatype property) in Shipping, approved. Page: https://mluttikh.github.io/acme-logistics-demo/o/grossWeight.html. IRI: <https://example.org/acme/def/ontology/grossWeight>
 
 The weight of the unit including packaging, in kilograms.
 
@@ -593,7 +602,7 @@ The weight of the unit including packaging, in kilograms.
 
 ## has carrier
 
-Relationship (object property) in Shipping, draft. Page: https://mluttikh.github.io/acme-logistics-demo/preview/pr-9/o/hasCarrier.html. IRI: <https://example.org/acme/def/ontology/hasCarrier>
+Relationship (object property) in Shipping, draft. Page: https://mluttikh.github.io/acme-logistics-demo/o/hasCarrier.html. IRI: <https://example.org/acme/def/ontology/hasCarrier>
 
 The party that transports the shipment.
 
@@ -603,7 +612,7 @@ The party that transports the shipment.
 
 ## has consignee
 
-Relationship (object property) in Shipping, approved. Page: https://mluttikh.github.io/acme-logistics-demo/preview/pr-9/o/hasConsignee.html. IRI: <https://example.org/acme/def/ontology/hasConsignee>
+Relationship (object property) in Shipping, approved. Page: https://mluttikh.github.io/acme-logistics-demo/o/hasConsignee.html. IRI: <https://example.org/acme/def/ontology/hasConsignee>
 
 The party that receives the shipment.
 
@@ -612,7 +621,7 @@ The party that receives the shipment.
 
 ## has shipper
 
-Relationship (object property) in Shipping, approved. Page: https://mluttikh.github.io/acme-logistics-demo/preview/pr-9/o/hasShipper.html. IRI: <https://example.org/acme/def/ontology/hasShipper>
+Relationship (object property) in Shipping, approved. Page: https://mluttikh.github.io/acme-logistics-demo/o/hasShipper.html. IRI: <https://example.org/acme/def/ontology/hasShipper>
 
 The party that sends the shipment.
 
@@ -621,7 +630,7 @@ The party that sends the shipment.
 
 ## shipped on
 
-Value (datatype property) in Shipping, draft. Page: https://mluttikh.github.io/acme-logistics-demo/preview/pr-9/o/shippedOn.html. IRI: <https://example.org/acme/def/ontology/shippedOn>
+Value (datatype property) in Shipping, draft. Page: https://mluttikh.github.io/acme-logistics-demo/o/shippedOn.html. IRI: <https://example.org/acme/def/ontology/shippedOn>
 
 The date the shipment left the shipper.
 
@@ -629,7 +638,7 @@ The date the shipment left the shipper.
 
 ## tracking number
 
-Value (datatype property) in Shipping, approved. Page: https://mluttikh.github.io/acme-logistics-demo/preview/pr-9/o/trackingNumber.html. IRI: <https://example.org/acme/def/ontology/trackingNumber>
+Value (datatype property) in Shipping, approved. Page: https://mluttikh.github.io/acme-logistics-demo/o/trackingNumber.html. IRI: <https://example.org/acme/def/ontology/trackingNumber>
 
 The number customers use to follow the shipment.
 
@@ -637,7 +646,7 @@ The number customers use to follow the shipment.
 
 ## uses transport mode
 
-Relationship (object property) in Shipping, draft. Page: https://mluttikh.github.io/acme-logistics-demo/preview/pr-9/o/usesTransportMode.html. IRI: <https://example.org/acme/def/ontology/usesTransportMode>
+Relationship (object property) in Shipping, draft. Page: https://mluttikh.github.io/acme-logistics-demo/o/usesTransportMode.html. IRI: <https://example.org/acme/def/ontology/usesTransportMode>
 
 How the shipment travels: by road, rail, sea or air.
 
@@ -647,7 +656,7 @@ How the shipment travels: by road, rail, sea or air.
 
 ## Air
 
-Individual in Shipping, approved. Page: https://mluttikh.github.io/acme-logistics-demo/preview/pr-9/i/air.html. IRI: <https://example.org/acme/id/air>
+Individual in Shipping, approved. Page: https://mluttikh.github.io/acme-logistics-demo/i/air.html. IRI: <https://example.org/acme/id/air>
 
 Transport by aircraft.
 
@@ -655,7 +664,7 @@ Transport by aircraft.
 
 ## Rail
 
-Individual in Shipping, approved. Page: https://mluttikh.github.io/acme-logistics-demo/preview/pr-9/i/rail.html. IRI: <https://example.org/acme/id/rail>
+Individual in Shipping, approved. Page: https://mluttikh.github.io/acme-logistics-demo/i/rail.html. IRI: <https://example.org/acme/id/rail>
 
 Transport by train over the rail network.
 
@@ -663,7 +672,7 @@ Transport by train over the rail network.
 
 ## Road
 
-Individual in Shipping, approved. Page: https://mluttikh.github.io/acme-logistics-demo/preview/pr-9/i/road.html. IRI: <https://example.org/acme/id/road>
+Individual in Shipping, approved. Page: https://mluttikh.github.io/acme-logistics-demo/i/road.html. IRI: <https://example.org/acme/id/road>
 
 Transport by truck or van over public roads.
 
@@ -671,9 +680,33 @@ Transport by truck or van over public roads.
 
 ## Sea
 
-Individual in Shipping, approved. Page: https://mluttikh.github.io/acme-logistics-demo/preview/pr-9/i/sea.html. IRI: <https://example.org/acme/id/sea>
+Individual in Shipping, approved. Page: https://mluttikh.github.io/acme-logistics-demo/i/sea.html. IRI: <https://example.org/acme/id/sea>
 
 Transport by ship.
 
 - Sea is a Transport mode.
+
+## Customer tracking
+
+Group of terms in Shipping. Page: https://mluttikh.github.io/acme-logistics-demo/g/customer-tracking.html. IRI: <https://example.org/acme/def/customer-tracking>
+
+The terms the tracking page shows customers, from shipping and from the warehouse.
+
+- Customer tracking is a group of 5 members: Dispatch, Last-mile delivery, Parcel, Proof of delivery and Shipment.
+
+## Load carriers
+
+Group of terms in Shipping. Page: https://mluttikh.github.io/acme-logistics-demo/g/load-carriers.html. IRI: <https://example.org/acme/def/load-carriers>
+
+The things goods are stacked on or packed in for transport, as the warehouse system lists them.
+
+- Load carriers is a group of 3 members: Container, Euro pallet and Pallet.
+
+## Warehouse flow
+
+Group of terms in Warehousing. Page: https://mluttikh.github.io/acme-logistics-demo/preview/pr-9/g/warehouse-flow.html. IRI: <https://example.org/acme/def/warehouse-flow>
+
+The steps an order goes through in a warehouse, in the order they happen.
+
+- Warehouse flow is a group of 5 members, in this order: Receiving, Put-away, Picking, Packing and Dispatch.
 

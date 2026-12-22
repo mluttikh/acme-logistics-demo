@@ -292,12 +292,15 @@ function candidates(ix, lang) {
  * The terms for what was typed, best first: [{iri, id, name, lang (of the name, when not `lang`), place,
  * definition, page, why, instead (the retired term it replaces, when found by that term's name)}].
  * Options: lang (the names to show), modules (ids; empty for all), under (an IRI or identifier: only
- * terms below it), retired (true: offer deprecated and withdrawn terms too), limit.
+ * terms below it), members (IRIs: only these, a group's terms), retired (true: offer deprecated and withdrawn
+ * terms too), limit.
  */
-function pickerFind(ix, text, { lang = "", modules = [], under = "", retired: showRetired = false, limit = 10 } = {}) {
+function pickerFind(ix, text, { lang = "", modules = [], under = "", members = null, retired: showRetired = false, limit = 10 } = {}) {
   const l = lang || ix.main;
   const top = under ? resolve(ix, under) : "";
-  const fits = (t) => (!modules.length || modules.includes(t.module)) && (!top || above(ix, t.iri).has(top));
+  const only = members ? new Set(members) : null;
+  const fits = (t) => (!modules.length || modules.includes(t.module)) && (!top || above(ix, t.iri).has(top))
+    && (!only || only.has(t.iri));
   const hits = rank(text, candidates(ix, l), (k) => nameIn(ix, ix.terms.get(k), l)[0], limit * 3 + 10);
   const out = [], seen = new Set();
   for (const h of hits) {
@@ -316,6 +319,45 @@ function pickerFind(ix, text, { lang = "", modules = [], under = "", retired: sh
   return out;
 }
 
+/**
+ * A group's terms as the picker lists them before anything is typed: in the group's order (`members`, IRIs),
+ * those the index has, without retired ones unless asked for (one with a replacement in the group is left out:
+ * the replacement is there already).
+ */
+function pickerList(ix, members, { lang = "", retired: showRetired = false, limit = 50 } = {}) {
+  const l = lang || ix.main;
+  const out = [];
+  for (const iri of members) {
+    const t = ix.terms.get(iri);
+    if (!t || (retired(t) && !showRetired)) continue;
+    out.push(describe(ix, t, l));
+    if (out.length >= limit) break;
+  }
+  return out;
+}
+
+/**
+ * The terms of group `ref` (its identifier or IRI) in `groups` (api/groups.json's list), in its order, with
+ * the terms of the groups in it in their place; [] for no such group. Each term once.
+ */
+function groupTerms(groups, ref) {
+  const r = String(ref || "").trim();
+  const byIri = new Map(groups.map((g) => [g.iri, g]));
+  const start = byIri.get(r) || groups.find((g) => g.id === r) || groups.find((g) => g.id === r.split(/[/#]/).pop());
+  if (!start) return null;
+  const out = [], seen = new Set();
+  const walk = (g) => {
+    if (seen.has(g.iri)) return;
+    seen.add(g.iri);
+    for (const m of g.members || []) {
+      if (m.kind === "group") { if (byIri.has(m.iri)) walk(byIri.get(m.iri)); }
+      else if (!out.some((x) => x.iri === m.iri)) out.push(m);
+    }
+  };
+  walk(start);
+  return out;
+}
+
 /** What the picker shows of (and gives back for) term `t`. */
 function describe(ix, t, lang, { why = "", instead = "" } = {}) {
   const l = lang || ix.main;
@@ -329,11 +371,11 @@ function pickerSearch({ files, text, ...options }) {
   return pickerFind(pickerIndex(files), text, options);
 }
 
-return { pickerIndex, retired, nameIn, definitionIn, resolve, above, placeOf, pickerFind, describe, pickerSearch };
+return { pickerIndex, retired, nameIn, definitionIn, resolve, above, placeOf, pickerFind, pickerList, groupTerms, describe, pickerSearch };
 })();
 const __m_pickerview = (() => {
 "use strict";
-const { pickerIndex, pickerFind, resolve, describe, nameIn } = __m_picker;
+const { pickerIndex, pickerFind, pickerList, groupTerms, resolve, describe, nameIn } = __m_picker;
 // The term picker on any web page: <script src="https://<the website>/assets/picker.js" defer></script>
 // turns each <input data-termloom-picker> into a field to choose a term of the vocabulary. It loads the
 // website's api/picker/<module>.json the first time someone types, finds terms as the editor's Finder does
@@ -343,6 +385,8 @@ const { pickerIndex, pickerFind, resolve, describe, nameIn } = __m_picker;
 // On the input:
 //   data-termloom-picker="shipping,party"  the modules to choose from (empty: all)
 //   data-under="shipping-unit"             only terms below this one (an identifier or IRI)
+//   data-group="load-carriers"             only the terms of this group of terms (an identifier or IRI); with
+//                                          nothing typed, the down arrow lists them, in the group's order
 //   data-lang="nl"                         the names to show (else the page's language, else the main one)
 //   data-store="iri" | "id" | "name"       what the form sends (default: the IRI)
 //   data-retired                           offer deprecated and withdrawn terms too
@@ -364,6 +408,22 @@ const siteIndex = () => (indexed ||= fetch(ROOT + "api/index.json").then((r) => 
   if (!r.ok) throw new Error(`${r.status} ${r.statusText}`);
   return r.json();
 }));
+
+/** api/groups.json's groups, once. */
+let grouped = null;
+const siteGroups = () => (grouped ||= siteIndex().then((site) => (site.groups ? fetch(ROOT + site.groups).then((r) => {
+  if (!r.ok) throw new Error(`${r.status} ${r.statusText}`);
+  return r.json();
+}) : { groups: [] })).then((d) => d.groups || []));
+
+/** The picker's index for a group: its terms (in order) and the modules they are in, loaded. */
+async function loadGroup(ref, modules) {
+  const terms = groupTerms(await siteGroups(), ref);
+  if (!terms) throw new Error(`There is no group of terms '${ref}'.`);
+  const wanted = modules.length ? modules : [...new Set(terms.map((t) => t.module).filter(Boolean))].sort();
+  const { ix, site } = await load(wanted.length ? wanted : modules);
+  return { ix, site, members: terms.map((t) => t.iri) };
+}
 
 /** The picker's index for these modules (all, when none are named), once per set of modules. */
 const loaded = new Map();
@@ -419,6 +479,7 @@ function optionsOf(input, given = {}) {
   return {
     modules: given.modules || list(d.termloomPicker),
     under: given.under ?? d.under ?? "",
+    group: given.group ?? d.group ?? "",
     lang: given.lang || d.lang || pageLang || "",
     store: given.store || d.store || "iri",
     retired: given.retired ?? ("retired" in d),
@@ -440,14 +501,20 @@ function picker(input, given = {}) {
   const status = el("span", { class: "tl-picker-sr", role: "status", "aria-live": "polite" });
   wrap.append(input, hidden, list, status);
   Object.assign(input, { autocomplete: "off", spellcheck: false });
+  // No password manager's icon in it (each has its own marker: LastPass, 1Password, Bitwarden, Dashlane).
+  for (const [k, v] of [["data-lpignore", "true"], ["data-1p-ignore", ""], ["data-bwignore", ""], ["data-form-type", "other"]]) input.setAttribute(k, v);
   input.setAttribute("role", "combobox");
   input.setAttribute("aria-autocomplete", "list");
   input.setAttribute("aria-expanded", "false");
   input.setAttribute("aria-controls", list.id);
   if (!input.placeholder) input.placeholder = "Type to find a term";
 
-  let ix = null, hits = [], active = -1, chosen = null;
-  const ready = () => load(o.modules).then((r) => { ix = r.ix; return ix; });
+  let ix = null, members = null, hits = [], active = -1, chosen = null;
+  const ready = () => (o.group ? loadGroup(o.group, o.modules) : load(o.modules)).then((r) => {
+    ix = r.ix;
+    members = r.members || null;
+    return ix;
+  });
   const stored = (t) => (o.store === "id" ? t.id : o.store === "name" ? t.name : t.iri);
 
   const close = () => { list.hidden = true; input.setAttribute("aria-expanded", "false"); input.removeAttribute("aria-activedescendant"); active = -1; };
@@ -478,19 +545,20 @@ function picker(input, given = {}) {
     if (!hits.length && input.value.trim()) list.append(el("li", { class: "tl-picker-note", role: "presentation" }, "No term found."));
     list.hidden = !list.children.length;
     input.setAttribute("aria-expanded", list.hidden ? "false" : "true");
-    status.textContent = input.value.trim() ? (hits.length ? `${hits.length} terms` : "No term found.") : "";
+    status.textContent = input.value.trim() || hits.length ? (hits.length ? `${hits.length} terms` : "No term found.") : "";
     mark(hits.length ? 0 : -1);
   };
-  const search = async () => {
+  const search = async (all = false) => {
     const text = input.value;
-    if (!text.trim()) { hits = []; close(); return; }
+    if (!text.trim() && !(all && o.group)) { hits = []; close(); return; }
     try { await ready(); } catch (e) {
       list.replaceChildren(el("li", { class: "tl-picker-note" }, "The vocabulary can't be loaded."));
       list.hidden = false;
       return;
     }
     if (text !== input.value) return; // typed on meanwhile
-    hits = pickerFind(ix, text, { lang: o.lang, modules: o.modules, under: o.under, retired: o.retired, limit: LIMIT });
+    hits = text.trim() ? pickerFind(ix, text, { lang: o.lang, modules: o.modules, under: o.under, members, retired: o.retired, limit: LIMIT })
+      : pickerList(ix, members || [], { lang: o.lang, retired: o.retired });
     draw();
   };
 
@@ -501,7 +569,7 @@ function picker(input, given = {}) {
   input.addEventListener("focus", () => { ready().catch(() => {}); });
   input.addEventListener("keydown", (e) => {
     if (e.key === "ArrowDown" || e.key === "ArrowUp") {
-      if (list.hidden) { search(); return; }
+      if (list.hidden) { e.preventDefault(); search(true); return; }
       e.preventDefault();
       const n = hits.length;
       if (n) mark((active + (e.key === "ArrowDown" ? 1 : n - 1)) % n);
@@ -545,9 +613,11 @@ function picker(input, given = {}) {
 
 /** The terms for `text`, as the picker finds them (options as picker's). */
 async function find(text, given = {}) {
-  const o = { modules: [], under: "", lang: "", retired: false, ...given };
-  const { ix } = await load(o.modules);
-  return pickerFind(ix, text, { ...o, limit: o.limit || LIMIT }).map((t) => ({ ...t, page: t.page && ROOT + t.page }));
+  const o = { modules: [], under: "", group: "", lang: "", retired: false, ...given };
+  const { ix, members } = o.group ? await loadGroup(o.group, o.modules) : await load(o.modules);
+  const hits = String(text || "").trim() ? pickerFind(ix, text, { ...o, members, limit: o.limit || LIMIT })
+    : o.group ? pickerList(ix, members, { ...o, limit: o.limit || 50 }) : [];
+  return hits.map((t) => ({ ...t, page: t.page && ROOT + t.page }));
 }
 
 /** The name of a term in a language, for showing a stored value elsewhere on a page. */
