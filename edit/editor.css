@@ -4,6 +4,8 @@ body.ed { min-height: 100vh; display: flex; flex-direction: column; }
 .ed-top .brand { font-weight: 700; color: var(--ink); flex: 0 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ed-top .ed-btn, .ed-top .ed-pill { flex: none; }
 .ed-spacer { flex: 1; }
+/* Signed in or out on GitHub the top bar holds more: the name goes without "· Editor" before it is cut short. */
+@media (max-width: 1399px) { .ed-top:has(.ed-user:not(:empty)) .ed-title-what { display: none; } }
 .ed-pill { font-size: var(--text-sm); padding: 2px 10px; border-radius: var(--radius-pill); background: var(--accent-soft); color: var(--accent); }
 .ed-user { font-size: var(--text-base); color: var(--muted); }
 .ed-actions .ed-btn.link.danger { margin-left: auto; }
@@ -520,7 +522,7 @@ html { scroll-padding-top: 64px; scroll-padding-bottom: 72px; }
 /* The top bar's one search box (app.js openPalette): looks like a field, opens the palette. */
 .ed-find { display: inline-flex; align-items: center; justify-content: space-between; gap: 18px; min-width: 260px; min-height: 34px; padding: 6px 10px; color: var(--muted); cursor: text; text-align: left; }
 .ed-find:hover { border-color: var(--accent); }
-@media (max-width: 1000px) { .ed-find { min-width: 0; } .ed-find span { max-width: 14ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } }
+@media (max-width: 1000px) { .ed-find { min-width: 0; } .ed-find-more { display: none; } }
 
 /* "How this works" (app.js addHelp): always at the right of a section's heading. */
 .ed-help { float: right; margin-left: 12px; font-size: var(--text-sm); font-weight: 400; }
@@ -604,7 +606,7 @@ html { scroll-padding-top: 64px; scroll-padding-bottom: 72px; }
 /* Hover and press for the editor's own: a short change (none when the reader asks for less motion: tokens.css). */
 .ed-tabs button, .ed-menu-item { transition: background-color var(--duration-fast) var(--ease), color var(--duration-fast) var(--ease); }
 
-/* The new layout (a preview: body[data-layout=shell]; docs/contributing, Where things go). The status bar at the
+/* The new layout (body[data-layout=shell]; docs/contributing, Where things go). The status bar at the
    bottom says where your changes are, the save state and the module's problems; the top bar no longer does. */
 .ed-statusbar { position: sticky; bottom: 0; z-index: 5; display: flex; align-items: center; gap: 18px; min-height: 30px; box-sizing: border-box; padding: 4px 20px; background: var(--card); border-top: 1px solid var(--line); font-size: var(--text-sm); color: var(--muted); }
 .ed-statusbar[hidden] { display: none; }
@@ -625,9 +627,10 @@ body.ed[data-layout="shell"] .ed-actions .ed-status { position: absolute; width:
 body.ed-has-inspector .ed-main { grid-template-columns: 300px minmax(0, 1fr) 320px; }
 body.ed-has-inspector.ed-inspector-closed .ed-main { grid-template-columns: 300px minmax(0, 1fr) 40px; }
 .ed-inspector { position: sticky; top: var(--top-h, 49px); height: calc(100vh - var(--top-h, 49px) - var(--statusbar, 0px)); overflow: auto; box-sizing: border-box; border-left: 1px solid var(--line); background: var(--card); padding: 14px 16px; font-size: var(--text-base); }
-.ed-insp-head { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; }
-.ed-insp-head .ed-tabs { flex: 1; min-width: 0; }
-.ed-insp-head .ed-tabs button { padding: 5px 4px; font-size: var(--text-sm); white-space: nowrap; }
+/* Hide above the tabs: four of them need the panel's whole width */
+.ed-insp-head { display: flex; flex-direction: column-reverse; align-items: flex-end; gap: 6px; margin-bottom: 14px; }
+.ed-insp-head .ed-tabs { align-self: stretch; }
+.ed-insp-head .ed-tabs button { flex: 1 1 auto; padding: 5px 4px; font-size: var(--text-sm); white-space: nowrap; }
 .ed-insp-body > p { margin: 0 0 10px; }
 .ed-insp-body ul { list-style: none; margin: 0 0 12px; padding: 0; }
 .ed-insp-body li { padding: 8px 0; border-bottom: 1px solid var(--line); }
@@ -636,6 +639,18 @@ body.ed-has-inspector.ed-inspector-closed .ed-main { grid-template-columns: 300p
 .ed-inspector:has(.ed-insp-open) { padding: 0; }
 .ed-insp-open { writing-mode: vertical-rl; width: 100%; height: 100%; padding: 16px 0; border: 0; background: transparent; color: var(--muted); font: inherit; font-size: var(--text-sm); text-align: start; cursor: pointer; }
 .ed-insp-open:hover { color: var(--accent); background: var(--soft); }
+/* Too narrow for three columns (app.js panelBelow): the panel is below the item. */
+@media (max-width: 1099px) {
+  body.ed-has-inspector .ed-main, body.ed-has-inspector.ed-inspector-closed .ed-main { grid-template-columns: 300px minmax(0, 1fr); }
+  .ed-side { grid-row: 1 / span 2; }
+  .ed-inspector { grid-column: 2; position: static; height: auto; border-left: 0; border-top: 1px solid var(--line); }
+  .ed-insp-open { writing-mode: horizontal-tb; height: auto; padding: 12px 16px; }
+}
+@media (max-width: 760px) {
+  body.ed-has-inspector .ed-main, body.ed-has-inspector.ed-inspector-closed .ed-main { grid-template-columns: minmax(0, 1fr); }
+  .ed-side { grid-row: auto; }
+  .ed-inspector { grid-column: 1; }
+}
 /* the form's sections as a list under the title: the column beside it is the inspector's now */
 body.ed[data-layout="shell"] .ed-content.with-index { display: block; }
 body.ed[data-layout="shell"] .ed-content > .ed-index { display: none; }
@@ -710,8 +725,10 @@ body.ed[data-layout="shell"] #ed-table, body.ed[data-layout="shell"] #ed-board, 
 .ed-changed-mark { margin-left: 8px; }
 /* The term form in the new layout: + Add field (addFieldMenu), status dots on chips, the peek (peek). */
 .ed-form .ed-field[hidden] { display: none; } /* a field + Add field keeps out of the way */
-.ed-add-field { position: relative; margin: 4px 0 16px; }
-.ed-add-field-panel { position: absolute; z-index: 4; left: 0; top: calc(100% + 6px); width: min(360px, 100%); box-sizing: border-box; padding: 10px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-md); box-shadow: var(--shadow-menu); }
+.ed-add-field { margin: 4px 0 16px; }
+/* In the page's flow, not floating: a floating list at the end of the form scrolls the window past <body>, and
+   the status bar leaves the bottom with it. */
+.ed-add-field-panel { width: min(360px, 100%); margin-top: 6px; scroll-margin-bottom: calc(var(--statusbar, 0px) + 70px); box-sizing: border-box; padding: 10px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-md); box-shadow: var(--shadow-menu); }
 .ed-add-field-list { list-style: none; margin: 8px 0 0; padding: 0; }
 .ed-add-field-list .ed-btn { width: 100%; justify-content: flex-start; text-align: left; padding: 6px 8px; }
 .ed-dot { display: inline-block; width: 8px; height: 8px; border-radius: var(--radius-pill); margin-right: 6px; background: var(--muted); flex: none; }
@@ -821,3 +838,16 @@ h2 > .ed-pencil { margin-left: 8px; vertical-align: middle; }
 .ed-side-foot .ed-tree-foot { flex: 1 1 auto; min-width: 0; margin: 0; border-top: 0; }
 .ed-settings-link { flex: none; padding: 5px 14px 0 0; font-size: var(--text-sm); }
 body.ed[data-layout="shell"] .ed-settings-link { display: none; }
+
+/* A group's members (the group form): a list, numbered when their order counts; dragged or moved with Alt+↑/↓. */
+.ed-group-members { list-style: none; padding: 0; margin: 10px 0 14px; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--card); }
+.ed-member { display: flex; align-items: center; gap: 10px; padding: 6px 10px; border-top: 1px solid var(--line); }
+.ed-member:first-child { border-top: 0; }
+.ed-group-members.ordered .ed-member { cursor: grab; }
+.ed-member:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.ed-member.dragging { opacity: 0.5; }
+.ed-member-step { min-width: 1.6em; text-align: right; color: var(--muted); font-size: var(--text-sm); font-variant-numeric: tabular-nums; }
+.ed-member-actions { margin-left: auto; display: flex; gap: 2px; }
+.ed-member-actions .ed-btn.link { padding: 2px 6px; }
+.ed-group-form .ed-check { display: block; margin: 0 0 4px; font-weight: 600; }
+.ed-group-form .ed-check .ed-hint { margin: 2px 0 0 1.6em; }

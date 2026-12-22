@@ -2,7 +2,7 @@
 // reason it is there. Only the asks of people count for the badge in the top bar; the checks' findings are
 // Suggestions, counted per kind (the Workspace's To do cards). Done and Snooze are kept in this browser.
 
-import { workingDays } from "./waiting.js?v=b212168e03";
+import { workingDays } from "./waiting.js?v=cafe341699";
 
 const handle = (s) => String(s || "").trim().replace(/^@/, "").toLowerCase();
 
@@ -15,7 +15,7 @@ export function myModules(me, modules) {
 
 /**
  * The Inbox's items, by section. `pulls`: open pull requests as GitHub.inbox() gives them ({ number, title,
- * url, author, created, updated, draft, reviewers, modules, changesRequested, checks }); `feedback`: open
+ * url, author, created, updated, draft, reviewers, modules, changesRequested, checks, decided }); `feedback`: open
  * feedback ({ number, title, url, kind, iri, created, updated, comments }); `moduleOfIri(iri)` the module of
  * the term or class it is about, `nameOfIri(iri)` its name. Returns { decide, fix, people, waiting }, each
  * item { key, title, url, review (the Review room's number, if any), reason, stamp (what Done remembers),
@@ -39,6 +39,7 @@ export function inboxItems({ me, pulls = [], feedback = [], modules = [], module
     if (p.draft) continue;
     const asked = (p.reviewers || []).some((r) => handle(r) === mine);
     const mod = (p.modules || []).find((m) => looked.has(m));
+    if (p.decided && !asked) continue; // decided as it is now; a new commit, or asking again, brings it back
     if (asked || mod) out.decide.push({ ...item, reason: `${asked ? "You were asked to review" : `You look after ${title(mod)}`} · ${waited(p)}` });
   }
   const KIND = { comment: "A question or comment", change: "A suggested change", "new-term": "A new term asked for", review: "A review" };
