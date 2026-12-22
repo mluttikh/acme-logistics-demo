@@ -5,11 +5,11 @@
 // deletes. `_version` holds a checksum of the exported row, so a term changed after the export isn't
 // overwritten by an old row.
 
-import { NS, iri, lit, termKey, compareStrings } from "./turtle.js?v=cafe341699";
-import { slugify } from "./model.js?v=cafe341699";
-import { handle as expertHandle, iriOf as expertIri } from "./experts.js?v=cafe341699";
-import { NOTATION, codesFrom, codesCell, codeLiteral, parseCodes, systemRefs, systemResolver } from "./codes.js?v=cafe341699";
-import { setMember } from "./groups.js?v=cafe341699";
+import { NS, iri, lit, termKey, compareStrings } from "./turtle.js?v=ba7e555b15";
+import { slugify } from "./model.js?v=ba7e555b15";
+import { handle as expertHandle, iriOf as expertIri } from "./experts.js?v=ba7e555b15";
+import { NOTATION, codesFrom, codesCell, codeLiteral, parseCodes, systemRefs, systemResolver } from "./codes.js?v=ba7e555b15";
+import { setMember } from "./groups.js?v=ba7e555b15";
 
 export const VERSION = "_version";
 const SEP = "; ";
@@ -301,8 +301,16 @@ export function columnHelp(S) {
 
 // -- CSV ------------------------------------------------------------------------------------------------
 
+// A spreadsheet runs a cell that starts with one of these as a formula. A ' before it makes it text; a text that
+// starts so itself gets one more, so that reading a file back gives exactly what was written. As spreadsheet.py.
+const FORMULA = /^'*[=+\-@\t\r]/;
+const plainCell = (v) => (v.startsWith("'") && FORMULA.test(v) ? v.slice(1) : v);
+
 export function toCsv(sheet) {
-  const q = (v) => (/[",\r\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v);
+  const q = (text) => {
+    const v = FORMULA.test(text) ? `'${text}` : text;
+    return /[",\r\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v;
+  };
   return "﻿" + [sheet.columns, ...sheet.rows].map((r) => r.map(q).join(",")).join("\r\n") + "\r\n";
 }
 
@@ -332,7 +340,7 @@ export function parseCsv(text) {
     } else cell += ch;
   }
   if (cell || row.length) { row.push(cell); rows.push(row); }
-  return rows;
+  return rows.map((r) => r.map(plainCell));
 }
 
 // -- Excel (.xlsx): a zip of XML files --------------------------------------------------------------

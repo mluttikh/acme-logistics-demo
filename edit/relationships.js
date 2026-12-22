@@ -24,9 +24,9 @@
 //
 // `over` ({functional, inverseFunctional, domain, range}) stands in for what the graph says: the property form
 // shows the sentence for what is being typed. Pure.
-import { NS, compareStrings } from "./turtle.js?v=cafe341699";
-import { classIndex } from "./ontology.js?v=cafe341699";
-import { readExpression } from "./expressions.js?v=cafe341699";
+import { NS, compareStrings } from "./turtle.js?v=ba7e555b15";
+import { classIndex } from "./ontology.js?v=ba7e555b15";
+import { readExpression } from "./expressions.js?v=ba7e555b15";
 
 const RDF_TYPE = NS.rdf + "type";
 const OWL = (x) => NS.owl + x;

@@ -1,19 +1,19 @@
 // The website's entity pages, made with the editor's own page (page.js) when the site is built: termloom
 // build calls load() once with the project, then render() for the pages, a few hundred at a time (engine.py).
 
-import { Vocabulary } from "./model.js?v=cafe341699";
-import { Ontology } from "./ontology.js?v=cafe341699";
-import { entity, pageHtml, entityJson, entityText, nameOf } from "./page.js?v=cafe341699";
-import { toJsonLd } from "./turtle.js?v=cafe341699";
-import { BAND, lensFigure, lensModel, lensLayout, lensSvgFile, lensMermaid, edgesOf } from "./lens.js?v=cafe341699";
-import { mapTree, mapData } from "./map.js?v=cafe341699";
-import { beforeModel, changesBetween } from "./compare.js?v=cafe341699";
-import { networkGraph, networkLayout, networkData } from "./network.js?v=cafe341699";
-import { search as agentSearch, neighbours as agentNeighbours } from "./agent.js?v=cafe341699";
-import { withhold, injection } from "./usage.js?v=cafe341699";
-import { indexArticles, renderArticle, articlesFor, articleText, curieOf, moduleOfArticle } from "./articles.js?v=cafe341699";
-import { rank } from "./find.js?v=cafe341699";
-import { similarNames } from "./duplicates.js?v=cafe341699";
+import { Vocabulary } from "./model.js?v=ba7e555b15";
+import { Ontology } from "./ontology.js?v=ba7e555b15";
+import { entity, pageHtml, entityJson, entityText, nameOf } from "./page.js?v=ba7e555b15";
+import { toJsonLd } from "./turtle.js?v=ba7e555b15";
+import { BAND, lensFigure, lensModel, lensLayout, lensSvgFile, lensMermaid, edgesOf } from "./lens.js?v=ba7e555b15";
+import { mapTree, mapData } from "./map.js?v=ba7e555b15";
+import { beforeModel, changesBetween } from "./compare.js?v=ba7e555b15";
+import { networkGraph, networkLayout, networkData } from "./network.js?v=ba7e555b15";
+import { search as agentSearch, neighbours as agentNeighbours } from "./agent.js?v=ba7e555b15";
+import { withhold, injection } from "./usage.js?v=ba7e555b15";
+import { indexArticles, renderArticle, articlesFor, articleText, curieOf, moduleOfArticle } from "./articles.js?v=ba7e555b15";
+import { rank } from "./find.js?v=ba7e555b15";
+import { similarNames } from "./duplicates.js?v=ba7e555b15";
 
 let V = null, O = null, urls = {}, site = "", diff = null, provenance = [], chats = [];
 // The articles (articles.js): {index, texts: {path: text}, url: {id: "a/x.html"}, assets: {path: "a/x.png"},

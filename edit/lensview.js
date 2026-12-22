@@ -16,7 +16,7 @@
 // - Under it: "Save as a view…" (a saved view: views/<name>.json, facets.js), "Copy as Mermaid" and
 //   "Download as SVG", to keep the picture or put it in Markdown, a pull request or a slide.
 // - Nothing moves by itself; only centring on a box animates, and not under prefers-reduced-motion.
-import { RELATIONS, statusOf, definitionOf, lensModel, lensLayout, lensSvg, lensList, diffKey, lensSvgFile, lensMermaid } from "./lens.js?v=cafe341699";
+import { RELATIONS, statusOf, definitionOf, lensModel, lensLayout, lensSvg, lensList, diffKey, lensSvgFile, lensMermaid } from "./lens.js?v=ba7e555b15";
 
 const KIND = { term: "term", class: "class", object: "relationship", datatype: "attribute", annotation: "annotation property",
   individual: "individual", external: "from another vocabulary", group: "group" };

@@ -33,13 +33,13 @@
 // to http(s), mailto, the same page and files in the folder, pictures only from the folder, formulas with KaTeX's
 // trust: false, diagrams left as text for Mermaid's strict mode in the browser, and every text escaped.
 
-import { markdownit } from "./markdownit.js?v=cafe341699";
-import { mdfootnote } from "./mdfootnote.js?v=cafe341699";
-import { katex } from "./katex.js?v=cafe341699";
-import { mentionsIn } from "./mentions.js?v=cafe341699";
-import { injection } from "./usage.js?v=cafe341699";
-import { Vocabulary } from "./model.js?v=cafe341699";
-import { Ontology } from "./ontology.js?v=cafe341699";
+import { markdownit } from "./markdownit.js?v=ba7e555b15";
+import { mdfootnote } from "./mdfootnote.js?v=ba7e555b15";
+import { katex } from "./katex.js?v=ba7e555b15";
+import { mentionsIn } from "./mentions.js?v=ba7e555b15";
+import { injection } from "./usage.js?v=ba7e555b15";
+import { Vocabulary } from "./model.js?v=ba7e555b15";
+import { Ontology } from "./ontology.js?v=ba7e555b15";
 
 const ERROR = "error", WARNING = "warning", INFO = "info";
 const ORDER = { error: 0, warning: 1, info: 2 };
@@ -930,11 +930,15 @@ export function pageOf(path, folder) {
 
 /** The SVG's problem, or "": a picture may draw, never run a script or load something from elsewhere. */
 export function svgProblem(text) {
-  const s = String(text || "");
-  if (/<script\b/i.test(s)) return "it has a script";
+  const s = String(text || "").replace(/&#(x[0-9a-f]+|[0-9]+);?/gi, (_, n) => { // &#106; as the letter it stands for
+    const code = /^x/i.test(n) ? parseInt(n.slice(1), 16) : Number(n);
+    return code < 0x110000 ? String.fromCodePoint(code) : "";
+  });
+  if (/<(?:[\w.-]+:)?script\b/i.test(s)) return "it has a script";
   if (/\son[a-z]+\s*=/i.test(s)) return "it has an event handler (on...)";
-  if (/<foreignObject\b/i.test(s)) return "it has a foreignObject";
+  if (/<(?:[\w.-]+:)?foreignObject\b/i.test(s)) return "it has a foreignObject";
   if (/(?:href|src)\s*=\s*["']?\s*(?:javascript|data|https?|\/\/)/i.test(s) || /url\(\s*["']?\s*(?:javascript|data|https?|\/\/)/i.test(s)) return "it refers to something outside it";
+  if (/=\s*(?:"[^"]*|'[^']*)javascript:/i.test(s)) return "it refers to something outside it";
   if (/<!ENTITY/i.test(s)) return "it declares entities";
   if (/@import/i.test(s)) return "its style imports something";
   return "";
