@@ -27,6 +27,7 @@
    "groups": 1
   }
  ],
+ "groups": "api/groups.json",
  "downloads": [
   "downloads/acme.ttl",
   "downloads/acme.jsonld",
