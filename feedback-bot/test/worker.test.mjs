@@ -46,7 +46,7 @@ test("creates an issue in the same layout as the GitHub issue form", async () =>
   const gh = fakeGitHub();
   const r = await handle(post(form({ name: "Ann" })), env, gh.impl);
   assert.equal(r.status, 201);
-  assert.deepEqual(await r.json(), { ok: true, url: "https://github.com/owner/vocab/issues/7", number: 7 });
+  assert.deepEqual(await r.json(), { ok: true, url: "https://github.com/owner/vocab/issues/7", number: 7, notify: false });
   assert.equal(gh.calls.length, 1);
   const { url, init, body } = gh.calls[0];
   assert.equal(url, "https://api.github.com/repos/owner/vocab/issues");
@@ -143,7 +143,14 @@ test("review verdicts use the layout of the review issue form", () => {
     fields: { review: "fleet-2027", verdict: "Looks good", comment: "" }, page: "p", version: "v" }, env);
   assert.equal(issue.title, "[review] Truck");
   assert.deepEqual(issue.labels, ["feedback", "review"]);
-  assert.match(issue.body, /^### Review\n\nfleet-2027\n\n### Term\n\nTruck \(https:\/\/example.org\/def\/truck\)\n\n### Verdict\n\nLooks good\n\n### Comment\n\n_No response_/);
+  assert.match(issue.body, /^### Review\n\nfleet-2027\n\n### Term\n\nTruck \(https:\/\/example.org\/def\/truck\)\n\n### Verdict\n\nLooks good\n\n### Question\n\n_No response_\n\n### Comment\n\n_No response_/);
+});
+
+test("an answer to a review card carries its question, and needs no comment", () => {
+  const env = { BASE_IRI: "https://example.org/def/" };
+  const issue = buildIssue({ kind: "review", term: "https://example.org/def/truck", label: "Truck",
+    fields: { review: "fleet-2027", verdict: "Needs a change", question: "Is a Truck a kind of Vehicle?", comment: "" } }, env);
+  assert.match(issue.body, /### Verdict\n\nNeeds a change\n\n### Question\n\nIs a Truck a kind of Vehicle\?\n\n### Comment\n\n_No response_/);
 });
 
 test("review verdicts are checked", () => {
@@ -152,4 +159,15 @@ test("review verdicts are checked", () => {
   assert.throws(() => buildIssue({ ...base, fields: { review: "x", verdict: "Needs a change", comment: " " } }, env), /what should change/);
   assert.throws(() => buildIssue({ ...base, fields: { review: "x", verdict: "Great!" } }, env), /choose a verdict/);
   assert.throws(() => buildIssue({ ...base, fields: { review: "../x", verdict: "Looks good" } }, env), /Unknown review/);
+});
+
+test("feedback on classes and properties is accepted; other IRIs aren't", () => {
+  const fields = { verdict: "Not quite", comment: "Trucks can also carry people." };
+  const issue = buildIssue({ kind: "comment", term: "https://example.org/def/ontology/Truck", label: "Truck", fields }, env);
+  assert.match(issue.body, /Truck \(https:\/\/example.org\/def\/ontology\/Truck\)/);
+  const own = { ...env, ONTOLOGY_IRI: "https://example.org/onto#" };
+  assert.ok(buildIssue({ kind: "comment", term: "https://example.org/onto#Truck", label: "Truck", fields }, own));
+  for (const term of ["https://example.org/def/a/b", "https://example.org/def/ontology/", "https://evil.example/x"]) {
+    assert.throws(() => buildIssue({ kind: "comment", term, label: "x", fields }, env), /not about a known term/);
+  }
 });
