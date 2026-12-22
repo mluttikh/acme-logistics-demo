@@ -21,6 +21,10 @@ site:
   # actions: GitHub's own Pages deployment, official site only, for organisations whose rules
   #          don't allow workflows to update any branch
   publishing: branch
+  # true: the Network page, every term and class as a dot, coloured for what needs attention
+  network: true
+  # the largest context pack (packs/<module>.md, get_context_pack) in bytes; a bigger module is split by branch
+  pack_size: 10000
 
 # Feedback without a GitHub account: the address of your feedback bot (see feedback-bot/README.md).
 # When empty, the feedback buttons open GitHub's own issue forms.
@@ -31,6 +35,9 @@ feedback:
 # Folders with SHACL rules that every term must satisfy.
 shapes: [shapes]
 
+# The OWL reasoner of termloom reason and the Reasoner workflow: hermit, or elk for very large ontologies.
+reasoner: hermit
+
 # Extra prefixes for links to other vocabularies, e.g.  wd: http://www.wikidata.org/entity/
 prefixes: {}
 
@@ -40,10 +47,23 @@ modules:
   - id: shipping
     title: Shipping
     path: vocab/shipping
-    stage: thesaurus
+    stage: ontology
     steward: "@mluttikh"
   - id: warehousing
     title: Warehousing
     path: vocab/warehousing
     stage: taxonomy
     steward: "@mluttikh"
+
+# Ontologies and vocabularies used read-only (termloom external add).
+external:
+  - prefix: prov
+    namespace: "http://www.w3.org/ns/prov#"
+    title: "PROV-O"
+    source: "https://www.w3.org/ns/prov-o.ttl"
+
+# Data sources whose tables and columns are bound to this vocabulary (termloom data pull).
+data:
+  - name: logistics-mart
+    title: Logistics data mart
+    manifest: data-sources/logistics-mart/bindings.json

@@ -4,6 +4,7 @@ Shared terms for shipping and warehousing at Acme Logistics, a fictional company
 
 This repository is the single source of truth for the vocabulary. It is stored as Turtle (RDF)
 files, one term per file, and published as a website where anyone can browse it and give feedback.
+The Shipping module also has an ontology: OWL classes and properties in `vocab/shipping/_ontology/`.
 
 ## For domain experts
 
@@ -21,6 +22,7 @@ pip install "termloom @ git+https://github.com/mluttikh/termloom"
 termloom add-module <id> --title "Title" --steward @github-user
 termloom add --module <id> --label "Term" --definition "..."
 termloom import-csv glossary.csv --module <id>
+termloom add-class --module <id> --term <term id>   # a class that models a term
 termloom fmt && termloom validate
 termloom serve                  # build the website and open it locally
 termloom edit                   # open the editor; changes are saved to the files here
@@ -28,7 +30,10 @@ termloom edit                   # open the editor; changes are saved to the file
 
 **The editor.** `termloom edit` opens an editor in your browser: the terms of each module as a tree,
 a form per term (name, synonyms, definition, place in the hierarchy, translations, status, links) and
-a table to change many terms at once. It writes the same files as `termloom fmt`.
+a table to change many terms at once. It also moves terms to another module, deletes terms that were
+never approved, and undoes saved changes. The **Ontology** tab has forms for classes (with their rules)
+and properties, and checks while you type that every class can still have members. It writes the
+same files as `termloom fmt`.
 
 The website has the same editor at `<site>/edit/`, for people without Python or Git: they sign in
 with GitHub, each save is stored on their own branch, and *Submit for review* opens a pull request,
@@ -59,8 +64,17 @@ tracks the progress; it is closed after the deadline. `termloom review list` sho
    to ask your GitHub administrators.
 
 On company GitHub (Enterprise Cloud, `ghe.com` or your own server) see
-<https://github.com/mluttikh/termloom/blob/main/docs/company-github.md>: which branch rules work,
+<https://mluttikh.github.io/termloom/guides/admins/company-github/>: which branch rules work,
 runner and package settings, and a checklist for the GitHub administrators.
 
 Every change goes through a pull request. The checks format, validate and summarise the change in
 plain language, and a preview website shows the proposal to reviewers; merging publishes the website. See `AGENTS.md` for the conventions.
+
+## More about termloom
+
+The documentation is at <https://mluttikh.github.io/termloom/>. Useful pages for this project:
+
+- for the people you ask for feedback: [Taking part](https://mluttikh.github.io/termloom/guides/domain-experts/);
+- for stewards: [Handle feedback](https://mluttikh.github.io/termloom/guides/stewards/feedback/) and
+  [Accept suggestions](https://mluttikh.github.io/termloom/guides/stewards/suggestions/);
+- if a check fails: [Validation rules](https://mluttikh.github.io/termloom/reference/validation-rules/).
