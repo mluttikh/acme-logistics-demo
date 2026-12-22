@@ -4,21 +4,21 @@
 // The rules are described in rules.json. Rules that need other tools stay in Python: SHACL shapes
 // (pyshacl), competency questions (SPARQL), review campaigns and the layout of the files on disk.
 
-import { NS, iri, parse, compareStrings } from "./turtle.js?v=cafe341699";
-import { Graph } from "./store.js?v=cafe341699";
-import { classIndex, unsatisfiable, valueProblem } from "./ontology.js?v=cafe341699";
-import { runTests, OUTCOMES } from "./testcards.js?v=cafe341699";
-import { Reasoner } from "./el.js?v=cafe341699";
-import { reviewCards } from "./reviewcards.js?v=cafe341699";
-import { NOTATION, codesOf, codeSystems, systemOf } from "./codes.js?v=cafe341699";
-import { ALLOWED, aiReadiness } from "./aiready.js?v=cafe341699";
-import { LIMITS, length, injection } from "./usage.js?v=cafe341699";
-import { graphIndex, notConfusedWith, oneSided, whereWords } from "./contrasts.js?v=cafe341699";
-import { contentWords, normalised, writingProblems } from "./writing.js?v=cafe341699";
-import { MAX_EXPERTS, handle as expertHandle } from "./experts.js?v=cafe341699";
-import { conceptShapes, termRules } from "./termrules.js?v=cafe341699";
-import { joinChecks } from "./relationships.js?v=cafe341699";
-import { groupIndex, groupLoops } from "./groups.js?v=cafe341699";
+import { NS, iri, parse, compareStrings } from "./turtle.js?v=ba7e555b15";
+import { Graph } from "./store.js?v=ba7e555b15";
+import { classIndex, unsatisfiable, valueProblem } from "./ontology.js?v=ba7e555b15";
+import { runTests, OUTCOMES } from "./testcards.js?v=ba7e555b15";
+import { Reasoner } from "./el.js?v=ba7e555b15";
+import { reviewCards } from "./reviewcards.js?v=ba7e555b15";
+import { NOTATION, codesOf, codeSystems, systemOf } from "./codes.js?v=ba7e555b15";
+import { ALLOWED, aiReadiness } from "./aiready.js?v=ba7e555b15";
+import { LIMITS, length, injection } from "./usage.js?v=ba7e555b15";
+import { graphIndex, notConfusedWith, oneSided, whereWords } from "./contrasts.js?v=ba7e555b15";
+import { contentWords, normalised, writingProblems } from "./writing.js?v=ba7e555b15";
+import { MAX_EXPERTS, handle as expertHandle } from "./experts.js?v=ba7e555b15";
+import { conceptShapes, termRules } from "./termrules.js?v=ba7e555b15";
+import { joinChecks } from "./relationships.js?v=ba7e555b15";
+import { groupIndex, groupLoops } from "./groups.js?v=ba7e555b15";
 
 const RDF_TYPE = NS.rdf + "type";
 const SKOS = (n) => NS.skos + n;

@@ -4,7 +4,7 @@
 // withdrawn terms aren't offered: one with a replacement leads to the replacement. No DOM here: the
 // widget is pickerview.js, bundled as the website's assets/picker.js.
 
-import { rank, reason } from "./find.js?v=cafe341699";
+import { rank, reason } from "./find.js?v=ba7e555b15";
 
 /**
  * The terms of one or more module files ({module, title, languages, default, terms: [{iri, id, name: {lang:
