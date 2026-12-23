@@ -22,9 +22,9 @@
 //   cannot run   a name in it isn't in the ontology, or the sentence isn't one termloom understands
 //
 // Pure, on the engine's graph (store.js), without the DOM.
-import { NS, compareStrings } from "./turtle.js?v=8ee3c1ca1f";
-import { classIndex, ownRules } from "./ontology.js?v=8ee3c1ca1f";
-import { Reasoner } from "./el.js?v=8ee3c1ca1f";
+import { NS, compareStrings } from "./turtle.js?v=4cc41bde6b";
+import { classIndex, ownRules } from "./ontology.js?v=4cc41bde6b";
+import { Reasoner } from "./el.js?v=4cc41bde6b";
 
 const RDF_TYPE = NS.rdf + "type";
 const OWL = (n) => NS.owl + n;

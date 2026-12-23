@@ -4,47 +4,47 @@
 // personal branch, and "Submit for review" opens a pull request.
 
 import { articleRows, articlesOn, drawArticleRow, isArticleFile, loadStale, newArticleDialog, openArticle,
-  openNewArticle, overlayArticle, renderArticleTodo, renderArticles, setupArticles } from "./articleview.js?v=8ee3c1ca1f";
-import { ConflictError, GitHubBackend, LocalBackend, blobSha, checkToken, moduleRequest, refusal, tokenUrl } from "./backends.js?v=8ee3c1ca1f";
-import { renderBoard } from "./boardview.js?v=8ee3c1ca1f";
-import { askReplace } from "./bulkview.js?v=8ee3c1ca1f";
-import { showChanges } from "./changesview.js?v=8ee3c1ca1f";
-import { beforeModel, changesBetween } from "./compare.js?v=8ee3c1ca1f";
-import { requests, usedBy, usesOf } from "./datause.js?v=8ee3c1ca1f";
-import { definitionHelp } from "./define.js?v=8ee3c1ca1f";
-import { facetRows as tableRows, readView } from "./facets.js?v=8ee3c1ca1f";
-import { renderFacets, saveViewDialog } from "./facetsview.js?v=8ee3c1ca1f";
-import { reason } from "./find.js?v=8ee3c1ca1f";
-import { renderInspector, versionState } from "./inspectorview.js?v=8ee3c1ca1f";
-import { renderMapping } from "./mappingview.js?v=8ee3c1ca1f";
-import { mentionsIn } from "./mentions.js?v=8ee3c1ca1f";
-import { Vocabulary, slugify } from "./model.js?v=8ee3c1ca1f";
-import { KIND_NAMES, Ontology } from "./ontology.js?v=8ee3c1ca1f";
+  openNewArticle, overlayArticle, renderArticleTodo, renderArticles, setupArticles } from "./articleview.js?v=4cc41bde6b";
+import { ConflictError, GitHubBackend, LocalBackend, blobSha, checkToken, moduleRequest, refusal, tokenUrl } from "./backends.js?v=4cc41bde6b";
+import { renderBoard } from "./boardview.js?v=4cc41bde6b";
+import { askReplace } from "./bulkview.js?v=4cc41bde6b";
+import { showChanges } from "./changesview.js?v=4cc41bde6b";
+import { beforeModel, changesBetween } from "./compare.js?v=4cc41bde6b";
+import { requests, usedBy, usesOf } from "./datause.js?v=4cc41bde6b";
+import { definitionHelp } from "./define.js?v=4cc41bde6b";
+import { facetRows as tableRows, readView } from "./facets.js?v=4cc41bde6b";
+import { renderFacets, saveViewDialog } from "./facetsview.js?v=4cc41bde6b";
+import { reason } from "./find.js?v=4cc41bde6b";
+import { renderInspector, versionState } from "./inspectorview.js?v=4cc41bde6b";
+import { renderMapping } from "./mappingview.js?v=4cc41bde6b";
+import { mentionsIn } from "./mentions.js?v=4cc41bde6b";
+import { Vocabulary, slugify } from "./model.js?v=4cc41bde6b";
+import { KIND_NAMES, Ontology } from "./ontology.js?v=4cc41bde6b";
 import { changedFields, openItem, openNewItem, renderConnectionsView, renderItemForm, renderMap, renderOntoWelcome,
-  saveItem } from "./ontologyview.js?v=8ee3c1ca1f";
-import { PAGE_KINDS, entity, summaryHtml, usedByHtml } from "./page.js?v=8ee3c1ca1f";
-import { readingKey, renderPage } from "./pageview.js?v=8ee3c1ca1f";
-import { MOD, openPalette, shortcut, slowWay } from "./paletteview.js?v=8ee3c1ca1f";
-import { readPattern } from "./patterns.js?v=8ee3c1ca1f";
-import { patternSection, renderPattern } from "./patternsview.js?v=8ee3c1ca1f";
-import { joinsOf, plural as pluralOf, relationship, relationshipText } from "./relationships.js?v=8ee3c1ca1f";
-import { renderProposals, renderReviewRoom } from "./reviewroomview.js?v=8ee3c1ca1f";
-import { renderSettings } from "./settingsview.js?v=8ee3c1ca1f";
-import { Shapes } from "./shapes.js?v=8ee3c1ca1f";
-import { share } from "./shared.js?v=8ee3c1ca1f";
-import { columnHelp, exportSheet } from "./sheet.js?v=8ee3c1ca1f";
-import { toCsv, writeXlsx } from "./workbook.js?v=8ee3c1ca1f";
-import { setupSidebar } from "./sidebar.js?v=8ee3c1ca1f";
-import { moduleSwitcher } from "./switcher.js?v=8ee3c1ca1f";
-import { download, renderTable, sheetSection } from "./tableview.js?v=8ee3c1ca1f";
-import { renderTermRules } from "./termrulesview.js?v=8ee3c1ca1f";
-import { markDirty, openNew, openTerm, quickAdd, renderForm, save, savedForm } from "./termview.js?v=8ee3c1ca1f";
-import { VirtualList, pathsTo, treeRows } from "./tree.js?v=8ee3c1ca1f";
-import { NS, compareStrings } from "./turtle.js?v=8ee3c1ca1f";
-import { $, day, failed, h, icon, notice, placeIcons, plainError, toast } from "./ui.js?v=8ee3c1ca1f";
-import { LIMITS, injection, length } from "./usage.js?v=8ee3c1ca1f";
-import { SOURCES, picker } from "./widgets.js?v=8ee3c1ca1f";
-import { drawInbox, drawWaiting, refreshInbox, renderInbox } from "./workspaceview.js?v=8ee3c1ca1f";
+  saveItem } from "./ontologyview.js?v=4cc41bde6b";
+import { PAGE_KINDS, entity, summaryHtml, usedByHtml } from "./page.js?v=4cc41bde6b";
+import { readingKey, renderPage } from "./pageview.js?v=4cc41bde6b";
+import { MOD, openPalette, shortcut, slowWay } from "./paletteview.js?v=4cc41bde6b";
+import { readPattern } from "./patterns.js?v=4cc41bde6b";
+import { patternSection, renderPattern } from "./patternsview.js?v=4cc41bde6b";
+import { joinsOf, plural as pluralOf, relationship, relationshipText } from "./relationships.js?v=4cc41bde6b";
+import { renderProposals, renderReviewRoom } from "./reviewroomview.js?v=4cc41bde6b";
+import { renderSettings } from "./settingsview.js?v=4cc41bde6b";
+import { Shapes } from "./shapes.js?v=4cc41bde6b";
+import { share } from "./shared.js?v=4cc41bde6b";
+import { columnHelp, exportSheet } from "./sheet.js?v=4cc41bde6b";
+import { toCsv, writeXlsx } from "./workbook.js?v=4cc41bde6b";
+import { setupSidebar } from "./sidebar.js?v=4cc41bde6b";
+import { moduleSwitcher } from "./switcher.js?v=4cc41bde6b";
+import { download, renderTable, sheetSection } from "./tableview.js?v=4cc41bde6b";
+import { renderTermRules } from "./termrulesview.js?v=4cc41bde6b";
+import { markDirty, openNew, openTerm, quickAdd, renderForm, save, savedForm } from "./termview.js?v=4cc41bde6b";
+import { VirtualList, pathsTo, treeRows } from "./tree.js?v=4cc41bde6b";
+import { NS, compareStrings } from "./turtle.js?v=4cc41bde6b";
+import { $, day, failed, h, icon, notice, placeIcons, plainError, toast } from "./ui.js?v=4cc41bde6b";
+import { LIMITS, injection, length } from "./usage.js?v=4cc41bde6b";
+import { SOURCES, picker } from "./widgets.js?v=4cc41bde6b";
+import { drawInbox, drawWaiting, refreshInbox, renderInbox } from "./workspaceview.js?v=4cc41bde6b";
 
 const TOKEN_KEY = "termloom-editor-token";
 
@@ -1573,7 +1573,7 @@ function projectChecks() {
   // that crashed is replaced, and a failure is tried once more before the page says so.
   const once = () => new Promise((resolve) => {
     try {
-      if (!checksWorker) checksWorker = new Worker("checks-worker.js?v=8ee3c1ca1f", { type: "module" });
+      if (!checksWorker) checksWorker = new Worker("checks-worker.js?v=4cc41bde6b", { type: "module" });
       const worker = checksWorker;
       const id = `${Date.now()}-${Math.random()}`;
       const done = (result, why) => {
@@ -1606,7 +1606,7 @@ function projectChecks() {
 }
 
 async function loadRules() {
-  if (!rulesInfo) rulesInfo = await fetch("rules.json?v=8ee3c1ca1f").then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
+  if (!rulesInfo) rulesInfo = await fetch("rules.json?v=4cc41bde6b").then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
   return rulesInfo;
 }
 

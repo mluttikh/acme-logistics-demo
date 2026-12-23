@@ -4,22 +4,22 @@
 // The rules are described in rules.json. Rules that need other tools stay in Python: SHACL shapes
 // (pyshacl), competency questions (SPARQL), review campaigns and the layout of the files on disk.
 
-import { NS, iri, parse, compareStrings } from "./turtle.js?v=8ee3c1ca1f";
-import { Graph } from "./store.js?v=8ee3c1ca1f";
-import { FIELDS, propertyOf, withArticle, fieldNamed } from "./fields.js?v=8ee3c1ca1f";
-import { classIndex, unsatisfiable, valueProblem } from "./ontology.js?v=8ee3c1ca1f";
-import { runTests, OUTCOMES } from "./testcards.js?v=8ee3c1ca1f";
-import { Reasoner } from "./el.js?v=8ee3c1ca1f";
-import { reviewCards } from "./reviewcards.js?v=8ee3c1ca1f";
-import { NOTATION, codesOf, codeSystems, systemOf } from "./codes.js?v=8ee3c1ca1f";
-import { ALLOWED, aiReadiness } from "./aiready.js?v=8ee3c1ca1f";
-import { LIMITS, length, injection } from "./usage.js?v=8ee3c1ca1f";
-import { graphIndex, notConfusedWith, oneSided, whereWords } from "./contrasts.js?v=8ee3c1ca1f";
-import { contentWords, normalised, writingProblems } from "./writing.js?v=8ee3c1ca1f";
-import { MAX_EXPERTS, handle as expertHandle } from "./experts.js?v=8ee3c1ca1f";
-import { conceptShapes, termRules } from "./termrules.js?v=8ee3c1ca1f";
-import { joinChecks } from "./relationships.js?v=8ee3c1ca1f";
-import { groupIndex, groupLoops } from "./groups.js?v=8ee3c1ca1f";
+import { NS, iri, parse, compareStrings } from "./turtle.js?v=4cc41bde6b";
+import { Graph } from "./store.js?v=4cc41bde6b";
+import { FIELDS, propertyOf, withArticle, fieldNamed } from "./fields.js?v=4cc41bde6b";
+import { classIndex, unsatisfiable, valueProblem } from "./ontology.js?v=4cc41bde6b";
+import { runTests, OUTCOMES } from "./testcards.js?v=4cc41bde6b";
+import { Reasoner } from "./el.js?v=4cc41bde6b";
+import { reviewCards } from "./reviewcards.js?v=4cc41bde6b";
+import { NOTATION, codesOf, codeSystems, systemOf } from "./codes.js?v=4cc41bde6b";
+import { ALLOWED, aiReadiness } from "./aiready.js?v=4cc41bde6b";
+import { LIMITS, length, injection } from "./usage.js?v=4cc41bde6b";
+import { graphIndex, notConfusedWith, oneSided, whereWords } from "./contrasts.js?v=4cc41bde6b";
+import { contentWords, normalised, writingProblems } from "./writing.js?v=4cc41bde6b";
+import { MAX_EXPERTS, handle as expertHandle } from "./experts.js?v=4cc41bde6b";
+import { conceptShapes, termRules } from "./termrules.js?v=4cc41bde6b";
+import { joinChecks } from "./relationships.js?v=4cc41bde6b";
+import { groupIndex, groupLoops } from "./groups.js?v=4cc41bde6b";
 
 const RDF_TYPE = NS.rdf + "type";
 const SKOS = (n) => NS.skos + n;

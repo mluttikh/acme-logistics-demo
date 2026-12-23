@@ -1,19 +1,19 @@
 // Read mode: a term, class or individual as on the website (page.js), with a pencil on the parts that can be edited in
 // place.
 
-import { articleSection, fillArticleSection, writeAction } from "./articleview.js?v=8ee3c1ca1f";
-import { ConflictError } from "./backends.js?v=8ee3c1ca1f";
-import { TITLES } from "./fields.js?v=8ee3c1ca1f";
-import { renderInspector } from "./inspectorview.js?v=8ee3c1ca1f";
-import { BAND } from "./lens.js?v=8ee3c1ca1f";
-import { lensView } from "./lensview.js?v=8ee3c1ca1f";
-import { Vocabulary } from "./model.js?v=8ee3c1ca1f";
-import { entity, pageHtml } from "./page.js?v=8ee3c1ca1f";
-import { slowWay } from "./paletteview.js?v=8ee3c1ca1f";
-import { E } from "./shared.js?v=8ee3c1ca1f";
-import { markDirty, oldNameBox, savedForm, termActions } from "./termview.js?v=8ee3c1ca1f";
-import { $, clone, failed, h, icon, notice, toast } from "./ui.js?v=8ee3c1ca1f";
-import { chips, exampleList, usageRules } from "./widgets.js?v=8ee3c1ca1f";
+import { articleSection, fillArticleSection, writeAction } from "./articleview.js?v=4cc41bde6b";
+import { ConflictError } from "./backends.js?v=4cc41bde6b";
+import { TITLES } from "./fields.js?v=4cc41bde6b";
+import { renderInspector } from "./inspectorview.js?v=4cc41bde6b";
+import { BAND } from "./lens.js?v=4cc41bde6b";
+import { lensView } from "./lensview.js?v=4cc41bde6b";
+import { Vocabulary } from "./model.js?v=4cc41bde6b";
+import { entity, pageHtml } from "./page.js?v=4cc41bde6b";
+import { slowWay } from "./paletteview.js?v=4cc41bde6b";
+import { E } from "./shared.js?v=4cc41bde6b";
+import { markDirty, oldNameBox, savedForm, termActions } from "./termview.js?v=4cc41bde6b";
+import { $, clone, failed, h, icon, notice, toast } from "./ui.js?v=4cc41bde6b";
+import { chips, exampleList, usageRules } from "./widgets.js?v=4cc41bde6b";
 
 /** The terms, classes and individuals opened last (at most 8, newest first), kept in this browser per
  * vocabulary: the Workspace and the palette offer them, to go back to without searching. */

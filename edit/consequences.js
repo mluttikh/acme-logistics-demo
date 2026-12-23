@@ -10,13 +10,13 @@
 //
 // Each line has the steps of why (the shortest first), each linked to what it is about. Only what the
 // files say counts, as for the checks (no full OWL reasoner): fast enough to run as you type. Pure.
-import { NS, compareStrings, parse } from "./turtle.js?v=8ee3c1ca1f";
-import { Graph } from "./store.js?v=8ee3c1ca1f";
-import { classIndex, ownRules, unsatisfiable } from "./ontology.js?v=8ee3c1ca1f";
-import { Reasoner } from "./el.js?v=8ee3c1ca1f";
-import { runTests, nameIndex, withNames, OUTCOMES } from "./testcards.js?v=8ee3c1ca1f";
-import { dataEffects } from "./datause.js?v=8ee3c1ca1f";
-import { lostLinks, whereWords } from "./contrasts.js?v=8ee3c1ca1f";
+import { NS, compareStrings, parse } from "./turtle.js?v=4cc41bde6b";
+import { Graph } from "./store.js?v=4cc41bde6b";
+import { classIndex, ownRules, unsatisfiable } from "./ontology.js?v=4cc41bde6b";
+import { Reasoner } from "./el.js?v=4cc41bde6b";
+import { runTests, nameIndex, withNames, OUTCOMES } from "./testcards.js?v=4cc41bde6b";
+import { dataEffects } from "./datause.js?v=4cc41bde6b";
+import { lostLinks, whereWords } from "./contrasts.js?v=4cc41bde6b";
 
 const THING = NS.owl + "Thing";
 const RDF_TYPE = NS.rdf + "type";
@@ -117,9 +117,9 @@ export function consequences(before, after, { self, kind = "class", names = [], 
   const apartB = apartFrom(kb, upB), apartA = apartFrom(ka, upA);
   for (const [d, u] of apartA) {
     if (apartB.has(d) || d === self) continue;
-    out.push({ sign: "+", rank: 4, text: `${nm(self)} now never overlaps with ${nm(d)}.`, why: [...(u === self ? [] : upA.get(u)()), { text: `${nm(u)} and ${nm(d)} never overlap.`, focus: u }], focus: d });
+    out.push({ sign: "+", rank: 4, text: `${nm(self)} now never overlaps with ${nm(d)}.`, why: [...(u === self ? [] : upA.get(u)()), { text: `${nm(u)} and ${nm(d)} never overlap.`, focus: u }], focus: d, apart: d });
   }
-  for (const [d] of apartB) if (!apartA.has(d) && d !== self) out.push({ sign: "-", rank: 4, text: `${nm(self)} and ${nm(d)} may overlap now.`, why: [], focus: d });
+  for (const [d] of apartB) if (!apartA.has(d) && d !== self) out.push({ sign: "-", rank: 4, text: `${nm(self)} and ${nm(d)} may overlap now.`, why: [], focus: d, apart: d });
   // Narrower classes and members change with it.
   if (kind === "class" && (gained.length || lost.length)) {
     const children = new Map();
@@ -174,14 +174,19 @@ export function proposalEffects({ before, after, testsBefore = [], testsAfter = 
     if (types.includes(NS.owl + "Class") || types.includes(NS.rdfs + "Class")) return "class";
     return types.includes(NS.owl + "NamedIndividual") ? "individual" : "";
   };
-  const effects = [];
+  const effects = [], said = new Set();
   const touched = [];
   for (const v of [...subjects].sort(compareStrings)) touched.push(...dataEffects(gb, ga, v, data, { name, lang }));
   touched.sort((x, y) => (x.sign === "!" ? 0 : 1) - (y.sign === "!" ? 0 : 1));
   for (const v of [...subjects].sort(compareStrings)) {
     const kind = kindOf(gb, v);
     if (!kind || kind !== kindOf(ga, v)) continue; // new or removed: the list of changes says so
-    effects.push(...consequences(gb, ga, { self: v, kind, name }));
+    for (const c of consequences(gb, ga, { self: v, kind, name })) {
+      const pair = c.apart && c.sign + [v, c.apart].sort(compareStrings).join(" "); // "A and B may overlap" says it of B too
+      if (pair && said.has(pair)) continue;
+      if (pair) said.add(pair);
+      effects.push(c);
+    }
   }
   // Contrasts ("not to be confused with") the change loses: a renamed term that a note still calls by its old
   // name, or a note rewritten without the contrast.

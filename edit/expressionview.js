@@ -1,14 +1,14 @@
 // The class-expression builder: a rule or full definition in words or as text (expressions.js), and the checks on
 // data (shapes.js) and inherited rules beside it.
 
-import { ExpressionError, expressionWords, facetDatatype } from "./expressions.js?v=8ee3c1ca1f";
-import { HOW } from "./ontologyview.js?v=8ee3c1ca1f";
-import { SEVERITIES } from "./shapes.js?v=8ee3c1ca1f";
-import { E } from "./shared.js?v=8ee3c1ca1f";
-import { markDirty } from "./termview.js?v=8ee3c1ca1f";
-import { NS } from "./turtle.js?v=8ee3c1ca1f";
-import { h, markActive, toast } from "./ui.js?v=8ee3c1ca1f";
-import { SOURCES, picker } from "./widgets.js?v=8ee3c1ca1f";
+import { ExpressionError, expressionWords, facetDatatype } from "./expressions.js?v=4cc41bde6b";
+import { HOW } from "./ontologyview.js?v=4cc41bde6b";
+import { SEVERITIES } from "./shapes.js?v=4cc41bde6b";
+import { E } from "./shared.js?v=4cc41bde6b";
+import { markDirty } from "./termview.js?v=4cc41bde6b";
+import { NS } from "./turtle.js?v=4cc41bde6b";
+import { h, markActive, toast } from "./ui.js?v=4cc41bde6b";
+import { SOURCES, picker } from "./widgets.js?v=4cc41bde6b";
 
 // -- the class-expression builder -----------------------------------------------------------------------
 
