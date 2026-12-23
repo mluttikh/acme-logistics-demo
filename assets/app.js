@@ -561,6 +561,11 @@
       const a = document.createElement("a");
       a.href = root + rows[i][1];
       a.textContent = rows[i][0];
+      if (rows[i][3]) { // deprecated or withdrawn: struck through, as in the editor, and said
+        a.className = "retired";
+        a.title = rows[i][3].charAt(0).toUpperCase() + rows[i][3].slice(1);
+        a.setAttribute("aria-label", rows[i][0] + ", " + rows[i][3]);
+      }
       if (i === here) a.setAttribute("aria-current", "page");
       if (kids[i].length) {
         const id = "side-tree-" + (n++);
@@ -674,6 +679,25 @@
   const start = heads.findIndex((h) => location.hash && h.id === decodeURIComponent(location.hash.slice(1)));
   if (start >= 0) pinned = start; // opened at a part
   mark();
+})();
+
+// ---- a Connections picture wider than its place: starts at its own term, and scrolls with the keyboard too --------
+(function () {
+  if (!window.ResizeObserver) return;
+  for (const box of document.querySelectorAll(".lens-scroll")) {
+    let placed = false;
+    new ResizeObserver(() => {
+      if (!box.clientWidth) return;
+      const wide = box.scrollWidth > box.clientWidth + 1;
+      if (wide) { box.tabIndex = 0; box.setAttribute("role", "group"); box.setAttribute("aria-label", "Connections picture, scrolls sideways"); }
+      else for (const a of ["tabindex", "role", "aria-label"]) box.removeAttribute(a);
+      const focus = box.querySelector(".lens-focus");
+      if (placed || !wide || !focus) return;
+      placed = true;
+      const f = focus.getBoundingClientRect(), b = box.getBoundingClientRect();
+      box.scrollLeft += f.left + f.width / 2 - b.left - box.clientWidth / 2;
+    }).observe(box);
+  }
 })();
 
 // ---- hover cards: a term's name, status, where it sits and the start of its definition, on its links -------

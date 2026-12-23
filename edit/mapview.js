@@ -13,7 +13,8 @@
 //   without narrower ones), Escape zooms out, Home goes back to the whole map. Every move is said in
 //   words (an aria-live region). The map is never the only way: the module pages list every term.
 // - Zooming is animated, unless the system asks for reduced motion.
-import { mapLayout, mapColours, MODES, KINDS, MULTI, NO_DEFINITION, NO_NAME } from "./map.js?v=ba7e555b15";
+import { mapLayout, mapColours, MODES, KINDS, MULTI, NO_DEFINITION, NO_NAME } from "./map.js?v=4a8de96a26";
+import { zoomGestures } from "./gestures.js?v=4a8de96a26";
 
 const ONE = { terms: "term", classes: "class" };
 const MAX_COLUMNS = 5; // depths shown side by side
@@ -37,7 +38,7 @@ const CATEGORY_COLOURS = {
 export function mapView(tree, { start = 0, today = new Date().toISOString().slice(0, 10), href = () => null, open = null, detail = null, noun = tree.what || "terms", colour = "", tools = [] } = {}) {
   const L = mapLayout(tree);
   const n = tree.parent.length;
-  const { rects, depth, leaves, children } = L;
+  const { rects, depth, children } = L;
   // The deepest depth below each node, and the nodes of each depth from top to bottom (depth first
   // order already is).
   const reach = Int32Array.from(depth);
@@ -347,11 +348,11 @@ export function mapView(tree, { start = 0, today = new Date().toISOString().slic
     tip.style.top = `${py + 16}px`;
   });
   textCanvas.addEventListener("pointerleave", () => { hovered = -1; tip.hidden = true; drag = null; draw(); });
-  textCanvas.addEventListener("pointerdown", (e) => { if (e.button === 0) { const [px, py] = point(e); drag = { py, view: { ...view }, moved: false }; } });
+  textCanvas.addEventListener("pointerdown", (e) => { if (e.button === 0) { const [, py] = point(e); drag = { py, view: { ...view }, moved: false }; } });
   textCanvas.addEventListener("pointerup", (e) => {
-    const moved = drag?.moved;
+    const d = drag;
     drag = null;
-    if (moved) return;
+    if (!d || d.moved) return; // moved, or two fingers zoomed
     const i = at(...point(e));
     if (i < 0) return;
     if (i === zoomed && tree.parent[i] >= 0) { zoomTo(tree.parent[i]); choose(i, { show: false }); }
@@ -359,18 +360,14 @@ export function mapView(tree, { start = 0, today = new Date().toISOString().slic
     else choose(i);
   });
   textCanvas.addEventListener("dblclick", (e) => { const i = at(...point(e)); if (i >= 0 && !children[i].length) openPage(i); });
-  // The wheel zooms with Ctrl or ⌘ (and a trackpad's pinch); without, it scrolls the page as everywhere.
-  textCanvas.addEventListener("wheel", (e) => {
-    if (!e.ctrlKey && !e.metaKey) return;
-    e.preventDefault();
-    const [, py] = point(e);
+  // Ctrl or ⌘ and the wheel, or a pinch (gestures.js); the wheel alone scrolls the page as everywhere.
+  zoomGestures(textCanvas, (f, px, py) => {
     const y = view.y0 + (py / H) * (view.y1 - view.y0);
-    const k = Math.exp(e.deltaY * 0.002);
-    const h = Math.min(1, Math.max(1e-7, (view.y1 - view.y0) * k));
+    const h = Math.min(1, Math.max(1e-7, (view.y1 - view.y0) / f));
     const y0 = Math.min(1 - h, Math.max(0, y - ((y - view.y0) / (view.y1 - view.y0)) * h));
     view = { ...view, y0, y1: y0 + h };
     draw();
-  }, { passive: false });
+  }, () => { drag = null; });
 
   // -- keyboard -------------------------------------------------------------------------------------
   textCanvas.addEventListener("keydown", (e) => {

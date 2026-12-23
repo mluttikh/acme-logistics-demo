@@ -9,17 +9,17 @@
 // `entity(V, O, key, {lang})` collects what the page shows, as plain data; `pageHtml(data, ctx)` makes the
 // HTML. Both are pure: no document, no fetch, so they run in the browser, in V8 and in Node.js alike.
 
-import { mentionsIn, linkMentions } from "./mentions.js?v=ba7e555b15";
-import { contrastIndex, notConfusedWith, whereWords } from "./contrasts.js?v=ba7e555b15";
-import { NS, compareStrings } from "./turtle.js?v=ba7e555b15";
-import { handle as expertHandle, stewardHref } from "./experts.js?v=ba7e555b15";
-import { LINK_KINDS } from "./model.js?v=ba7e555b15";
-import { CHARACTERISTICS, KIND_NAMES, classIndex } from "./ontology.js?v=ba7e555b15";
-import { pathsTo } from "./tree.js?v=ba7e555b15";
-import { codesOf } from "./codes.js?v=ba7e555b15";
-import { iconSvg } from "./icons.js?v=ba7e555b15";
-import { countWords, relationship, relationshipShort, relationshipText } from "./relationships.js?v=ba7e555b15";
-import { groupIndex, groupsOf as groupsHolding, membersInOrder } from "./groups.js?v=ba7e555b15";
+import { mentionsIn, linkMentions } from "./mentions.js?v=4a8de96a26";
+import { contrastIndex, notConfusedWith, whereWords } from "./contrasts.js?v=4a8de96a26";
+import { NS, compareStrings } from "./turtle.js?v=4a8de96a26";
+import { handle as expertHandle, stewardHref } from "./experts.js?v=4a8de96a26";
+import { LINK_KINDS } from "./model.js?v=4a8de96a26";
+import { CHARACTERISTICS, KIND_NAMES, classIndex } from "./ontology.js?v=4a8de96a26";
+import { pathsTo } from "./tree.js?v=4a8de96a26";
+import { codesOf } from "./codes.js?v=4a8de96a26";
+import { iconSvg } from "./icons.js?v=4a8de96a26";
+import { countWords, relationship, relationshipShort, relationshipText } from "./relationships.js?v=4a8de96a26";
+import { groupIndex, groupsOf as groupsHolding, membersInOrder } from "./groups.js?v=4a8de96a26";
 
 const RDF_TYPE = NS.rdf + "type";
 const SKOS = (x) => NS.skos + x;
@@ -600,8 +600,7 @@ export function summaryHtml(d, ctx, { all = false } = {}) {
   const said = all ? d.summary : d.summary.filter((x) => !x.listed);
   if (!said.length) return "";
   const { parts } = kit(d, ctx);
-  const aspects = { is: "What it is", has: "What it has", not: "What it is not" };
-  return `<section class="summary" aria-label="In short"><ul>${said.map((x) => `<li class="aspect-${x.aspect}" title="${aspects[x.aspect]}">${parts(x.parts)}</li>`).join("")}</ul></section>`;
+  return `<section class="summary" aria-label="In short"><ul>${said.map((x) => `<li class="aspect-${x.aspect}">${parts(x.parts)}</li>`).join("")}</ul></section>`;
 }
 
 /** What uses it, by how ("" when nothing does). */
