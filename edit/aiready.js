@@ -5,9 +5,9 @@
 // readiness.ai. checks.js runs it with the other checks, so the editor, `termloom readiness --ai` and the
 // website show the same numbers.
 
-import { NS, iri } from "./turtle.js?v=4a8de96a26";
-import { graphIndex } from "./contrasts.js?v=4a8de96a26";
-import { nameKey } from "./duplicates.js?v=4a8de96a26";
+import { NS, iri } from "./turtle.js?v=73677f649d";
+import { graphIndex } from "./contrasts.js?v=73677f649d";
+import { nameKey } from "./duplicates.js?v=73677f649d";
 
 const SKOS = (n) => NS.skos + n;
 const RDFS = (n) => NS.rdfs + n;
