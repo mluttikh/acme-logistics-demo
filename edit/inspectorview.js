@@ -1,11 +1,11 @@
 // The panel beside a term, class or individual: its checks, open feedback, proposals and history; and what a form
 // says about its changes (the version pill, Show changes).
 
-import { FIELD_WORDS } from "./ontologyview.js?v=73677f649d";
-import { historyHtml, statusBadge } from "./page.js?v=73677f649d";
-import { E } from "./shared.js?v=73677f649d";
-import { sameJson } from "./termview.js?v=73677f649d";
-import { $, h, plainError } from "./ui.js?v=73677f649d";
+import { FIELD_WORDS } from "./ontologyview.js?v=5019ce42e2";
+import { historyHtml, statusBadge } from "./page.js?v=5019ce42e2";
+import { E } from "./shared.js?v=5019ce42e2";
+import { sameJson } from "./termview.js?v=5019ce42e2";
+import { $, h, plainError } from "./ui.js?v=5019ce42e2";
 
 // -- history ------------------------------------------------------------------------------------------
 

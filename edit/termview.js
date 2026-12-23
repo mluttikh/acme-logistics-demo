@@ -1,23 +1,23 @@
 // The form of a term: its fields, what is hidden while empty, the checks as you type, saving and deleting; and the
 // short panel that adds a term.
 
-import { aiBox, lookupBox } from "./aidraftview.js?v=73677f649d";
-import { ConflictError, blobSha } from "./backends.js?v=73677f649d";
-import { askDeprecate, askMerge, askMoveBranch, askRename } from "./bulkview.js?v=73677f649d";
-import { consequences } from "./consequences.js?v=73677f649d";
-import { dataEffects, usesOf } from "./datause.js?v=73677f649d";
-import { similarNames } from "./duplicates.js?v=73677f649d";
-import { MAX_EXPERTS, handle as expertHandle, iriOf as expertIri } from "./experts.js?v=73677f649d";
-import { drawStatusMark, markChanges, panelBelow, renderInspector, showingChanges, termHead } from "./inspectorview.js?v=73677f649d";
-import { LINK_KINDS, TEXT_FIELDS, Vocabulary, slugify } from "./model.js?v=73677f649d";
-import { ontoProblems, openItem } from "./ontologyview.js?v=73677f649d";
-import { entity, moreHtml, pageHtml, summaryHtml } from "./page.js?v=73677f649d";
-import { remember } from "./pageview.js?v=73677f649d";
-import { slowWay } from "./paletteview.js?v=73677f649d";
-import { E } from "./shared.js?v=73677f649d";
-import { $, clone, failed, h, notice, plainError, toast } from "./ui.js?v=73677f649d";
+import { aiBox, lookupBox } from "./aidraftview.js?v=5019ce42e2";
+import { ConflictError, blobSha } from "./backends.js?v=5019ce42e2";
+import { askDeprecate, askMerge, askMoveBranch, askRename } from "./bulkview.js?v=5019ce42e2";
+import { consequences } from "./consequences.js?v=5019ce42e2";
+import { dataEffects, usesOf } from "./datause.js?v=5019ce42e2";
+import { similarNames } from "./duplicates.js?v=5019ce42e2";
+import { MAX_EXPERTS, handle as expertHandle, iriOf as expertIri } from "./experts.js?v=5019ce42e2";
+import { drawStatusMark, markChanges, panelBelow, renderInspector, showingChanges, termHead } from "./inspectorview.js?v=5019ce42e2";
+import { LINK_KINDS, TEXT_FIELDS, Vocabulary, slugify } from "./model.js?v=5019ce42e2";
+import { ontoProblems, openItem } from "./ontologyview.js?v=5019ce42e2";
+import { entity, moreHtml, pageHtml, summaryHtml } from "./page.js?v=5019ce42e2";
+import { remember } from "./pageview.js?v=5019ce42e2";
+import { slowWay } from "./paletteview.js?v=5019ce42e2";
+import { E } from "./shared.js?v=5019ce42e2";
+import { $, clone, failed, h, notice, plainError, toast } from "./ui.js?v=5019ce42e2";
 import { SOURCES, chipList, chips, exampleList, extraTexts, keptSection, matchingNotes, notesSection, otherNotes,
-  picker, sourceList, usageRules } from "./widgets.js?v=73677f649d";
+  picker, sourceList, usageRules } from "./widgets.js?v=5019ce42e2";
 
 // -- the term form ----------------------------------------------------------------------------------
 

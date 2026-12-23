@@ -9,17 +9,17 @@
 // `entity(V, O, key, {lang})` collects what the page shows, as plain data; `pageHtml(data, ctx)` makes the
 // HTML. Both are pure: no document, no fetch, so they run in the browser, in V8 and in Node.js alike.
 
-import { mentionsIn, linkMentions } from "./mentions.js?v=73677f649d";
-import { contrastIndex, notConfusedWith, whereWords } from "./contrasts.js?v=73677f649d";
-import { NS, compareStrings } from "./turtle.js?v=73677f649d";
-import { handle as expertHandle, stewardHref } from "./experts.js?v=73677f649d";
-import { LINK_KINDS } from "./model.js?v=73677f649d";
-import { CHARACTERISTICS, KIND_NAMES, classIndex } from "./ontology.js?v=73677f649d";
-import { pathsTo } from "./tree.js?v=73677f649d";
-import { codesOf } from "./codes.js?v=73677f649d";
-import { iconSvg } from "./icons.js?v=73677f649d";
-import { countWords, relationship, relationshipShort, relationshipText } from "./relationships.js?v=73677f649d";
-import { groupIndex, groupsOf as groupsHolding, membersInOrder } from "./groups.js?v=73677f649d";
+import { mentionsIn, linkMentions } from "./mentions.js?v=5019ce42e2";
+import { contrastIndex, notConfusedWith, whereWords } from "./contrasts.js?v=5019ce42e2";
+import { NS, compareStrings } from "./turtle.js?v=5019ce42e2";
+import { handle as expertHandle, stewardHref } from "./experts.js?v=5019ce42e2";
+import { LINK_KINDS } from "./model.js?v=5019ce42e2";
+import { CHARACTERISTICS, KIND_NAMES, classIndex } from "./ontology.js?v=5019ce42e2";
+import { pathsTo } from "./tree.js?v=5019ce42e2";
+import { codesOf } from "./codes.js?v=5019ce42e2";
+import { iconSvg } from "./icons.js?v=5019ce42e2";
+import { countWords, relationship, relationshipShort, relationshipText } from "./relationships.js?v=5019ce42e2";
+import { groupIndex, groupsOf as groupsHolding, membersInOrder } from "./groups.js?v=5019ce42e2";
 
 const RDF_TYPE = NS.rdf + "type";
 const SKOS = (x) => NS.skos + x;
