@@ -1,12 +1,12 @@
 // Changes to many terms at once, each planned first and shown before it is saved (bulk.js): merge, deprecate, change
 // the identifier, move a branch, replace words, add to a group.
 
-import { branchOf, deprecatePlan, mergePlan, moveBranchPlan, renamePlan, replacePlan } from "./bulk.js?v=73677f649d";
-import { usedBy, usesOf } from "./datause.js?v=73677f649d";
-import { changeMembers } from "./groups.js?v=73677f649d";
-import { E } from "./shared.js?v=73677f649d";
-import { $, h } from "./ui.js?v=73677f649d";
-import { SOURCES, picker } from "./widgets.js?v=73677f649d";
+import { branchOf, deprecatePlan, mergePlan, moveBranchPlan, renamePlan, replacePlan } from "./bulk.js?v=5019ce42e2";
+import { usedBy, usesOf } from "./datause.js?v=5019ce42e2";
+import { changeMembers } from "./groups.js?v=5019ce42e2";
+import { E } from "./shared.js?v=5019ce42e2";
+import { $, h } from "./ui.js?v=5019ce42e2";
+import { SOURCES, picker } from "./widgets.js?v=5019ce42e2";
 
 /** Merge the open term into another: it is deprecated, and everything that pointed to it points to the other. */
 export function askMerge() {

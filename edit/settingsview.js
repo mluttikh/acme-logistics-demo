@@ -1,9 +1,9 @@
 // Settings: this person's choices, then the project's (ontology.yaml).
 
-import { CHANGES_KEY, INSPECTOR_KEY, showingChanges } from "./inspectorview.js?v=73677f649d";
-import { TIPS_KEY } from "./paletteview.js?v=73677f649d";
-import { E } from "./shared.js?v=73677f649d";
-import { $, h, icon, toast } from "./ui.js?v=73677f649d";
+import { CHANGES_KEY, INSPECTOR_KEY, showingChanges } from "./inspectorview.js?v=5019ce42e2";
+import { TIPS_KEY } from "./paletteview.js?v=5019ce42e2";
+import { E } from "./shared.js?v=5019ce42e2";
+import { $, h, icon, toast } from "./ui.js?v=5019ce42e2";
 
 // -- Settings: this person's choices, then the project's (ontology.yaml) --------------------------------
 

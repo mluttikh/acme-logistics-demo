@@ -1,16 +1,17 @@
 // The command palette (find or do), the keyboard shortcuts and the tips that teach them.
 
-import { articleHits } from "./articleview.js?v=73677f649d";
-import { askDeprecate, askMerge, askMoveBranch, askRename, askReplace } from "./bulkview.js?v=73677f649d";
-import { showChanges } from "./changesview.js?v=73677f649d";
-import { filterRows, queryOrder, readView } from "./facets.js?v=73677f649d";
-import { rank, reason } from "./find.js?v=73677f649d";
-import { pageKey, recentName, recentlyOpened } from "./pageview.js?v=73677f649d";
-import { E } from "./shared.js?v=73677f649d";
-import { columnHelp, exportSheet, writeXlsx } from "./sheet.js?v=73677f649d";
-import { download } from "./tableview.js?v=73677f649d";
-import { askDelete, quickAdd, updateFormState } from "./termview.js?v=73677f649d";
-import { $, h, markActive, toast } from "./ui.js?v=73677f649d";
+import { articleHits } from "./articleview.js?v=5019ce42e2";
+import { askDeprecate, askMerge, askMoveBranch, askRename, askReplace } from "./bulkview.js?v=5019ce42e2";
+import { showChanges } from "./changesview.js?v=5019ce42e2";
+import { filterRows, queryOrder, readView } from "./facets.js?v=5019ce42e2";
+import { rank, reason } from "./find.js?v=5019ce42e2";
+import { readingKey, recentName, recentlyOpened } from "./pageview.js?v=5019ce42e2";
+import { E } from "./shared.js?v=5019ce42e2";
+import { columnHelp, exportSheet, writeXlsx } from "./sheet.js?v=5019ce42e2";
+import { openSidebar } from "./sidebar.js?v=5019ce42e2";
+import { download } from "./tableview.js?v=5019ce42e2";
+import { askDelete, quickAdd, updateFormState } from "./termview.js?v=5019ce42e2";
+import { $, h, markActive, toast } from "./ui.js?v=5019ce42e2";
 
 // -- command palette and keyboard shortcuts --------------------------------------------------------------
 
@@ -26,7 +27,7 @@ function actions() {
   const add = (title, run, keys = "", when = true, { also = "", rare = false } = {}) => { if (when) list.push({ title, run, keys, also, rare }); };
   const form = E.editor && E.editor.file && !E.editor.onto ? E.editor.form : null; // the term form (not the table)
   const item = E.editor && E.editor.file && E.editor.onto ? E.editor.form : null;
-  const reading = !E.editor && pageKey && location.hash.startsWith(`#${E.pageHash(pageKey)}`) ? pageKey : null; // in Read mode
+  const reading = readingKey(); // in Read mode
   if (E.editor && E.editor.saveBtn && !E.editor.readOnly) add(form && form.isNew ? "Add this term" : "Save", E.saveOpen, `${MOD}S`, true, { also: "store keep commit" });
   if (reading && E.canWrite && $(".ed-page-bar .ed-btn.primary")) add("Edit this page", () => $(".ed-page-bar .ed-btn.primary").click(), "E", true, { also: "change modify form" });
   const term = form && !form.isNew ? form : reading && E.V.terms.has(reading) ? E.V.terms.get(reading) : null;
@@ -73,7 +74,7 @@ function actions() {
   add("Rules for terms: how many of each field a term may have", () => E.go("rules"), "", true, { also: "required fields limits cardinality shapes", rare: true });
   add("Your changes", showChanges, "", !!E.B, { also: "changed diff undo pending commit" });
   add("Review room: proposed changes waiting for a review", () => E.go("review"), "", !!(E.B && E.B.proposals), { also: "approve pull request proposal" });
-  add("Filter the tree in the sidebar", () => $("#ed-search").focus(), "", true, { also: "narrow sidebar", rare: true });
+  add("Filter the tree in the sidebar", () => openSidebar($("#ed-search")), "", true, { also: "narrow sidebar browse", rare: true });
   for (const m of E.S.modules) if (m.id !== E.module) add(`Go to module ${m.title}`, () => E.go(`module=${m.id}`), "", true, { rare: true });
   add("Keyboard shortcuts", showShortcuts, "?", true, { also: "keys hotkeys help" });
   add("Settings", () => E.go("settings"), "", true, { also: "preferences options configuration ontology.yaml yaml density compact comfortable" });

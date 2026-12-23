@@ -1,10 +1,10 @@
 // The list of terms, classes and properties that filters choose (facets.js), and the views saved from it.
 
-import { askAddToGroup } from "./bulkview.js?v=73677f649d";
-import { FACETS, VALUE_NAMES, facetCounts, filterRows, queryOrder, readView, viewKind, viewPath, viewText } from "./facets.js?v=73677f649d";
-import { E } from "./shared.js?v=73677f649d";
-import { VirtualList } from "./tree.js?v=73677f649d";
-import { $, h, toast } from "./ui.js?v=73677f649d";
+import { askAddToGroup } from "./bulkview.js?v=5019ce42e2";
+import { FACETS, VALUE_NAMES, facetCounts, filterRows, queryOrder, readView, viewKind, viewPath, viewText } from "./facets.js?v=5019ce42e2";
+import { E } from "./shared.js?v=5019ce42e2";
+import { VirtualList } from "./tree.js?v=5019ce42e2";
+import { $, h, toast } from "./ui.js?v=5019ce42e2";
 
 export function drawSavedViews(box, rows) {
   const list = [...E.views].map(([path, text]) => [path, readView(text)]).filter(([, v]) => v)
