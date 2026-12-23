@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src &#39;self&#39;; script-src &#39;self&#39; &#39;sha256-wm6eJM5ZQtlB4kP/J9tt48kMwE73X5RgVFJTOWCBcPI=&#39; &#39;sha256-Nl7LCZ/I0Tmone+95e5FzFJ4b/CgtxbcgYOIl+rjxzY=&#39; https://cdn.jsdelivr.net; style-src &#39;self&#39; &#39;unsafe-inline&#39;; img-src &#39;self&#39; data:; font-src &#39;self&#39; data:; object-src &#39;none&#39;; base-uri &#39;self&#39;; form-action &#39;self&#39;">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Preview · How goods flow through a warehouse · Acme Logistics Vocabulary</title>
+<link rel="stylesheet" href="../../assets/tokens.css?v=1e8e801ef1">
+<link rel="stylesheet" href="../../assets/style.css?v=1e8e801ef1">
+<script>(function () {
+  var root = document.documentElement, dark = [], locked = false;
+  root.classList.add("js");
+  for (var i = 0; i < document.styleSheets.length; i++) {
+    var sheet = document.styleSheets[i], rules;
+    try { rules = sheet.cssRules; } catch (e) { locked = locked || /(tokens|style|editor)\.css/.test(sheet.href); continue; }
+    for (var j = 0; j < rules.length; j++) {
+      var m = rules[j].media;
+      if (m && /prefers-color-scheme:\s*dark/.test(m.mediaText)) dark.push([m, m.mediaText]);
+    }
+  }
+  function apply() {
+    var t;
+    try { t = localStorage.getItem("termloom-theme"); } catch (e) {}
+    if (locked || (t !== "light" && t !== "dark")) t = "";
+    dark.forEach(function (d) { d[0].mediaText = t ? (t === "dark" ? "all" : "not all") : d[1]; });
+    if (t) root.setAttribute("data-theme", t); else root.removeAttribute("data-theme");
+    root.style.colorScheme = t;
+    return t;
+  }
+  window.termloomTheme = function (theme) {
+    if (theme === undefined) return apply();
+    try { if (theme) localStorage.setItem("termloom-theme", theme); else localStorage.removeItem("termloom-theme"); } catch (e) {}
+    theme = apply();
+    dispatchEvent(new Event("termloom-theme"));
+    return theme;
+  };
+  window.termloomTheme.locked = locked; /* pages opened from a file: the browser keeps their rules from scripts */
+  addEventListener("storage", function (e) {
+    if (e.key === "termloom-theme") { apply(); dispatchEvent(new Event("termloom-theme")); }
+  });
+  apply();
+})();</script><script src="../../assets/search.js?v=1e8e801ef1" defer></script>
+<script src="../../assets/app.js?v=1e8e801ef1" defer></script>
+<script type="speculationrules">{"prerender": [{"where": {"and": [{"href_matches": {"pathname": "/*.html"}}, {"not": {"href_matches": {"pathname": "/edit/*"}}}, {"not": {"href_matches": {"pathname": "/*/edit/*"}}}, {"not": {"selector_matches": "[target], [download], [rel~=nofollow]"}}]}, "eagerness": "moderate"}]}</script><link rel="alternate" type="text/markdown" href="flow-through-the-warehouse.md">
+<link rel="alternate" type="application/json" href="flow-through-the-warehouse.json">
+</head>
+<body class="site" data-root="../../" data-v="1e8e801ef1" data-mermaid="https://cdn.jsdelivr.net/npm/mermaid@12.4.1/dist/mermaid.min.js" data-mermaid-sri="sha384-z0cuOi4jvuyyFKlaE/uufTDT1IuX+FasUgwIYWcQpTQbzihEruzZs4waB7YMxREO">
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="../../index.html">Acme Logistics Vocabulary</a><nav class="site-nav" aria-label="Sections">
+      <ul class="nav-list">
+        <li><a href="../../terms.html">Terms</a></li>
+        <li class="nav-keep"><details class="nav-menu nav-modules">
+          <summary>Modules</summary>
+          <ul class="nav-menu-list">
+<li><a href="../../m/shipping.html">Shipping</a></li><li><a href="../../m/warehousing.html">Warehousing</a></li>            <li class="nav-all"><a href="../../index.html#modules">All 2 modules, with their progress</a></li>
+          </ul>
+        </details></li>        <li><a href="../../a/index.html" aria-current="page">Articles</a></li>        <li><a href="../../changes.html">Changes</a></li>
+        <li class="nav-keep"><details class="nav-menu nav-explore">
+          <summary>Explore</summary>
+          <ul class="nav-menu-list">
+            <li class="js-only"><a href="../../map.html">Map</a></li>            <li class="js-only"><a href="../../network.html">Network</a></li>            <li><a href="../../views.html">Pictures</a></li>            <li><a href="../../data/index.html">Data</a></li>          </ul>
+        </details></li>      </ul>
+      <details class="nav-menu nav-more js-only" hidden>
+        <summary>More</summary>
+        <ul class="nav-menu-list nav-more-list"></ul>
+      </details>
+    </nav>
+    <div class="search js-only">
+      <input id="q" type="search" placeholder="Search terms (/ or ⌘K)" autocomplete="off" aria-label="Search terms"
+        role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="results">
+      <div class="search-pop" hidden>
+        <div class="search-facets" hidden>
+          <select id="q-module" aria-label="Only in module"></select>
+          <select id="q-status" aria-label="Only with status"></select>
+        </div>
+        <ol id="results" class="results" role="listbox" aria-label="Search results"></ol>
+      </div>
+    </div>
+    <button type="button" class="theme-toggle js-only" data-theme-now="" hidden><span data-for=""><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg>System</span><span data-for="light"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>Light</span><span data-for="dark"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>Dark</span></button>
+  </div>
+</header>
+<div class="preview-bar" role="note">
+  <div class="wrap">
+    <strong>Preview of proposal #14.</strong> This is not the official vocabulary.    <a href="../../changes.html">What changed (0)</a>
+ · <a href="https://github.com/mluttikh/acme-logistics-demo/pull/14">Discuss this proposal</a> · <a href="https://mluttikh.github.io/acme-logistics-demo/">Official version</a>  </div>
+</div>
+<main class="wrap">
+<article class="article-page">
+<nav class="crumbs" aria-label="Where it sits"><a href="../../a/index.html">Articles</a> › <a href="../../m/warehousing.html">Warehousing</a></nav>
+<p class="kind">Article</p>
+<h1>How goods flow through a warehouse</h1>
+<p class="about-chips"><span class="label">About</span> <a class="chip" href="../../c/warehouse-process.html">Warehouse process</a><a class="chip" href="../../m/warehousing.html">Warehousing</a></p><p class="meta muted small">Changed 15 December 2026 by mluttikh · explains the terms; their definitions decide</p>
+<div class="article-body">
+<p>Every <a class="term-link" href="../../c/warehouse.html" title="A building where goods are stored and handled before they are shipped onward.">warehouse</a> runs the same chain of processes. Goods come in at <a class="mention" href="../../c/receiving.html" title="Accepting and checking goods that arrive at the warehouse.">receiving</a> and leave at
+<a class="mention" href="../../c/dispatch.html" title="Handing over packed shipping units to a carrier.">dispatch</a>; in between, they are stored and later picked and packed for an order.</p>
+<pre class="mermaid">flowchart LR
+  R[Receiving] --&gt; PA[Put-away] --&gt; S[(Storage)] --&gt; PI[Picking] --&gt; PK[Packing] --&gt; D[Dispatch]
+  R -. cross-dock .-&gt; D
+</pre>
+<ol>
+<li><strong><a class="term-link" href="../../c/receiving.html" title="Accepting and checking goods that arrive at the warehouse.">Receiving</a></strong>: check the goods against the order and the <a class="mention" href="../../c/delivery.html" title="The handover of a shipment to the consignee at the agreed place and time.">delivery</a> note.</li>
+<li><strong><a class="term-link" href="../../c/put-away.html" title="Moving received goods to the storage location where they will be kept.">Put-away</a></strong>: move them to a <a class="term-link" href="../../c/storage-location.html" title="An addressable place in a warehouse where goods can be stored.">Storage location</a>, such as a <a class="term-link" href="../../c/pallet-rack-location.html" title="A storage location in a pallet racking system that holds one pallet.">Pallet rack location</a>.</li>
+<li><strong><a class="term-link" href="../../c/picking.html" title="Collecting goods from storage locations to fulfil an order.">Picking</a></strong>: collect what an order needs.</li>
+<li><strong><a class="term-link" href="../../c/packing.html" title="Placing picked goods in shipping units and preparing them for dispatch.">Packing</a></strong>: pack it into <a class="mention" href="../../c/shipping-unit.html" title="A physical unit in which goods are handled and transported as one piece.">shipping units</a>.</li>
+<li><strong><a class="term-link" href="../../c/dispatch.html" title="Handing over packed shipping units to a carrier.">Dispatch</a></strong>: hand the shipping units to a <a class="mention" href="../../c/carrier.html" title="A company that physically transports shipments on our behalf.">carrier</a>.</li>
+</ol>
+<blockquote class="callout callout-note">
+<p class="callout-title">A shortcut</p>
+<p>At a <a class="term-link" href="../../c/cross-dock.html" title="A facility where incoming goods are moved directly to outbound vehicles with little or no storage.">cross-dock</a>, incoming goods go straight from receiving to dispatch, with little or no
+storage. There is no put-away and no picking from stock.</p>
+</blockquote>
+<p>Each step has its own term, so that reports can say where time is lost: a long time between receiving
+and put-away is a different problem from slow picking.</p>
+
+</div>
+<p class="article-foot muted small">
+  <a href="flow-through-the-warehouse.md">Markdown</a> · <code>articles/warehousing/flow-through-the-warehouse.md</code>
+</p>
+</article>
+</main>
+<footer class="wrap foot">
+  <span>Acme Logistics Vocabulary · version 1.0.0 (1b76477) · built 2026-12-23</span>
+  <div class="theme-switch js-only" role="group" aria-label="Theme">
+    <button type="button" data-theme-choice="" aria-pressed="true"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg>System</button><button type="button" data-theme-choice="light" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>Light</button><button type="button" data-theme-choice="dark" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>Dark</button>
+  </div>
+  <span><a href="../../feedback.html">How to give feedback</a> · <a href="../../picker.html">Use these terms in your forms</a> · made with termloom 0.13.0</span>
+</footer>
+</body>
+</html>

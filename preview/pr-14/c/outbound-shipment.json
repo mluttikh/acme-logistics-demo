@@ -1,0 +1,74 @@
+{
+ "iri": "https://example.org/acme/def/outbound-shipment",
+ "page": "c/outbound-shipment.html",
+ "name": "Outbound shipment",
+ "kind": "term",
+ "id": "outbound-shipment",
+ "path": "vocab/shipping/outbound-shipment.ttl",
+ "module": {
+  "id": "shipping",
+  "title": "Shipping"
+ },
+ "labels": {
+  "en": "Outbound shipment",
+  "nl": "Uitgaande zending"
+ },
+ "definitions": {
+  "en": "A shipment that leaves one of our facilities for a customer.",
+  "nl": "Een zending die een van onze locaties verlaat richting een klant."
+ },
+ "synonyms": {},
+ "ai": [],
+ "examples": {
+  "texts": {},
+  "items": []
+ },
+ "scope": {},
+ "usage": {},
+ "notes": {},
+ "history": {},
+ "sources": [],
+ "status": "approved",
+ "deprecated": false,
+ "replacedBy": null,
+ "replacements": [],
+ "why": "",
+ "paths": [
+  [
+   "https://example.org/acme/def/shipment"
+  ]
+ ],
+ "broader": [
+  "https://example.org/acme/def/shipment"
+ ],
+ "narrower": [],
+ "related": [
+  "https://example.org/acme/def/dispatch"
+ ],
+ "codes": [],
+ "mappings": [],
+ "classes": [],
+ "notConfusedWith": [],
+ "mentionedIn": [],
+ "memberOf": [],
+ "more": [],
+ "usedBy": [],
+ "nonExamples": [],
+ "stewards": [
+  "@mluttikh"
+ ],
+ "where": [
+  "Shipping",
+  "Shipment"
+ ],
+ "summary": [
+  {
+   "aspect": "is",
+   "text": "Outbound shipment is a kind of Shipment."
+  },
+  {
+   "aspect": "is",
+   "text": "It is related to Dispatch."
+  }
+ ]
+}
