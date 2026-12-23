@@ -20,11 +20,11 @@
 //
 // `term`, and the `to` of links and moves, are IRIs; `field` is an id of fields.js. The files stay the record: a list of
 // edits says how to change them, and is never kept instead. Pure, without the DOM; Python runs it in V8 (forpython.js).
-import { NS, compareStrings } from "./turtle.js?v=4cc41bde6b";
-import { slugify, textsOf } from "./model.js?v=4cc41bde6b";
-import { handle as expertHandle, iriOf as expertIri } from "./experts.js?v=4cc41bde6b";
-import { setMember } from "./groups.js?v=4cc41bde6b";
-import { TITLES, fieldNamed, labelOf, withArticle } from "./fields.js?v=4cc41bde6b";
+import { NS, compareStrings } from "./turtle.js?v=1e8e801ef1";
+import { slugify, textsOf } from "./model.js?v=1e8e801ef1";
+import { handle as expertHandle, iriOf as expertIri } from "./experts.js?v=1e8e801ef1";
+import { setMember } from "./groups.js?v=1e8e801ef1";
+import { TITLES, fieldNamed, labelOf, withArticle } from "./fields.js?v=1e8e801ef1";
 
 const RELATED = NS.skos + "related";
 const SEE_ALSO = NS.rdfs + "seeAlso";
@@ -46,6 +46,8 @@ export class EditError extends Error {
   constructor(message, editable = true) {
     super(message);
     this.editable = editable;
+    /** @type {number | undefined} its place in a list of edits (scriptedits.js) */
+    this.at = undefined;
   }
 }
 

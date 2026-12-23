@@ -1,4 +1,4 @@
-import { waitingItems } from "./waiting.js?v=4cc41bde6b";
+import { waitingItems } from "./waiting.js?v=1e8e801ef1";
 // Where the editor reads and writes files. Both backends offer the same calls:
 //   start()                 -> { user, canWrite, note }
 //   read(path)              -> { text, sha } or null if the file doesn't exist; a picture of an article: { base64, sha }
@@ -193,7 +193,7 @@ export class LocalBackend {
   }
 
   async start() {
-    return { user: "", canWrite: true }; // where changes go is said once, in the top bar (app.js renderState)
+    return { user: "", canWrite: true }; // where changes go is said once, in the top bar (saving.js renderState)
   }
 
   async read(path) {

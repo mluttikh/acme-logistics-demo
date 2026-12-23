@@ -1,19 +1,20 @@
 // The website's entity pages, made with the editor's own page (page.js) when the site is built: termloom
 // build calls load() once with the project, then render() for the pages, a few hundred at a time (engine.py).
 
-import { Vocabulary } from "./model.js?v=4cc41bde6b";
-import { Ontology } from "./ontology.js?v=4cc41bde6b";
-import { entity, pageHtml, entityJson, entityText, nameOf } from "./page.js?v=4cc41bde6b";
-import { toJsonLd } from "./turtle.js?v=4cc41bde6b";
-import { BAND, lensFigure, lensModel, lensLayout, lensSvgFile, lensMermaid, edgesOf } from "./lens.js?v=4cc41bde6b";
-import { mapTree, mapData } from "./map.js?v=4cc41bde6b";
-import { beforeModel, changesBetween } from "./compare.js?v=4cc41bde6b";
-import { networkGraph, networkLayout, networkData } from "./network.js?v=4cc41bde6b";
-import { search as agentSearch, neighbours as agentNeighbours } from "./agent.js?v=4cc41bde6b";
-import { withhold, injection } from "./usage.js?v=4cc41bde6b";
-import { indexArticles, renderArticle, articlesFor, articleText, curieOf, moduleOfArticle } from "./articles.js?v=4cc41bde6b";
-import { rank } from "./find.js?v=4cc41bde6b";
-import { similarNames } from "./duplicates.js?v=4cc41bde6b";
+import { neighbours as agentNeighbours, search as agentSearch } from "./agent.js?v=1e8e801ef1";
+import { articlesFor, curieOf, moduleOfArticle } from "./articleindex.js?v=1e8e801ef1";
+import { articleText, indexArticles, renderArticle } from "./articles.js?v=1e8e801ef1";
+import { beforeModel, changesBetween } from "./compare.js?v=1e8e801ef1";
+import { similarNames } from "./duplicates.js?v=1e8e801ef1";
+import { rank } from "./find.js?v=1e8e801ef1";
+import { BAND, edgesOf, lensFigure, lensLayout, lensMermaid, lensModel, lensSvgFile } from "./lens.js?v=1e8e801ef1";
+import { mapData, mapTree } from "./map.js?v=1e8e801ef1";
+import { Vocabulary } from "./model.js?v=1e8e801ef1";
+import { networkData, networkGraph, networkLayout } from "./network.js?v=1e8e801ef1";
+import { Ontology } from "./ontology.js?v=1e8e801ef1";
+import { entity, entityJson, entityText, nameOf, pageHtml } from "./page.js?v=1e8e801ef1";
+import { toJsonLd } from "./turtle.js?v=1e8e801ef1";
+import { injection, withhold } from "./usage.js?v=1e8e801ef1";
 
 let V = null, O = null, urls = {}, site = "", diff = null, provenance = [], chats = [];
 // The articles (articles.js): {index, texts: {path: text}, url: {id: "a/x.html"}, assets: {path: "a/x.png"},

@@ -13,7 +13,7 @@
 //   requests(data)                       the terms data teams ask for (a manifest's `wanted`)
 //
 // Pure.
-import { NS } from "./turtle.js?v=4cc41bde6b";
+import { NS } from "./turtle.js?v=1e8e801ef1";
 
 const SHOWN = 5; // places a line names before it says how many more there are (data.py SHOWN)
 const RETIRED = new Set(["http://purl.org/adms/status/Deprecated", "http://purl.org/adms/status/Withdrawn"]);
@@ -69,6 +69,7 @@ const replacements = (g, v) => g.objects({ t: "iri", v }, NS.dcterms + "isReplac
  * name(iri): a name for the sentences; lang: the default language (the one the digest's texts are in).
  * Returns [{sign, text, why, focus}] as consequences() does: "!" for what the data team must act on,
  * "·" for what follows by itself.
+ * @param {{name?: (iri: string) => string, lang?: string}} [options]
  */
 export function dataEffects(before, after, self, data, { name, lang = "en" } = {}) {
   const found = usesOf(data, self);

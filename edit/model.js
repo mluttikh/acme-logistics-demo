@@ -1,19 +1,19 @@
 // The vocabulary as the editor sees it: files parsed into triples, an index of terms, and the mapping
-// between a term's triples and the edit form. Mirrors termloom's conventions (src/termloom/authoring.py):
+// between a term's triples and the edit form. Mirrors termloom's conventions (src/termloom/changes/authoring.py):
 // one term per file, only skos:broader stored, skos:topConceptOf when a term has no broader term,
 // status as an ADMS status, owl:deprecated true for deprecated terms.
 
-import { NS, iri, lit, parse, serialize, prefixesFor, termKey, compareStrings } from "./turtle.js?v=4cc41bde6b";
-import { Graph, Lookup } from "./store.js?v=4cc41bde6b";
-import { FIELDS, changed, withArticle } from "./fields.js?v=4cc41bde6b";
-import { rank } from "./find.js?v=4cc41bde6b";
-import { NOTATION, codesFrom, codeLiteral, codeSystems, systemOf, systemName } from "./codes.js?v=4cc41bde6b";
-import { LIMITS, length, injection } from "./usage.js?v=4cc41bde6b";
-import { writingProblems } from "./writing.js?v=4cc41bde6b";
-import { ALLOWED } from "./aiready.js?v=4cc41bde6b";
-import { MAX_EXPERTS, handle as expertHandle, iriOf as expertIri } from "./experts.js?v=4cc41bde6b";
-import { termRules } from "./termrules.js?v=4cc41bde6b";
-import { GROUP, ORDERED_GROUP, MEMBER, MEMBER_LIST, describeGroup, applyGroup, setMember, replaceMember } from "./groups.js?v=4cc41bde6b";
+import { NS, iri, lit, parse, serialize, prefixesFor, termKey, compareStrings } from "./turtle.js?v=1e8e801ef1";
+import { Graph, Lookup } from "./store.js?v=1e8e801ef1";
+import { FIELDS, changed, withArticle } from "./fields.js?v=1e8e801ef1";
+import { rank } from "./find.js?v=1e8e801ef1";
+import { NOTATION, codesFrom, codeLiteral, codeSystems, systemOf, systemName } from "./codes.js?v=1e8e801ef1";
+import { LIMITS, length, injection } from "./usage.js?v=1e8e801ef1";
+import { writingProblems } from "./writing.js?v=1e8e801ef1";
+import { ALLOWED } from "./aiready.js?v=1e8e801ef1";
+import { MAX_EXPERTS, handle as expertHandle, iriOf as expertIri } from "./experts.js?v=1e8e801ef1";
+import { termRules } from "./termrules.js?v=1e8e801ef1";
+import { GROUP, ORDERED_GROUP, MEMBER, MEMBER_LIST, describeGroup, applyGroup, setMember, replaceMember } from "./groups.js?v=1e8e801ef1";
 
 const SKOS = (n) => NS.skos + n;
 const RDF_TYPE = NS.rdf + "type";
@@ -118,7 +118,7 @@ export function slugify(text) {
 }
 
 export class Vocabulary {
-  /** settings: from settings.json; files: {path: text} */
+  /** @param {import("./project-data").ProjectSettings} settings @param {Record<string, string>} files {path: text} */
   constructor(settings, files) {
     this.s = settings;
     this.statusByIri = Object.fromEntries(Object.entries(settings.statuses).map(([k, v]) => [v, k]));
