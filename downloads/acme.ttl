@@ -14,7 +14,9 @@
 acme:ontology
     a owl:Ontology ;
     dcterms:title "Acme Logistics Vocabulary ontology"@en ;
-    dcterms:description "Shared terms for shipping and warehousing at Acme Logistics, a fictional company used to demonstrate termloom."@en .
+    dcterms:description "Shared terms for shipping and warehousing at Acme Logistics, a fictional company used to demonstrate termloom."@en ;
+    owl:versionIRI acmeo:1.0.0 ;
+    owl:versionInfo "1.0.0" .
 
 acme:shipping
     a skos:ConceptScheme ;
@@ -38,7 +40,8 @@ Shipments from our facilities to customers, returns from customers, and the part
         acme:party,
         acme:shipment,
         acme:shipping-unit,
-        acme:transport-mode .
+        acme:transport-mode ;
+    owl:versionInfo "1.0.0" .
 
 acme:warehousing
     a skos:ConceptScheme ;
@@ -56,7 +59,8 @@ What happens inside our warehouses: receiving, storing, picking, packing and dis
         acme:stock-keeping-unit,
         acme:storage-location,
         acme:warehouse,
-        acme:warehouse-process .
+        acme:warehouse-process ;
+    owl:versionInfo "1.0.0" .
 
 acme:air-transport
     a skos:Concept ;
