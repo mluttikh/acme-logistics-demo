@@ -1,0 +1,420 @@
+{
+ "sources": [
+  {
+   "name": "logistics-mart",
+   "title": "Logistics data mart",
+   "version": "1.0.0",
+   "publish": "full",
+   "page": "data/logistics-mart.html",
+   "tables": 11,
+   "columns": 47
+  }
+ ],
+ "entities": {
+  "http://purl.org/dc/terms/description": [
+   {
+    "source": "logistics-mart",
+    "table": "mart.dim_sku",
+    "column": "sku_description",
+    "how": "is"
+   }
+  ],
+  "http://purl.org/dc/terms/identifier": [
+   {
+    "source": "logistics-mart",
+    "table": "mart.dim_carrier",
+    "column": "scac",
+    "how": "is"
+   },
+   {
+    "source": "logistics-mart",
+    "table": "mart.dim_party",
+    "column": "party_code",
+    "how": "is"
+   },
+   {
+    "source": "logistics-mart",
+    "table": "mart.dim_sku",
+    "column": "sku_code",
+    "how": "is"
+   },
+   {
+    "source": "logistics-mart",
+    "table": "mart.dim_storage_location",
+    "column": "location_code",
+    "how": "is"
+   },
+   {
+    "source": "logistics-mart",
+    "table": "mart.dim_warehouse",
+    "column": "warehouse_code",
+    "how": "is"
+   },
+   {
+    "source": "logistics-mart",
+    "table": "mart.fct_shipment",
+    "column": "shipment_number",
+    "how": "is"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "source": "logistics-mart",
+    "table": "mart.dim_carrier",
+    "column": "carrier_name",
+    "how": "is"
+   },
+   {
+    "source": "logistics-mart",
+    "table": "mart.dim_party",
+    "column": "party_name",
+    "how": "is"
+   },
+   {
+    "source": "logistics-mart",
+    "table": "mart.dim_transport_mode",
+    "column": "transport_mode_name",
+    "how": "is"
+   },
+   {
+    "source": "logistics-mart",
+    "table": "mart.dim_warehouse",
+    "column": "warehouse_name",
+    "how": "is"
+   }
+  ],
+  "https://example.org/acme/def/air-transport": [
+   {
+    "source": "logistics-mart",
+    "table": "mart.dim_transport_mode",
+    "column": "transport_mode_code",
+    "how": "code",
+    "code": "AIR"
+   }
+  ],
+  "https://example.org/acme/def/cross-dock": [
+   {
+    "source": "logistics-mart",
+    "table": "mart.dim_warehouse",
+    "column": "warehouse_type",
+    "how": "code",
+    "code": "XD"
+   }
+  ],
+  "https://example.org/acme/def/distribution-centre": [
+   {
+    "source": "logistics-mart",
+    "table": "mart.dim_warehouse",
+    "column": "warehouse_type",
+    "how": "code",
+    "code": "DC"
+   }
+  ],
+  "https://example.org/acme/def/euro-pallet": [
+   {
+    "source": "logistics-mart",
+    "table": "mart.dim_shipping_unit_type",
+    "column": "shipping_unit_type_code",
+    "how": "code",
+    "code": "EUR"
+   }
+  ],
+  "https://example.org/acme/def/forty-foot-container": [
+   {
+    "source": "logistics-mart",
+    "table": "mart.dim_shipping_unit_type",
+    "column": "shipping_unit_type_code",
+    "how": "code",
+    "code": "C40"
+   }
+  ],
+  "https://example.org/acme/def/fulfilment-centre": [
+   {
+    "source": "logistics-mart",
+    "table": "mart.dim_warehouse",
+    "column": "warehouse_type",
+    "how": "code",
+    "code": "FC"
+   }
+  ],
+  "https://example.org/acme/def/inbound-shipment": [
+   {
+    "source": "logistics-mart",
+    "table": "mart.fct_shipment",
+    "column": "direction",
+    "how": "code",
+    "code": "IN"
+   }
+  ],
+  "https://example.org/acme/def/inventory": [
+   {
+    "source": "logistics-mart",
+    "table": "mart.fct_inventory_snapshot",
+    "how": "about"
+   }
+  ],
+  "https://example.org/acme/def/ontology/Carrier": [
+   {
+    "source": "logistics-mart",
+    "table": "mart.dim_carrier",
+    "how": "is"
+   }
+  ],
+  "https://example.org/acme/def/ontology/Party": [
+   {
+    "source": "logistics-mart",
+    "table": "mart.dim_party",
+    "how": "is"
+   }
+  ],
+  "https://example.org/acme/def/ontology/Shipment": [
+   {
+    "source": "logistics-mart",
+    "table": "mart.fct_shipment",
+    "how": "is"
+   }
+  ],
+  "https://example.org/acme/def/ontology/ShippingUnit": [
+   {
+    "source": "logistics-mart",
+    "table": "mart.fct_shipment_unit",
+    "how": "is"
+   }
+  ],
+  "https://example.org/acme/def/ontology/TransportMode": [
+   {
+    "source": "logistics-mart",
+    "table": "mart.dim_transport_mode",
+    "how": "is"
+   }
+  ],
+  "https://example.org/acme/def/ontology/containsUnit": [
+   {
+    "source": "logistics-mart",
+    "table": "mart.fct_shipment",
+    "column": "unit_count",
+    "how": "about"
+   },
+   {
+    "source": "logistics-mart",
+    "table": "mart.fct_shipment_unit",
+    "column": "shipment_number",
+    "how": "about"
+   }
+  ],
+  "https://example.org/acme/def/ontology/grossWeight": [
+   {
+    "source": "logistics-mart",
+    "table": "mart.fct_shipment",
+    "column": "total_gross_weight_kg",
+    "how": "about"
+   },
+   {
+    "source": "logistics-mart",
+    "table": "mart.fct_shipment_unit",
+    "column": "gross_weight_kg",
+    "how": "is"
+   }
+  ],
+  "https://example.org/acme/def/ontology/hasCarrier": [
+   {
+    "source": "logistics-mart",
+    "table": "mart.fct_shipment",
+    "column": "carrier_key",
+    "how": "is"
+   }
+  ],
+  "https://example.org/acme/def/ontology/hasConsignee": [
+   {
+    "source": "logistics-mart",
+    "table": "mart.fct_shipment",
+    "column": "consignee_key",
+    "how": "is"
+   }
+  ],
+  "https://example.org/acme/def/ontology/hasShipper": [
+   {
+    "source": "logistics-mart",
+    "table": "mart.fct_shipment",
+    "column": "shipper_key",
+    "how": "is"
+   }
+  ],
+  "https://example.org/acme/def/ontology/shippedOn": [
+   {
+    "source": "logistics-mart",
+    "table": "mart.fct_shipment",
+    "column": "shipped_date_key",
+    "how": "is"
+   }
+  ],
+  "https://example.org/acme/def/ontology/trackingNumber": [
+   {
+    "source": "logistics-mart",
+    "table": "mart.fct_shipment",
+    "column": "tracking_number",
+    "how": "is"
+   }
+  ],
+  "https://example.org/acme/def/ontology/usesTransportMode": [
+   {
+    "source": "logistics-mart",
+    "table": "mart.fct_shipment",
+    "column": "transport_mode_key",
+    "how": "is"
+   }
+  ],
+  "https://example.org/acme/def/outbound-shipment": [
+   {
+    "source": "logistics-mart",
+    "table": "mart.fct_shipment",
+    "column": "direction",
+    "how": "code",
+    "code": "OUT"
+   }
+  ],
+  "https://example.org/acme/def/pallet": [
+   {
+    "source": "logistics-mart",
+    "table": "mart.dim_shipping_unit_type",
+    "column": "shipping_unit_type_code",
+    "how": "code",
+    "code": "PAL"
+   }
+  ],
+  "https://example.org/acme/def/pallet-rack-location": [
+   {
+    "source": "logistics-mart",
+    "table": "mart.dim_storage_location",
+    "column": "location_type",
+    "how": "code",
+    "code": "RACK"
+   }
+  ],
+  "https://example.org/acme/def/parcel": [
+   {
+    "source": "logistics-mart",
+    "table": "mart.dim_shipping_unit_type",
+    "column": "shipping_unit_type_code",
+    "how": "code",
+    "code": "PCL"
+   }
+  ],
+  "https://example.org/acme/def/rail-transport": [
+   {
+    "source": "logistics-mart",
+    "table": "mart.dim_transport_mode",
+    "column": "transport_mode_code",
+    "how": "code",
+    "code": "RAIL"
+   }
+  ],
+  "https://example.org/acme/def/return-shipment": [
+   {
+    "source": "logistics-mart",
+    "table": "mart.fct_shipment",
+    "column": "direction",
+    "how": "code",
+    "code": "RET"
+   }
+  ],
+  "https://example.org/acme/def/road-transport": [
+   {
+    "source": "logistics-mart",
+    "table": "mart.dim_transport_mode",
+    "column": "transport_mode_code",
+    "how": "code",
+    "code": "ROAD"
+   }
+  ],
+  "https://example.org/acme/def/sea-transport": [
+   {
+    "source": "logistics-mart",
+    "table": "mart.dim_transport_mode",
+    "column": "transport_mode_code",
+    "how": "code",
+    "code": "SEA"
+   }
+  ],
+  "https://example.org/acme/def/shelf-location": [
+   {
+    "source": "logistics-mart",
+    "table": "mart.dim_storage_location",
+    "column": "location_type",
+    "how": "code",
+    "code": "SHLF"
+   }
+  ],
+  "https://example.org/acme/def/shipment": [
+   {
+    "source": "logistics-mart",
+    "table": "mart.fct_shipment",
+    "column": "direction",
+    "how": "codes"
+   }
+  ],
+  "https://example.org/acme/def/shipping-unit": [
+   {
+    "source": "logistics-mart",
+    "table": "mart.dim_shipping_unit_type",
+    "how": "about"
+   },
+   {
+    "source": "logistics-mart",
+    "table": "mart.dim_shipping_unit_type",
+    "column": "shipping_unit_type_code",
+    "how": "codes"
+   }
+  ],
+  "https://example.org/acme/def/stock-keeping-unit": [
+   {
+    "source": "logistics-mart",
+    "table": "mart.dim_sku",
+    "how": "about"
+   }
+  ],
+  "https://example.org/acme/def/storage-location": [
+   {
+    "source": "logistics-mart",
+    "table": "mart.dim_storage_location",
+    "how": "about"
+   },
+   {
+    "source": "logistics-mart",
+    "table": "mart.dim_storage_location",
+    "column": "location_type",
+    "how": "codes"
+   }
+  ],
+  "https://example.org/acme/def/transport-mode": [
+   {
+    "source": "logistics-mart",
+    "table": "mart.dim_transport_mode",
+    "column": "transport_mode_code",
+    "how": "codes"
+   }
+  ],
+  "https://example.org/acme/def/twenty-foot-container": [
+   {
+    "source": "logistics-mart",
+    "table": "mart.dim_shipping_unit_type",
+    "column": "shipping_unit_type_code",
+    "how": "code",
+    "code": "C20"
+   }
+  ],
+  "https://example.org/acme/def/warehouse": [
+   {
+    "source": "logistics-mart",
+    "table": "mart.dim_warehouse",
+    "how": "about"
+   },
+   {
+    "source": "logistics-mart",
+    "table": "mart.dim_warehouse",
+    "column": "warehouse_type",
+    "how": "codes"
+   }
+  ]
+ }
+}

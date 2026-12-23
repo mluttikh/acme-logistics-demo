@@ -1,0 +1,33 @@
+{
+ "title": "How goods flow through a warehouse",
+ "url": "a/warehousing/flow-through-the-warehouse.html",
+ "lang": "en",
+ "summary": "The steps from the dock door in to the dock door out, and the shortcut a cross-dock takes.",
+ "about": [
+  "https://example.org/acme/def/warehouse-process",
+  "https://example.org/acme/def/warehousing"
+ ],
+ "main": "https://example.org/acme/def/warehouse-process",
+ "links": [
+  "https://example.org/acme/def/cross-dock",
+  "https://example.org/acme/def/dispatch",
+  "https://example.org/acme/def/packing",
+  "https://example.org/acme/def/pallet-rack-location",
+  "https://example.org/acme/def/picking",
+  "https://example.org/acme/def/put-away",
+  "https://example.org/acme/def/receiving",
+  "https://example.org/acme/def/storage-location",
+  "https://example.org/acme/def/warehouse"
+ ],
+ "mentions": [
+  "https://example.org/acme/def/carrier",
+  "https://example.org/acme/def/delivery",
+  "https://example.org/acme/def/dispatch",
+  "https://example.org/acme/def/receiving",
+  "https://example.org/acme/def/shipping-unit"
+ ],
+ "articles": [],
+ "updated": "2026-12-15T20:32:26+01:00",
+ "stale": "",
+ "markdown": "a/warehousing/flow-through-the-warehouse.md"
+}

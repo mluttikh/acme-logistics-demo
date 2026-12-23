@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Preview · Sea · Acme Logistics Vocabulary</title>
+<link rel="stylesheet" href="../assets/tokens.css?v=1e8e801ef1">
+<link rel="stylesheet" href="../assets/style.css?v=1e8e801ef1">
+<script>(function () {
+  var root = document.documentElement, dark = [], locked = false;
+  root.classList.add("js");
+  for (var i = 0; i < document.styleSheets.length; i++) {
+    var sheet = document.styleSheets[i], rules;
+    try { rules = sheet.cssRules; } catch (e) { locked = locked || /(tokens|style|editor)\.css/.test(sheet.href); continue; }
+    for (var j = 0; j < rules.length; j++) {
+      var m = rules[j].media;
+      if (m && /prefers-color-scheme:\s*dark/.test(m.mediaText)) dark.push([m, m.mediaText]);
+    }
+  }
+  function apply() {
+    var t;
+    try { t = localStorage.getItem("termloom-theme"); } catch (e) {}
+    if (locked || (t !== "light" && t !== "dark")) t = "";
+    dark.forEach(function (d) { d[0].mediaText = t ? (t === "dark" ? "all" : "not all") : d[1]; });
+    if (t) root.setAttribute("data-theme", t); else root.removeAttribute("data-theme");
+    root.style.colorScheme = t;
+    return t;
+  }
+  window.termloomTheme = function (theme) {
+    if (theme === undefined) return apply();
+    try { if (theme) localStorage.setItem("termloom-theme", theme); else localStorage.removeItem("termloom-theme"); } catch (e) {}
+    theme = apply();
+    dispatchEvent(new Event("termloom-theme"));
+    return theme;
+  };
+  window.termloomTheme.locked = locked; /* pages opened from a file: the browser keeps their rules from scripts */
+  addEventListener("storage", function (e) {
+    if (e.key === "termloom-theme") { apply(); dispatchEvent(new Event("termloom-theme")); }
+  });
+  apply();
+})();</script><script src="../assets/search.js?v=1e8e801ef1" defer></script>
+<script src="../m/shipping.tree.js" defer></script><script src="../assets/app.js?v=1e8e801ef1" defer></script>
+<script type="speculationrules">{"prerender": [{"where": {"and": [{"href_matches": {"pathname": "/*.html"}}, {"not": {"href_matches": {"pathname": "/edit/*"}}}, {"not": {"href_matches": {"pathname": "/*/edit/*"}}}, {"not": {"selector_matches": "[target], [download], [rel~=nofollow]"}}]}, "eagerness": "moderate"}]}</script><link rel="alternate" type="text/turtle" href="sea.ttl">
+<link rel="alternate" type="application/ld+json" href="sea.jsonld">
+<link rel="alternate" type="application/json" href="sea.json">
+<link rel="alternate" type="text/markdown" href="sea.md">
+</head>
+<body class="site has-side" data-root="../" data-v="1e8e801ef1" data-mermaid="https://cdn.jsdelivr.net/npm/mermaid@12.4.1/dist/mermaid.min.js" data-mermaid-sri="sha384-z0cuOi4jvuyyFKlaE/uufTDT1IuX+FasUgwIYWcQpTQbzihEruzZs4waB7YMxREO">
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="../index.html">Acme Logistics Vocabulary</a><nav class="site-nav" aria-label="Sections">
+      <ul class="nav-list">
+        <li><a href="../terms.html">Terms</a></li>
+        <li class="nav-keep"><details class="nav-menu nav-modules">
+          <summary aria-current="page">Modules</summary>
+          <ul class="nav-menu-list">
+<li><a href="../m/shipping.html" aria-current="page">Shipping</a></li><li><a href="../m/warehousing.html">Warehousing</a></li>            <li class="nav-all"><a href="../index.html#modules">All 2 modules, with their progress</a></li>
+          </ul>
+        </details></li>        <li><a href="../a/index.html">Articles</a></li>        <li><a href="../changes.html">Changes</a></li>
+        <li class="nav-keep"><details class="nav-menu nav-explore">
+          <summary>Explore</summary>
+          <ul class="nav-menu-list">
+            <li class="js-only"><a href="../map.html">Map</a></li>            <li class="js-only"><a href="../network.html">Network</a></li>            <li><a href="../views.html">Pictures</a></li>            <li><a href="../data/index.html">Data</a></li>          </ul>
+        </details></li>      </ul>
+      <details class="nav-menu nav-more js-only" hidden>
+        <summary>More</summary>
+        <ul class="nav-menu-list nav-more-list"></ul>
+      </details>
+    </nav>
+    <div class="search js-only">
+      <input id="q" type="search" placeholder="Search terms (/ or ⌘K)" autocomplete="off" aria-label="Search terms"
+        role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="results">
+      <div class="search-pop" hidden>
+        <div class="search-facets" hidden>
+          <select id="q-module" aria-label="Only in module"></select>
+          <select id="q-status" aria-label="Only with status"></select>
+        </div>
+        <ol id="results" class="results" role="listbox" aria-label="Search results"></ol>
+      </div>
+    </div>
+    <button type="button" class="theme-toggle js-only" data-theme-now="" hidden><span data-for=""><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg>System</span><span data-for="light"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>Light</span><span data-for="dark"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>Dark</span></button>
+  </div>
+</header>
+<div class="preview-bar" role="note">
+  <div class="wrap">
+    <strong>Preview of proposal #14.</strong> This is not the official vocabulary.    <a href="../changes.html">What changed (0)</a>
+ · <a href="https://github.com/mluttikh/acme-logistics-demo/pull/14">Discuss this proposal</a> · <a href="https://mluttikh.github.io/acme-logistics-demo/">Official version</a>  </div>
+</div>
+<main class="wrap with-side">
+<nav class="side-tree js-only" aria-label="Classes in Shipping" data-module="shipping" data-kind="classes" data-current="i/sea.html">
+  <p class="side-tree-head"><a href="../m/shipping.html">Shipping</a> <span class="muted small">classes</span></p>
+</nav>
+<div class="main-col">
+<div class="concept">
+  <div>
+  <article class="entity entity-individual" data-key="https://example.org/acme/id/sea"><nav class="crumbs" aria-label="Where it sits"><div><a href="../index.html">Home</a> › <a href="../m/shipping.html#classes">Shipping</a></div></nav>
+<div class="card-top"><div class="card-lead">
+<p class="kind"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="1"/><circle cx="12" cy="12" r="10"/></svg>Individual</p>
+<h1 lang="en">Sea <span class="badge s-approved"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="m16 9-5.5 5.5L8 12"/></svg>Approved</span></h1>
+<p class="definition" lang="en">Transport by ship.</p>
+<section class="summary" aria-label="In short"><ul><li class="aspect-is"><strong>Sea</strong> is a <a href="../o/TransportMode.html" title="The means by which a shipment is moved from one place to another.">Transport mode</a>.</li></ul></section>
+</div>
+<aside class="facts-box" aria-label="About this individual"><dl><dt>Module</dt><dd><a href="../m/shipping.html#classes">Shipping</a></dd><dt>Steward</dt><dd><a href="https://github.com/mluttikh" rel="noopener">@mluttikh</a></dd><dt>Changed</dt><dd>6 December 2026</dd><dt>Short form</dt><dd><code>acmeid:sea</code></dd></dl><div class="facts-actions"><p><a href="#ask">Ask a question</a></p><details class="page-actions"><summary>Use this page</summary><div class="pa-menu"><button type="button" class="pa-item js-only" data-copy-url="sea.md">Copy as Markdown<span class="pa-hint">As text, for a document or a chat</span></button><button type="button" class="pa-item js-only" data-copy="https://example.org/acme/id/sea">Copy the identifier<span class="pa-hint">https://example.org/acme/id/sea</span></button><p class="pa-row"><span class="pa-label">As data</span> <a href="sea.md">Markdown</a> · <a href="sea.ttl">Turtle</a> · <a href="sea.jsonld">JSON-LD</a> · <a href="sea.json">JSON</a></p><p class="pa-row"><span class="pa-label">On GitHub</span> <a href="https://github.com/mluttikh/acme-logistics-demo/blob/main/vocab/shipping/_individuals/sea.ttl" rel="noopener">The file</a> · <a href="https://github.com/mluttikh/acme-logistics-demo/commits/main/vocab/shipping/_individuals/sea.ttl" rel="noopener">Its history</a> · <a href="https://github.com/mluttikh/acme-logistics-demo/edit/main/vocab/shipping/_individuals/sea.ttl" rel="noopener">Edit it</a></p></div></details></div></aside>
+</div>
+<div class="part part-use">
+<h2>Connections</h2><figure class="graph-wrap lens-wrap"><div class="lens-scroll"><svg class="lens" style="min-width:144px" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 164 188" width="164" height="188" aria-hidden="true" data-focus="https://example.org/acme/id/sea"><defs><marker id="lens-to" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" class="lens-head"/></marker></defs><path d="M82,122 C82,93 82,93 82,64" class="lens-e lens-type"/><a href="../i/sea.html" tabindex="-1"><g class="lens-n lens-individual lens-focus" transform="translate(50,122)" data-key="https://example.org/acme/id/sea"><title>Sea (individual)</title><rect x="0" y="0" width="64" height="34" rx="3" class="lens-ind"/><text x="32" y="17" text-anchor="middle" dominant-baseline="central" class="lens-name">Sea</text></g></a><a href="../o/TransportMode.html" tabindex="-1"><g class="lens-n lens-class lens-s-draft" transform="translate(12,30)" data-key="https://example.org/acme/def/ontology/TransportMode"><title>Transport mode (class), draft</title><rect x="0" y="0" width="140" height="34" rx="17"/><circle class="lens-mark" cx="19" cy="17" r="4"/><text x="28" y="17" dominant-baseline="central" class="lens-name">Transport mode</text></g></a></svg></div><figcaption><p class="lens-draft-key small"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><circle class="lens-mark" cx="6" cy="6" r="4"/></svg> draft</p><details class="lens-words"><summary>The picture in words</summary><ul class="lens-list"><li><a href="../i/sea.html">Sea</a> is a <a href="../o/TransportMode.html">Transport mode</a></li><li>Draft: <a href="../o/TransportMode.html">Transport mode</a></li></ul></details></figcaption></figure>
+<p><span class="label">Is a</span> <a href="../o/TransportMode.html" title="The means by which a shipment is moved from one place to another.">Transport mode</a></p>
+
+<p class="ask muted small" id="ask"><span class="label">Ask about this individual</span> <a href="https://github.com/mluttikh" rel="noopener">@mluttikh</a> (steward of Shipping)</p>
+</div>
+<div class="part part-ref"><p class="part-head">Reference</p>
+<details class="ref-fold history"><summary><h2>History</h2> <span class="muted small">last changed 6 December 2026</span></summary><ol class="history"><li><span class="muted small">6 December 2026</span> Sync with termloom Milestone 6: individuals, checks on data, reasoner, releases <span class="muted small">· mluttikh</span></li></ol><p class="muted small">Contributors: mluttikh. <a href="https://github.com/mluttikh/acme-logistics-demo/commits/main/vocab/shipping/_individuals/sea.ttl">All changes</a></p></details>
+<details class="expert"><summary>Technical details</summary><p><span class="label">Identifier</span> <code class="iri">https://example.org/acme/id/sea</code> <button type="button" class="copy js-only" data-copy="https://example.org/acme/id/sea">Copy</button></p><p><span class="label">Short form</span> <code>acmeid:sea</code> · <span class="label">File</span> <code>vocab/shipping/_individuals/sea.ttl</code></p><pre class="source"><code>@prefix acme: &lt;https://example.org/acme/def/&gt; .
+@prefix acmeid: &lt;https://example.org/acme/id/&gt; .
+@prefix acmeo: &lt;https://example.org/acme/def/ontology/&gt; .
+@prefix adms: &lt;http://www.w3.org/ns/adms#&gt; .
+@prefix admsstatus: &lt;http://purl.org/adms/status/&gt; .
+@prefix owl: &lt;http://www.w3.org/2002/07/owl#&gt; .
+@prefix rdfs: &lt;http://www.w3.org/2000/01/rdf-schema#&gt; .
+@prefix skos: &lt;http://www.w3.org/2004/02/skos/core#&gt; .
+
+acmeid:sea
+    a acmeo:TransportMode,
+        owl:NamedIndividual ;
+    rdfs:label &quot;Sea&quot;@en ;
+    skos:definition &quot;Transport by ship.&quot;@en ;
+    adms:status admsstatus:Completed ;
+    rdfs:isDefinedBy acme:shipping .
+</code></pre></details>
+</div></article>
+  </div>  <aside class="feedback" aria-labelledby="fb-title">
+<h2 id="fb-title">Is this right?</h2>    <p>This page shows a <strong>proposed</strong> version. Tell the authors what you think of it before it is accepted.</p>
+<a class="btn primary" href="https://github.com/mluttikh/acme-logistics-demo/pull/14" target="_blank" rel="noopener">Discuss this proposal</a>    <a class="btn" href="../changes.html">See everything that changes</a>
+<a class="btn" href="https://mluttikh.github.io/acme-logistics-demo/i/sea.html">Official version of this page</a>  </aside></div>
+</div></main>
+<footer class="wrap foot">
+  <span>Acme Logistics Vocabulary · version 1.0.0 · this page: 081d40b, changed 6 December 2026</span>
+  <div class="theme-switch js-only" role="group" aria-label="Theme">
+    <button type="button" data-theme-choice="" aria-pressed="true"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg>System</button><button type="button" data-theme-choice="light" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>Light</button><button type="button" data-theme-choice="dark" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>Dark</button>
+  </div>
+  <span><a href="../feedback.html">How to give feedback</a> · <a href="../picker.html">Use these terms in your forms</a> · made with termloom 0.13.0</span>
+</footer>
+</body>
+</html>
