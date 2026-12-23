@@ -1,19 +1,19 @@
 // The Review room: the open proposals, and one proposal's changes to accept or leave out one by one (its logic is in
 // reviewroom.js).
 
-import { articlesLeftOut, articlesReviewLines } from "./articleedit.js?v=5019ce42e2";
-import { articleChanges } from "./articleview.js?v=5019ce42e2";
-import { ConflictError } from "./backends.js?v=5019ce42e2";
-import { proposalEffects } from "./consequences.js?v=5019ce42e2";
-import { Vocabulary } from "./model.js?v=5019ce42e2";
-import { Ontology } from "./ontology.js?v=5019ce42e2";
-import { entity, pageHtml } from "./page.js?v=5019ce42e2";
+import { articlesLeftOut, articlesReviewLines } from "./articleedit.js?v=497d161909";
+import { articleChanges } from "./articleview.js?v=497d161909";
+import { ConflictError } from "./backends.js?v=497d161909";
+import { proposalEffects } from "./consequences.js?v=497d161909";
+import { Vocabulary } from "./model.js?v=497d161909";
+import { Ontology } from "./ontology.js?v=497d161909";
+import { entity, pageHtml } from "./page.js?v=497d161909";
 import { aboutComment, changesKey, leaveOut, overlaps, proposalChanges, proposalSummary, reviewBody, threads,
-  wordDiff } from "./reviewroom.js?v=5019ce42e2";
-import { E } from "./shared.js?v=5019ce42e2";
-import { Graph } from "./store.js?v=5019ce42e2";
-import { $, day, failed, h, plainError, toast } from "./ui.js?v=5019ce42e2";
-import { inboxChanged } from "./workspaceview.js?v=5019ce42e2";
+  wordDiff } from "./reviewroom.js?v=497d161909";
+import { E } from "./shared.js?v=497d161909";
+import { Graph } from "./store.js?v=497d161909";
+import { $, day, failed, h, plainError, toast } from "./ui.js?v=497d161909";
+import { inboxChanged } from "./workspaceview.js?v=497d161909";
 
 // -- the Review room: a proposal's changes, accepted or left out one by one --------------------------
 

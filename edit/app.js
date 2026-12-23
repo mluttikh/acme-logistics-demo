@@ -4,46 +4,47 @@
 // personal branch, and "Submit for review" opens a pull request.
 
 import { articleRows, articlesOn, drawArticleRow, isArticleFile, loadStale, newArticleDialog, openArticle,
-  openNewArticle, overlayArticle, renderArticleTodo, renderArticles, setupArticles } from "./articleview.js?v=5019ce42e2";
-import { ConflictError, GitHubBackend, LocalBackend, blobSha, checkToken, moduleRequest, refusal, tokenUrl } from "./backends.js?v=5019ce42e2";
-import { renderBoard } from "./boardview.js?v=5019ce42e2";
-import { askReplace } from "./bulkview.js?v=5019ce42e2";
-import { showChanges } from "./changesview.js?v=5019ce42e2";
-import { beforeModel, changesBetween } from "./compare.js?v=5019ce42e2";
-import { requests, usedBy, usesOf } from "./datause.js?v=5019ce42e2";
-import { definitionHelp } from "./define.js?v=5019ce42e2";
-import { facetRows as tableRows, readView } from "./facets.js?v=5019ce42e2";
-import { renderFacets, saveViewDialog } from "./facetsview.js?v=5019ce42e2";
-import { reason } from "./find.js?v=5019ce42e2";
-import { renderInspector, versionState } from "./inspectorview.js?v=5019ce42e2";
-import { renderMapping } from "./mappingview.js?v=5019ce42e2";
-import { mentionsIn } from "./mentions.js?v=5019ce42e2";
-import { Vocabulary, slugify } from "./model.js?v=5019ce42e2";
-import { KIND_NAMES, Ontology } from "./ontology.js?v=5019ce42e2";
+  openNewArticle, overlayArticle, renderArticleTodo, renderArticles, setupArticles } from "./articleview.js?v=497d161909";
+import { ConflictError, GitHubBackend, LocalBackend, blobSha, checkToken, moduleRequest, refusal, tokenUrl } from "./backends.js?v=497d161909";
+import { renderBoard } from "./boardview.js?v=497d161909";
+import { askReplace } from "./bulkview.js?v=497d161909";
+import { showChanges } from "./changesview.js?v=497d161909";
+import { beforeModel, changesBetween } from "./compare.js?v=497d161909";
+import { requests, usedBy, usesOf } from "./datause.js?v=497d161909";
+import { definitionHelp } from "./define.js?v=497d161909";
+import { facetRows as tableRows, readView } from "./facets.js?v=497d161909";
+import { renderFacets, saveViewDialog } from "./facetsview.js?v=497d161909";
+import { reason } from "./find.js?v=497d161909";
+import { renderInspector, versionState } from "./inspectorview.js?v=497d161909";
+import { renderMapping } from "./mappingview.js?v=497d161909";
+import { mentionsIn } from "./mentions.js?v=497d161909";
+import { Vocabulary, slugify } from "./model.js?v=497d161909";
+import { KIND_NAMES, Ontology } from "./ontology.js?v=497d161909";
 import { changedFields, openItem, openNewItem, renderConnectionsView, renderItemForm, renderMap, renderOntoWelcome,
-  saveItem } from "./ontologyview.js?v=5019ce42e2";
-import { PAGE_KINDS, entity, summaryHtml, usedByHtml } from "./page.js?v=5019ce42e2";
-import { readingKey, renderPage } from "./pageview.js?v=5019ce42e2";
-import { MOD, openPalette, shortcut, slowWay } from "./paletteview.js?v=5019ce42e2";
-import { readPattern } from "./patterns.js?v=5019ce42e2";
-import { patternSection, renderPattern } from "./patternsview.js?v=5019ce42e2";
-import { joinsOf, plural as pluralOf, relationship, relationshipText } from "./relationships.js?v=5019ce42e2";
-import { renderProposals, renderReviewRoom } from "./reviewroomview.js?v=5019ce42e2";
-import { renderSettings } from "./settingsview.js?v=5019ce42e2";
-import { Shapes } from "./shapes.js?v=5019ce42e2";
-import { share } from "./shared.js?v=5019ce42e2";
-import { columnHelp, exportSheet, toCsv, writeXlsx } from "./sheet.js?v=5019ce42e2";
-import { setupSidebar } from "./sidebar.js?v=5019ce42e2";
-import { moduleSwitcher } from "./switcher.js?v=5019ce42e2";
-import { download, renderTable, sheetSection } from "./tableview.js?v=5019ce42e2";
-import { renderTermRules } from "./termrulesview.js?v=5019ce42e2";
-import { markDirty, openNew, openTerm, quickAdd, renderForm, save } from "./termview.js?v=5019ce42e2";
-import { VirtualList, pathsTo, treeRows } from "./tree.js?v=5019ce42e2";
-import { NS, compareStrings } from "./turtle.js?v=5019ce42e2";
-import { $, day, failed, h, icon, notice, placeIcons, plainError, toast } from "./ui.js?v=5019ce42e2";
-import { LIMITS, injection, length } from "./usage.js?v=5019ce42e2";
-import { SOURCES, picker } from "./widgets.js?v=5019ce42e2";
-import { drawInbox, drawWaiting, refreshInbox, renderInbox } from "./workspaceview.js?v=5019ce42e2";
+  saveItem } from "./ontologyview.js?v=497d161909";
+import { PAGE_KINDS, entity, summaryHtml, usedByHtml } from "./page.js?v=497d161909";
+import { readingKey, renderPage } from "./pageview.js?v=497d161909";
+import { MOD, openPalette, shortcut, slowWay } from "./paletteview.js?v=497d161909";
+import { readPattern } from "./patterns.js?v=497d161909";
+import { patternSection, renderPattern } from "./patternsview.js?v=497d161909";
+import { joinsOf, plural as pluralOf, relationship, relationshipText } from "./relationships.js?v=497d161909";
+import { renderProposals, renderReviewRoom } from "./reviewroomview.js?v=497d161909";
+import { renderSettings } from "./settingsview.js?v=497d161909";
+import { Shapes } from "./shapes.js?v=497d161909";
+import { share } from "./shared.js?v=497d161909";
+import { columnHelp, exportSheet } from "./sheet.js?v=497d161909";
+import { toCsv, writeXlsx } from "./workbook.js?v=497d161909";
+import { setupSidebar } from "./sidebar.js?v=497d161909";
+import { moduleSwitcher } from "./switcher.js?v=497d161909";
+import { download, renderTable, sheetSection } from "./tableview.js?v=497d161909";
+import { renderTermRules } from "./termrulesview.js?v=497d161909";
+import { markDirty, openNew, openTerm, quickAdd, renderForm, save, savedForm } from "./termview.js?v=497d161909";
+import { VirtualList, pathsTo, treeRows } from "./tree.js?v=497d161909";
+import { NS, compareStrings } from "./turtle.js?v=497d161909";
+import { $, day, failed, h, icon, notice, placeIcons, plainError, toast } from "./ui.js?v=497d161909";
+import { LIMITS, injection, length } from "./usage.js?v=497d161909";
+import { SOURCES, picker } from "./widgets.js?v=497d161909";
+import { drawInbox, drawWaiting, refreshInbox, renderInbox } from "./workspaceview.js?v=497d161909";
 
 const TOKEN_KEY = "termloom-editor-token";
 
@@ -822,7 +823,7 @@ function formTurtle() {
   const key = formKey();
   return editor.onto
     ? V.write(O.applyForm(editor.file.triples, { ...O.tidy(editor.form), iri: key }), editor.file.prefixes)
-    : V.write(V.applyForm(editor.file.triples, { ...editor.form, iri: key }), editor.file.prefixes);
+    : V.write(V.applyForm(editor.file.triples, { ...savedForm(), iri: key }), editor.file.prefixes);
 }
 
 /** `draw(d)` with the page's data (page.js entity) as the form would make it: the form's file is put in the
@@ -1088,8 +1089,8 @@ function renderModule(id) {
   const keys = STAGE_ORDER.filter((k) => k in stages);
   const at = keys.indexOf(m.stage);
   const offers = {
-    vocabulary: "names, synonyms, definitions, examples and statuses",
-    metadata: "names, synonyms, definitions, examples and statuses",
+    vocabulary: "names, other names, definitions, examples and statuses",
+    metadata: "names, other names, definitions, examples and statuses",
     taxonomy: "everything of a vocabulary, plus broader and narrower terms",
     thesaurus: "everything of a taxonomy, plus related terms, search-only names and links to other vocabularies",
     ontology: "everything of a thesaurus, plus classes and properties (the Ontology tab)",
@@ -1572,7 +1573,7 @@ function projectChecks() {
   // that crashed is replaced, and a failure is tried once more before the page says so.
   const once = () => new Promise((resolve) => {
     try {
-      if (!checksWorker) checksWorker = new Worker("checks-worker.js?v=5019ce42e2", { type: "module" });
+      if (!checksWorker) checksWorker = new Worker("checks-worker.js?v=497d161909", { type: "module" });
       const worker = checksWorker;
       const id = `${Date.now()}-${Math.random()}`;
       const done = (result, why) => {
@@ -1605,7 +1606,7 @@ function projectChecks() {
 }
 
 async function loadRules() {
-  if (!rulesInfo) rulesInfo = await fetch("rules.json?v=5019ce42e2").then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
+  if (!rulesInfo) rulesInfo = await fetch("rules.json?v=497d161909").then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
   return rulesInfo;
 }
 

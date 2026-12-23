@@ -1,18 +1,19 @@
 // Read mode: a term, class or individual as on the website (page.js), with a pencil on the parts that can be edited in
 // place.
 
-import { articleSection, fillArticleSection, writeAction } from "./articleview.js?v=5019ce42e2";
-import { ConflictError } from "./backends.js?v=5019ce42e2";
-import { renderInspector } from "./inspectorview.js?v=5019ce42e2";
-import { BAND } from "./lens.js?v=5019ce42e2";
-import { lensView } from "./lensview.js?v=5019ce42e2";
-import { Vocabulary } from "./model.js?v=5019ce42e2";
-import { entity, pageHtml } from "./page.js?v=5019ce42e2";
-import { slowWay } from "./paletteview.js?v=5019ce42e2";
-import { E } from "./shared.js?v=5019ce42e2";
-import { markDirty, termActions } from "./termview.js?v=5019ce42e2";
-import { $, clone, failed, h, icon, notice, toast } from "./ui.js?v=5019ce42e2";
-import { chips, exampleList, usageRules } from "./widgets.js?v=5019ce42e2";
+import { articleSection, fillArticleSection, writeAction } from "./articleview.js?v=497d161909";
+import { ConflictError } from "./backends.js?v=497d161909";
+import { TITLES } from "./fields.js?v=497d161909";
+import { renderInspector } from "./inspectorview.js?v=497d161909";
+import { BAND } from "./lens.js?v=497d161909";
+import { lensView } from "./lensview.js?v=497d161909";
+import { Vocabulary } from "./model.js?v=497d161909";
+import { entity, pageHtml } from "./page.js?v=497d161909";
+import { slowWay } from "./paletteview.js?v=497d161909";
+import { E } from "./shared.js?v=497d161909";
+import { markDirty, oldNameBox, savedForm, termActions } from "./termview.js?v=497d161909";
+import { $, clone, failed, h, icon, notice, toast } from "./ui.js?v=497d161909";
+import { chips, exampleList, usageRules } from "./widgets.js?v=497d161909";
 
 /** The terms, classes and individuals opened last (at most 8, newest first), kept in this browser per
  * vocabulary: the Workspace and the palette offer them, to go back to without searching. */
@@ -71,13 +72,13 @@ export function renderPage(v) {
 /** The parts of a term's page that a pencil edits in place: where it is on the page, its name, and its fields. */
 const PAGE_PARTS = [
   { at: ".card-top", name: "the name and definition", fields: (form, lang) => [
-    inlineText(form, "labels", lang, "Name"), inlineText(form, "definitions", lang, "Definition", { long: true }),
-    h("div", { class: "ed-field" }, h("span", {}, "Other names"), chips(form, lang, false))] },
+    inlineText(form, "labels", lang, TITLES.name), oldNameBox(), inlineText(form, "definitions", lang, TITLES.definition, { long: true }),
+    h("div", { class: "ed-field" }, h("span", {}, TITLES.otherName), chips(form, lang, false))] },
   { at: "section.usage", name: "how to use it", fields: (form, lang) => [
-    inlineText(form, "scopeNotes", lang, "Scope", { long: true, rows: 2 }),
-    h("div", { class: "ed-field" }, h("span", {}, "Usage rules"), usageRules(form, lang, false))] },
+    inlineText(form, "scopeNotes", lang, TITLES.scopeNote, { long: true, rows: 2 }),
+    h("div", { class: "ed-field" }, h("span", {}, TITLES.usageRule), usageRules(form, lang, false))] },
   { at: "section.examples", name: "the examples", fields: (form, lang) => [
-    h("div", { class: "ed-field" }, h("span", {}, "Examples"), exampleList(form, lang, false))] },
+    h("div", { class: "ed-field" }, h("span", {}, TITLES.example), exampleList(form, lang, false))] },
 ];
 
 function inlineText(form, key, lang, label, { long = false, rows = 3 } = {}) {
@@ -134,7 +135,7 @@ async function editPart(v, part, el) {
 /** Saves the part edited in place (editPart): the checks first, then only the term's file. */
 async function saveInline(problemsEl, back) {
   if (!E.editor || !E.editor.inline || E.editor.saving) return;
-  const { form } = E.editor;
+  const form = savedForm();
   if (!E.editor.dirty) { toast("Nothing to save: nothing was changed."); return back(); }
   const errors = E.V.check(form, E.editor.id).filter((p) => p.level === "error");
   problemsEl.replaceChildren(...errors.map((p) => h("li", { class: "error" }, p.message)));

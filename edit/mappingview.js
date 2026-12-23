@@ -1,9 +1,9 @@
 // Mapping: the module's terms next to another vocabulary, to say which mean the same (lookup.js).
 
-import { MATCH_KINDS, lookupOutside, lookupSources, mappingPlan, matchesOf, suggestLocal } from "./lookup.js?v=5019ce42e2";
-import { isWebAddress } from "./model.js?v=5019ce42e2";
-import { E } from "./shared.js?v=5019ce42e2";
-import { $, h } from "./ui.js?v=5019ce42e2";
+import { MATCH_KINDS, lookupOutside, lookupSources, mappingPlan, matchesOf, suggestLocal } from "./lookup.js?v=497d161909";
+import { isWebAddress } from "./model.js?v=497d161909";
+import { E } from "./shared.js?v=497d161909";
+import { $, h } from "./ui.js?v=497d161909";
 
 // -- mapping: the module's terms next to another vocabulary -------------------------------------------
 

@@ -1,23 +1,24 @@
 // The form of a term: its fields, what is hidden while empty, the checks as you type, saving and deleting; and the
 // short panel that adds a term.
 
-import { aiBox, lookupBox } from "./aidraftview.js?v=5019ce42e2";
-import { ConflictError, blobSha } from "./backends.js?v=5019ce42e2";
-import { askDeprecate, askMerge, askMoveBranch, askRename } from "./bulkview.js?v=5019ce42e2";
-import { consequences } from "./consequences.js?v=5019ce42e2";
-import { dataEffects, usesOf } from "./datause.js?v=5019ce42e2";
-import { similarNames } from "./duplicates.js?v=5019ce42e2";
-import { MAX_EXPERTS, handle as expertHandle, iriOf as expertIri } from "./experts.js?v=5019ce42e2";
-import { drawStatusMark, markChanges, panelBelow, renderInspector, showingChanges, termHead } from "./inspectorview.js?v=5019ce42e2";
-import { LINK_KINDS, TEXT_FIELDS, Vocabulary, slugify } from "./model.js?v=5019ce42e2";
-import { ontoProblems, openItem } from "./ontologyview.js?v=5019ce42e2";
-import { entity, moreHtml, pageHtml, summaryHtml } from "./page.js?v=5019ce42e2";
-import { remember } from "./pageview.js?v=5019ce42e2";
-import { slowWay } from "./paletteview.js?v=5019ce42e2";
-import { E } from "./shared.js?v=5019ce42e2";
-import { $, clone, failed, h, notice, plainError, toast } from "./ui.js?v=5019ce42e2";
+import { aiBox, lookupBox } from "./aidraftview.js?v=497d161909";
+import { ConflictError, blobSha } from "./backends.js?v=497d161909";
+import { askDeprecate, askMerge, askMoveBranch, askRename } from "./bulkview.js?v=497d161909";
+import { consequences } from "./consequences.js?v=497d161909";
+import { dataEffects, usesOf } from "./datause.js?v=497d161909";
+import { similarNames } from "./duplicates.js?v=497d161909";
+import { MAX_EXPERTS, handle as expertHandle, iriOf as expertIri } from "./experts.js?v=497d161909";
+import { TITLES } from "./fields.js?v=497d161909";
+import { drawStatusMark, markChanges, panelBelow, renderInspector, showingChanges, termHead } from "./inspectorview.js?v=497d161909";
+import { LINK_KINDS, TEXT_FIELDS, Vocabulary, slugify } from "./model.js?v=497d161909";
+import { ontoProblems, openItem } from "./ontologyview.js?v=497d161909";
+import { entity, moreHtml, pageHtml, summaryHtml } from "./page.js?v=497d161909";
+import { remember } from "./pageview.js?v=497d161909";
+import { slowWay } from "./paletteview.js?v=497d161909";
+import { E } from "./shared.js?v=497d161909";
+import { $, clone, failed, h, notice, plainError, toast } from "./ui.js?v=497d161909";
 import { SOURCES, chipList, chips, exampleList, extraTexts, keptSection, matchingNotes, notesSection, otherNotes,
-  picker, sourceList, usageRules } from "./widgets.js?v=5019ce42e2";
+  picker, sourceList, usageRules } from "./widgets.js?v=497d161909";
 
 // -- the term form ----------------------------------------------------------------------------------
 
@@ -124,11 +125,11 @@ export function quickAdd({ module: moduleId, name = "", broader = [], onAdded = 
   const broaderBox = picker(form, "broader", { onchange: update, self: "" }); // not the term open behind the panel
   panel.replaceChildren(h("form", { method: "dialog", onsubmit: (e) => { e.preventDefault(); submit(false); } },
     h("h2", { id: "ed-panel-title" }, `Add a term to ${E.moduleTitle(moduleId)}`),
-    field("Name", "The preferred name, as people in the domain say it.", nameIn),
-    field("Definition", "One or two sentences: what kind of thing it is, and what makes it different.", defIn),
+    field(TITLES.name, "The preferred name, as people in the domain say it.", nameIn),
+    field(TITLES.definition, "One or two sentences: what kind of thing it is, and what makes it different.", defIn),
     E.atStage(moduleId, "taxonomy") || broader.length ? h("div", { class: "ed-field" }, h("span", {}, "Broader term"),
       h("span", { class: "ed-hint" }, "The more general term it is a kind or part of. Leave empty for a top term."), broaderBox) : null,
-    field("Other names", "Synonyms or abbreviations. Press Enter after each.", otherIn),
+    field(TITLES.otherName, "Synonyms or abbreviations. Press Enter after each.", otherIn),
     readBack, notes,
     h("div", { class: "ed-actions" }, add, addOpen, h("button", { class: "ed-btn link", type: "button", onclick: () => panel.close() }, "Cancel"))));
   update();
@@ -143,8 +144,31 @@ export const sameJson = (x) => JSON.stringify(x, (k, v) => {
   return Object.fromEntries(Object.entries(v).filter(([, y]) => y !== "" && !(Array.isArray(y) && !y.length)));
 });
 
+/** The open term's form as Save writes it: a renamed term keeps its old name as another name, unless its box under
+ * the name is cleared (oldNameBox). A class's or property's form as it is. */
+export function savedForm() {
+  const { form, original, onto } = E.editor;
+  return onto || form.isNew ? form : E.V.renamed(form, original, { keepOldName: E.editor.keepOldName !== false });
+}
+
+/** Under the name of a term: "Keep “Pallet” as another name", there once the name is changed. */
+export function oldNameBox() {
+  const text = h("span", {});
+  const box = h("input", { type: "checkbox", name: "keep-old-name", checked: E.editor.keepOldName !== false,
+    onchange: () => { E.editor.keepOldName = box.checked; markDirty(); } });
+  const el = h("label", { class: "ed-check ed-old-name", hidden: true }, box, " ", text);
+  E.editor.drawOldName = () => {
+    const old = E.V.oldName(E.editor.form, E.editor.original);
+    el.hidden = !old;
+    text.textContent = old ? `Keep “${old}” as another name` : "";
+  };
+  E.editor.drawOldName();
+  return el;
+}
+
 export function markDirty() {
   if (!E.editor) return;
+  E.editor.drawOldName?.();
   E.editor.dirty = E.editor.original ? sameJson(E.editor.form) !== sameJson(E.editor.original) : true;
   updateFormState();
 }
@@ -224,7 +248,7 @@ export function renderForm() {
 
   const statusHelp = { draft: "Still being worked on.", approved: "Agreed and ready to use.", deprecated: "No longer to be used.", withdrawn: "Taken back; it was never right." };
   const replaced = h("div", { hidden: form.status !== "deprecated" },
-    field("Replaced by", "The term to use instead; for a term split in two, each of them.", picker(form, "replacedBy", { ro, max: E.V.rules.replacedBy.max }), "replacedBy"));
+    field(TITLES.replacement, "The term to use instead; for a term split in two, each of them.", picker(form, "replacedBy", { ro, max: E.V.rules.replacedBy.max }), "replacedBy"));
 
   const source = h("pre", { class: "ed-source" });
   // What the form has no field for, as the page lists it under "Other facts": kept as the file has it.
@@ -276,28 +300,29 @@ export function renderForm() {
     added,
     E.liveSummary(),
     h("section", { class: "ed-section" }, h("h2", {}, "Name and definition"),
-      field("Name", "The preferred name, as people in the domain say it.", text("labels", lang), "label"),
+      field(TITLES.name, "The preferred name, as people in the domain say it.", text("labels", lang), "label"),
+      form.isNew || ro ? null : oldNameBox(),
       extras("labels", lang),
-      field(["Definition", need("definitions")], "One or two sentences: what kind of thing it is, and what makes it different.", text("definitions", lang, { long: true }), "definition"),
+      field([TITLES.definition, need("definitions")], "One or two sentences: what kind of thing it is, and what makes it different.", text("definitions", lang, { long: true }), "definition"),
       extras("definitions", lang),
       ro ? null : E.assistBox(),
       ro ? null : aiBox(form, "definition"),
       ro ? null : lookupBox(form),
-      ro && !form.sources.length ? null : field(["Sources", need("sources")], "Where the definition comes from: a standard, a contract, a web page. A web address becomes a link.",
+      ro && !form.sources.length ? null : field([TITLES.source, need("sources")], "Where the definition comes from: a standard, a contract, a web page. A web address becomes a link.",
         sourceList(form, ro), "sources"),
-      field(["Other names", need("synonyms")], "Synonyms, abbreviations or spellings people also use. Press Enter after each.", chips(form, lang, ro), "synonyms"),
+      field([TITLES.otherName, need("synonyms")], "Synonyms, abbreviations or spellings people also use. Press Enter after each.", chips(form, lang, ro), "synonyms"),
       ro ? null : aiBox(form, "synonyms"),
-      show.searchNames(lang) && !(ro && !(form.searchNames[lang] || []).length) ? field(["Search-only names", need("searchNames")], "Misspellings, old spellings and words people search with that aren't right as a name, such as \"palet\". Searches find the term by them; pages don't show them.",
+      show.searchNames(lang) && !(ro && !(form.searchNames[lang] || []).length) ? field([TITLES.searchName, need("searchNames")], "Misspellings, old spellings and words people search with that aren't right as a name, such as \"palet\". Searches find the term by them; pages don't show them.",
         chips(form, lang, ro, "searchNames", "Search-only names"), "searchNames") : null),
     h("section", { class: "ed-section" }, h("h2", {}, "How to use"),
-      field(["Scope", need("scopeNotes")], rules.scopeNotes.single ? "What it covers and what it doesn't, and which term to use for the rest."
+      field([TITLES.scopeNote, need("scopeNotes")], rules.scopeNotes.single ? "What it covers and what it doesn't, and which term to use for the rest."
         : "One point each: what it includes, what it excludes, and which term to use instead.", text("scopeNotes", lang, { long: true, rows: 2 }), "scope"),
       extras("scopeNotes", lang),
-      h("div", { class: "ed-field", dataset: { field: "usage" } }, h("span", {}, "Usage rules", need("usage")),
+      h("div", { class: "ed-field", dataset: { field: "usage" } }, h("span", {}, TITLES.usageRule, need("usage")),
         h("span", { class: "ed-hint" }, "How your organisation uses it: what to use for what, and why. One rule each, about 150 characters. AI assistants are told these; a steward approves them. ",
           h("a", { href: "https://mluttikh.github.io/termloom/guides/stewards/usage-rules/", target: "_blank", rel: "noopener" }, "How to write them")),
         usageRules(form, lang, ro), ro || form.isNew ? null : matchingNotes(form, lang)),
-      h("div", { class: "ed-field", dataset: { field: "examples" } }, h("span", {}, "Examples", need("examples")),
+      h("div", { class: "ed-field", dataset: { field: "examples" } }, h("span", {}, TITLES.example, need("examples")),
         h("span", { class: "ed-hint" }, `Short, concrete cases of it, one each, such as "A Euro pallet with 40 cartons". At most ${rules.examples.max ?? 5}.`),
         exampleList(form, lang, ro))),
     notesSection(form, lang, ro),
@@ -307,7 +332,7 @@ export function renderForm() {
         codeRows),
       ro ? null : h("button", { class: "ed-btn", type: "button", onclick: addCode }, "+ Add code")),
     E.S.modules.length > 1 || show.broader || show.related ? h("section", { class: "ed-section" }, h("h2", {}, show.broader || show.related ? "Connections" : "Module"),
-      E.S.modules.length > 1 ? field("Module", form.isNew ? "" : "Moving a term keeps its identifier; its narrower terms stay where they are.",
+      E.S.modules.length > 1 ? field(TITLES.module, form.isNew ? "" : "Moving a term keeps its identifier; its narrower terms stay where they are.",
         h("select", { disabled: ro, name: "module", onchange: (e) => { form.module = e.target.value; markDirty(); } },
           E.S.modules.map((m) => h("option", { value: m.id, selected: m.id === form.module }, m.title))), "module") : null,
       show.broader ? field([rules.broader.max === 1 ? "Broader term" : "Broader terms", need("broader")], rules.broader.max === 1
@@ -315,33 +340,33 @@ export function renderForm() {
         : "The more general term this one is a kind or part of. Leave empty for a top term.", picker(form, "broader", { ro, max: rules.broader.max }), "broader") : null,
       show.broader && !ro ? aiBox(form, "broader") : null,
       show.broader && !form.isNew ? narrowerList(form) : null,
-      show.related ? field(["Related terms", need("related")], "Terms in other branches that are closely connected.", picker(form, "related", { ro, max: rules.related.max }), "related") : null) : null,
+      show.related ? field([TITLES.related, need("related")], "Terms in other branches that are closely connected.", picker(form, "related", { ro, max: rules.related.max }), "related") : null) : null,
     E.V.groups.size || form.groups.length ? h("section", { class: "ed-section" }, h("h2", {}, "Groups"),
-      field("Groups", "Groups of terms this one is in, such as the load carriers a system offers. Saving changes the groups too.",
+      field(TITLES.group, "Groups of terms this one is in, such as the load carriers a system offers. Saving changes the groups too.",
         picker(form, "groups", { ro, source: SOURCES.group }), "groups")) : null,
     form.isNew || !show.ontology ? null : ontologySection(form, ro),
     E.usedBySection(form),
     others.length ? h("section", { class: "ed-section" }, h("h2", {}, "Other languages"),
       ro ? null : aiBox(form, "translations"),
       others.map((l) => h("div", { class: "ed-lang" }, h("h3", {}, l ? E.langName(l) : "Without a language"),
-        h("div", { class: "ed-grid2" }, field("Name", "", text("labels", l)), field("Other names", "", chips(form, l, ro))),
+        h("div", { class: "ed-grid2" }, field(TITLES.name, "", text("labels", l)), field(TITLES.otherName, "", chips(form, l, ro))),
         extras("labels", l),
-        show.searchNames(l) && !(ro && !(form.searchNames[l] || []).length) ? field("Search-only names", "", chips(form, l, ro, "searchNames", "Search-only names")) : null,
-        field("Definition", "", text("definitions", l, { long: true, rows: 2 })),
+        show.searchNames(l) && !(ro && !(form.searchNames[l] || []).length) ? field(TITLES.searchName, "", chips(form, l, ro, "searchNames", "Search-only names")) : null,
+        field(TITLES.definition, "", text("definitions", l, { long: true, rows: 2 })),
         extras("definitions", l),
-        ro && !(form.scopeNotes[l] || "").trim() ? null : field("Scope", "", text("scopeNotes", l, { long: true, rows: 2 })),
+        ro && !(form.scopeNotes[l] || "").trim() ? null : field(TITLES.scopeNote, "", text("scopeNotes", l, { long: true, rows: 2 })),
         extras("scopeNotes", l),
-        ro && !(form.usage[l] || []).length ? null : h("div", { class: "ed-field" }, h("span", {}, "Usage rules"), usageRules(form, l, ro)),
-        ro && !(form.examples[l] || []).length ? null : h("div", { class: "ed-field" }, h("span", {}, "Examples"), exampleList(form, l, ro)),
+        ro && !(form.usage[l] || []).length ? null : h("div", { class: "ed-field" }, h("span", {}, TITLES.usageRule), usageRules(form, l, ro)),
+        ro && !(form.examples[l] || []).length ? null : h("div", { class: "ed-field" }, h("span", {}, TITLES.example), exampleList(form, l, ro)),
         ...otherNotes(form, l, ro)))) : null,
     show.links ? h("section", { class: "ed-section" }, h("h2", {}, "Links to other vocabularies"),
-      field("Links", "Web pages or terms in other vocabularies about the same thing.", linkRows, "links"),
+      field(TITLES.link, "Web pages or terms in other vocabularies about the same thing.", linkRows, "links"),
       ro ? null : h("button", { class: "ed-btn", type: "button", onclick: () => { form.links.push({ kind: Object.keys(LINK_KINDS)[0], url: "" }); drawLinks(); markDirty(); } }, "+ Add link")) : null,
     h("section", { class: "ed-section" }, h("h2", {}, "Status"),
-      field("Status", "", h("select", { disabled: ro, name: "status", onchange: (e) => { form.status = e.target.value; replaced.hidden = form.status !== "deprecated"; hint.textContent = statusHelp[form.status] || ""; markDirty(); } },
+      field(TITLES.status, "", h("select", { disabled: ro, name: "status", onchange: (e) => { form.status = e.target.value; replaced.hidden = form.status !== "deprecated"; hint.textContent = statusHelp[form.status] || ""; markDirty(); } },
         Object.keys(E.S.statuses).map((k) => h("option", { value: k, selected: k === form.status }, k[0].toUpperCase() + k.slice(1)))), "status"),
       h("p", { class: "ed-hint" }), replaced,
-      field("Experts", `Who to ask about this term: GitHub users or teams, such as @ana-ops or @acme/fleet. Press Enter after each. At most ${MAX_EXPERTS}; the module's steward${E.moduleOf(form.module).steward ? ` (${E.moduleOf(form.module).steward})` : ""} is asked anyway. Not taken over by narrower terms.`,
+      field(TITLES.expert, `Who to ask about this term: GitHub users or teams, such as @ana-ops or @acme/fleet. Press Enter after each. At most ${MAX_EXPERTS}; the module's steward${E.moduleOf(form.module).steward ? ` (${E.moduleOf(form.module).steward})` : ""} is asked anyway. Not taken over by narrower terms.`,
         chipList(form.experts ||= [], { ro, label: "Experts", placeholder: "@name, then Enter", split: /[;,\n]+/,
           tidy: (v) => { const iri = expertIri(v, E.S.githubWeb); return iri ? expertHandle(iri, E.S.githubWeb) : ""; },
           invalid: "not a GitHub user or team (@name, @org/team), an e-mail address or a web page." }), "experts")),
@@ -609,7 +634,7 @@ export function updateFormState() {
   if (!E.editor || !E.editor.saveBtn || E.editor.inline) return;
   drawStatusMark(E.editor.form);
   if (E.editor.changesLine && showingChanges()) markChanges();
-  const problems = (E.editor.onto ? ontoProblems() : E.V.check(E.editor.form, E.editor.id)).filter((p) => E.editor.dirty || p.level === "error" || !E.editor.form.isNew);
+  const problems = (E.editor.onto ? ontoProblems() : E.V.check(savedForm(), E.editor.id)).filter((p) => E.editor.dirty || p.level === "error" || !E.editor.form.isNew);
   const shown = E.editor.dirty || E.editor.attempted ? problems : problems.filter((p) => p.level === "warning" && !E.editor.form.isNew);
   const nameField = document.querySelector('.ed-form [data-field="label"]');
   if (nameField) { // under the name, where it is seen while the name is typed
@@ -698,7 +723,7 @@ function drawEffects() {
   const logical = E.editor.onto && (form.kind === "class" || form.kind === "individual");
   const used = !form.isNew && usesOf(E.dataUse, form.iri).length > 0;
   const change = !E.editor.dirty || (!logical && !used) ? null : E.editor.onto ? E.O.afterSave(form, E.editor.id, file)
-    : { self: form.iri, after: E.O.g.with(file.triples, E.V.applyForm(file.triples, form)), key: "", same: true };
+    : { self: form.iri, after: E.O.g.with(file.triples, E.V.applyForm(file.triples, savedForm())), key: "", same: true };
   const names = [...Object.values(form.labels), ...Object.values(form.otherNames || {}).flat()].filter(Boolean);
   const logicalKey = logical && change && !change.same ? `${change.key}\n${E.testCards.length ? JSON.stringify(names) : ""}` : "";
   const dataKey = used && change ? sameJson(form) : "";
@@ -736,7 +761,7 @@ export async function save() {
   if (!E.editor || E.editor.readOnly || E.editor.saving) return;
   if (!E.editor.dirty && !E.editor.form.isNew) return E.nothingToSave();
   E.editor.attempted = true;
-  const { form } = E.editor;
+  const form = savedForm();
   const problems = E.V.check(form, E.editor.id);
   if (problems.some((p) => p.level === "error")) {
     E.editor.dirty = true;

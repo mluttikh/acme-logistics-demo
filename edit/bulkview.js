@@ -1,12 +1,13 @@
 // Changes to many terms at once, each planned first and shown before it is saved (bulk.js): merge, deprecate, change
 // the identifier, move a branch, replace words, add to a group.
 
-import { branchOf, deprecatePlan, mergePlan, moveBranchPlan, renamePlan, replacePlan } from "./bulk.js?v=5019ce42e2";
-import { usedBy, usesOf } from "./datause.js?v=5019ce42e2";
-import { changeMembers } from "./groups.js?v=5019ce42e2";
-import { E } from "./shared.js?v=5019ce42e2";
-import { $, h } from "./ui.js?v=5019ce42e2";
-import { SOURCES, picker } from "./widgets.js?v=5019ce42e2";
+import { branchOf, deprecatePlan, mergePlan, moveBranchPlan, renamePlan, replacePlan } from "./bulk.js?v=497d161909";
+import { usedBy, usesOf } from "./datause.js?v=497d161909";
+import { FIELDS } from "./fields.js?v=497d161909";
+import { changeMembers } from "./groups.js?v=497d161909";
+import { E } from "./shared.js?v=497d161909";
+import { $, h } from "./ui.js?v=497d161909";
+import { SOURCES, picker } from "./widgets.js?v=497d161909";
 
 /** Merge the open term into another: it is deprecated, and everything that pointed to it points to the other. */
 export function askMerge() {
@@ -248,10 +249,10 @@ export function askReplace(moduleId) {
     const n = new Set(plan.items.map((i) => i.iri)).size;
     apply.disabled = !plan.changes.length || plan.problems.length > 0;
     apply.textContent = n ? `Replace in ${E.plural(n, "term")}` : "Replace";
-    const fieldWords = { labels: "name", synonyms: "other name", definitions: "definition" };
+    const wordOf = (key) => FIELDS.find((f) => f.form === key).one;
     preview.replaceChildren(...[
       plan.problems.length ? h("ul", { class: "ed-problems" }, plan.problems.map((p) => h("li", { class: "error" }, p))) : null,
-      find.value ? (plan.items.length ? E.listOf(plan.items.map((i) => [h("span", { class: "muted small" }, `${fieldWords[i.field]}${i.lang && i.lang !== E.S.defaultLanguage ? ` (${i.lang})` : ""}: `), h("del", {}, i.before), " → ", h("ins", {}, i.after)])) : h("p", { class: "muted" }, "Not found.")) : null].filter(Boolean));
+      find.value ? (plan.items.length ? E.listOf(plan.items.map((i) => [h("span", { class: "muted small" }, `${wordOf(i.field)}${i.lang && i.lang !== E.S.defaultLanguage ? ` (${i.lang})` : ""}: `), h("del", {}, i.before), " → ", h("ins", {}, i.after)])) : h("p", { class: "muted" }, "Not found.")) : null].filter(Boolean));
   };
   for (const el of [find, repl]) el.addEventListener("input", update);
   for (const el of [names, syns, defs, mcase, words, keep]) el.addEventListener("change", update);
