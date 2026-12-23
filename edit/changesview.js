@@ -1,11 +1,11 @@
 // Your changes: what they are, undoing one, and submitting them for review.
 
-import { describePath, isArticleFile, loadStale, overlayArticle, undoGroup } from "./articleview.js?v=5019ce42e2";
-import { readView } from "./facets.js?v=5019ce42e2";
-import { Vocabulary } from "./model.js?v=5019ce42e2";
-import { changedFields } from "./ontologyview.js?v=5019ce42e2";
-import { E } from "./shared.js?v=5019ce42e2";
-import { $, failed, h, toast } from "./ui.js?v=5019ce42e2";
+import { describePath, isArticleFile, loadStale, overlayArticle, undoGroup } from "./articleview.js?v=497d161909";
+import { readView } from "./facets.js?v=497d161909";
+import { Vocabulary } from "./model.js?v=497d161909";
+import { changedFields } from "./ontologyview.js?v=497d161909";
+import { E } from "./shared.js?v=497d161909";
+import { $, failed, h, toast } from "./ui.js?v=497d161909";
 
 // -- changes and review ------------------------------------------------------------------------------
 
