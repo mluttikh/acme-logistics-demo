@@ -4,22 +4,22 @@
 // The rules are described in rules.json. Rules that need other tools stay in Python: SHACL shapes
 // (pyshacl), competency questions (SPARQL), review campaigns and the layout of the files on disk.
 
-import { NS, iri, parse, compareStrings } from "./turtle.js?v=4cc41bde6b";
-import { Graph } from "./store.js?v=4cc41bde6b";
-import { FIELDS, propertyOf, withArticle, fieldNamed } from "./fields.js?v=4cc41bde6b";
-import { classIndex, unsatisfiable, valueProblem } from "./ontology.js?v=4cc41bde6b";
-import { runTests, OUTCOMES } from "./testcards.js?v=4cc41bde6b";
-import { Reasoner } from "./el.js?v=4cc41bde6b";
-import { reviewCards } from "./reviewcards.js?v=4cc41bde6b";
-import { NOTATION, codesOf, codeSystems, systemOf } from "./codes.js?v=4cc41bde6b";
-import { ALLOWED, aiReadiness } from "./aiready.js?v=4cc41bde6b";
-import { LIMITS, length, injection } from "./usage.js?v=4cc41bde6b";
-import { graphIndex, notConfusedWith, oneSided, whereWords } from "./contrasts.js?v=4cc41bde6b";
-import { contentWords, normalised, writingProblems } from "./writing.js?v=4cc41bde6b";
-import { MAX_EXPERTS, handle as expertHandle } from "./experts.js?v=4cc41bde6b";
-import { conceptShapes, termRules } from "./termrules.js?v=4cc41bde6b";
-import { joinChecks } from "./relationships.js?v=4cc41bde6b";
-import { groupIndex, groupLoops } from "./groups.js?v=4cc41bde6b";
+import { NS, iri, parse, compareStrings } from "./turtle.js?v=1e8e801ef1";
+import { Graph } from "./store.js?v=1e8e801ef1";
+import { FIELDS, propertyOf, withArticle, fieldNamed } from "./fields.js?v=1e8e801ef1";
+import { classIndex, unsatisfiable, valueProblem } from "./ontology.js?v=1e8e801ef1";
+import { runTests, OUTCOMES } from "./testcards.js?v=1e8e801ef1";
+import { Reasoner } from "./el.js?v=1e8e801ef1";
+import { reviewCards } from "./reviewcards.js?v=1e8e801ef1";
+import { NOTATION, codesOf, codeSystems, systemOf } from "./codes.js?v=1e8e801ef1";
+import { ALLOWED, aiReadiness } from "./aiready.js?v=1e8e801ef1";
+import { LIMITS, length, injection } from "./usage.js?v=1e8e801ef1";
+import { graphIndex, notConfusedWith, oneSided, whereWords } from "./contrasts.js?v=1e8e801ef1";
+import { contentWords, normalised, writingProblems } from "./writing.js?v=1e8e801ef1";
+import { MAX_EXPERTS, handle as expertHandle } from "./experts.js?v=1e8e801ef1";
+import { conceptShapes, termRules } from "./termrules.js?v=1e8e801ef1";
+import { joinChecks } from "./relationships.js?v=1e8e801ef1";
+import { groupIndex, groupLoops } from "./groups.js?v=1e8e801ef1";
 
 const RDF_TYPE = NS.rdf + "type";
 const SKOS = (n) => NS.skos + n;
@@ -81,6 +81,7 @@ function textsOf(g, node, pred) {
 
 /** A project: its files read into one graph, with what the messages need (names, short forms). */
 export class Project {
+  /** @param {import("./project-data").ProjectSettings} settings */
   constructor(settings, files, external = {}) {
     this.s = settings;
     this.data = new Graph();
@@ -112,7 +113,7 @@ export class Project {
     this.prefixUses = Object.fromEntries([...uses].filter(([, ps]) => ps.size > 1).map(([v, ps]) => [v, sortedStrings(ps)]));
     this.lang = settings.defaultLanguage;
     this.schemes = new Map(settings.modules.map((m) => [settings.baseIri + m.id, m]));
-    this.stages = Array.isArray(settings.stages) ? settings.stages : Object.keys(settings.stages || {});
+    this.stages = Object.keys(settings.stages || {});
   }
 
   // -- names, as project.py -------------------------------------------------------------------------

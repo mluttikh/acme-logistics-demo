@@ -1,63 +1,17 @@
 // The parts forms are made of: chips, lists of texts, sources, notes, examples and the picker of terms or classes.
 
-import { oneSided, whereWords } from "./contrasts.js?v=4cc41bde6b";
-import { TITLES, fieldNamed } from "./fields.js?v=4cc41bde6b";
-import { LINK_KINDS, isWebAddress, textsOf } from "./model.js?v=4cc41bde6b";
-import { KIND_NAMES } from "./ontology.js?v=4cc41bde6b";
-import { termTexts } from "./page.js?v=4cc41bde6b";
-import { E } from "./shared.js?v=4cc41bde6b";
-import { markDirty, peek, quickAdd, renderForm } from "./termview.js?v=4cc41bde6b";
-import { NS } from "./turtle.js?v=4cc41bde6b";
-import { h, markActive } from "./ui.js?v=4cc41bde6b";
-import { LIMITS, length } from "./usage.js?v=4cc41bde6b";
-
-// -- form widgets --------------------------------------------------------------------------------------
-
-export function chips(form, lang, ro, key = "synonyms", what = "Other names") {
-  return chipList((form[key] ||= {})[lang] ||= [], { ro, label: `${what} (${E.langName(lang)})` });
-}
-
-/** One control for several values, everywhere: a chip each, added with Enter (or ; or ,), removed with its × or
- * Backspace; a pasted text is split at `split`. `list` is changed in place, then `onchange` runs (markDirty, for the open form). `tidy` turns what
- * was typed into the value to keep, or "" with `invalid` saying why it can't be kept (it stays in the box). */
-export function chipList(list, { ro = false, label, placeholder = "Type a name and press Enter", onchange = markDirty, tidy = (v) => v, invalid = "", split = /;/ } = {}) {
-  const box = h("div", { class: "ed-chips" });
-  const why = h("span", { class: "ed-chip-why", role: "status" });
-  const input = h("input", { type: "text", disabled: ro, placeholder: list.length ? "" : placeholder, "aria-label": label, autocomplete: "off",
-    onkeydown: (e) => {
-      if ((e.key === "Enter" || e.key === ";" || e.key === ",") && input.value.trim()) {
-        e.preventDefault();
-        add(input.value);
-      } else if (e.key === "Backspace" && !input.value && list.length) {
-        list.pop();
-        draw();
-        onchange();
-      }
-    },
-    oninput: () => { if (why.textContent) { why.textContent = ""; input.removeAttribute("aria-invalid"); } },
-    onblur: () => { if (input.value.trim()) add(input.value, false); } });
-  function add(v, focus = true) {
-    const bad = [];
-    for (const part of v.split(split).map((x) => x.trim()).filter(Boolean)) {
-      const value = tidy(part);
-      if (!value) bad.push(part);
-      else if (!list.includes(value)) list.push(value);
-    }
-    input.value = bad.join("; ");
-    why.textContent = bad.length ? `${bad.join(", ")}: ${invalid}` : "";
-    if (bad.length) input.setAttribute("aria-invalid", "true"); else input.removeAttribute("aria-invalid");
-    draw();
-    onchange();
-    if (focus) input.focus();
-  }
-  function draw() {
-    input.placeholder = list.length ? "" : placeholder;
-    box.replaceChildren(...list.map((s, i) => h("span", { class: "ed-chip" }, s,
-      ro ? null : h("button", { type: "button", "aria-label": `Remove ${s}`, onclick: () => { list.splice(i, 1); draw(); onchange(); } }, "×"))), input, why);
-  }
-  draw();
-  return box;
-}
+import { oneSided, whereWords } from "./contrasts.js?v=1e8e801ef1";
+import { fieldNamed, TITLES } from "./fields.js?v=1e8e801ef1";
+import { markDirty } from "./formview.js?v=1e8e801ef1";
+import { peek } from "./inspectorview.js?v=1e8e801ef1";
+import { isWebAddress, LINK_KINDS, textsOf } from "./model.js?v=1e8e801ef1";
+import { addTerm, itemHref } from "./nav.js?v=1e8e801ef1";
+import { KIND_NAMES } from "./ontology.js?v=1e8e801ef1";
+import { termTexts } from "./page.js?v=1e8e801ef1";
+import { atStage, canWrite, editor, langName, moduleTitle, O, S, V } from "./state.js?v=1e8e801ef1";
+import { NS } from "./turtle.js?v=1e8e801ef1";
+import { h, markActive } from "./ui.js?v=1e8e801ef1";
+import { length, LIMITS } from "./usage.js?v=1e8e801ef1";
 
 /** The usage rules of a term in one language: one text each, with its length, and patterns to start from. */
 const USAGE_PATTERNS = [
@@ -101,7 +55,7 @@ export function notesSection(form, lang, ro) {
   const fields = NOTE_KINDS.map(([key, title, what, hint]) => {
     const has = (form[key][lang] || []).length > 0;
     if (ro && !has) return null;
-    if (key === "history" && !has && !E.atStage(form.module, "thesaurus")) return null;
+    if (key === "history" && !has && !atStage(form.module, "thesaurus")) return null;
     return h("div", { class: "ed-field", dataset: { field: key } }, h("span", {}, title), h("span", { class: "ed-hint" }, hint),
       textList(form, key, lang, ro, { what }));
   });
@@ -138,19 +92,19 @@ function textList(form, key, lang, ro, { what, limit, aim, patterns = null }) {
     rows.replaceChildren(...list.map((value, i) => {
       const [words, cls] = counter(value);
       const count = h("span", { class: `ed-usage-count ${cls}`, "aria-live": "polite" }, words);
-      const area = h("textarea", { class: "ed-input", rows: 2, disabled: ro, lang, name: `${key}-${lang}-${i}`, "aria-label": `${title} ${i + 1} (${E.langName(lang)})`,
+      const area = h("textarea", { class: "ed-input", rows: 2, disabled: ro, lang, name: `${key}-${lang}-${i}`, "aria-label": `${title} ${i + 1} (${langName(lang)})`,
         oninput: (e) => { list[i] = e.target.value; const [w, c] = counter(e.target.value); count.textContent = w; count.className = `ed-usage-count ${c}`; markDirty(); } }, value);
       return h("li", {}, area, h("span", { class: "ed-usage-meta" }, count,
         ro ? null : h("button", { class: "ed-btn link", type: "button", "aria-label": `Remove ${what} ${i + 1}`, onclick: () => { list.splice(i, 1); draw(); markDirty(); } }, "Remove")));
     }));
     if (focus >= 0) rows.querySelectorAll("textarea")[focus]?.focus();
     // The most the rules for terms allow (in all languages together): + Add goes at that many.
-    const max = (E.V.rules[key] || {}).max ?? null;
+    const max = (V.rules[key] || {}).max ?? null;
     const adder = box.querySelector(":scope > .ed-usage-add");
     if (adder) adder.hidden = max !== null && Object.values(form[key]).flat().length >= max;
   };
   const add = (value = "") => { list.push(value); draw(list.length - 1); markDirty(); };
-  const name = () => (form.labels[lang] || form.labels[E.S.defaultLanguage] || "…").trim() || "…";
+  const name = () => (form.labels[lang] || form.labels[S.defaultLanguage] || "…").trim() || "…";
   draw();
   box.append(rows);
   if (!ro) box.append(h("div", { class: "ed-usage-add" },
@@ -168,14 +122,14 @@ function textList(form, key, lang, ro, { what, limit, aim, patterns = null }) {
 const EXTRA_WORDS = { labels: ["name", "names"], definitions: ["definition", "definitions"], scopeNotes: ["scope note", "scope notes"] };
 export function extraTexts(form, key, lang, ro) {
   // Several allowed (the rules for terms): the others are a list, with + Add, and no warning.
-  const rule = E.V.rules[key];
+  const rule = V.rules[key];
   const several = !rule.single;
   const list = form.extra?.[key]?.[lang] || [];
   if (!list.length && (!several || ro)) return null;
   const [one, many] = EXTRA_WORDS[key];
   // Redraw, keeping the section open: it opened by itself for the warning, which is now gone.
   const again = (focus) => {
-    renderForm();
+    editor.draw();
     markDirty();
     const box = document.querySelector(`.ed-form [name="${key}-${lang}"]`);
     for (let d = box?.closest("details"); d; d = d.parentElement?.closest("details")) d.open = true;
@@ -186,7 +140,7 @@ export function extraTexts(form, key, lang, ro) {
     if (!list.length) delete form.extra[key][lang];
     return (x || "").trim();
   };
-  const where = lang ? E.langName(lang) : "no language";
+  const where = lang ? langName(lang) : "no language";
   const rows = list.map((value, i) => {
     const props = { class: "ed-input", disabled: ro, name: `${key}-${lang}-more-${i}`, lang: lang || null, "aria-label": `Another ${one} (${where})`,
       oninput: (e) => { list[i] = e.target.value; markDirty(); } };
@@ -214,7 +168,7 @@ export function extraTexts(form, key, lang, ro) {
     const total = Object.keys({ ...form[key], ...(form.extra?.[key] || {}) }).reduce((n, l) => n + textsOf(form, key, l).filter((x) => x.trim()).length, 0);
     const add = ro || (rule.max !== null && total >= rule.max) ? null : h("button", { class: "ed-btn", type: "button", onclick: () => {
       (((form.extra ||= {})[key] ||= {})[lang] ||= []).push("");
-      renderForm();
+      editor.draw();
       markDirty();
       const box = document.querySelector(`.ed-form [name="${key}-${lang}-more-${form.extra[key][lang].length - 1}"]`);
       for (let d = box?.closest("details"); d; d = d.parentElement?.closest("details")) d.open = true; // as again()
@@ -244,14 +198,15 @@ const KEPT_NAMES = {
 };
 function keptWords([, p, o], triples) {
   const name = KEPT_NAMES[p.v] || LINK_KINDS[p.v] || p.v;
-  const iriName = (v) => (E.V.terms.has(v) ? E.V.label(v) : E.O.items.has(v) ? E.O.name(v) : v);
-  if (o.t === "lit") return `${name}: "${o.v}"${o.lang ? ` (${E.langName(o.lang)})` : o.dt ? ` (${o.dt.replace(/^.*[#/]/, "")})` : ""}`;
+  const iriName = (v) => (V.terms.has(v) ? V.label(v) : O.items.has(v) ? O.name(v) : v);
+  if (o.t === "lit") return `${name}: "${o.v}"${o.lang ? ` (${langName(o.lang)})` : o.dt ? ` (${o.dt.replace(/^.*[#/]/, "")})` : ""}`;
   if (o.t === "iri") return `${name}: ${iriName(o.v)}`;
   // A note as a thing of its own (SKOS Primer 4.2): its text in rdf:value, with more about it (source, date).
   const value = triples.find(([s, q]) => s.t === "bnode" && s.v === o.v && q.v === NS.rdf + "value")?.[2];
-  return value && value.t === "lit" ? `${name}: "${value.v}"${value.lang ? ` (${E.langName(value.lang)})` : ""}, with more about it in the file`
+  return value && value.t === "lit" ? `${name}: "${value.v}"${value.lang ? ` (${langName(value.lang)})` : ""}, with more about it in the file`
     : `${name}: a description of its own, in the file`;
 }
+
 export function keptSection(form, triples) {
   if (!form.kept || !form.kept.length) return null;
   return h("section", { class: "ed-section" }, h("h2", {}, "Other facts"),
@@ -263,18 +218,18 @@ export function keptSection(form, triples) {
  * (the check one-sided-contrast): each with "Draft the matching note", which starts a usage rule here. */
 export function matchingNotes(form, lang) {
   let found;
-  try { found = oneSided(termTexts(E.V, E.O)).filter((x) => x.to === form.iri); } catch { return null; }
+  try { found = oneSided(termTexts(V, O)).filter((x) => x.to === form.iri); } catch { return null; }
   const mine = (form.usage[lang] || []).join(" ") + " " + (form.scopeNotes[lang] || "");
-  found = found.filter((x) => !mine.toLowerCase().includes(E.V.label(x.from, lang).toLowerCase()));
+  found = found.filter((x) => !mine.toLowerCase().includes(V.label(x.from, lang).toLowerCase()));
   if (!found.length) return null;
   const box = h("div", { class: "ed-matching" });
   const draw = () => box.replaceChildren(...found.map((x) => {
-    const other = E.V.label(x.from, lang);
+    const other = V.label(x.from, lang);
     return h("p", { class: "ed-hint" }, `${whereWords(x.field, other)[0].toUpperCase()}${whereWords(x.field, other).slice(1)} sets ${other} apart from this term, but this term doesn't name ${other}. `,
       h("button", { class: "ed-btn link", type: "button", onclick: () => {
-        (form.usage[lang] ||= []).push(`Use ${form.labels[lang] || E.V.label(form.iri, lang)}, not ${other}, for …, because ….`);
+        (form.usage[lang] ||= []).push(`Use ${form.labels[lang] || V.label(form.iri, lang)}, not ${other}, for …, because ….`);
         found = found.filter((y) => y !== x);
-        renderForm(); markDirty();
+        editor.draw(); markDirty();
       } }, "Draft the matching note"));
   }));
   draw();
@@ -305,7 +260,7 @@ export function picker(form, key, { single = false, ro = false, source = SOURCES
       const typed = input.value.trim();
       closeMenu();
       input.value = "";
-      return quickAdd({ module: E.editor.form.module, name: typed, onAdded: (made) => { pick(made); } });
+      return addTerm({ module: editor.form.module, name: typed, onAdded: (made) => { pick(made); } });
     }
     if (repeat || !values().includes(iriValue)) set(single ? [iriValue] : [...values(), iriValue]);
     input.value = "";
@@ -317,17 +272,17 @@ export function picker(form, key, { single = false, ro = false, source = SOURCES
     markActive(input, menu, -1);
   }
   function suggest() {
-    const self = own !== null ? own : E.editor ? E.editor.form.iri || (E.editor.onto ? E.S.ontologyNs : E.S.baseIri) + E.editor.id : "";
+    const self = own !== null ? own : editor ? editor.form.iri || (editor.onto ? S.ontologyNs : S.baseIri) + editor.id : "";
     hits = source.find(input.value).filter((i) => (repeat || i !== self) && (repeat || !values().includes(i)));
     // A term that doesn't exist yet can be made from here, in a short panel, and is linked at once.
     const typed = input.value.trim();
-    const creatable = source === SOURCES.term && E.canWrite && !ro && E.editor && !E.editor.onto && typed.length > 1 && !box.closest(".ed-panel")
-      && !hits.some((i) => E.V.label(i).toLowerCase() === typed.toLowerCase());
+    const creatable = source === SOURCES.term && canWrite && !ro && editor && !editor.onto && typed.length > 1 && !box.closest(".ed-panel")
+      && !hits.some((i) => V.label(i).toLowerCase() === typed.toLowerCase());
     if (creatable) hits = [...hits, CREATE];
     active = 0;
     menu.replaceChildren(...hits.map((i, n) => h("li", { role: "option", class: [n === active ? "active" : "", i === CREATE ? "ed-create" : ""].join(" ").trim() || null,
       onmousedown: (e) => { e.preventDefault(); pick(i); } },
-      i === CREATE ? [`+ Add "${typed}"`, h("small", {}, `as a new term in ${E.moduleTitle(E.editor.form.module)}`)] : [source.label(i), h("small", {}, source.sub(i) || "")])));
+      i === CREATE ? [`+ Add "${typed}"`, h("small", {}, `as a new term in ${moduleTitle(editor.form.module)}`)] : [source.label(i), h("small", {}, source.sub(i) || "")])));
     menu.hidden = !hits.length;
     markActive(input, menu, active);
   }
@@ -349,7 +304,7 @@ export function picker(form, key, { single = false, ro = false, source = SOURCES
   function draw() {
     const terms = source === SOURCES.term;
     box.replaceChildren(...values().map((i, n) => h("span", { class: "ed-chip" },
-      terms && E.V.terms.has(i) ? h("span", { class: `ed-dot s-${E.V.terms.get(i).status || "none"}`, title: E.V.terms.get(i).status || "", "aria-hidden": "true" }) : null,
+      terms && V.terms.has(i) ? h("span", { class: `ed-dot s-${V.terms.get(i).status || "none"}`, title: V.terms.get(i).status || "", "aria-hidden": "true" }) : null,
       source.href(i) ? h("a", { href: source.href(i), title: terms ? "Have a look beside the form; with Ctrl or ⌘, go there" : null,
         onclick: terms ? (e) => { if (!(e.metaKey || e.ctrlKey || e.shiftKey) && peek(values(), n)) e.preventDefault(); } : null }, source.label(i)) : source.label(i),
       ro ? null : h("button", { type: "button", "aria-label": `Remove ${source.label(i)}`, onclick: () => set(values().filter((_, m) => m !== n)) }, "×"))),
@@ -361,22 +316,29 @@ export function picker(form, key, { single = false, ro = false, source = SOURCES
 }
 
 export const SOURCES = {
-  term: { placeholder: "Type to find a term", find: (q) => E.V.search(q, 12), label: (i) => E.V.label(i),
-    sub: (i) => E.moduleTitle(E.V.terms.get(i)?.module), href: (i) => (E.V.terms.has(i) ? `#term=${encodeURIComponent(E.V.terms.get(i).id)}` : null) },
-  class: { placeholder: "Type to find a class", find: (q) => E.O.search(q, { kinds: ["class"], limit: 12 }), label: (i) => E.O.name(i),
-    sub: (i) => (E.O.items.has(i) ? E.moduleTitle(E.O.items.get(i).module) : E.O.externalTitle(i)), href: (i) => E.itemHref(i), expand: (t) => E.O.expand(t) },
-  property: { placeholder: "Type to find a property", find: (q) => E.O.search(q, { kinds: ["object", "datatype", "annotation", "property"], limit: 12 }),
-    label: (i) => E.O.name(i), sub: (i) => (E.O.items.has(i) ? KIND_NAMES[E.O.items.get(i).kind] : E.O.externalTitle(i)), href: (i) => E.itemHref(i), expand: (t) => E.O.expand(t) },
-  individual: { placeholder: "Type to find an individual", find: (q) => E.O.search(q, { kinds: ["individual"], limit: 12, external: false }), label: (i) => E.O.name(i),
-    sub: (i) => (E.O.items.has(i) ? E.O.items.get(i).types.map((t) => E.O.name(t)).join(", ") : ""), href: (i) => E.itemHref(i), expand: (t) => E.O.expand(t) },
+  term: { placeholder: "Type to find a term", find: (q) => V.search(q, 12), label: (i) => V.label(i),
+    sub: (i) => moduleTitle(V.terms.get(i)?.module), href: (i) => (V.terms.has(i) ? `#term=${encodeURIComponent(V.terms.get(i).id)}` : null) },
+  class: { placeholder: "Type to find a class", find: (q) => O.search(q, { kinds: ["class"], limit: 12 }), label: (i) => O.name(i),
+    sub: (i) => (O.items.has(i) ? moduleTitle(O.items.get(i).module) : O.externalTitle(i)), href: (i) => itemHref(i), expand: (t) => O.expand(t) },
+  property: { placeholder: "Type to find a property", find: (q) => O.search(q, { kinds: ["object", "datatype", "annotation", "property"], limit: 12 }),
+    label: (i) => O.name(i), sub: (i) => (O.items.has(i) ? KIND_NAMES[O.items.get(i).kind] : O.externalTitle(i)), href: (i) => itemHref(i), expand: (t) => O.expand(t) },
+  individual: { placeholder: "Type to find an individual", find: (q) => O.search(q, { kinds: ["individual"], limit: 12, external: false }), label: (i) => O.name(i),
+    sub: (i) => (O.items.has(i) ? O.items.get(i).types.map((t) => O.name(t)).join(", ") : ""), href: (i) => itemHref(i), expand: (t) => O.expand(t) },
   // A group's member: a term, or another group (groups.js).
-  member: { placeholder: "Type to find a term or a group", label: (i) => (E.V.groups.has(i) ? E.V.groupName(i) : E.V.label(i)),
-    find: (q) => [...E.V.search(q, 10), ...E.findGroups(q, 4)], sub: (i) => (E.V.groups.has(i) ? "group" : E.moduleTitle(E.V.terms.get(i)?.module)),
-    href: (i) => (E.V.groups.has(i) ? `#group=${encodeURIComponent(E.V.groups.get(i).id)}` : E.V.terms.has(i) ? `#term=${encodeURIComponent(E.V.terms.get(i).id)}` : null) },
-  group: { placeholder: "Type to find a group", label: (i) => E.V.groupName(i), find: (q) => E.findGroups(q, 12),
-    sub: (i) => `${E.V.groups.get(i)?.members.length ?? 0} terms · ${E.moduleTitle(E.V.groups.get(i)?.module)}`, href: (i) => (E.V.groups.has(i) ? `#group=${encodeURIComponent(E.V.groups.get(i).id)}` : null) },
+  member: { placeholder: "Type to find a term or a group", label: (i) => (V.groups.has(i) ? V.groupName(i) : V.label(i)),
+    find: (q) => [...V.search(q, 10), ...findGroups(q, 4)], sub: (i) => (V.groups.has(i) ? "group" : moduleTitle(V.terms.get(i)?.module)),
+    href: (i) => (V.groups.has(i) ? `#group=${encodeURIComponent(V.groups.get(i).id)}` : V.terms.has(i) ? `#term=${encodeURIComponent(V.terms.get(i).id)}` : null) },
+  group: { placeholder: "Type to find a group", label: (i) => V.groupName(i), find: (q) => findGroups(q, 12),
+    sub: (i) => `${V.groups.get(i)?.members.length ?? 0} terms · ${moduleTitle(V.groups.get(i)?.module)}`, href: (i) => (V.groups.has(i) ? `#group=${encodeURIComponent(V.groups.get(i).id)}` : null) },
   // The value of a rule: a class, or a kind of value (text, number, date, ...).
-  value: { placeholder: "Type a class, or text, number, date…", label: (i) => E.O.name(i), href: (i) => E.itemHref(i), expand: (t) => E.O.expand(t),
-    find: (q) => [...E.S.datatypeChoices.filter(([, n]) => n.includes(q.trim().toLowerCase())).map(([v]) => v), ...E.O.search(q, { kinds: ["class"], limit: 10 })],
-    sub: (i) => (E.O.items.has(i) ? E.moduleTitle(E.O.items.get(i).module) : E.O.isDatatype(i) ? "kind of value" : E.O.externalTitle(i)) },
+  value: { placeholder: "Type a class, or text, number, date…", label: (i) => O.name(i), href: (i) => itemHref(i), expand: (t) => O.expand(t),
+    find: (q) => [...S.datatypeChoices.filter(([, n]) => n.includes(q.trim().toLowerCase())).map(([v]) => v), ...O.search(q, { kinds: ["class"], limit: 10 })],
+    sub: (i) => (O.items.has(i) ? moduleTitle(O.items.get(i).module) : O.isDatatype(i) ? "kind of value" : O.externalTitle(i)) },
 };
+
+/** The groups whose name (in any language) or identifier has `q` in it, best first: [IRI]. */
+function findGroups(q, limit) {
+  const s = (q || "").trim().toLowerCase();
+  const score = (x) => Math.min(...[x.id, ...Object.values(x.labels)].map((n) => { const i = n.toLowerCase().indexOf(s); return i < 0 ? Infinity : i; }));
+  return V.groupList().map((x) => [x.iri, score(x)]).filter(([, k]) => k < Infinity).sort((a, b) => a[1] - b[1]).slice(0, limit).map(([v]) => v);
+}

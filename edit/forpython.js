@@ -1,20 +1,21 @@
 // What Python asks about a project (engine.py ask), in V8: the project's files are loaded once, and kept for the calls that
 // follow. Suggestions (suggestions.py) and spreadsheets (spreadsheet.py) are planned here, by the editor's own code, and
 // what changed since another version (diff.py) is described here.
-import { describeChanges } from "./changes.js?v=4cc41bde6b";
-import { EditError, findTerm, planSuggestion } from "./edits.js?v=4cc41bde6b";
-import { Vocabulary } from "./model.js?v=4cc41bde6b";
-import { parse } from "./turtle.js?v=4cc41bde6b";
-import { columnHelp as helpFor, exportSheet, planImport, sentence } from "./sheet.js?v=4cc41bde6b";
+import { describeChanges } from "./changes.js?v=1e8e801ef1";
+import { EditError, findTerm, planSuggestion } from "./edits.js?v=1e8e801ef1";
+import { Vocabulary } from "./model.js?v=1e8e801ef1";
+import { parse } from "./turtle.js?v=1e8e801ef1";
+import { makeEdits } from "./scriptedits.js?v=1e8e801ef1";
+import { columnHelp as helpFor, exportSheet, planImport, sentence } from "./sheet.js?v=1e8e801ef1";
 
 let V = null;
 
-/** Keep the project's files. `unreadable`: files whose text can't be read at all, so that no new term takes their
- * place. Returns the files that this Turtle reader can't read. */
-export function open({ settings, files, unreadable = [] }) {
+/** Keep the project's files. `taken`: files whose text can't be read at all, so that no new term takes their
+ * place. Returns { unreadable: [path] }: the files that this Turtle reader can't read. */
+export function open({ settings, files, taken = [] }) {
   V = new Vocabulary(settings, files);
-  for (const path of unreadable) V.lowerPaths.add(path.toLowerCase(), path);
-  return [...V.files].filter(([, f]) => f.error).map(([path]) => path);
+  for (const path of taken) V.lowerPaths.add(path.toLowerCase(), path);
+  return { unreadable: [...V.files].filter(([, f]) => f.error).map(([path]) => path) };
 }
 export function close() { V = null; }
 
@@ -22,7 +23,7 @@ const answer = (make) => (input) => {
   try {
     return make(input);
   } catch (e) {
-    if (e instanceof EditError) return { problem: e.message, editable: e.editable };
+    if (e instanceof EditError) return { problem: e.message, editable: e.editable, at: e.at };
     throw e;
   }
 };
@@ -30,6 +31,9 @@ const answer = (make) => (input) => {
 export const suggestionPlan = answer((s) => planSuggestion(V, s));
 /** The term someone means, or { problem, editable }. */
 export const termMeant = answer((text) => ({ iri: findTerm(V, text) }));
+
+/** Makes a program's edits (api.py) in the files kept here: { changes, made }, or { problem, at } and nothing changed. */
+export const edit = answer((edits) => makeEdits(V, edits));
 
 /** The sheet of these modules (null: all). */
 export function sheetOf({ modules }) { return exportSheet(V, modules); }

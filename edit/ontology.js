@@ -1,14 +1,14 @@
 // The ontology as the editor sees it: OWL classes and properties in <module>/_ontology/<Id>.ttl and
 // individuals in <module>/_individuals/<id>.ttl, their forms, rules in words and the checks while editing.
-// Mirrors src/termloom/ontology.py (identifiers, datatypes in words, describe, values), consistency.py
+// Mirrors src/termloom/model/ontology.py (identifiers, datatypes in words, describe, values), consistency.py
 // (classes that can never have members) and validate.py (_individual_checks).
 
-import { NS, iri, lit, bnode, parse, termKey, compareStrings } from "./turtle.js?v=4cc41bde6b";
-import { fieldOf, labelOf } from "./fields.js?v=4cc41bde6b";
-import { closureOf } from "./model.js?v=4cc41bde6b";
-import { Graph, Lookup } from "./store.js?v=4cc41bde6b";
-import { rank } from "./find.js?v=4cc41bde6b";
-import { readExpression, writeExpression, expressionText, parseExpression, incomplete, restrictionsIn, partsOf, facetDatatype, ruleWords } from "./expressions.js?v=4cc41bde6b";
+import { NS, iri, lit, bnode, parse, termKey, compareStrings } from "./turtle.js?v=1e8e801ef1";
+import { fieldOf, labelOf } from "./fields.js?v=1e8e801ef1";
+import { closureOf } from "./model.js?v=1e8e801ef1";
+import { Graph, Lookup } from "./store.js?v=1e8e801ef1";
+import { rank } from "./find.js?v=1e8e801ef1";
+import { readExpression, writeExpression, expressionText, parseExpression, incomplete, restrictionsIn, partsOf, facetDatatype, ruleWords } from "./expressions.js?v=1e8e801ef1";
 
 const RDF_TYPE = NS.rdf + "type";
 const RDF_FIRST = NS.rdf + "first";
@@ -370,7 +370,7 @@ export class Ontology {
     return v.startsWith(NS.xsd) || v === NS.rdf + "langString" || v in this.s.datatypeNames;
   }
 
-  // -- rules in words (as termloom.ontology.describe) -----------------------------------------------
+  // -- rules in words (as termloom.model.ontology.describe) -----------------------------------------------
 
   /** A class expression in words; `name(v)` gives a named class's or property's name. */
   describe(node, name = (v) => this.name(v), g = this.g) { return ruleWords(g, node, name); }

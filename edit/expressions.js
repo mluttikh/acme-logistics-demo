@@ -1,5 +1,5 @@
 // OWL class expressions: read from a graph, written as triples, and as text in Manchester syntax. A port of
-// termloom's src/termloom/expressions.py: the same model, reader, writer, parser and printer, with the same
+// termloom's src/termloom/model/expressions.py: the same model, reader, writer, parser and printer, with the same
 // messages; tests/expression-cases.json keeps the two identical. An expression is:
 //
 //   "https://…/Vehicle"                                  a named class or datatype (a string)
@@ -14,7 +14,7 @@
 // where a term is { t: "iri", v } or { t: "lit", v, lang, dt }. A restriction's value is "" for owl:Thing (some,
 // only) or for no class at all (min, max, exactly).
 
-import { NS, iri, lit, bnode, termKey } from "./turtle.js?v=4cc41bde6b";
+import { NS, iri, lit, bnode, termKey } from "./turtle.js?v=1e8e801ef1";
 
 const OWL = (n) => NS.owl + n;
 const RDF_TYPE = NS.rdf + "type";

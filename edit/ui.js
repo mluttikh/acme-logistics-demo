@@ -1,6 +1,12 @@
 // Small helpers for building the editor's screens: elements, messages and copies of plain data.
 
-import { iconSvg } from "./icons.js?v=4cc41bde6b";
+import { iconSvg } from "./icons.js?v=1e8e801ef1";
+
+/** A form value as JSON, without empty texts and lists: an emptied field is no change. */
+export const sameJson = (x) => JSON.stringify(x, (k, v) => {
+  if (!v || typeof v !== "object" || Array.isArray(v)) return v;
+  return Object.fromEntries(Object.entries(v).filter(([, y]) => y !== "" && !(Array.isArray(y) && !y.length)));
+});
 
 export const $ = (sel) => document.querySelector(sel);
 
@@ -150,3 +156,7 @@ export function darkTheme() {
   const chosen = document.documentElement.getAttribute("data-theme");
   return chosen ? chosen === "dark" : typeof matchMedia === "function" && matchMedia("(prefers-color-scheme: dark)").matches;
 }
+
+/** The key of the shortcuts, as it is called on this computer: ⌘K or Ctrl+K. */
+export const MAC = typeof navigator !== "undefined" && /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent || "");
+export const MOD = MAC ? "⌘" : "Ctrl+";
