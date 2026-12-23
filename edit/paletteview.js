@@ -1,18 +1,18 @@
 // The command palette (find or do), the keyboard shortcuts and the tips that teach them.
 
-import { articleHits } from "./articleview.js?v=497d161909";
-import { askDeprecate, askMerge, askMoveBranch, askRename, askReplace } from "./bulkview.js?v=497d161909";
-import { showChanges } from "./changesview.js?v=497d161909";
-import { filterRows, queryOrder, readView } from "./facets.js?v=497d161909";
-import { rank, reason } from "./find.js?v=497d161909";
-import { readingKey, recentName, recentlyOpened } from "./pageview.js?v=497d161909";
-import { E } from "./shared.js?v=497d161909";
-import { columnHelp, exportSheet } from "./sheet.js?v=497d161909";
-import { writeXlsx } from "./workbook.js?v=497d161909";
-import { openSidebar } from "./sidebar.js?v=497d161909";
-import { download } from "./tableview.js?v=497d161909";
-import { askDelete, quickAdd, updateFormState } from "./termview.js?v=497d161909";
-import { $, h, markActive, toast } from "./ui.js?v=497d161909";
+import { articleHits } from "./articleview.js?v=8ee3c1ca1f";
+import { askDeprecate, askMerge, askMoveBranch, askRename, askReplace } from "./bulkview.js?v=8ee3c1ca1f";
+import { showChanges } from "./changesview.js?v=8ee3c1ca1f";
+import { filterRows, queryOrder, readView } from "./facets.js?v=8ee3c1ca1f";
+import { rank, reason } from "./find.js?v=8ee3c1ca1f";
+import { readingKey, recentName, recentlyOpened } from "./pageview.js?v=8ee3c1ca1f";
+import { E } from "./shared.js?v=8ee3c1ca1f";
+import { columnHelp, exportSheet } from "./sheet.js?v=8ee3c1ca1f";
+import { writeXlsx } from "./workbook.js?v=8ee3c1ca1f";
+import { openSidebar } from "./sidebar.js?v=8ee3c1ca1f";
+import { download } from "./tableview.js?v=8ee3c1ca1f";
+import { askDelete, quickAdd, updateFormState } from "./termview.js?v=8ee3c1ca1f";
+import { $, h, markActive, toast } from "./ui.js?v=8ee3c1ca1f";
 
 // -- command palette and keyboard shortcuts --------------------------------------------------------------
 

@@ -1,24 +1,24 @@
 // The form of a term: its fields, what is hidden while empty, the checks as you type, saving and deleting; and the
 // short panel that adds a term.
 
-import { aiBox, lookupBox } from "./aidraftview.js?v=497d161909";
-import { ConflictError, blobSha } from "./backends.js?v=497d161909";
-import { askDeprecate, askMerge, askMoveBranch, askRename } from "./bulkview.js?v=497d161909";
-import { consequences } from "./consequences.js?v=497d161909";
-import { dataEffects, usesOf } from "./datause.js?v=497d161909";
-import { similarNames } from "./duplicates.js?v=497d161909";
-import { MAX_EXPERTS, handle as expertHandle, iriOf as expertIri } from "./experts.js?v=497d161909";
-import { TITLES } from "./fields.js?v=497d161909";
-import { drawStatusMark, markChanges, panelBelow, renderInspector, showingChanges, termHead } from "./inspectorview.js?v=497d161909";
-import { LINK_KINDS, TEXT_FIELDS, Vocabulary, slugify } from "./model.js?v=497d161909";
-import { ontoProblems, openItem } from "./ontologyview.js?v=497d161909";
-import { entity, moreHtml, pageHtml, summaryHtml } from "./page.js?v=497d161909";
-import { remember } from "./pageview.js?v=497d161909";
-import { slowWay } from "./paletteview.js?v=497d161909";
-import { E } from "./shared.js?v=497d161909";
-import { $, clone, failed, h, notice, plainError, toast } from "./ui.js?v=497d161909";
+import { aiBox, lookupBox } from "./aidraftview.js?v=8ee3c1ca1f";
+import { ConflictError, blobSha } from "./backends.js?v=8ee3c1ca1f";
+import { askDeprecate, askMerge, askMoveBranch, askRename } from "./bulkview.js?v=8ee3c1ca1f";
+import { consequences } from "./consequences.js?v=8ee3c1ca1f";
+import { dataEffects, usesOf } from "./datause.js?v=8ee3c1ca1f";
+import { similarNames } from "./duplicates.js?v=8ee3c1ca1f";
+import { MAX_EXPERTS, handle as expertHandle, iriOf as expertIri } from "./experts.js?v=8ee3c1ca1f";
+import { TITLES } from "./fields.js?v=8ee3c1ca1f";
+import { drawStatusMark, markChanges, panelBelow, renderInspector, showingChanges, termHead } from "./inspectorview.js?v=8ee3c1ca1f";
+import { LINK_KINDS, TEXT_FIELDS, Vocabulary, slugify } from "./model.js?v=8ee3c1ca1f";
+import { ontoProblems, openItem } from "./ontologyview.js?v=8ee3c1ca1f";
+import { entity, moreHtml, pageHtml, summaryHtml } from "./page.js?v=8ee3c1ca1f";
+import { remember } from "./pageview.js?v=8ee3c1ca1f";
+import { slowWay } from "./paletteview.js?v=8ee3c1ca1f";
+import { E } from "./shared.js?v=8ee3c1ca1f";
+import { $, clone, failed, h, notice, plainError, toast } from "./ui.js?v=8ee3c1ca1f";
 import { SOURCES, chipList, chips, exampleList, extraTexts, keptSection, matchingNotes, notesSection, otherNotes,
-  picker, sourceList, usageRules } from "./widgets.js?v=497d161909";
+  picker, sourceList, usageRules } from "./widgets.js?v=8ee3c1ca1f";
 
 // -- the term form ----------------------------------------------------------------------------------
 

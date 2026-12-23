@@ -10,14 +10,14 @@
 //   list         there are usually several: a change says "examples changed", not "example changed"
 //   text         its values are texts that people write
 //   perLanguage  one per language: a new text replaces the old one
-//   change       "minor": it adds without changing meaning (routing.py); "language": minor in a translation only.
-//                Without it a change is major, or routing.py says when
+//   change       "minor": it adds without changing meaning (changes.js); "language": minor in a translation only.
+//                Without it a change is major, or changes.js says when
 //   told         AI assistants are told it, so a change is major in every language
 //   form, onto   its key in a term's form (model.js) and in a class's, property's or individual's (ontology.js)
 //   at           its data-field on the form, when that isn't `form`
 //   sheet        its column in a spreadsheet: help text, the stage that offers it ("": only when a term has one),
 //                other names of the column, whether other languages have one, and the kind of cell
-import { NS } from "./turtle.js?v=497d161909";
+import { NS } from "./turtle.js?v=8ee3c1ca1f";
 
 export const FIELDS = [
   {"id": "id", "one": "identifier", "many": "identifiers", "sheet": {"column": "id", "help": "Identifier, part of the term's web address. Leave it empty for a new term.", "stage": "vocabulary", "aliases": ["identifier"]}},
