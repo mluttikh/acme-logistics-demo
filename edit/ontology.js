@@ -3,16 +3,15 @@
 // Mirrors src/termloom/ontology.py (identifiers, datatypes in words, describe, values), consistency.py
 // (classes that can never have members) and validate.py (_individual_checks).
 
-import { NS, iri, lit, bnode, parse, termKey, compareStrings } from "./turtle.js?v=ba7e555b15";
-import { closureOf } from "./model.js?v=ba7e555b15";
-import { Graph, Lookup } from "./store.js?v=ba7e555b15";
-import { rank } from "./find.js?v=ba7e555b15";
-import { readExpression, writeExpression, expressionText, parseExpression, incomplete, restrictionsIn, facetWords, partsOf, facetDatatype } from "./expressions.js?v=ba7e555b15";
+import { NS, iri, lit, bnode, parse, termKey, compareStrings } from "./turtle.js?v=4a8de96a26";
+import { closureOf } from "./model.js?v=4a8de96a26";
+import { Graph, Lookup } from "./store.js?v=4a8de96a26";
+import { rank } from "./find.js?v=4a8de96a26";
+import { readExpression, writeExpression, expressionText, parseExpression, incomplete, restrictionsIn, facetWords, partsOf, facetDatatype } from "./expressions.js?v=4a8de96a26";
 
 const RDF_TYPE = NS.rdf + "type";
 const RDF_FIRST = NS.rdf + "first";
 const RDF_REST = NS.rdf + "rest";
-const RDF_NIL = NS.rdf + "nil";
 const OWL = (n) => NS.owl + n;
 const RDFS = (n) => NS.rdfs + n;
 const SKOS = (n) => NS.skos + n;

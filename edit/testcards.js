@@ -22,9 +22,9 @@
 //   cannot run   a name in it isn't in the ontology, or the sentence isn't one termloom understands
 //
 // Pure, on the engine's graph (store.js), without the DOM.
-import { NS, compareStrings } from "./turtle.js?v=ba7e555b15";
-import { classIndex, ownRules } from "./ontology.js?v=ba7e555b15";
-import { Reasoner } from "./el.js?v=ba7e555b15";
+import { NS, compareStrings } from "./turtle.js?v=4a8de96a26";
+import { classIndex, ownRules } from "./ontology.js?v=4a8de96a26";
+import { Reasoner } from "./el.js?v=4a8de96a26";
 
 const RDF_TYPE = NS.rdf + "type";
 const OWL = (n) => NS.owl + n;
@@ -32,7 +32,6 @@ const RDFS = (n) => NS.rdfs + n;
 const SKOS = (n) => NS.skos + n;
 const named = (t) => t && t.t === "iri";
 const an = (n) => (/^[aeiou]/i.test(n) ? "an " : "a ") + n;
-const An = (n) => (/^[aeiou]/i.test(n) ? "An " : "A ") + n;
 const node = (v) => ({ t: "iri", v });
 
 export const OUTCOMES = {

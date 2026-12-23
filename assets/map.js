@@ -188,9 +188,63 @@ function mapData(tree, urls = {}) {
 
 return { KINDS, MULTI, mapTree, mapLayout, MODES, mapColours, mapData };
 })();
+const __m_gestures = (() => {
+"use strict";
+
+// Zooming with the hand, the same in the Connections picture, the Map and the Network (and in the website's
+// bundles of the last two): Ctrl or ⌘ and the wheel, a pinch on a trackpad (browsers send it as Ctrl and the
+// wheel; Safari as gesture events) and two fingers on a touch screen. The wheel alone scrolls the page, as
+// everywhere. Buttons always do the same: a pinch needs an alternative with one finger (WCAG 2.5.1).
+
+/** How much one turn of the wheel zooms: a trackpad's small steps count more than a mouse's notch, which is 22%. */
+function wheelFactor({ deltaY, deltaMode = 0 }) {
+  const by = deltaY * (deltaMode ? 16 : 1) * 0.01;
+  return Math.exp(-Math.max(-0.2, Math.min(0.2, by)));
+}
+
+/** Call zoom(factor, x, y) for each gesture on `el`, with the place in it the fingers or pointer are at. began():
+ * two fingers are down, so a drag that the first one started is none. */
+function zoomGestures(el, zoom, began = () => {}) {
+  const at = (x, y) => { const r = el.getBoundingClientRect(); return [x - r.left, y - r.top]; };
+  el.addEventListener("wheel", (e) => {
+    if (!e.ctrlKey && !e.metaKey) return;
+    e.preventDefault();
+    zoom(wheelFactor(e), ...at(e.clientX, e.clientY));
+  }, { passive: false });
+  let apart = 0, scale = 1;
+  const fingers = (e) => {
+    const [a, b] = e.touches;
+    return { d: Math.max(1, Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY)), x: (a.clientX + b.clientX) / 2, y: (a.clientY + b.clientY) / 2 };
+  };
+  el.addEventListener("touchstart", (e) => {
+    if (e.touches.length !== 2) { apart = 0; return; }
+    e.preventDefault();
+    apart = fingers(e).d;
+    began();
+  }, { passive: false });
+  el.addEventListener("touchmove", (e) => {
+    if (!apart || e.touches.length !== 2) return;
+    e.preventDefault();
+    const { d, x, y } = fingers(e);
+    zoom(d / apart, ...at(x, y));
+    apart = d;
+  }, { passive: false });
+  for (const ev of ["touchend", "touchcancel"]) el.addEventListener(ev, (e) => { if (e.touches.length < 2) apart = 0; });
+  // Safari on a Mac. On an iPhone these come with the touches above, which then do the work.
+  el.addEventListener("gesturestart", (e) => { e.preventDefault(); scale = 1; });
+  el.addEventListener("gesturechange", (e) => {
+    e.preventDefault();
+    if (!apart) zoom(e.scale / scale, ...at(e.clientX, e.clientY));
+    scale = e.scale;
+  });
+}
+
+return { wheelFactor, zoomGestures };
+})();
 const __m_mapview = (() => {
 "use strict";
 const { mapLayout, mapColours, MODES, KINDS, MULTI, NO_DEFINITION, NO_NAME } = __m_map;
+const { zoomGestures } = __m_gestures;
 // The Map on screen: map.js's icicle drawn with WebGL (one draw call for every node; moving around only
 // changes the camera), a 2D canvas over it for the names, and a 2D canvas alone where WebGL isn't there.
 // The website's map.html and the editor's Map use it.
@@ -206,6 +260,7 @@ const { mapLayout, mapColours, MODES, KINDS, MULTI, NO_DEFINITION, NO_NAME } = _
 //   without narrower ones), Escape zooms out, Home goes back to the whole map. Every move is said in
 //   words (an aria-live region). The map is never the only way: the module pages list every term.
 // - Zooming is animated, unless the system asks for reduced motion.
+
 
 
 const ONE = { terms: "term", classes: "class" };
@@ -230,7 +285,7 @@ const CATEGORY_COLOURS = {
 function mapView(tree, { start = 0, today = new Date().toISOString().slice(0, 10), href = () => null, open = null, detail = null, noun = tree.what || "terms", colour = "", tools = [] } = {}) {
   const L = mapLayout(tree);
   const n = tree.parent.length;
-  const { rects, depth, leaves, children } = L;
+  const { rects, depth, children } = L;
   // The deepest depth below each node, and the nodes of each depth from top to bottom (depth first
   // order already is).
   const reach = Int32Array.from(depth);
@@ -540,11 +595,11 @@ function mapView(tree, { start = 0, today = new Date().toISOString().slice(0, 10
     tip.style.top = `${py + 16}px`;
   });
   textCanvas.addEventListener("pointerleave", () => { hovered = -1; tip.hidden = true; drag = null; draw(); });
-  textCanvas.addEventListener("pointerdown", (e) => { if (e.button === 0) { const [px, py] = point(e); drag = { py, view: { ...view }, moved: false }; } });
+  textCanvas.addEventListener("pointerdown", (e) => { if (e.button === 0) { const [, py] = point(e); drag = { py, view: { ...view }, moved: false }; } });
   textCanvas.addEventListener("pointerup", (e) => {
-    const moved = drag?.moved;
+    const d = drag;
     drag = null;
-    if (moved) return;
+    if (!d || d.moved) return; // moved, or two fingers zoomed
     const i = at(...point(e));
     if (i < 0) return;
     if (i === zoomed && tree.parent[i] >= 0) { zoomTo(tree.parent[i]); choose(i, { show: false }); }
@@ -552,18 +607,14 @@ function mapView(tree, { start = 0, today = new Date().toISOString().slice(0, 10
     else choose(i);
   });
   textCanvas.addEventListener("dblclick", (e) => { const i = at(...point(e)); if (i >= 0 && !children[i].length) openPage(i); });
-  // The wheel zooms with Ctrl or ⌘ (and a trackpad's pinch); without, it scrolls the page as everywhere.
-  textCanvas.addEventListener("wheel", (e) => {
-    if (!e.ctrlKey && !e.metaKey) return;
-    e.preventDefault();
-    const [, py] = point(e);
+  // Ctrl or ⌘ and the wheel, or a pinch (gestures.js); the wheel alone scrolls the page as everywhere.
+  zoomGestures(textCanvas, (f, px, py) => {
     const y = view.y0 + (py / H) * (view.y1 - view.y0);
-    const k = Math.exp(e.deltaY * 0.002);
-    const h = Math.min(1, Math.max(1e-7, (view.y1 - view.y0) * k));
+    const h = Math.min(1, Math.max(1e-7, (view.y1 - view.y0) / f));
     const y0 = Math.min(1 - h, Math.max(0, y - ((y - view.y0) / (view.y1 - view.y0)) * h));
     view = { ...view, y0, y1: y0 + h };
     draw();
-  }, { passive: false });
+  }, () => { drag = null; });
 
   // -- keyboard -------------------------------------------------------------------------------------
   textCanvas.addEventListener("keydown", (e) => {

@@ -10,19 +10,18 @@
 //
 // Each line has the steps of why (the shortest first), each linked to what it is about. Only what the
 // files say counts, as for the checks (no full OWL reasoner): fast enough to run as you type. Pure.
-import { NS, compareStrings, parse } from "./turtle.js?v=ba7e555b15";
-import { Graph } from "./store.js?v=ba7e555b15";
-import { classIndex, ownRules, unsatisfiable } from "./ontology.js?v=ba7e555b15";
-import { Reasoner } from "./el.js?v=ba7e555b15";
-import { runTests, nameIndex, withNames, OUTCOMES } from "./testcards.js?v=ba7e555b15";
-import { dataEffects } from "./datause.js?v=ba7e555b15";
-import { lostLinks, whereWords } from "./contrasts.js?v=ba7e555b15";
+import { NS, compareStrings, parse } from "./turtle.js?v=4a8de96a26";
+import { Graph } from "./store.js?v=4a8de96a26";
+import { classIndex, ownRules, unsatisfiable } from "./ontology.js?v=4a8de96a26";
+import { Reasoner } from "./el.js?v=4a8de96a26";
+import { runTests, nameIndex, withNames, OUTCOMES } from "./testcards.js?v=4a8de96a26";
+import { dataEffects } from "./datause.js?v=4a8de96a26";
+import { lostLinks, whereWords } from "./contrasts.js?v=4a8de96a26";
 
 const THING = NS.owl + "Thing";
 const RDF_TYPE = NS.rdf + "type";
 const named = (t) => t && t.t === "iri";
 const an = (n) => (/^[aeiou]/i.test(n) ? "an " : "a ") + n;
-const An = (n) => (/^[aeiou]/i.test(n) ? "An " : "A ") + n;
 
 /** The steps from x up to y, the shortest way: [{text, focus}], or null. */
 function chain(k, x, y, nm) {

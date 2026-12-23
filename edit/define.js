@@ -4,7 +4,7 @@
 // apart from the others of that kind, without using the name being defined.
 //
 // Pure functions over the model (no DOM): the editor shows what they find under the definition field.
-import { nameOf } from "./page.js?v=ba7e555b15";
+import { nameOf } from "./page.js?v=4a8de96a26";
 
 /** Words a definition may start with before its genus, per language. */
 const ARTICLES = {
@@ -109,13 +109,13 @@ export function definitionHelp(V, O, { key = "", kind, lang = V.s.defaultLanguag
   }
 
   // The genus: the longest name of a term (or class) the definition starts with.
-  let genus = null, phrase = "";
+  let genus = null;
   if (text.length) {
     const start = opening(definition, lang);
     for (let n = Math.min(MAX_GENUS_WORDS, start.length); n > 0 && !genus; n--) {
       const p = start.slice(0, n).join(" ");
       const hits = [...f.named(p, lang)].filter((v) => v !== key);
-      if (hits.length) { genus = hits; phrase = p; }
+      if (hits.length) genus = hits;
     }
   }
   const ancestors = new Set();

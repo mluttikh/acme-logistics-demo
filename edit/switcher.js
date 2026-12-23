@@ -1,8 +1,8 @@
-// The module switcher of the new layout: a button that names the module and opens a list to filter by typing
+// The module switcher: a button that names the module and opens a list to filter by typing
 // (WAI-ARIA's combobox with a listbox), in place of the plain <select>. The select stays, hidden, and keeps the
 // value: choosing sets it and sends its change event, so everything that listens to it works as before.
 
-import { h } from "./ui.js?v=ba7e555b15";
+import { h } from "./ui.js?v=4a8de96a26";
 
 /** The switcher for `select`; `describe(value)` says a little more about each (such as its number of terms).
  * Returns { el, sync }: sync() after the select's value is set by code. */
