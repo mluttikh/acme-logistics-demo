@@ -1,13 +1,13 @@
 // The Workspace: the Inbox (inbox.js) in fixed sections, what else waits for a decision, the checks' findings as
 // Suggestions, and Your work beside them.
 
-import { articleTodo, staleKnown } from "./articleview.js?v=497d161909";
-import { queues } from "./facets.js?v=497d161909";
-import { drawSavedViews } from "./facetsview.js?v=497d161909";
-import { asksCount, inboxItems, notInInbox, stillOpen } from "./inbox.js?v=497d161909";
-import { recentName, recentlyOpened } from "./pageview.js?v=497d161909";
-import { E } from "./shared.js?v=497d161909";
-import { $, day, h, toast } from "./ui.js?v=497d161909";
+import { articleTodo, staleKnown } from "./articleview.js?v=8ee3c1ca1f";
+import { queues } from "./facets.js?v=8ee3c1ca1f";
+import { drawSavedViews } from "./facetsview.js?v=8ee3c1ca1f";
+import { asksCount, inboxItems, notInInbox, stillOpen } from "./inbox.js?v=8ee3c1ca1f";
+import { recentName, recentlyOpened } from "./pageview.js?v=8ee3c1ca1f";
+import { E } from "./shared.js?v=8ee3c1ca1f";
+import { $, day, h, toast } from "./ui.js?v=8ee3c1ca1f";
 
 /** On the Workspace: the terms and classes opened last, if any. */
 function recentSection() {
