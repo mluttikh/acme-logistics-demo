@@ -1,0 +1,50 @@
+{
+ "@context": {
+  "acme": "https://example.org/acme/def/",
+  "acmeo": "https://example.org/acme/def/ontology/",
+  "adms": "http://www.w3.org/ns/adms#",
+  "admsstatus": "http://purl.org/adms/status/",
+  "dcterms": "http://purl.org/dc/terms/",
+  "owl": "http://www.w3.org/2002/07/owl#",
+  "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+  "skos": "http://www.w3.org/2004/02/skos/core#"
+ },
+ "@graph": [
+  {
+   "@id": "acmeo:Shipper",
+   "@type": "owl:Class",
+   "rdfs:label": [
+    {
+     "@value": "Shipper",
+     "@language": "en"
+    },
+    {
+     "@value": "Verzender",
+     "@language": "nl"
+    }
+   ],
+   "skos:definition": [
+    {
+     "@value": "The party that sends a shipment.",
+     "@language": "en"
+    },
+    {
+     "@value": "De partij die een zending verstuurt.",
+     "@language": "nl"
+    }
+   ],
+   "rdfs:subClassOf": {
+    "@id": "acmeo:Party"
+   },
+   "adms:status": {
+    "@id": "admsstatus:Completed"
+   },
+   "dcterms:subject": {
+    "@id": "acme:shipper"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "acme:shipping"
+   }
+  }
+ ]
+}
