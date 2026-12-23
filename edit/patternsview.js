@@ -1,8 +1,8 @@
 // Pattern forms: many similar terms or classes at once (patterns.js).
 
-import { fillPattern } from "./patterns.js?v=8ee3c1ca1f";
-import { E } from "./shared.js?v=8ee3c1ca1f";
-import { $, failed, h, toast } from "./ui.js?v=8ee3c1ca1f";
+import { fillPattern } from "./patterns.js?v=4cc41bde6b";
+import { E } from "./shared.js?v=4cc41bde6b";
+import { $, failed, h, toast } from "./ui.js?v=4cc41bde6b";
 
 /** On a module's page: the patterns to make many similar terms or classes with. */
 export function patternSection(id) {
