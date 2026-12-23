@@ -1,9 +1,9 @@
 // The table: a module's terms in rows to edit, and the round trip through a spreadsheet (sheet.js).
 
-import { Vocabulary } from "./model.js?v=4a8de96a26";
-import { E } from "./shared.js?v=4a8de96a26";
-import { columnHelp, exportSheet, planImport, readTable, sentence, toCsv, writeXlsx } from "./sheet.js?v=4a8de96a26";
-import { $, clone, h, icon, notice } from "./ui.js?v=4a8de96a26";
+import { Vocabulary } from "./model.js?v=73677f649d";
+import { E } from "./shared.js?v=73677f649d";
+import { columnHelp, exportSheet, planImport, readTable, sentence, toCsv, writeXlsx } from "./sheet.js?v=73677f649d";
+import { $, clone, h, icon, notice } from "./ui.js?v=73677f649d";
 
 // -- the table ---------------------------------------------------------------------------------------
 

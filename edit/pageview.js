@@ -1,18 +1,18 @@
 // Read mode: a term, class or individual as on the website (page.js), with a pencil on the parts that can be edited in
 // place.
 
-import { articleSection, fillArticleSection, writeAction } from "./articleview.js?v=4a8de96a26";
-import { ConflictError } from "./backends.js?v=4a8de96a26";
-import { renderInspector } from "./inspectorview.js?v=4a8de96a26";
-import { BAND } from "./lens.js?v=4a8de96a26";
-import { lensView } from "./lensview.js?v=4a8de96a26";
-import { Vocabulary } from "./model.js?v=4a8de96a26";
-import { entity, pageHtml } from "./page.js?v=4a8de96a26";
-import { slowWay } from "./paletteview.js?v=4a8de96a26";
-import { E } from "./shared.js?v=4a8de96a26";
-import { markDirty, termActions } from "./termview.js?v=4a8de96a26";
-import { $, clone, failed, h, icon, notice, toast } from "./ui.js?v=4a8de96a26";
-import { chips, exampleList, usageRules } from "./widgets.js?v=4a8de96a26";
+import { articleSection, fillArticleSection, writeAction } from "./articleview.js?v=73677f649d";
+import { ConflictError } from "./backends.js?v=73677f649d";
+import { renderInspector } from "./inspectorview.js?v=73677f649d";
+import { BAND } from "./lens.js?v=73677f649d";
+import { lensView } from "./lensview.js?v=73677f649d";
+import { Vocabulary } from "./model.js?v=73677f649d";
+import { entity, pageHtml } from "./page.js?v=73677f649d";
+import { slowWay } from "./paletteview.js?v=73677f649d";
+import { E } from "./shared.js?v=73677f649d";
+import { markDirty, termActions } from "./termview.js?v=73677f649d";
+import { $, clone, failed, h, icon, notice, toast } from "./ui.js?v=73677f649d";
+import { chips, exampleList, usageRules } from "./widgets.js?v=73677f649d";
 
 /** The terms, classes and individuals opened last (at most 8, newest first), kept in this browser per
  * vocabulary: the Workspace and the palette offer them, to go back to without searching. */

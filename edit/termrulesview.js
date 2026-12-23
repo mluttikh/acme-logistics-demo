@@ -1,9 +1,9 @@
 // Rules for terms: how many of each field a term may have, from the vocabulary's shapes (termrules.js).
 
-import { E } from "./shared.js?v=4a8de96a26";
-import { FIELD_PATHS, impact, screenRows, writeRules } from "./termrules.js?v=4a8de96a26";
-import { NS } from "./turtle.js?v=4a8de96a26";
-import { $, failed, h, toast } from "./ui.js?v=4a8de96a26";
+import { E } from "./shared.js?v=73677f649d";
+import { FIELD_PATHS, impact, screenRows, writeRules } from "./termrules.js?v=73677f649d";
+import { NS } from "./turtle.js?v=73677f649d";
+import { $, failed, h, toast } from "./ui.js?v=73677f649d";
 
 /** How many texts or links each term has of the screen's fields, by language: {iri: {path: {lang: n}}}. */
 function fieldCounts() {

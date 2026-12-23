@@ -1,8 +1,8 @@
 // The board: a module's terms by status, dragged from one to the other.
 
-import { ConflictError } from "./backends.js?v=4a8de96a26";
-import { E } from "./shared.js?v=4a8de96a26";
-import { $, failed, h, notice, toast } from "./ui.js?v=4a8de96a26";
+import { ConflictError } from "./backends.js?v=73677f649d";
+import { E } from "./shared.js?v=73677f649d";
+import { $, failed, h, notice, toast } from "./ui.js?v=73677f649d";
 
 const BOARD_PAGE = 50; // cards per board column drawn at a time
 

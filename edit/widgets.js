@@ -1,14 +1,14 @@
 // The parts forms are made of: chips, lists of texts, sources, notes, examples and the picker of terms or classes.
 
-import { oneSided, whereWords } from "./contrasts.js?v=4a8de96a26";
-import { LINK_KINDS, isWebAddress, textsOf } from "./model.js?v=4a8de96a26";
-import { KIND_NAMES } from "./ontology.js?v=4a8de96a26";
-import { termTexts } from "./page.js?v=4a8de96a26";
-import { E } from "./shared.js?v=4a8de96a26";
-import { markDirty, peek, quickAdd, renderForm } from "./termview.js?v=4a8de96a26";
-import { NS } from "./turtle.js?v=4a8de96a26";
-import { h, markActive } from "./ui.js?v=4a8de96a26";
-import { LIMITS, length } from "./usage.js?v=4a8de96a26";
+import { oneSided, whereWords } from "./contrasts.js?v=73677f649d";
+import { LINK_KINDS, isWebAddress, textsOf } from "./model.js?v=73677f649d";
+import { KIND_NAMES } from "./ontology.js?v=73677f649d";
+import { termTexts } from "./page.js?v=73677f649d";
+import { E } from "./shared.js?v=73677f649d";
+import { markDirty, peek, quickAdd, renderForm } from "./termview.js?v=73677f649d";
+import { NS } from "./turtle.js?v=73677f649d";
+import { h, markActive } from "./ui.js?v=73677f649d";
+import { LIMITS, length } from "./usage.js?v=73677f649d";
 
 // -- form widgets --------------------------------------------------------------------------------------
 
