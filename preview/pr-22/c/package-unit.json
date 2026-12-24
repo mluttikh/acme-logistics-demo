@@ -1,0 +1,63 @@
+{
+ "iri": "https://example.org/acme/def/package-unit",
+ "page": "c/package-unit.html",
+ "name": "Package unit",
+ "kind": "term",
+ "id": "package-unit",
+ "path": "vocab/shipping/package-unit.ttl",
+ "module": {
+  "id": "shipping",
+  "title": "Shipping"
+ },
+ "labels": {
+  "en": "Package unit",
+  "nl": "Colli"
+ },
+ "definitions": {
+  "en": "Former name for a shipping unit.",
+  "nl": "Voormalige naam voor een verzendeenheid."
+ },
+ "synonyms": {},
+ "ai": [],
+ "examples": {
+  "texts": {},
+  "items": []
+ },
+ "scope": {},
+ "usage": {},
+ "notes": {},
+ "history": {},
+ "sources": [],
+ "status": "deprecated",
+ "deprecated": true,
+ "replacedBy": "https://example.org/acme/def/shipping-unit",
+ "replacements": [
+  "https://example.org/acme/def/shipping-unit"
+ ],
+ "why": "",
+ "paths": [],
+ "broader": [],
+ "narrower": [],
+ "related": [],
+ "codes": [],
+ "mappings": [],
+ "classes": [],
+ "notConfusedWith": [],
+ "mentionedIn": [],
+ "memberOf": [],
+ "more": [],
+ "usedBy": [],
+ "nonExamples": [],
+ "stewards": [
+  "@mluttikh"
+ ],
+ "where": [
+  "Shipping"
+ ],
+ "summary": [
+  {
+   "aspect": "is",
+   "text": "Package unit is a top term of Shipping."
+  }
+ ]
+}
