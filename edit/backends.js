@@ -1,5 +1,5 @@
-import { isAnswersPath, readAnswers, sourceOf } from "./answers.js?v=3138b65d32";
-import { waitingItems } from "./waiting.js?v=3138b65d32";
+import { isAnswersPath, readAnswers, sourceOf } from "./answers.js?v=521a9f4e04";
+import { waitingItems } from "./waiting.js?v=521a9f4e04";
 // Where the editor reads and writes files. Both backends offer the same calls:
 //   start()                 -> { user, canWrite, note }
 //   read(path)              -> { text, sha } or null if the file doesn't exist; a picture of an article: { base64, sha }
@@ -191,6 +191,11 @@ export class LocalBackend {
   /** A new module, as termloom add-module makes it (editing.py add_module). */
   async addModule(m) {
     return this.call("POST", "module", m);
+  }
+
+  /** The editors of data that run on this computer now (beside.py). */
+  async beside() {
+    return this.call("GET", "beside");
   }
 
   async start() {

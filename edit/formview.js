@@ -3,20 +3,21 @@
 // open form. What differs between a term and a class it brings itself: save(), draw() again, reopen() as it is saved,
 // and problems(), when they aren't the ones of a term.
 
-import { consequences } from "./consequences.js?v=3138b65d32";
-import { dataEffects, usedBy, usesOf } from "./datause.js?v=3138b65d32";
-import { definitionHelp } from "./define.js?v=3138b65d32";
-import { similarNames } from "./duplicates.js?v=3138b65d32";
-import { drawStatusMark, markChanges, showingChanges } from "./inspectorview.js?v=3138b65d32";
-import { mentionsIn } from "./mentions.js?v=3138b65d32";
-import { go, pageCtx, pageHash } from "./nav.js?v=3138b65d32";
-import { entity, summaryHtml, usedByHtml } from "./page.js?v=3138b65d32";
-import { plural } from "./parts.js?v=3138b65d32";
-import { joinsOf, plural as pluralOf, relationship, relationshipText } from "./relationships.js?v=3138b65d32";
-import { savedNote, saveStatus } from "./saving.js?v=3138b65d32";
-import { dataUse, editor, moduleTitle, O, S, testCards, V } from "./state.js?v=3138b65d32";
-import { NS } from "./turtle.js?v=3138b65d32";
-import { $, h, sameJson } from "./ui.js?v=3138b65d32";
+import { consequences } from "./consequences.js?v=521a9f4e04";
+import { openBeside } from "./beside.js?v=521a9f4e04";
+import { dataEffects, usedBy, usesOf } from "./datause.js?v=521a9f4e04";
+import { definitionHelp } from "./define.js?v=521a9f4e04";
+import { similarNames } from "./duplicates.js?v=521a9f4e04";
+import { drawStatusMark, markChanges, showingChanges } from "./inspectorview.js?v=521a9f4e04";
+import { mentionsIn } from "./mentions.js?v=521a9f4e04";
+import { go, pageCtx, pageHash } from "./nav.js?v=521a9f4e04";
+import { entity, summaryHtml, usedByHtml } from "./page.js?v=521a9f4e04";
+import { plural } from "./parts.js?v=521a9f4e04";
+import { joinsOf, plural as pluralOf, relationship, relationshipText } from "./relationships.js?v=521a9f4e04";
+import { savedNote, saveStatus } from "./saving.js?v=521a9f4e04";
+import { dataUse, editor, moduleTitle, O, S, testCards, V } from "./state.js?v=521a9f4e04";
+import { NS } from "./turtle.js?v=521a9f4e04";
+import { $, h, sameJson } from "./ui.js?v=521a9f4e04";
 
 /** The key of what the open form is about (for a new one: the key it would get). */
 function formKey() {
@@ -193,7 +194,19 @@ export function usedBySection(form) {
   return h("section", { class: "ed-section" }, h("h2", {}, "Used by"),
     h("p", { class: "ed-hint" }, "Other parts of the project, and data, that use it. Check them when you change what it means."),
     html ? box : null,
-    data.length ? h("ul", { class: "ed-data-use" }, data.map((u) => h("li", {}, "Data: ", usedBy(u), "."))) : null);
+    data.length ? h("ul", { class: "ed-data-use" }, data.map((u) => h("li", {}, "Data: ", usedBy(u), "."))) : null,
+    dataPlaces(data));
+}
+
+const PLACES = 12; // of a source, before "and 30 more"
+/** Each table and column that uses it, with a link to it in the data's own editor when that runs (beside.js). */
+export function dataPlaces(data) {
+  const named = data.filter((u) => u.uses.length);
+  return named.length ? h("ul", { class: "ed-data-places" }, named.flatMap((u) => {
+    const places = [...new Set(u.uses.map((x) => (x.column ? `${x.table}.${x.column}` : x.table)))];
+    return [...places.slice(0, PLACES).map((p) => h("li", {}, h("code", {}, p), openBeside(u.source, p))),
+      places.length > PLACES ? h("li", { class: "muted small" }, `and ${places.length - PLACES} more in ${u.label}`) : null];
+  })) : null;
 }
 
 /** The open term's form as Save writes it: a renamed term keeps its old name as another name, unless its box under

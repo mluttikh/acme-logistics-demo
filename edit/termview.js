@@ -1,28 +1,28 @@
 // The form of a term: its fields, what is hidden while empty, and saving.
 
-import { aiBox, lookupBox } from "./aidraftview.js?v=3138b65d32";
-import { blobSha, ConflictError } from "./backends.js?v=3138b65d32";
-import { termActions } from "./bulkview.js?v=3138b65d32";
-import { reportChecks } from "./checking.js?v=3138b65d32";
-import { chipList, chips } from "./chips.js?v=3138b65d32";
-import { handle as expertHandle, iriOf as expertIri, MAX_EXPERTS } from "./experts.js?v=3138b65d32";
-import { TITLES } from "./fields.js?v=3138b65d32";
+import { aiBox, lookupBox } from "./aidraftview.js?v=521a9f4e04";
+import { blobSha, ConflictError } from "./backends.js?v=521a9f4e04";
+import { termActions } from "./bulkview.js?v=521a9f4e04";
+import { reportChecks } from "./checking.js?v=521a9f4e04";
+import { chipList, chips } from "./chips.js?v=521a9f4e04";
+import { handle as expertHandle, iriOf as expertIri, MAX_EXPERTS } from "./experts.js?v=521a9f4e04";
+import { TITLES } from "./fields.js?v=521a9f4e04";
 import { assistBox, discard, effectsBox, liveSummary, markDirty, oldNameBox, savedForm, trackVisits, updateFormState,
-  usedBySection } from "./formview.js?v=3138b65d32";
-import { renderInspector, termHead } from "./inspectorview.js?v=3138b65d32";
-import { LINK_KINDS, slugify, TEXT_FIELDS, Vocabulary } from "./model.js?v=3138b65d32";
-import { go, itemHref, pageCtx, pageHash, renderTree, termUrl } from "./nav.js?v=3138b65d32";
-import { entity, moreHtml } from "./page.js?v=3138b65d32";
-import { addHelp, breadcrumbs, foldSections, moreMenu, plural, renderMessage } from "./parts.js?v=3138b65d32";
-import { essentials, ESSENTIALS_HIDES, remember, setView, slowWay, whatsHidden } from "./prefs.js?v=3138b65d32";
-import { quickAdd } from "./quickaddview.js?v=3138b65d32";
-import { answerChange, answersNote, requestNamed } from "./requestsview.js?v=3138b65d32";
-import { nothingToSave, refreshChanges, saveButtons, savedAt, savedNote, saveStatus, saveThen } from "./saving.js?v=3138b65d32";
+  usedBySection } from "./formview.js?v=521a9f4e04";
+import { renderInspector, termHead } from "./inspectorview.js?v=521a9f4e04";
+import { LINK_KINDS, slugify, TEXT_FIELDS, Vocabulary } from "./model.js?v=521a9f4e04";
+import { go, itemHref, pageCtx, pageHash, renderTree, termUrl } from "./nav.js?v=521a9f4e04";
+import { entity, moreHtml } from "./page.js?v=521a9f4e04";
+import { addHelp, breadcrumbs, foldSections, moreMenu, plural, renderMessage } from "./parts.js?v=521a9f4e04";
+import { essentials, ESSENTIALS_HIDES, remember, setView, slowWay, whatsHidden } from "./prefs.js?v=521a9f4e04";
+import { quickAdd } from "./quickaddview.js?v=521a9f4e04";
+import { answerChange, answersNote, requestNamed } from "./requestsview.js?v=521a9f4e04";
+import { nothingToSave, refreshChanges, saveButtons, savedAt, savedNote, saveStatus, saveThen } from "./saving.js?v=521a9f4e04";
 import { atStage, B, canWrite, editor, hasOntology, justAdded, langName, moduleOf, moduleTitle, O, pendingAction, S,
-  setAnswers, setState, V } from "./state.js?v=3138b65d32";
-import { $, clone, failed, h, notice, plainError, toast } from "./ui.js?v=3138b65d32";
+  setAnswers, setState, V } from "./state.js?v=521a9f4e04";
+import { $, clone, failed, h, notice, plainError, toast } from "./ui.js?v=521a9f4e04";
 import { exampleList, extraTexts, keptSection, matchingNotes, notesSection, otherNotes, picker, sourceList, SOURCES,
-  usageRules } from "./widgets.js?v=3138b65d32";
+  usageRules } from "./widgets.js?v=521a9f4e04";
 
 // -- the term form ----------------------------------------------------------------------------------
 
@@ -54,7 +54,7 @@ export function openNew(moduleId, broader, start = {}) {
   const form = V.newForm(moduleId, broader);
   if (start.name) form.labels[S.defaultLanguage] = start.name; // from a request from data, say
   if (start.definition) form.definitions[S.defaultLanguage] = start.definition;
-  setState({ editor: { form, original: null, file: { path: "", sha: null, text: "", prefixes: {}, triples: [] }, id: start.name ? slugify(start.name) : "", idTouched: false, dirty: !!start.name, readOnly: !canWrite, answers: requestNamed(start.answers), ...FORM } });
+  setState({ editor: { form, original: null, file: { path: "", sha: null, text: "", prefixes: {}, triples: [] }, id: start.name ? slugify(start.name) : "", idTouched: false, dirty: !!start.name, readOnly: !canWrite, answers: requestNamed(start.answers, start.definition), ...FORM } });
   renderForm();
 }
 
