@@ -1,1 +1,1 @@
-TermloomShard("d/tw",{"twenty":[68,73],"two":[68]});
+TermloomShard("d/tw",{"twenty":[73,78],"two":[73]});

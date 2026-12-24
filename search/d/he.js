@@ -1,1 +1,1 @@
-TermloomShard("d/he",{"held":[25]});
+TermloomShard("d/he",{"held":[30]});

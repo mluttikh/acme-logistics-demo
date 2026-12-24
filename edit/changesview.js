@@ -1,13 +1,13 @@
 // Your changes: what they are, undoing one, and submitting them for review.
 
-import { describePath, isArticleFile, loadStale, overlayArticle, undoGroup } from "./articleparts.js?v=551d3b2227";
-import { readView } from "./facets.js?v=551d3b2227";
-import { changedFields } from "./inspectorview.js?v=551d3b2227";
-import { Vocabulary } from "./model.js?v=551d3b2227";
-import { go, itemHref, route } from "./nav.js?v=551d3b2227";
-import { changesNow, officially, refreshChanges, saveStatus } from "./saving.js?v=551d3b2227";
-import { B, canWrite, changed, feedback, isDirty, isViewPath, O, S, splitSave, V, views } from "./state.js?v=551d3b2227";
-import { $, failed, h, toast } from "./ui.js?v=551d3b2227";
+import { describePath, isArticleFile, loadStale, overlayArticle, undoGroup } from "./articleparts.js?v=be68b5eeb4";
+import { readView } from "./facets.js?v=be68b5eeb4";
+import { changedFields } from "./inspectorview.js?v=be68b5eeb4";
+import { Vocabulary } from "./model.js?v=be68b5eeb4";
+import { go, itemHref, route } from "./nav.js?v=be68b5eeb4";
+import { changesNow, officially, refreshChanges, saveStatus } from "./saving.js?v=be68b5eeb4";
+import { B, canWrite, changed, feedback, isDirty, isViewPath, O, S, splitSave, V, views } from "./state.js?v=be68b5eeb4";
+import { $, failed, h, toast } from "./ui.js?v=be68b5eeb4";
 
 // -- changes and review ------------------------------------------------------------------------------
 

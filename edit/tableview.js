@@ -1,12 +1,12 @@
 // The table: a module's terms in rows to edit, and the round trip through a spreadsheet (sheet.js).
 
-import { Vocabulary } from "./model.js?v=551d3b2227";
-import { moduleHead } from "./modulehead.js?v=551d3b2227";
-import { facetHash, renderTree } from "./nav.js?v=551d3b2227";
-import { NOTHING_TO_SAVE, refreshChanges } from "./saving.js?v=551d3b2227";
-import { sheetSection } from "./sheetview.js?v=551d3b2227";
-import { B, canWrite, S, setState, V } from "./state.js?v=551d3b2227";
-import { $, clone, h } from "./ui.js?v=551d3b2227";
+import { Vocabulary } from "./model.js?v=be68b5eeb4";
+import { moduleHead } from "./modulehead.js?v=be68b5eeb4";
+import { facetHash, renderTree } from "./nav.js?v=be68b5eeb4";
+import { NOTHING_TO_SAVE, refreshChanges } from "./saving.js?v=be68b5eeb4";
+import { sheetSection } from "./sheetview.js?v=be68b5eeb4";
+import { B, canWrite, S, setState, V } from "./state.js?v=be68b5eeb4";
+import { $, clone, h } from "./ui.js?v=be68b5eeb4";
 
 // -- the table ---------------------------------------------------------------------------------------
 

@@ -1,1 +1,1 @@
-TermloomShard("d/pr",{"preparing":[12],"product":[34]});
+TermloomShard("d/pr",{"preparing":[16],"product":[2]});

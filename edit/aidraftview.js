@@ -1,12 +1,12 @@
 // Help to fill in a term: AI drafts, tracked with the checks' verdict, and looking the name up elsewhere (lookup.js).
 
-import { definitionHelp } from "./define.js?v=551d3b2227";
-import { markDirty } from "./formview.js?v=551d3b2227";
-import { lookupOutside, lookupSources, MATCH_KINDS, suggestLocal } from "./lookup.js?v=551d3b2227";
-import { isWebAddress } from "./model.js?v=551d3b2227";
-import { wordDiff } from "./reviewroom.js?v=551d3b2227";
-import { B, editor, langName, O, S, V } from "./state.js?v=551d3b2227";
-import { clone, h, toast } from "./ui.js?v=551d3b2227";
+import { definitionHelp } from "./define.js?v=be68b5eeb4";
+import { markDirty } from "./formview.js?v=be68b5eeb4";
+import { lookupOutside, lookupSources, MATCH_KINDS, suggestLocal } from "./lookup.js?v=be68b5eeb4";
+import { isWebAddress } from "./model.js?v=be68b5eeb4";
+import { wordDiff } from "./reviewroom.js?v=be68b5eeb4";
+import { B, editor, langName, O, S, V } from "./state.js?v=be68b5eeb4";
+import { clone, h, toast } from "./ui.js?v=be68b5eeb4";
 
 /** On a term's form (termloom edit with ai in ontology.yaml): drafts by AI, to use or ignore. Nothing changes
  * until the person clicks Use, and then only the form: they still check and save it. */
