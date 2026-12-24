@@ -1,11 +1,11 @@
 // Edits from a program (Python's termloom.load(...).apply): the named edits of edits.js, written by someone else. So their
 // form is checked first, with a message that says what is wrong; a term, group or code system may be called by its name; and
 // either all of them are made, or none. Pure, without the DOM; Python runs it in V8 (forpython.js).
-import { parseCodes, systemResolver } from "./codes.js?v=3138b65d32";
-import { EditError, Edits, findTerm } from "./edits.js?v=3138b65d32";
-import { FIELDS } from "./fields.js?v=3138b65d32";
-import { iriOf as expertIri } from "./experts.js?v=3138b65d32";
-import { slugify } from "./model.js?v=3138b65d32";
+import { parseCodes, systemResolver } from "./codes.js?v=521a9f4e04";
+import { EditError, Edits, findTerm } from "./edits.js?v=521a9f4e04";
+import { FIELDS } from "./fields.js?v=521a9f4e04";
+import { iriOf as expertIri } from "./experts.js?v=521a9f4e04";
+import { slugify } from "./model.js?v=521a9f4e04";
 
 const perLanguage = FIELDS.filter((f) => f.perLanguage && f.form && f.id !== "name").map((f) => f.id);
 const lists = FIELDS.filter((f) => f.text && f.list && f.form).map((f) => f.id);

@@ -7,18 +7,18 @@
 //   loadRest(names)   load these too, one after another, while nothing else happens
 
 const PARTS = {
-  article: () => import("./articleview.js?v=3138b65d32"),
-  articles: () => import("./articles.js?v=3138b65d32"), // Markdown and formulas
-  board: () => import("./boardview.js?v=3138b65d32"),
-  mapping: () => import("./mappingview.js?v=3138b65d32"),
-  ontology: () => import("./ontologyview.js?v=3138b65d32"),
-  review: () => import("./reviewroomview.js?v=3138b65d32"),
-  rules: () => import("./termrulesview.js?v=3138b65d32"),
-  settings: () => import("./settingsview.js?v=3138b65d32"),
-  sheet: () => import("./sheet.js?v=3138b65d32"),
-  table: () => import("./tableview.js?v=3138b65d32"),
-  term: () => import("./termview.js?v=3138b65d32"),
-  workbook: () => import("./workbook.js?v=3138b65d32"),
+  article: () => import("./articleview.js?v=521a9f4e04"),
+  articles: () => import("./articles.js?v=521a9f4e04"), // Markdown and formulas
+  board: () => import("./boardview.js?v=521a9f4e04"),
+  mapping: () => import("./mappingview.js?v=521a9f4e04"),
+  ontology: () => import("./ontologyview.js?v=521a9f4e04"),
+  review: () => import("./reviewroomview.js?v=521a9f4e04"),
+  rules: () => import("./termrulesview.js?v=521a9f4e04"),
+  settings: () => import("./settingsview.js?v=521a9f4e04"),
+  sheet: () => import("./sheet.js?v=521a9f4e04"),
+  table: () => import("./tableview.js?v=521a9f4e04"),
+  term: () => import("./termview.js?v=521a9f4e04"),
+  workbook: () => import("./workbook.js?v=521a9f4e04"),
 };
 /** @typedef {typeof PARTS} Parts */
 

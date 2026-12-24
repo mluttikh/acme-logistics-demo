@@ -1,9 +1,9 @@
 // Each person's choices, kept in this browser: Essentials or Full view, how dense the rows are, and the pictures.
 
-import { renderTree, route } from "./nav.js?v=3138b65d32";
-import { closeButton, dialog } from "./parts.js?v=3138b65d32";
-import { O, S, V } from "./state.js?v=3138b65d32";
-import { $, h, MOD, toast } from "./ui.js?v=3138b65d32";
+import { renderTree, route } from "./nav.js?v=521a9f4e04";
+import { closeButton, dialog } from "./parts.js?v=521a9f4e04";
+import { O, S, V } from "./state.js?v=521a9f4e04";
+import { $, h, MOD, toast } from "./ui.js?v=521a9f4e04";
 
 /** The terms, classes and individuals opened last (at most 8, newest first), kept in this browser per
  * vocabulary: the Workspace and the palette offer them, to go back to without searching. */

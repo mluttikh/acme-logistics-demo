@@ -1,15 +1,15 @@
 // The list of terms, classes and properties that filters choose (facets.js), and the views saved from it.
 
-import { askAddToGroup } from "./bulkview.js?v=3138b65d32";
-import { currentRows, loadRules, projectChecks, ruleMeaning } from "./checking.js?v=3138b65d32";
+import { askAddToGroup } from "./bulkview.js?v=521a9f4e04";
+import { currentRows, loadRules, projectChecks, ruleMeaning } from "./checking.js?v=521a9f4e04";
 import { facetCounts, FACETS, filterRows, queryOrder, readView, VALUE_NAMES, viewKind, viewPath,
-  viewText } from "./facets.js?v=3138b65d32";
-import { facetHash, itemHref, renderTree } from "./nav.js?v=3138b65d32";
-import { closeButton, dialog } from "./parts.js?v=3138b65d32";
-import { refreshChanges } from "./saving.js?v=3138b65d32";
-import { B, canWrite, checksRun, lastHash, moduleTitle, O, setState, V, views } from "./state.js?v=3138b65d32";
-import { VirtualList } from "./tree.js?v=3138b65d32";
-import { $, h, toast } from "./ui.js?v=3138b65d32";
+  viewText } from "./facets.js?v=521a9f4e04";
+import { facetHash, itemHref, renderTree } from "./nav.js?v=521a9f4e04";
+import { closeButton, dialog } from "./parts.js?v=521a9f4e04";
+import { refreshChanges } from "./saving.js?v=521a9f4e04";
+import { B, canWrite, checksRun, lastHash, moduleTitle, O, setState, V, views } from "./state.js?v=521a9f4e04";
+import { VirtualList } from "./tree.js?v=521a9f4e04";
+import { $, h, toast } from "./ui.js?v=521a9f4e04";
 
 export function drawSavedViews(box, rows) {
   /** @type {[string, any][]} */

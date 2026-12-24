@@ -1,27 +1,28 @@
 // Read mode: a term, class or individual as on the website (page.js), with a pencil on the parts that can be edited in
 // place.
 
-import { articleSection, fillArticleSection, writeAction } from "./articleparts.js?v=3138b65d32";
-import { ConflictError } from "./backends.js?v=3138b65d32";
-import { termActions } from "./bulkview.js?v=3138b65d32";
-import { reportChecks } from "./checking.js?v=3138b65d32";
-import { chips } from "./chips.js?v=3138b65d32";
-import { pictureSaving } from "./facetsview.js?v=3138b65d32";
-import { TITLES } from "./fields.js?v=3138b65d32";
-import { markDirty, oldNameBox, savedForm } from "./formview.js?v=3138b65d32";
-import { askDeleteGroup } from "./groupview.js?v=3138b65d32";
-import { renderInspector } from "./inspectorview.js?v=3138b65d32";
-import { BAND } from "./lens.js?v=3138b65d32";
-import { lensView } from "./lensview.js?v=3138b65d32";
-import { Vocabulary } from "./model.js?v=3138b65d32";
-import { go, inForm, pageCtx, pageHash, renderTree, setReading, termUrl } from "./nav.js?v=3138b65d32";
-import { entity, pageHtml } from "./page.js?v=3138b65d32";
-import { copyLink, moreMenu } from "./parts.js?v=3138b65d32";
-import { picturesOnRequest, remember, slowWay } from "./prefs.js?v=3138b65d32";
-import { changesNow, refreshChanges, savedAt, savedNote, saveFirst, saveStatus } from "./saving.js?v=3138b65d32";
-import { B, canWrite, changed, editor, isDirty, O, provenance, S, setState, V } from "./state.js?v=3138b65d32";
-import { $, clone, failed, h, icon, notice, toast } from "./ui.js?v=3138b65d32";
-import { exampleList, usageRules } from "./widgets.js?v=3138b65d32";
+import { articleSection, fillArticleSection, writeAction } from "./articleparts.js?v=521a9f4e04";
+import { ConflictError } from "./backends.js?v=521a9f4e04";
+import { termActions } from "./bulkview.js?v=521a9f4e04";
+import { reportChecks } from "./checking.js?v=521a9f4e04";
+import { chips } from "./chips.js?v=521a9f4e04";
+import { usedBy, usesOf } from "./datause.js?v=521a9f4e04";
+import { pictureSaving } from "./facetsview.js?v=521a9f4e04";
+import { TITLES } from "./fields.js?v=521a9f4e04";
+import { dataPlaces, markDirty, oldNameBox, savedForm } from "./formview.js?v=521a9f4e04";
+import { askDeleteGroup } from "./groupview.js?v=521a9f4e04";
+import { renderInspector } from "./inspectorview.js?v=521a9f4e04";
+import { BAND } from "./lens.js?v=521a9f4e04";
+import { lensView } from "./lensview.js?v=521a9f4e04";
+import { Vocabulary } from "./model.js?v=521a9f4e04";
+import { go, inForm, pageCtx, pageHash, renderTree, setReading, termUrl } from "./nav.js?v=521a9f4e04";
+import { entity, pageHtml } from "./page.js?v=521a9f4e04";
+import { copyLink, moreMenu } from "./parts.js?v=521a9f4e04";
+import { picturesOnRequest, remember, slowWay } from "./prefs.js?v=521a9f4e04";
+import { changesNow, refreshChanges, savedAt, savedNote, saveFirst, saveStatus } from "./saving.js?v=521a9f4e04";
+import { B, canWrite, changed, dataUse, editor, isDirty, O, provenance, S, setState, V } from "./state.js?v=521a9f4e04";
+import { $, clone, failed, h, icon, notice, toast } from "./ui.js?v=521a9f4e04";
+import { exampleList, usageRules } from "./widgets.js?v=521a9f4e04";
 
 /** Read mode: the entity page (page.js), as the website shows it, built from the files as they are now,
  * with this editor's own additions: Edit, the open feedback and the history of the file. */
@@ -33,15 +34,18 @@ export function renderPage(v) {
   const d = entity(V, O, v, { provenance, editorial: true }); // editors read their notes here; the website doesn't show them
   const kind = d.kind;
   const editable = canWrite && (kind === "term" ? V.terms.get(v).editable : kind === "group" ? V.groups.get(v).editable : O.items.get(v).editable && ["class", "object", "datatype", "individual"].includes(kind));
+  const inData = usesOf(dataUse, v);
   const article = h("div", { class: "ed-page" });
   article.innerHTML = pageHtml(d, {
     ...pageCtx(),
     moduleHref: (m) => `#${kind === "term" || kind === "group" ? "module" : "onto"}=${encodeURIComponent(m.id)}`,
     history: null, file: d.path, source: V.files.get(d.path)?.text || "",
-    slots: { connections: '<div class="lens-slot"></div>' },
+    slots: { connections: '<div class="lens-slot"></div>', inData: inData.length ? '<div class="ed-in-data"></div>' : "" },
     articles: articleSection(v),
   });
   fillArticleSection(article, v, { editable });
+  article.querySelector(".ed-in-data")?.append(h("h2", {}, "In data"),
+    ...inData.map((u) => h("div", {}, u.places.length ? `${u.label}:` : `${usedBy(u)}.`, dataPlaces([u]))));
   const slot = article.querySelector(".lens-slot");
   const lens = slot && lensView(V, O, v, { href: pageCtx().href, go: (k) => go(pageHash(k)), diff: changed.size ? changesNow : null, context: true, band: BAND, ...pictureSaving() });
   if (lens && picturesOnRequest()) slot.replaceWith(h("button", { class: "ed-btn small", type: "button", onclick: (e) => e.currentTarget.replaceWith(lens) }, "Show the picture"));
