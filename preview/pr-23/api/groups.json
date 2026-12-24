@@ -1,0 +1,156 @@
+{
+ "groups": [
+  {
+   "iri": "https://example.org/acme/def/customer-tracking",
+   "id": "customer-tracking",
+   "module": "shipping",
+   "name": {
+    "en": "Customer tracking",
+    "nl": "Volgen door klanten"
+   },
+   "definition": {
+    "en": "The terms the tracking page shows customers, from shipping and from the warehouse."
+   },
+   "ordered": false,
+   "members": [
+    {
+     "iri": "https://example.org/acme/def/dispatch",
+     "id": "dispatch",
+     "kind": "term",
+     "name": "Dispatch",
+     "module": "warehousing",
+     "status": "approved"
+    },
+    {
+     "iri": "https://example.org/acme/def/last-mile-delivery",
+     "id": "last-mile-delivery",
+     "kind": "term",
+     "name": "Last-mile delivery",
+     "module": "shipping",
+     "status": "draft"
+    },
+    {
+     "iri": "https://example.org/acme/def/parcel",
+     "id": "parcel",
+     "kind": "term",
+     "name": "Parcel",
+     "module": "shipping",
+     "status": "approved"
+    },
+    {
+     "iri": "https://example.org/acme/def/proof-of-delivery",
+     "id": "proof-of-delivery",
+     "kind": "term",
+     "name": "Proof of delivery",
+     "module": "shipping",
+     "status": "approved"
+    },
+    {
+     "iri": "https://example.org/acme/def/shipment",
+     "id": "shipment",
+     "kind": "term",
+     "name": "Shipment",
+     "module": "shipping",
+     "status": "approved"
+    }
+   ],
+   "page": "../../g/customer-tracking.html"
+  },
+  {
+   "iri": "https://example.org/acme/def/load-carriers",
+   "id": "load-carriers",
+   "module": "shipping",
+   "name": {
+    "nl": "Ladingdragers",
+    "en": "Load carriers"
+   },
+   "definition": {
+    "en": "The things goods are stacked on or packed in for transport, as the warehouse system lists them."
+   },
+   "ordered": false,
+   "members": [
+    {
+     "iri": "https://example.org/acme/def/container",
+     "id": "container",
+     "kind": "term",
+     "name": "Container",
+     "module": "shipping",
+     "status": "approved"
+    },
+    {
+     "iri": "https://example.org/acme/def/euro-pallet",
+     "id": "euro-pallet",
+     "kind": "term",
+     "name": "Euro pallet",
+     "module": "shipping",
+     "status": "approved"
+    },
+    {
+     "iri": "https://example.org/acme/def/pallet",
+     "id": "pallet",
+     "kind": "term",
+     "name": "Pallet",
+     "module": "shipping",
+     "status": "approved"
+    }
+   ],
+   "page": "../../g/load-carriers.html"
+  },
+  {
+   "iri": "https://example.org/acme/def/warehouse-flow",
+   "id": "warehouse-flow",
+   "module": "warehousing",
+   "name": {
+    "nl": "Magazijnstroom",
+    "en": "Warehouse flow"
+   },
+   "definition": {
+    "en": "The steps an order goes through in a warehouse, in the order they happen."
+   },
+   "ordered": true,
+   "members": [
+    {
+     "iri": "https://example.org/acme/def/receiving",
+     "id": "receiving",
+     "kind": "term",
+     "name": "Receiving",
+     "module": "warehousing",
+     "status": "approved"
+    },
+    {
+     "iri": "https://example.org/acme/def/put-away",
+     "id": "put-away",
+     "kind": "term",
+     "name": "Put-away",
+     "module": "warehousing",
+     "status": "approved"
+    },
+    {
+     "iri": "https://example.org/acme/def/picking",
+     "id": "picking",
+     "kind": "term",
+     "name": "Picking",
+     "module": "warehousing",
+     "status": "approved"
+    },
+    {
+     "iri": "https://example.org/acme/def/packing",
+     "id": "packing",
+     "kind": "term",
+     "name": "Packing",
+     "module": "warehousing",
+     "status": "approved"
+    },
+    {
+     "iri": "https://example.org/acme/def/dispatch",
+     "id": "dispatch",
+     "kind": "term",
+     "name": "Dispatch",
+     "module": "warehousing",
+     "status": "approved"
+    }
+   ],
+   "page": "../../g/warehouse-flow.html"
+  }
+ ]
+}
