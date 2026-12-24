@@ -1,0 +1,85 @@
+{
+ "iri": "https://example.org/acme/def/customer-tracking",
+ "page": "g/customer-tracking.html",
+ "name": "Customer tracking",
+ "kind": "group",
+ "id": "customer-tracking",
+ "path": "vocab/shipping/_groups/customer-tracking.ttl",
+ "module": {
+  "id": "shipping",
+  "title": "Shipping"
+ },
+ "labels": {
+  "en": "Customer tracking",
+  "nl": "Volgen door klanten"
+ },
+ "definitions": {
+  "en": "The terms the tracking page shows customers, from shipping and from the warehouse."
+ },
+ "synonyms": {},
+ "ai": [],
+ "examples": {
+  "texts": {},
+  "items": []
+ },
+ "scope": {},
+ "usage": {},
+ "notes": {},
+ "history": {},
+ "sources": [],
+ "status": "",
+ "deprecated": false,
+ "replacedBy": null,
+ "replacements": [],
+ "why": "",
+ "paths": [],
+ "ordered": false,
+ "members": [
+  {
+   "iri": "https://example.org/acme/def/dispatch",
+   "name": "Dispatch",
+   "kind": "term",
+   "module": "warehousing"
+  },
+  {
+   "iri": "https://example.org/acme/def/last-mile-delivery",
+   "name": "Last-mile delivery",
+   "kind": "term",
+   "module": "shipping"
+  },
+  {
+   "iri": "https://example.org/acme/def/parcel",
+   "name": "Parcel",
+   "kind": "term",
+   "module": "shipping"
+  },
+  {
+   "iri": "https://example.org/acme/def/proof-of-delivery",
+   "name": "Proof of delivery",
+   "kind": "term",
+   "module": "shipping"
+  },
+  {
+   "iri": "https://example.org/acme/def/shipment",
+   "name": "Shipment",
+   "kind": "term",
+   "module": "shipping"
+  }
+ ],
+ "memberOf": [],
+ "terms": [],
+ "usedBy": [],
+ "nonExamples": [],
+ "stewards": [
+  "@mluttikh"
+ ],
+ "where": [
+  "Shipping"
+ ],
+ "summary": [
+  {
+   "aspect": "has",
+   "text": "Customer tracking is a group of 5 members: Dispatch, Last-mile delivery, Parcel, Proof of delivery and Shipment."
+  }
+ ]
+}

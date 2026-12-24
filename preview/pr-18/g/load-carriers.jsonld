@@ -1,0 +1,37 @@
+{
+ "@context": {
+  "acme": "https://example.org/acme/def/",
+  "skos": "http://www.w3.org/2004/02/skos/core#"
+ },
+ "@graph": [
+  {
+   "@id": "acme:load-carriers",
+   "@type": "skos:Collection",
+   "skos:prefLabel": [
+    {
+     "@value": "Load carriers",
+     "@language": "en"
+    },
+    {
+     "@value": "Ladingdragers",
+     "@language": "nl"
+    }
+   ],
+   "skos:definition": {
+    "@value": "The things goods are stacked on or packed in for transport, as the warehouse system lists them.",
+    "@language": "en"
+   },
+   "skos:member": [
+    {
+     "@id": "acme:container"
+    },
+    {
+     "@id": "acme:euro-pallet"
+    },
+    {
+     "@id": "acme:pallet"
+    }
+   ]
+  }
+ ]
+}
