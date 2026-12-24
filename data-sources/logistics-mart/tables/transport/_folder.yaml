@@ -1,7 +1,0 @@
-title: Transport
-description: >-
-  Moving goods from a shipper to a consignee, as the transport management system
-  records it.
-defaults:
-  ownership: {owner: Transport, steward: transport-data@acme.example}
-  source: {system: TMS}
