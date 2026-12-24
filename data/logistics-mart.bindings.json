@@ -15,7 +15,7 @@
   {
    "name": "acme",
    "title": "Acme Logistics Vocabulary",
-   "version": "1.0.1",
+   "version": "1.1.0",
    "site": "https://mluttikh.github.io/acme-logistics-demo/"
   }
  ],
@@ -145,7 +145,7 @@
      "role": "attribute",
      "description": "The country the party is established in, as ISO 3166-1 alpha-2.",
      "page": "tables/party.html#country_code",
-     "unbound": "pending"
+     "unbound": "external"
     }
    ]
   },
@@ -417,13 +417,18 @@
      "role": "measure",
      "description": "Units in stock at close of business.",
      "page": "tables/inventory-snapshot.html#quantity_on_hand",
+     "about": [
+      {
+       "iri": "https://example.org/acme/def/quantity-on-hand",
+       "match": "exact"
+      }
+     ],
      "unit": "pieces",
      "additivity": "semi_additive",
      "not_summed_over": [
       "snapshot_date_key"
      ],
-     "aggregate": "last",
-     "unbound": "pending"
+     "aggregate": "last"
     }
    ]
   },
@@ -728,18 +733,6 @@
      "title": "Cross-dock"
     }
    ]
-  }
- ],
- "wanted": [
-  {
-   "id": "Party.country_code",
-   "column": "mart.dim_party.country_code",
-   "description": "The country a party is established in"
-  },
-  {
-   "id": "InventorySnapshot.quantity_on_hand",
-   "column": "mart.fct_inventory_snapshot.quantity_on_hand",
-   "description": "The number of units of a SKU in stock at one moment"
   }
  ]
 }
