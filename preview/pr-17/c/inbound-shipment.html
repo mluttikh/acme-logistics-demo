@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Preview · Inbound shipment · Acme Logistics Vocabulary</title>
+<link rel="stylesheet" href="../assets/tokens.css?v=51b156c5f9">
+<link rel="stylesheet" href="../assets/style.css?v=51b156c5f9">
+<script>(function () {
+  var root = document.documentElement, dark = [], locked = false;
+  root.classList.add("js");
+  for (var i = 0; i < document.styleSheets.length; i++) {
+    var sheet = document.styleSheets[i], rules;
+    try { rules = sheet.cssRules; } catch (e) { locked = locked || /(tokens|style|editor)\.css/.test(sheet.href); continue; }
+    for (var j = 0; j < rules.length; j++) {
+      var m = rules[j].media;
+      if (m && /prefers-color-scheme:\s*dark/.test(m.mediaText)) dark.push([m, m.mediaText]);
+    }
+  }
+  function apply() {
+    var t;
+    try { t = localStorage.getItem("termloom-theme"); } catch (e) {}
+    if (locked || (t !== "light" && t !== "dark")) t = "";
+    dark.forEach(function (d) { d[0].mediaText = t ? (t === "dark" ? "all" : "not all") : d[1]; });
+    if (t) root.setAttribute("data-theme", t); else root.removeAttribute("data-theme");
+    root.style.colorScheme = t;
+    return t;
+  }
+  window.termloomTheme = function (theme) {
+    if (theme === undefined) return apply();
+    try { if (theme) localStorage.setItem("termloom-theme", theme); else localStorage.removeItem("termloom-theme"); } catch (e) {}
+    theme = apply();
+    dispatchEvent(new Event("termloom-theme"));
+    return theme;
+  };
+  window.termloomTheme.locked = locked; /* pages opened from a file: the browser keeps their rules from scripts */
+  addEventListener("storage", function (e) {
+    if (e.key === "termloom-theme") { apply(); dispatchEvent(new Event("termloom-theme")); }
+  });
+  apply();
+})();</script><script src="../assets/search.js?v=51b156c5f9" defer></script>
+<script src="../m/shipping.tree.js" defer></script><script src="../assets/app.js?v=51b156c5f9" defer></script>
+<script type="speculationrules">{"prerender": [{"where": {"and": [{"href_matches": {"pathname": "/*.html"}}, {"not": {"href_matches": {"pathname": "/edit/*"}}}, {"not": {"href_matches": {"pathname": "/*/edit/*"}}}, {"not": {"selector_matches": "[target], [download], [rel~=nofollow]"}}]}, "eagerness": "moderate"}]}</script><link rel="alternate" type="text/turtle" href="inbound-shipment.ttl">
+<link rel="alternate" type="application/ld+json" href="inbound-shipment.jsonld">
+<link rel="alternate" type="application/json" href="inbound-shipment.json">
+<link rel="alternate" type="text/markdown" href="inbound-shipment.md">
+</head>
+<body class="site has-side" data-root="../" data-v="51b156c5f9" data-mermaid="https://cdn.jsdelivr.net/npm/mermaid@12.4.1/dist/mermaid.min.js" data-mermaid-sri="sha384-z0cuOi4jvuyyFKlaE/uufTDT1IuX+FasUgwIYWcQpTQbzihEruzZs4waB7YMxREO">
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="../index.html">Acme Logistics Vocabulary</a><nav class="site-nav" aria-label="Sections">
+      <ul class="nav-list">
+        <li><a href="../terms.html">Terms</a></li>
+        <li class="nav-keep"><details class="nav-menu nav-modules">
+          <summary aria-current="page">Modules</summary>
+          <ul class="nav-menu-list">
+<li><a href="../m/shipping.html" aria-current="page">Shipping</a></li><li><a href="../m/warehousing.html">Warehousing</a></li>            <li class="nav-all"><a href="../index.html#modules">All 2 modules, with their progress</a></li>
+          </ul>
+        </details></li>        <li><a href="../a/index.html">Articles</a></li>        <li><a href="../changes.html">Changes</a></li>
+        <li class="nav-keep"><details class="nav-menu nav-explore">
+          <summary>Explore</summary>
+          <ul class="nav-menu-list">
+            <li class="js-only"><a href="../map.html">Map</a></li>            <li class="js-only"><a href="../network.html">Network</a></li>            <li><a href="../views.html">Pictures</a></li>            <li><a href="../data/index.html">Data</a></li>          </ul>
+        </details></li>      </ul>
+      <details class="nav-menu nav-more js-only" hidden>
+        <summary>More</summary>
+        <ul class="nav-menu-list nav-more-list"></ul>
+      </details>
+    </nav>
+    <div class="search js-only">
+      <input id="q" type="search" placeholder="Search terms (/ or ⌘K)" autocomplete="off" aria-label="Search terms"
+        role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="results">
+      <div class="search-pop" hidden>
+        <div class="search-facets" hidden>
+          <select id="q-module" aria-label="Only in module"></select>
+          <select id="q-status" aria-label="Only with status"></select>
+        </div>
+        <ol id="results" class="results" role="listbox" aria-label="Search results"></ol>
+      </div>
+    </div>
+    <button type="button" class="theme-toggle js-only" data-theme-now="" hidden><span data-for=""><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg>System</span><span data-for="light"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>Light</span><span data-for="dark"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>Dark</span></button>
+  </div>
+</header>
+<div class="preview-bar" role="note">
+  <div class="wrap">
+    <strong>Preview of proposal #17.</strong> This is not the official vocabulary.    <a href="../changes.html">What changed (0)</a>
+ · <a href="https://github.com/mluttikh/acme-logistics-demo/pull/17">Discuss this proposal</a> · <a href="https://mluttikh.github.io/acme-logistics-demo/">Official version</a>  </div>
+</div>
+<main class="wrap with-side">
+<nav class="side-tree js-only" aria-label="Terms in Shipping" data-module="shipping" data-kind="terms" data-current="c/inbound-shipment.html">
+  <p class="side-tree-head"><a href="../m/shipping.html">Shipping</a> <span class="muted small">terms</span></p>
+</nav>
+<div class="main-col">
+<div class="concept">
+  <div>
+  <article class="entity entity-term" data-key="https://example.org/acme/def/inbound-shipment"><nav class="crumbs" aria-label="Where it sits"><div><a href="../index.html">Home</a> › <a href="../m/shipping.html">Shipping</a> › <a href="../c/shipment.html" title="A collection of goods transported together from one shipper to one consignee under a single transport contract.">Shipment</a></div></nav>
+<div class="card-top"><div class="card-lead">
+<p class="kind"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/></svg>Term</p>
+<h1 lang="en">Inbound shipment <span class="badge s-approved"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="m16 9-5.5 5.5L8 12"/></svg>Approved</span></h1>
+<p class="definition" lang="en">A <a class="mention" href="../c/shipment.html">shipment</a> that arrives at one of our facilities from a supplier.</p>
+<p class="hatnote">Not to be confused with <a href="../c/return-shipment.html" title="A shipment sent back by a customer to one of our facilities.">Return shipment</a>. <span class="muted small">See How to use, below; a usage rule of Return shipment.</span></p>
+
+</div>
+<aside class="facts-box" aria-label="About this term"><dl><dt>Module</dt><dd><a href="../m/shipping.html">Shipping</a></dd><dt>Steward</dt><dd><a href="https://github.com/mluttikh" rel="noopener">@mluttikh</a></dd><dt>Changed</dt><dd>12 December 2026</dd><dt>Short form</dt><dd><code>acme:inbound-shipment</code></dd></dl><div class="facts-actions"><p><a href="#ask">Ask a question</a></p><details class="page-actions"><summary>Use this page</summary><div class="pa-menu"><button type="button" class="pa-item js-only" data-copy-url="inbound-shipment.md">Copy as Markdown<span class="pa-hint">As text, for a document or a chat</span></button><button type="button" class="pa-item js-only" data-copy="https://example.org/acme/def/inbound-shipment">Copy the identifier<span class="pa-hint">https://example.org/acme/def/inbound-shipment</span></button><p class="pa-row"><span class="pa-label">As data</span> <a href="inbound-shipment.md">Markdown</a> · <a href="inbound-shipment.ttl">Turtle</a> · <a href="inbound-shipment.jsonld">JSON-LD</a> · <a href="inbound-shipment.json">JSON</a></p><p class="pa-row"><span class="pa-label">On GitHub</span> <a href="https://github.com/mluttikh/acme-logistics-demo/blob/main/vocab/shipping/inbound-shipment.ttl" rel="noopener">The file</a> · <a href="https://github.com/mluttikh/acme-logistics-demo/commits/main/vocab/shipping/inbound-shipment.ttl" rel="noopener">Its history</a> · <a href="https://github.com/mluttikh/acme-logistics-demo/edit/main/vocab/shipping/inbound-shipment.ttl" rel="noopener">Edit it</a></p></div></details></div></aside>
+</div>
+<div class="part part-use"><p class="part-head">Using this term</p>
+<section class="usage"><h2>How to use</h2>
+<h3>Usage rules</h3><ul class="usage-rules" lang="en"><li>Use Inbound shipment, not <a class="mention" href="../c/return-shipment.html">Return shipment</a>, for goods from a supplier, because a return shipment comes from a customer.</li></ul>
+</section>
+<h2>Connections</h2>
+<figure class="graph-wrap lens-wrap"><div class="lens-scroll"><svg class="lens" style="min-width:578px" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 657 188" width="657" height="188" aria-hidden="true" data-focus="https://example.org/acme/def/inbound-shipment"><defs><marker id="lens-to" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" class="lens-head"/></marker></defs><path d="M245,122 C245,93 414,93 414,64" class="lens-e lens-broader"/><path d="M170,139 C135,139 135,139 100,139" class="lens-e lens-related"/><path d="M416.5,122 C416.5,93 414,93 414,64" class="lens-e lens-broader lens-context"/><path d="M579,122 C579,93 414,93 414,64" class="lens-e lens-broader lens-context"/><a href="../c/inbound-shipment.html" tabindex="-1"><g class="lens-n lens-term lens-focus" transform="translate(170,122)" data-key="https://example.org/acme/def/inbound-shipment"><title>Inbound shipment (term)</title><rect x="0" y="0" width="150" height="34" rx="7"/><text x="75" y="17" text-anchor="middle" dominant-baseline="central" class="lens-name">Inbound shipment</text></g></a><a href="../c/shipment.html" tabindex="-1"><g class="lens-n lens-term" transform="translate(371,30)" data-key="https://example.org/acme/def/shipment"><title>Shipment (term)</title><rect x="0" y="0" width="86" height="34" rx="7"/><text x="43" y="17" text-anchor="middle" dominant-baseline="central" class="lens-name">Shipment</text></g></a><a href="../c/receiving.html" tabindex="-1"><g class="lens-n lens-term" transform="translate(12,122)" data-key="https://example.org/acme/def/receiving"><title>Receiving (term)</title><rect x="0" y="0" width="88" height="34" rx="7"/><text x="44" y="17" text-anchor="middle" dominant-baseline="central" class="lens-name">Receiving</text></g></a><a href="../c/outbound-shipment.html" tabindex="-1"><g class="lens-n lens-term lens-context" transform="translate(342,122)" data-key="https://example.org/acme/def/outbound-shipment"><title>Outbound shipment (term, beside it)</title><rect x="0" y="0" width="149" height="34" rx="7"/><text x="74.5" y="17" text-anchor="middle" dominant-baseline="central" class="lens-name">Outbound shipment</text></g></a><a href="../c/return-shipment.html" tabindex="-1"><g class="lens-n lens-term lens-context" transform="translate(513,122)" data-key="https://example.org/acme/def/return-shipment"><title>Return shipment (term, beside it)</title><rect x="0" y="0" width="132" height="34" rx="7"/><text x="66" y="17" text-anchor="middle" dominant-baseline="central" class="lens-name">Return shipment</text></g></a></svg></div><figcaption><details class="lens-words"><summary>The picture in words</summary><ul class="lens-list"><li><a href="../c/inbound-shipment.html">Inbound shipment</a> is narrower than <a href="../c/shipment.html">Shipment</a></li><li><a href="../c/inbound-shipment.html">Inbound shipment</a> is related to <a href="../c/receiving.html">Receiving</a></li><li>Beside it, also narrower than <a href="../c/shipment.html">Shipment</a>: <a href="../c/outbound-shipment.html">Outbound shipment</a> and <a href="../c/return-shipment.html">Return shipment</a></li></ul></details></figcaption></figure>
+<dl class="relations"><dt>Broader</dt><dd><span class="chip chip-link"><a href="../c/shipment.html" title="A collection of goods transported together from one shipper to one consignee under a single transport contract.">Shipment</a></span></dd><dt>Related</dt><dd><span class="chip chip-link"><a href="../c/receiving.html" title="Accepting and checking goods that arrive at the warehouse.">Receiving</a></span></dd></dl>
+  <section class="in-data" aria-labelledby="data-title">
+    <h2 id="data-title">In the data</h2>
+    <p><a href="../data/logistics-mart.html">Logistics data mart</a> 1.0.0: 1 place</p>
+<ul class="data-uses">
+<li><a href="https://mluttikh.github.io/acme-logistics-mart-demo/tables/shipment.html#direction">Shipment</a> (<code>mart.fct_shipment.direction</code>) holds the code <code>IN</code> for it <span class="muted small">Owner: Transport</span></li>    </ul>  </section>
+
+<p class="ask muted small" id="ask"><span class="label">Ask about this term</span> <a href="https://github.com/mluttikh" rel="noopener">@mluttikh</a> (steward of Shipping)</p>
+</div>
+<div class="part part-ref"><p class="part-head">Reference</p>
+<h2>Other languages</h2><table class="langs"><thead><tr><th>Language</th><th>Name</th><th>Other names</th><th>Definition</th></tr></thead><tbody><tr><td>English</td><td lang="en">Inbound shipment</td><td lang="en"></td><td lang="en">A shipment that arrives at one of our facilities from a supplier.</td></tr><tr><td>Dutch</td><td lang="nl">Inkomende zending</td><td lang="nl"></td><td lang="nl">Een zending die vanaf een leverancier bij een van onze locaties aankomt.</td></tr></tbody></table>
+<details class="ref-fold history"><summary><h2>History</h2> <span class="muted small">last changed 12 December 2026</span></summary><ol class="history"><li><span class="muted small">12 December 2026</span> Usage rules on Dispatch, Shipper, Return shipment and Proof of delivery <span class="muted small">· mluttikh</span></li><li><span class="muted small">5 December 2026</span> Acme Logistics demo vocabulary <span class="muted small">· mluttikh</span></li></ol><p class="muted small">Contributors: mluttikh. <a href="https://github.com/mluttikh/acme-logistics-demo/commits/main/vocab/shipping/inbound-shipment.ttl">All changes</a></p></details>
+<details class="expert"><summary>Technical details</summary><p><span class="label">Identifier</span> <code class="iri">https://example.org/acme/def/inbound-shipment</code> <button type="button" class="copy js-only" data-copy="https://example.org/acme/def/inbound-shipment">Copy</button></p><p><span class="label">Short form</span> <code>acme:inbound-shipment</code> · <span class="label">File</span> <code>vocab/shipping/inbound-shipment.ttl</code></p><pre class="source"><code>@prefix acme: &lt;https://example.org/acme/def/&gt; .
+@prefix adms: &lt;http://www.w3.org/ns/adms#&gt; .
+@prefix admsstatus: &lt;http://purl.org/adms/status/&gt; .
+@prefix cmns-av: &lt;https://www.omg.org/spec/Commons/AnnotationVocabulary/&gt; .
+@prefix skos: &lt;http://www.w3.org/2004/02/skos/core#&gt; .
+
+acme:inbound-shipment
+    a skos:Concept ;
+    skos:prefLabel &quot;Inbound shipment&quot;@en,
+        &quot;Inkomende zending&quot;@nl ;
+    skos:definition &quot;A shipment that arrives at one of our facilities from a supplier.&quot;@en,
+        &quot;Een zending die vanaf een leverancier bij een van onze locaties aankomt.&quot;@nl ;
+    cmns-av:usageNote &quot;Use Inbound shipment, not Return shipment, for goods from a supplier, because a return shipment comes from a customer.&quot;@en ;
+    skos:broader acme:shipment ;
+    skos:related acme:receiving ;
+    skos:inScheme acme:shipping ;
+    adms:status admsstatus:Completed .
+</code></pre></details>
+</div></article>
+  </div>  <aside class="feedback" aria-labelledby="fb-title">
+<h2 id="fb-title">Is this right?</h2>    <p>This page shows a <strong>proposed</strong> version. Tell the authors what you think of it before it is accepted.</p>
+<a class="btn primary" href="https://github.com/mluttikh/acme-logistics-demo/pull/17" target="_blank" rel="noopener">Discuss this proposal</a>    <a class="btn" href="../changes.html">See everything that changes</a>
+<a class="btn" href="https://mluttikh.github.io/acme-logistics-demo/c/inbound-shipment.html">Official version of this page</a>  </aside></div>
+</div></main>
+<footer class="wrap foot">
+  <span>Acme Logistics Vocabulary · version 1.0.0 · this page: 1acb026, changed 12 December 2026</span>
+  <div class="theme-switch js-only" role="group" aria-label="Theme">
+    <button type="button" data-theme-choice="" aria-pressed="true"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg>System</button><button type="button" data-theme-choice="light" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>Light</button><button type="button" data-theme-choice="dark" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>Dark</button>
+  </div>
+  <span><a href="../feedback.html">How to give feedback</a> · <a href="../picker.html">Use these terms in your forms</a> · made with termloom 0.13.0</span>
+</footer>
+</body>
+</html>

@@ -1,0 +1,75 @@
+{
+ "@context": {
+  "acme": "https://example.org/acme/def/",
+  "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+  "skos": "http://www.w3.org/2004/02/skos/core#"
+ },
+ "@graph": [
+  {
+   "@id": "acme:warehouse-flow",
+   "@type": "skos:OrderedCollection",
+   "skos:prefLabel": [
+    {
+     "@value": "Warehouse flow",
+     "@language": "en"
+    },
+    {
+     "@value": "Magazijnstroom",
+     "@language": "nl"
+    }
+   ],
+   "skos:definition": {
+    "@value": "The steps an order goes through in a warehouse, in the order they happen.",
+    "@language": "en"
+   },
+   "skos:memberList": {
+    "@id": "_:b0"
+   }
+  },
+  {
+   "@id": "_:b0",
+   "rdf:first": {
+    "@id": "acme:receiving"
+   },
+   "rdf:rest": {
+    "@id": "_:b1"
+   }
+  },
+  {
+   "@id": "_:b1",
+   "rdf:first": {
+    "@id": "acme:put-away"
+   },
+   "rdf:rest": {
+    "@id": "_:b2"
+   }
+  },
+  {
+   "@id": "_:b2",
+   "rdf:first": {
+    "@id": "acme:picking"
+   },
+   "rdf:rest": {
+    "@id": "_:b3"
+   }
+  },
+  {
+   "@id": "_:b3",
+   "rdf:first": {
+    "@id": "acme:packing"
+   },
+   "rdf:rest": {
+    "@id": "_:b4"
+   }
+  },
+  {
+   "@id": "_:b4",
+   "rdf:first": {
+    "@id": "acme:dispatch"
+   },
+   "rdf:rest": {
+    "@id": "rdf:nil"
+   }
+  }
+ ]
+}
