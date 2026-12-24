@@ -1,1 +1,0 @@
-TermloomShard("n/th",[[104,"How goods flow through a warehouse","How goods flow through a warehouse"],[109,"Decision: one term per container size","Decision: one term per container size","The question","What we decided","Why","What it means"]]);
