@@ -1,0 +1,57 @@
+{
+ "@context": {
+  "acme": "https://example.org/acme/def/",
+  "adms": "http://www.w3.org/ns/adms#",
+  "admsstatus": "http://purl.org/adms/status/",
+  "skos": "http://www.w3.org/2004/02/skos/core#"
+ },
+ "@graph": [
+  {
+   "@id": "acme:shipping-unit",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Shipping unit",
+     "@language": "en"
+    },
+    {
+     "@value": "Verzendeenheid",
+     "@language": "nl"
+    }
+   ],
+   "skos:altLabel": [
+    {
+     "@value": "handling unit",
+     "@language": "en"
+    },
+    {
+     "@value": "logistic unit",
+     "@language": "en"
+    },
+    {
+     "@value": "ladingdrager",
+     "@language": "nl"
+    }
+   ],
+   "skos:definition": [
+    {
+     "@value": "A physical unit in which goods are handled and transported as one piece.",
+     "@language": "en"
+    },
+    {
+     "@value": "Een fysieke eenheid waarin goederen als één geheel worden behandeld en vervoerd.",
+     "@language": "nl"
+    }
+   ],
+   "skos:topConceptOf": {
+    "@id": "acme:shipping"
+   },
+   "skos:inScheme": {
+    "@id": "acme:shipping"
+   },
+   "adms:status": {
+    "@id": "admsstatus:Completed"
+   }
+  }
+ ]
+}

@@ -1,0 +1,1 @@
+TermloomShard("n/te",[[34,"Cross-dock","Crossdock","cross-docking terminal"],[79,"Twenty-foot container","Twintigvoetscontainer","20ft container","TEU"],[109,"Decision: one term per container size","Decision: one term per container size","The question","What we decided","Why","What it means"]]);

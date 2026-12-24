@@ -1,0 +1,1 @@
+TermloomShard("n/rd",[[85,"mart.dim_party.party_name","party_name","rdfs:label"],[94,"mart.dim_carrier.carrier_name","carrier_name","rdfs:label"],[100,"mart.dim_warehouse.warehouse_name","warehouse_name","rdfs:label"],[118,"mart.dim_transport_mode.transport_mode_name","transport_mode_name","rdfs:label"]]);
