@@ -9,13 +9,16 @@
   "schema": "mart",
   "repository": "https://github.com/mluttikh/acme-logistics-mart-demo",
   "site": "https://mluttikh.github.io/acme-logistics-mart-demo/",
+  "links": {
+   "edit-form": "edit/#/at/{place}"
+  },
   "producer": "varda"
  },
  "ontologies": [
   {
    "name": "acme",
    "title": "Acme Logistics Vocabulary",
-   "version": "1.1.0",
+   "version": "1.1.1",
    "site": "https://mluttikh.github.io/acme-logistics-demo/"
   }
  ],
