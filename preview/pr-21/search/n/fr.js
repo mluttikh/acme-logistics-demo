@@ -1,1 +1,0 @@
-TermloomShard("n/fr",[[41,"Air transport","Luchtvervoer","air freight","AIR"],[46,"Sea transport","Zeevervoer","maritime transport","ocean freight","SEA"],[51,"Rail transport","Spoorvervoer","rail freight","RAIL"]]);
