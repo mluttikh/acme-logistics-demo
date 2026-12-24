@@ -69,4 +69,4 @@ external:
 data:
   - name: logistics-mart
     title: Logistics data mart
-    manifest: data-sources/logistics-mart/bindings.json
+    manifest: https://mluttikh.github.io/acme-logistics-mart-demo/bindings.json

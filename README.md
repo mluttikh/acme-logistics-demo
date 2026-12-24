@@ -6,6 +6,10 @@ This repository is the single source of truth for the vocabulary. It is stored a
 files, one term per file, and published as a website where anyone can browse it and give feedback.
 The Shipping module also has an ontology: OWL classes and properties in `vocab/shipping/_ontology/`.
 
+The [Acme Logistics data mart](https://github.com/mluttikh/acme-logistics-mart-demo) uses these terms to say
+what its tables and columns mean. `termloom data pull` keeps a copy of what it publishes in `data/`, and the
+page of each term links to the tables that hold it.
+
 ## For domain experts
 
 Open the website, find a term and use the buttons **Comment**, **Suggest a change** or
