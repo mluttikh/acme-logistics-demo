@@ -1,4 +1,5 @@
 {
+ "@context": "https://mluttikh.github.io/termloom/schemas/binding-manifest-1.context.json",
  "format": "binding-manifest/1",
  "source": {
   "name": "logistics-mart",
@@ -731,10 +732,12 @@
  ],
  "wanted": [
   {
+   "id": "Party.country_code",
    "column": "mart.dim_party.country_code",
    "description": "The country a party is established in"
   },
   {
+   "id": "InventorySnapshot.quantity_on_hand",
    "column": "mart.fct_inventory_snapshot.quantity_on_hand",
    "description": "The number of units of a SKU in stock at one moment"
   }
