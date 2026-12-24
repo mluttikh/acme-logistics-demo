@@ -1,0 +1,56 @@
+{
+ "iri": "https://example.org/acme/id/air",
+ "page": "i/air.html",
+ "name": "Air",
+ "kind": "individual",
+ "id": "air",
+ "path": "vocab/shipping/_individuals/air.ttl",
+ "module": {
+  "id": "shipping",
+  "title": "Shipping"
+ },
+ "labels": {
+  "en": "Air"
+ },
+ "definitions": {
+  "en": "Transport by aircraft."
+ },
+ "synonyms": {},
+ "ai": [],
+ "examples": {
+  "texts": {},
+  "items": []
+ },
+ "scope": {},
+ "usage": {},
+ "notes": {},
+ "history": {},
+ "sources": [],
+ "status": "approved",
+ "deprecated": false,
+ "replacedBy": null,
+ "replacements": [],
+ "why": "",
+ "paths": [],
+ "terms": [],
+ "types": [
+  "https://example.org/acme/def/ontology/TransportMode"
+ ],
+ "values": [],
+ "sameAs": [],
+ "differentFrom": [],
+ "usedBy": [],
+ "nonExamples": [],
+ "stewards": [
+  "@mluttikh"
+ ],
+ "where": [
+  "Shipping"
+ ],
+ "summary": [
+  {
+   "aspect": "is",
+   "text": "Air is a Transport mode."
+  }
+ ]
+}
