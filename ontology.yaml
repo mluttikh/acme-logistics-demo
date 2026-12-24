@@ -7,7 +7,7 @@ base_iri: https://example.org/acme/def/
 prefix: acme
 
 # The version of the last release (termloom release prepare sets it).
-version: 1.0.0
+version: 1.0.1
 
 # The first language is the default. Add more for translations, e.g. [en, nl, de].
 languages: [en, nl]
