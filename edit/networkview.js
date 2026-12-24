@@ -11,8 +11,8 @@
 //   the most connected dot; then Right and Left go through its connections one by one (each said in words
 //   in an aria-live region), Enter goes to the one said, Escape goes back; + and − zoom; Home shows all.
 // - It is never the only way: under it, what needs attention is listed in words, each linked to its page.
-import { zoomGestures } from "./gestures.js?v=51b156c5f9";
-import { networkColours, NETWORK_MODES, ALONE, NO_DEFINITION, DRAFT, networkPieces } from "./network.js?v=51b156c5f9";
+import { zoomGestures } from "./gestures.js?v=551d3b2227";
+import { networkColours, NETWORK_MODES, ALONE, NO_DEFINITION, DRAFT, networkPieces } from "./network.js?v=551d3b2227";
 
 const CATEGORY_COLOURS = {
   health: ["--good", "--warn", "--bad"],

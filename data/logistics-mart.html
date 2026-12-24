@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Logistics data mart · Data · Acme Logistics Vocabulary</title>
-<link rel="stylesheet" href="../assets/tokens.css?v=51b156c5f9">
-<link rel="stylesheet" href="../assets/style.css?v=51b156c5f9">
+<link rel="stylesheet" href="../assets/tokens.css?v=551d3b2227">
+<link rel="stylesheet" href="../assets/style.css?v=551d3b2227">
 <script>(function () {
   var root = document.documentElement, dark = [], locked = false;
   root.classList.add("js");
@@ -38,10 +38,10 @@
     if (e.key === "termloom-theme") { apply(); dispatchEvent(new Event("termloom-theme")); }
   });
   apply();
-})();</script><script src="../assets/search.js?v=51b156c5f9" defer></script>
-<script src="../assets/app.js?v=51b156c5f9" defer></script>
+})();</script><script src="../assets/search.js?v=551d3b2227" defer></script>
+<script src="../assets/app.js?v=551d3b2227" defer></script>
 <script type="speculationrules">{"prerender": [{"where": {"and": [{"href_matches": {"pathname": "/*.html"}}, {"not": {"href_matches": {"pathname": "/edit/*"}}}, {"not": {"href_matches": {"pathname": "/*/edit/*"}}}, {"not": {"selector_matches": "[target], [download], [rel~=nofollow]"}}]}, "eagerness": "moderate"}]}</script></head>
-<body class="site" data-root="../" data-v="51b156c5f9" data-mermaid="https://cdn.jsdelivr.net/npm/mermaid@12.4.1/dist/mermaid.min.js" data-mermaid-sri="sha384-z0cuOi4jvuyyFKlaE/uufTDT1IuX+FasUgwIYWcQpTQbzihEruzZs4waB7YMxREO">
+<body class="site" data-root="../" data-v="551d3b2227" data-mermaid="https://cdn.jsdelivr.net/npm/mermaid@12.4.1/dist/mermaid.min.js" data-mermaid-sri="sha384-z0cuOi4jvuyyFKlaE/uufTDT1IuX+FasUgwIYWcQpTQbzihEruzZs4waB7YMxREO">
 <header class="top">
   <div class="wrap top-inner">
     <a class="brand" href="../index.html">Acme Logistics Vocabulary</a><nav class="site-nav" aria-label="Sections">
@@ -84,27 +84,27 @@
 <table class="plain">
   <thead><tr><th>Table</th><th>Owner</th><th>Kind</th><th>Each row</th><th>What it holds</th></tr></thead>
   <tbody>
-    <tr><td><a href="../data/logistics-mart/mart.dim_carrier.html">Carrier</a><br><code>mart.dim_carrier</code></td><td>Transport</td><td>Dimension</td><td>is <a href="../o/Carrier.html">Carrier</a></td>
+    <tr><td><a href="https://mluttikh.github.io/acme-logistics-mart-demo/tables/carrier.html">Carrier</a><br><code>mart.dim_carrier</code></td><td>Transport</td><td>Dimension</td><td>is <a href="../o/Carrier.html">Carrier</a></td>
 <td>A transport company that moves shipments for Acme.</td></tr>
-    <tr><td><a href="../data/logistics-mart/mart.dim_date.html">Date</a><br><code>mart.dim_date</code></td><td>Data platform</td><td>Dimension</td><td></td>
+    <tr><td><a href="https://mluttikh.github.io/acme-logistics-mart-demo/tables/date.html">Date</a><br><code>mart.dim_date</code></td><td>Data platform</td><td>Dimension</td><td></td>
 <td>The calendar, one row per day.</td></tr>
-    <tr><td><a href="../data/logistics-mart/mart.dim_party.html">Party</a><br><code>mart.dim_party</code></td><td>Customer care</td><td>Dimension</td><td>is <a href="../o/Party.html">Party</a></td>
+    <tr><td><a href="https://mluttikh.github.io/acme-logistics-mart-demo/tables/party.html">Party</a><br><code>mart.dim_party</code></td><td>Customer care</td><td>Dimension</td><td>is <a href="../o/Party.html">Party</a></td>
 <td>A person or organisation that sends or receives shipments.</td></tr>
-    <tr><td><a href="../data/logistics-mart/mart.dim_shipping_unit_type.html">Shipping unit type</a><br><code>mart.dim_shipping_unit_type</code></td><td>Transport</td><td>Dimension</td><td>the same as <a href="../c/shipping-unit.html">Shipping unit</a></td>
+    <tr><td><a href="https://mluttikh.github.io/acme-logistics-mart-demo/tables/shipping-unit-type.html">Shipping unit type</a><br><code>mart.dim_shipping_unit_type</code></td><td>Transport</td><td>Dimension</td><td>the same as <a href="../c/shipping-unit.html">Shipping unit</a></td>
 <td>The kind of physical unit goods travel in.</td></tr>
-    <tr><td><a href="../data/logistics-mart/mart.dim_sku.html">SKU</a><br><code>mart.dim_sku</code></td><td>Warehousing</td><td>Dimension</td><td>the same as <a href="../c/stock-keeping-unit.html">Stock-keeping unit</a></td>
+    <tr><td><a href="https://mluttikh.github.io/acme-logistics-mart-demo/tables/sku.html">SKU</a><br><code>mart.dim_sku</code></td><td>Warehousing</td><td>Dimension</td><td>the same as <a href="../c/stock-keeping-unit.html">Stock-keeping unit</a></td>
 <td>A product as Acme stocks it.</td></tr>
-    <tr><td><a href="../data/logistics-mart/mart.dim_storage_location.html">Storage location</a><br><code>mart.dim_storage_location</code></td><td>Warehousing</td><td>Dimension</td><td>the same as <a href="../c/storage-location.html">Storage location</a></td>
+    <tr><td><a href="https://mluttikh.github.io/acme-logistics-mart-demo/tables/storage-location.html">Storage location</a><br><code>mart.dim_storage_location</code></td><td>Warehousing</td><td>Dimension</td><td>the same as <a href="../c/storage-location.html">Storage location</a></td>
 <td>A place in a warehouse where stock is kept.</td></tr>
-    <tr><td><a href="../data/logistics-mart/mart.dim_transport_mode.html">Transport mode</a><br><code>mart.dim_transport_mode</code></td><td>Transport</td><td>Dimension</td><td>is <a href="../o/TransportMode.html">Transport mode</a></td>
+    <tr><td><a href="https://mluttikh.github.io/acme-logistics-mart-demo/tables/transport-mode.html">Transport mode</a><br><code>mart.dim_transport_mode</code></td><td>Transport</td><td>Dimension</td><td>is <a href="../o/TransportMode.html">Transport mode</a></td>
 <td>The means by which a shipment is moved.</td></tr>
-    <tr><td><a href="../data/logistics-mart/mart.dim_warehouse.html">Warehouse</a><br><code>mart.dim_warehouse</code></td><td>Warehousing</td><td>Dimension</td><td>the same as <a href="../c/warehouse.html">Warehouse</a></td>
+    <tr><td><a href="https://mluttikh.github.io/acme-logistics-mart-demo/tables/warehouse.html">Warehouse</a><br><code>mart.dim_warehouse</code></td><td>Warehousing</td><td>Dimension</td><td>the same as <a href="../c/warehouse.html">Warehouse</a></td>
 <td>A building where Acme stores and handles goods.</td></tr>
-    <tr><td><a href="../data/logistics-mart/mart.fct_inventory_snapshot.html">Stock per day</a><br><code>mart.fct_inventory_snapshot</code></td><td>Warehousing</td><td>Fact table</td><td>close to <a href="../c/inventory.html">Inventory</a></td>
+    <tr><td><a href="https://mluttikh.github.io/acme-logistics-mart-demo/tables/inventory-snapshot.html">Stock per day</a><br><code>mart.fct_inventory_snapshot</code></td><td>Warehousing</td><td>Fact table</td><td>close to <a href="../c/inventory.html">Inventory</a></td>
 <td>Stock of each SKU in each storage location, at the close of each day.</td></tr>
-    <tr><td><a href="../data/logistics-mart/mart.fct_shipment.html">Shipment</a><br><code>mart.fct_shipment</code></td><td>Transport</td><td>Fact table</td><td>is <a href="../o/Shipment.html">Shipment</a></td>
+    <tr><td><a href="https://mluttikh.github.io/acme-logistics-mart-demo/tables/shipment.html">Shipment</a><br><code>mart.fct_shipment</code></td><td>Transport</td><td>Fact table</td><td>is <a href="../o/Shipment.html">Shipment</a></td>
 <td>A shipment handed to a carrier.</td></tr>
-    <tr><td><a href="../data/logistics-mart/mart.fct_shipment_unit.html">Shipment unit</a><br><code>mart.fct_shipment_unit</code></td><td>Transport</td><td>Fact table</td><td>is <a href="../o/ShippingUnit.html">Shipping unit</a></td>
+    <tr><td><a href="https://mluttikh.github.io/acme-logistics-mart-demo/tables/shipment-unit.html">Shipment unit</a><br><code>mart.fct_shipment_unit</code></td><td>Transport</td><td>Fact table</td><td>is <a href="../o/ShippingUnit.html">Shipping unit</a></td>
 <td>A physical unit (pallet, container, parcel) in a shipment.</td></tr>
   </tbody>
 </table>
@@ -113,7 +113,7 @@
 <ul><li><code>mart.dim_party.country_code</code>: The country a party is established in</li><li><code>mart.fct_inventory_snapshot.quantity_on_hand</code>: The number of units of a SKU in stock at one moment</li></ul>
 </main>
 <footer class="wrap foot">
-  <span>Acme Logistics Vocabulary · version 1.0.0 (fdc79c9) · built 2026-12-24</span>
+  <span>Acme Logistics Vocabulary · version 1.0.1 (c7eba9a) · built 2026-12-24</span>
   <div class="theme-switch js-only" role="group" aria-label="Theme">
     <button type="button" data-theme-choice="" aria-pressed="true"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg>System</button><button type="button" data-theme-choice="light" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>Light</button><button type="button" data-theme-choice="dark" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>Dark</button>
   </div>

@@ -3,10 +3,10 @@
 // text null to delete) for one commit, plus words for the person to check first. Nothing is saved here. What happens
 // to a term itself is a named edit (edits.js), made as its form does; what points to the term is updated here.
 
-import { NS, iri, lit, termKey } from "./turtle.js?v=51b156c5f9";
-import { closureOf } from "./model.js?v=51b156c5f9";
-import { Draft, Edits } from "./edits.js?v=51b156c5f9";
-import { replaceMember } from "./groups.js?v=51b156c5f9";
+import { NS, iri, lit, termKey } from "./turtle.js?v=551d3b2227";
+import { closureOf } from "./model.js?v=551d3b2227";
+import { Draft, Edits } from "./edits.js?v=551d3b2227";
+import { replaceMember } from "./groups.js?v=551d3b2227";
 
 const SKOS = (n) => NS.skos + n;
 const STATUS = NS.adms + "status";
