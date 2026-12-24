@@ -1,13 +1,13 @@
 // The board: a module's terms by status, dragged from one to the other.
 
-import { ConflictError } from "./backends.js?v=521a9f4e04";
-import { reportChecks } from "./checking.js?v=521a9f4e04";
-import { moduleHead } from "./modulehead.js?v=521a9f4e04";
-import { renderTree, route } from "./nav.js?v=521a9f4e04";
-import { refreshChanges } from "./saving.js?v=521a9f4e04";
-import { B, canWrite, changed, S, setState, V } from "./state.js?v=521a9f4e04";
-import { feedbackBadge } from "./treeview.js?v=521a9f4e04";
-import { $, failed, h, notice, toast } from "./ui.js?v=521a9f4e04";
+import { ConflictError } from "./backends.js?v=e52341dc18";
+import { reportChecks } from "./checking.js?v=e52341dc18";
+import { moduleHead } from "./modulehead.js?v=e52341dc18";
+import { renderTree, route } from "./nav.js?v=e52341dc18";
+import { refreshChanges } from "./saving.js?v=e52341dc18";
+import { B, canWrite, changed, S, setState, V } from "./state.js?v=e52341dc18";
+import { feedbackBadge } from "./treeview.js?v=e52341dc18";
+import { $, failed, h, notice, toast } from "./ui.js?v=e52341dc18";
 
 const BOARD_PAGE = 50; // cards per board column drawn at a time
 

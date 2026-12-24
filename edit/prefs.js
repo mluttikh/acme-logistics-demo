@@ -1,9 +1,9 @@
 // Each person's choices, kept in this browser: Essentials or Full view, how dense the rows are, and the pictures.
 
-import { renderTree, route } from "./nav.js?v=521a9f4e04";
-import { closeButton, dialog } from "./parts.js?v=521a9f4e04";
-import { O, S, V } from "./state.js?v=521a9f4e04";
-import { $, h, MOD, toast } from "./ui.js?v=521a9f4e04";
+import { renderTree, route } from "./nav.js?v=e52341dc18";
+import { closeButton, dialog } from "./parts.js?v=e52341dc18";
+import { O, S, V } from "./state.js?v=e52341dc18";
+import { $, h, MOD, toast } from "./ui.js?v=e52341dc18";
 
 /** The terms, classes and individuals opened last (at most 8, newest first), kept in this browser per
  * vocabulary: the Workspace and the palette offer them, to go back to without searching. */
@@ -50,7 +50,7 @@ export const essentials = () => { try { return localStorage.getItem(VIEW_KEY) ==
 export const ESSENTIALS_HIDES = [
   ["In the ontology", "The classes that model the term, for data and AI. Shown when it has one.", "In the ontology"],
   ["Used by", "What refers to the term: other terms, classes and data. Check it before changing what a term means.", "Used by"],
-  ["Technical details", "The identifier, the file and the term as it will be saved (Turtle).", "Technical details"],
+  ["Technical details", "The identifier, the file, and what it says that the form has no field for. Also the File tab beside the form.", "Technical details"],
   ["Module", "Moving a term to another module.", null],
   ["Merge, move a branch, change the identifier, delete", "The structural actions. They stay in More actions, marked \"Full view\", and say where to find them.", null],
 ];

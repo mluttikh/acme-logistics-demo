@@ -1,35 +1,35 @@
 // The ontology's screens: a module's classes and properties, their connections and map, and the form of a class,
 // property or individual.
 
-import { ConflictError } from "./backends.js?v=521a9f4e04";
-import { askRename } from "./bulkview.js?v=521a9f4e04";
-import { dataVerdict, reportChecks } from "./checking.js?v=521a9f4e04";
-import { chips } from "./chips.js?v=521a9f4e04";
-import { facetDatatype } from "./expressions.js?v=521a9f4e04";
-import { checksSection, expressionBox, facetRows, inheritedRules, newRule } from "./expressionview.js?v=521a9f4e04";
-import { readView } from "./facets.js?v=521a9f4e04";
-import { pictureSaving, saveViewDialog } from "./facetsview.js?v=521a9f4e04";
-import { TITLES } from "./fields.js?v=521a9f4e04";
+import { ConflictError } from "./backends.js?v=e52341dc18";
+import { askRename } from "./bulkview.js?v=e52341dc18";
+import { dataVerdict, reportChecks } from "./checking.js?v=e52341dc18";
+import { chips } from "./chips.js?v=e52341dc18";
+import { facetDatatype } from "./expressions.js?v=e52341dc18";
+import { checksSection, expressionBox, facetRows, inheritedRules, newRule } from "./expressionview.js?v=e52341dc18";
+import { readView } from "./facets.js?v=e52341dc18";
+import { pictureSaving, saveViewDialog } from "./facetsview.js?v=e52341dc18";
+import { TITLES } from "./fields.js?v=e52341dc18";
 import { assistBox, discard, effectsBox, HOW_MANY, howManyField, liveSummary, markDirty, trackVisits, updateFormState,
-  usedBySection } from "./formview.js?v=521a9f4e04";
-import { changedFields, renderInspector, statusMark } from "./inspectorview.js?v=521a9f4e04";
-import { kindOf } from "./lens.js?v=521a9f4e04";
-import { lensView } from "./lensview.js?v=521a9f4e04";
-import { mapTree } from "./map.js?v=521a9f4e04";
-import { mapView } from "./mapview.js?v=521a9f4e04";
-import { slugify } from "./model.js?v=521a9f4e04";
-import { moduleHead } from "./modulehead.js?v=521a9f4e04";
-import { go, itemHref, pageCtx, pageHash, readLink, renderTree } from "./nav.js?v=521a9f4e04";
-import { CHARACTERISTICS, classId, classIndex, KIND_NAMES, propertyId } from "./ontology.js?v=521a9f4e04";
-import { addHelp, breadcrumbs, copyLink, foldSections, kindLine, moreMenu, plural, renderMessage } from "./parts.js?v=521a9f4e04";
-import { remember, slowWay } from "./prefs.js?v=521a9f4e04";
+  usedBySection } from "./formview.js?v=e52341dc18";
+import { changedFields, renderInspector, statusMark } from "./inspectorview.js?v=e52341dc18";
+import { kindOf } from "./lens.js?v=e52341dc18";
+import { lensView } from "./lensview.js?v=e52341dc18";
+import { mapTree } from "./map.js?v=e52341dc18";
+import { mapView } from "./mapview.js?v=e52341dc18";
+import { slugify } from "./model.js?v=e52341dc18";
+import { moduleHead } from "./modulehead.js?v=e52341dc18";
+import { go, itemHref, pageCtx, pageHash, readLink, renderTree } from "./nav.js?v=e52341dc18";
+import { CHARACTERISTICS, classId, classIndex, KIND_NAMES, propertyId } from "./ontology.js?v=e52341dc18";
+import { addHelp, breadcrumbs, copyLink, foldSections, kindLine, moreMenu, plural, renderMessage } from "./parts.js?v=e52341dc18";
+import { remember, slowWay } from "./prefs.js?v=e52341dc18";
 import { changesNow, nothingToSave, refreshChanges, removedOf, saveButtons, savedAt, savedNote, saveFirst, saveStatus,
-  saveThen } from "./saving.js?v=521a9f4e04";
+  saveThen } from "./saving.js?v=e52341dc18";
 import { B, canWrite, changed, editor, langName, moduleOf, moduleTitle, O, S, setState, SHP, snapshotFiles, V, views,
-  what } from "./state.js?v=521a9f4e04";
-import { NS } from "./turtle.js?v=521a9f4e04";
-import { $, clone, failed, h, notice, plainError, toast } from "./ui.js?v=521a9f4e04";
-import { picker, SOURCES } from "./widgets.js?v=521a9f4e04";
+  what } from "./state.js?v=e52341dc18";
+import { NS } from "./turtle.js?v=e52341dc18";
+import { $, clone, failed, h, notice, plainError, toast } from "./ui.js?v=e52341dc18";
+import { picker, SOURCES } from "./widgets.js?v=e52341dc18";
 
 /** What a class's, property's or individual's folded sections hold (foldSections). */
 function itemSummaries(form, others) {
@@ -165,7 +165,7 @@ export function openNewItem(moduleId, kind, opts) {
 export function renderItemForm() {
   if (editor) editor.howMany = null; // made again by howManyField for a relationship
   const { form } = editor;
-  renderInspector(form.isNew ? null : form.iri, editor.file.path);
+  renderInspector(form.isNew ? null : form.iri, editor.file.path, { form: true });
   const lang = S.defaultLanguage;
   const ro = editor.readOnly;
   const isClass = form.kind === "class";
@@ -189,15 +189,11 @@ export function renderItemForm() {
   const idInput = h("input", { class: "ed-input", value: editor.id, disabled: ro || !form.isNew, name: "id",
     oninput: (e) => { editor.id = e.target.value.trim(); editor.idTouched = true; markDirty(); } });
 
-  const source = h("pre", { class: "ed-source" });
-  const sourceBox = h("details", { class: "ed-section", ontoggle: updateFormState },
+  const detailsBox = h("details", { class: "ed-section" },
     h("summary", {}, h("strong", {}, "Technical details")),
     h("div", { class: "ed-grid2", style: "margin-top:12px" },
       field("Identifier", form.isNew ? `Part of the ${what(form.kind)}'s web address; can't be changed later.` : `Part of the ${what(form.kind)}'s web address.`, idInput, "id"),
-      field("File", "", h("input", { class: "ed-input", value: editor.file.path || "(new file)", disabled: true }))),
-    h("span", { class: "ed-hint", style: "margin-top:10px" }, "The file as it will be saved (Turtle):"), source);
-  editor.source = source;
-  editor.sourceBox = sourceBox;
+      field("File", "", h("input", { class: "ed-input", value: editor.file.path || "(new file)", disabled: true }))));
   const problems = h("ul", { class: "ed-problems", "aria-live": "polite" });
   editor.problemsEl = problems;
   const saveBtn = h("button", { class: "ed-btn primary", type: "button", onclick: (e) => { slowWay(e, "save"); saveThen(saveItem); } }, form.isNew ? `Add ${what(form.kind)}` : "Save");
@@ -332,7 +328,7 @@ export function renderItemForm() {
     h("p", { class: "ed-sub" }, form.isNew ? "Fill in at least a name; a definition helps everyone."
       : [moduleTitle(form.module), " · ", readLink(form.iri), view ? " · " : "", view]),
     liveSummary(),
-    ...sections, sourceBox, effectsBox(), problems,
+    ...sections, detailsBox, effectsBox(), problems,
     ro ? h("p", { class: "muted" }, B ? `You can't change this ${what(form.kind)} here.` : ["Viewing only. ", h("a", { href: "#signin" }, "Sign in"), " to make changes."])
       : h("div", { class: "ed-actions" }, ...saveButtons(saveBtn, saveItem),
         h("button", { class: "ed-btn", type: "button", onclick: discard }, form.isNew ? "Cancel" : "Undo changes"),

@@ -1,11 +1,11 @@
 // Settings: this person's choices, then the project's (ontology.yaml).
 
-import { CHANGES_KEY, INSPECTOR_KEY, showingChanges } from "./inspectorview.js?v=521a9f4e04";
-import { closeButton, dialog, DOCS } from "./parts.js?v=521a9f4e04";
-import { compact, essentials, PICTURES_KEY, picturesOnRequest, setDensity, setView, TIPS_KEY } from "./prefs.js?v=521a9f4e04";
-import { SAVE_KEY, submitAfter } from "./saving.js?v=521a9f4e04";
-import { B, S } from "./state.js?v=521a9f4e04";
-import { $, h, icon, toast } from "./ui.js?v=521a9f4e04";
+import { CHANGES_KEY, INSPECTOR_KEY, showingChanges } from "./inspectorview.js?v=e52341dc18";
+import { closeButton, dialog, DOCS } from "./parts.js?v=e52341dc18";
+import { compact, essentials, PICTURES_KEY, picturesOnRequest, setDensity, setView, TIPS_KEY } from "./prefs.js?v=e52341dc18";
+import { SAVE_KEY, submitAfter } from "./saving.js?v=e52341dc18";
+import { B, S } from "./state.js?v=e52341dc18";
+import { $, h, icon, toast } from "./ui.js?v=e52341dc18";
 
 // -- Settings: this person's choices, then the project's (ontology.yaml) --------------------------------
 
@@ -55,7 +55,7 @@ export function renderSettings(query = "") {
       [["save", "Save"], ["submit", "Save and submit"]], submitAfter() ? "submit" : "save", (v) => keep(SAVE_KEY, v === "submit", "submit")) : null,
     choice("Show changes", "Marks what differs from the published version at each field of a term's form, with what it was.",
       [["off", "Off"], ["on", "On"]], showingChanges() ? "on" : "off", (v) => keep(CHANGES_KEY, v === "on", "on")),
-    choice("Side panel", "Beside a term: its checks, feedback, proposals and history.", [["open", "Open"], ["closed", "Closed"]],
+    choice("Side panel", "Beside a term: its checks, feedback, proposals and history, and beside its form the page as you change it.", [["open", "Open"], ["closed", "Closed"]],
       inspectorClosed ? "closed" : "open", (v) => keep(INSPECTOR_KEY, v === "closed", "closed")),
     { words: "Tips shortcut again", el: h("div", { class: "ed-setting" },
       h("div", { class: "ed-setting-text" }, h("h3", {}, "Tips"), h("p", { class: "muted small" }, "After the third click on a button with a shortcut, a tip says the shortcut, once.")),

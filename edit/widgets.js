@@ -1,17 +1,17 @@
 // The parts forms are made of: chips, lists of texts, sources, notes, examples and the picker of terms or classes.
 
-import { oneSided, whereWords } from "./contrasts.js?v=521a9f4e04";
-import { fieldNamed, TITLES } from "./fields.js?v=521a9f4e04";
-import { markDirty } from "./formview.js?v=521a9f4e04";
-import { peek } from "./inspectorview.js?v=521a9f4e04";
-import { isWebAddress, LINK_KINDS, textsOf } from "./model.js?v=521a9f4e04";
-import { addTerm, itemHref } from "./nav.js?v=521a9f4e04";
-import { KIND_NAMES } from "./ontology.js?v=521a9f4e04";
-import { termTexts } from "./page.js?v=521a9f4e04";
-import { atStage, canWrite, editor, langName, moduleTitle, O, S, V } from "./state.js?v=521a9f4e04";
-import { NS } from "./turtle.js?v=521a9f4e04";
-import { h, markActive } from "./ui.js?v=521a9f4e04";
-import { length, LIMITS } from "./usage.js?v=521a9f4e04";
+import { oneSided, whereWords } from "./contrasts.js?v=e52341dc18";
+import { fieldNamed, TITLES } from "./fields.js?v=e52341dc18";
+import { markDirty } from "./formview.js?v=e52341dc18";
+import { peek } from "./inspectorview.js?v=e52341dc18";
+import { isWebAddress, LINK_KINDS, textsOf } from "./model.js?v=e52341dc18";
+import { addTerm, itemHref } from "./nav.js?v=e52341dc18";
+import { KIND_NAMES } from "./ontology.js?v=e52341dc18";
+import { termTexts } from "./page.js?v=e52341dc18";
+import { atStage, canWrite, editor, langName, moduleTitle, O, S, V } from "./state.js?v=e52341dc18";
+import { NS } from "./turtle.js?v=e52341dc18";
+import { h, markActive } from "./ui.js?v=e52341dc18";
+import { length, LIMITS } from "./usage.js?v=e52341dc18";
 
 /** The usage rules of a term in one language: one text each, with its length, and patterns to start from. */
 const USAGE_PATTERNS = [
