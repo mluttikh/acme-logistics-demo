@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Preview · Container · Acme Logistics Vocabulary</title>
+<link rel="stylesheet" href="../assets/tokens.css?v=551d3b2227">
+<link rel="stylesheet" href="../assets/style.css?v=551d3b2227">
+<script>(function () {
+  var root = document.documentElement, dark = [], locked = false;
+  root.classList.add("js");
+  for (var i = 0; i < document.styleSheets.length; i++) {
+    var sheet = document.styleSheets[i], rules;
+    try { rules = sheet.cssRules; } catch (e) { locked = locked || /(tokens|style|editor)\.css/.test(sheet.href); continue; }
+    for (var j = 0; j < rules.length; j++) {
+      var m = rules[j].media;
+      if (m && /prefers-color-scheme:\s*dark/.test(m.mediaText)) dark.push([m, m.mediaText]);
+    }
+  }
+  function apply() {
+    var t;
+    try { t = localStorage.getItem("termloom-theme"); } catch (e) {}
+    if (locked || (t !== "light" && t !== "dark")) t = "";
+    dark.forEach(function (d) { d[0].mediaText = t ? (t === "dark" ? "all" : "not all") : d[1]; });
+    if (t) root.setAttribute("data-theme", t); else root.removeAttribute("data-theme");
+    root.style.colorScheme = t;
+    return t;
+  }
+  window.termloomTheme = function (theme) {
+    if (theme === undefined) return apply();
+    try { if (theme) localStorage.setItem("termloom-theme", theme); else localStorage.removeItem("termloom-theme"); } catch (e) {}
+    theme = apply();
+    dispatchEvent(new Event("termloom-theme"));
+    return theme;
+  };
+  window.termloomTheme.locked = locked; /* pages opened from a file: the browser keeps their rules from scripts */
+  addEventListener("storage", function (e) {
+    if (e.key === "termloom-theme") { apply(); dispatchEvent(new Event("termloom-theme")); }
+  });
+  apply();
+})();</script><script src="../assets/search.js?v=551d3b2227" defer></script>
+<script src="../m/shipping.tree.js" defer></script><script src="../assets/app.js?v=551d3b2227" defer></script>
+<script type="speculationrules">{"prerender": [{"where": {"and": [{"href_matches": {"pathname": "/*.html"}}, {"not": {"href_matches": {"pathname": "/edit/*"}}}, {"not": {"href_matches": {"pathname": "/*/edit/*"}}}, {"not": {"selector_matches": "[target], [download], [rel~=nofollow]"}}]}, "eagerness": "moderate"}]}</script><link rel="alternate" type="text/turtle" href="Container.ttl">
+<link rel="alternate" type="application/ld+json" href="Container.jsonld">
+<link rel="alternate" type="application/json" href="Container.json">
+<link rel="alternate" type="text/markdown" href="Container.md">
+</head>
+<body class="site has-side" data-root="../" data-v="551d3b2227" data-mermaid="https://cdn.jsdelivr.net/npm/mermaid@12.4.1/dist/mermaid.min.js" data-mermaid-sri="sha384-z0cuOi4jvuyyFKlaE/uufTDT1IuX+FasUgwIYWcQpTQbzihEruzZs4waB7YMxREO">
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="../index.html">Acme Logistics Vocabulary</a><nav class="site-nav" aria-label="Sections">
+      <ul class="nav-list">
+        <li><a href="../terms.html">Terms</a></li>
+        <li class="nav-keep"><details class="nav-menu nav-modules">
+          <summary aria-current="page">Modules</summary>
+          <ul class="nav-menu-list">
+<li><a href="../m/shipping.html" aria-current="page">Shipping</a></li><li><a href="../m/warehousing.html">Warehousing</a></li>            <li class="nav-all"><a href="../index.html#modules">All 2 modules, with their progress</a></li>
+          </ul>
+        </details></li>        <li><a href="../a/index.html">Articles</a></li>        <li><a href="../changes.html">Changes</a></li>
+        <li class="nav-keep"><details class="nav-menu nav-explore">
+          <summary>Explore</summary>
+          <ul class="nav-menu-list">
+            <li class="js-only"><a href="../map.html">Map</a></li>            <li class="js-only"><a href="../network.html">Network</a></li>            <li><a href="../views.html">Pictures</a></li>            <li><a href="../data/index.html">Data</a></li>          </ul>
+        </details></li>      </ul>
+      <details class="nav-menu nav-more js-only" hidden>
+        <summary>More</summary>
+        <ul class="nav-menu-list nav-more-list"></ul>
+      </details>
+    </nav>
+    <div class="search js-only">
+      <input id="q" type="search" placeholder="Search terms (/ or ⌘K)" autocomplete="off" aria-label="Search terms"
+        role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="results">
+      <div class="search-pop" hidden>
+        <div class="search-facets" hidden>
+          <select id="q-module" aria-label="Only in module"></select>
+          <select id="q-status" aria-label="Only with status"></select>
+        </div>
+        <ol id="results" class="results" role="listbox" aria-label="Search results"></ol>
+      </div>
+    </div>
+    <button type="button" class="theme-toggle js-only" data-theme-now="" hidden><span data-for=""><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg>System</span><span data-for="light"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>Light</span><span data-for="dark"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>Dark</span></button>
+  </div>
+</header>
+<div class="preview-bar" role="note">
+  <div class="wrap">
+    <strong>Preview of proposal #18.</strong> This is not the official vocabulary.    <a href="../changes.html">What changed (0)</a>
+ · <a href="https://github.com/mluttikh/acme-logistics-demo/pull/18">Discuss this proposal</a> · <a href="https://mluttikh.github.io/acme-logistics-demo/">Official version</a>  </div>
+</div>
+<main class="wrap with-side">
+<nav class="side-tree js-only" aria-label="Classes in Shipping" data-module="shipping" data-kind="classes" data-current="o/Container.html">
+  <p class="side-tree-head"><a href="../m/shipping.html">Shipping</a> <span class="muted small">classes</span></p>
+</nav>
+<div class="main-col">
+<div class="concept">
+  <div>
+  <article class="entity entity-class" data-key="https://example.org/acme/def/ontology/Container"><nav class="crumbs" aria-label="Where it sits"><div><a href="../index.html">Home</a> › <a href="../m/shipping.html#classes">Shipping</a> › <a href="../o/ShippingUnit.html" title="A physical unit in which goods are handled and transported as one piece.">Shipping unit</a></div></nav>
+<div class="card-top"><div class="card-lead">
+<p class="kind"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>Class</p>
+<h1 lang="en">Container <span class="badge s-approved"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="m16 9-5.5 5.5L8 12"/></svg>Approved</span></h1>
+<p class="definition" lang="en">A standardised, reusable steel box used to move goods between ships, trains and trucks without unpacking them.</p>
+<section class="summary" aria-label="In short"><ul><li class="aspect-is">Every <strong>Container</strong> is a <a href="../o/ShippingUnit.html" title="A physical unit in which goods are handled and transported as one piece.">Shipping unit</a>.</li><li class="aspect-not">A <strong>Container</strong> is never also a <a href="../o/Pallet.html" title="A flat transport structure that supports goods so that they can be lifted by a forklift or pallet jack.">Pallet</a> or <a href="../o/Parcel.html" title="A shipping unit small enough for one person to lift, usually sent through a parcel carrier.">Parcel</a>.</li></ul></section>
+</div>
+<aside class="facts-box" aria-label="About this class"><dl><dt>Module</dt><dd><a href="../m/shipping.html#classes">Shipping</a></dd><dt>Steward</dt><dd><a href="https://github.com/mluttikh" rel="noopener">@mluttikh</a></dd><dt>Changed</dt><dd>5 December 2026</dd><dt>Short form</dt><dd><code>acmeo:Container</code></dd></dl><div class="facts-actions"><p><a href="#ask">Ask a question</a></p><details class="page-actions"><summary>Use this page</summary><div class="pa-menu"><button type="button" class="pa-item js-only" data-copy-url="Container.md">Copy as Markdown<span class="pa-hint">As text, for a document or a chat</span></button><button type="button" class="pa-item js-only" data-copy="https://example.org/acme/def/ontology/Container">Copy the identifier<span class="pa-hint">https://example.org/acme/def/ontology/Container</span></button><p class="pa-row"><span class="pa-label">As data</span> <a href="Container.md">Markdown</a> · <a href="Container.ttl">Turtle</a> · <a href="Container.jsonld">JSON-LD</a> · <a href="Container.json">JSON</a></p><p class="pa-row"><span class="pa-label">On GitHub</span> <a href="https://github.com/mluttikh/acme-logistics-demo/blob/main/vocab/shipping/_ontology/Container.ttl" rel="noopener">The file</a> · <a href="https://github.com/mluttikh/acme-logistics-demo/commits/main/vocab/shipping/_ontology/Container.ttl" rel="noopener">Its history</a> · <a href="https://github.com/mluttikh/acme-logistics-demo/edit/main/vocab/shipping/_ontology/Container.ttl" rel="noopener">Edit it</a></p></div></details></div></aside>
+</div>
+<div class="part part-use"><p class="part-head">Using this class</p>
+<section class="examples"><h2>Examples</h2>
+<p><span class="label">Not to be confused with</span> <a href="../o/Pallet.html" title="A flat transport structure that supports goods so that they can be lifted by a forklift or pallet jack.">Pallet</a>, <a href="../o/Parcel.html" title="A shipping unit small enough for one person to lift, usually sent through a parcel carrier.">Parcel</a> <span class="muted small">(nothing is both)</span></p>
+</section>
+<h2>Connections</h2><figure class="graph-wrap lens-wrap"><div class="lens-scroll"><svg class="lens" style="min-width:273px" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 311 200" width="311" height="200" aria-hidden="true" data-focus="https://example.org/acme/def/ontology/Container"><defs><marker id="lens-to" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" class="lens-head"/></marker></defs><path d="M67.5,122 C67.5,93 67,93 67,64" class="lens-e lens-subclass"/><path d="M114,139 C159.5,139 159.5,145 205,145" class="lens-e lens-term" marker-end="url(#lens-to)"/><text x="197" y="138" class="lens-el" text-anchor="end">models</text><a href="../o/Container.html" tabindex="-1"><g class="lens-n lens-class lens-focus" transform="translate(21,122)" data-key="https://example.org/acme/def/ontology/Container"><title>Container (class)</title><rect x="0" y="0" width="93" height="34" rx="17"/><text x="46.5" y="17" text-anchor="middle" dominant-baseline="central" class="lens-name">Container</text></g></a><a href="../o/ShippingUnit.html" tabindex="-1"><g class="lens-n lens-class" transform="translate(12,30)" data-key="https://example.org/acme/def/ontology/ShippingUnit"><title>Shipping unit (class)</title><rect x="0" y="0" width="110" height="34" rx="17"/><text x="55" y="17" text-anchor="middle" dominant-baseline="central" class="lens-name">Shipping unit</text></g></a><a href="../c/container.html" tabindex="-1"><g class="lens-n lens-term" transform="translate(205,122)" data-key="https://example.org/acme/def/container"><title>Container (term), 2 narrower</title><rect x="0" y="0" width="94" height="46" rx="7"/><text x="47" y="15" text-anchor="middle" dominant-baseline="central" class="lens-name">Container</text><text x="47" y="33" text-anchor="middle" dominant-baseline="central" class="lens-count">2 narrower</text></g></a></svg></div><figcaption><details class="lens-words"><summary>The picture in words</summary><ul class="lens-list"><li><a href="../o/Container.html">Container</a> is a kind of <a href="../o/ShippingUnit.html">Shipping unit</a></li><li><a href="../o/Container.html">Container</a> models the term <a href="../c/container.html">Container</a></li><li><a href="../c/container.html">Container</a> has 2 narrower terms</li></ul></details></figcaption></figure>
+<p><span class="label">Models the term</span> <a href="../c/container.html" title="A standardised, reusable steel box used to move goods between ships, trains and trucks without unpacking them.">Container</a></p>
+<h2>Place in the ontology</h2><div class="grid3"><div><h3>Is a kind of</h3><ul class="refs"><li><a href="../o/ShippingUnit.html" title="A physical unit in which goods are handled and transported as one piece.">Shipping unit</a></li></ul></div><div><h3>Kinds of Container</h3><p class="muted">None</p></div><div><h3>Never also</h3><ul class="refs"><li><a href="../o/Pallet.html" title="A flat transport structure that supports goods so that they can be lifted by a forklift or pallet jack.">Pallet</a></li><li><a href="../o/Parcel.html" title="A shipping unit small enough for one person to lift, usually sent through a parcel carrier.">Parcel</a></li></ul></div></div>
+<h2>Properties</h2>
+<h3 class="from">Properties from <a href="../o/ShippingUnit.html" title="A physical unit in which goods are handled and transported as one piece.">Shipping unit</a></h3><table class="props"><thead><tr><th>Property</th><th>Value</th></tr></thead><tbody><tr><td><a href="../o/grossWeight.html" title="The weight of the unit including packaging, in kilograms.">gross weight</a></td><td>number</td></tr></tbody></table>
+
+<p class="ask muted small" id="ask"><span class="label">Ask about this class</span> <a href="https://github.com/mluttikh" rel="noopener">@mluttikh</a> (steward of Shipping)</p>
+</div>
+<div class="part part-ref"><p class="part-head">Reference</p>
+<h2>Other languages</h2><table class="langs"><thead><tr><th>Language</th><th>Name</th><th>Definition</th></tr></thead><tbody><tr><td>English</td><td lang="en">Container</td><td lang="en">A standardised, reusable steel box used to move goods between ships, trains and trucks without unpacking them.</td></tr><tr><td>Dutch</td><td lang="nl">Container</td><td lang="nl">Een gestandaardiseerde, herbruikbare stalen doos waarmee goederen zonder uitpakken tussen schip, trein en vrachtwagen worden overgezet.</td></tr></tbody></table>
+<details class="ref-fold history"><summary><h2>History</h2> <span class="muted small">last changed 5 December 2026</span></summary><ol class="history"><li><span class="muted small">5 December 2026</span> Shipping becomes an ontology: classes, properties and rules next to the terms <span class="muted small">· mluttikh</span></li></ol><p class="muted small">Contributors: mluttikh. <a href="https://github.com/mluttikh/acme-logistics-demo/commits/main/vocab/shipping/_ontology/Container.ttl">All changes</a></p></details>
+<details class="expert"><summary>Technical details</summary><p><span class="label">Identifier</span> <code class="iri">https://example.org/acme/def/ontology/Container</code> <button type="button" class="copy js-only" data-copy="https://example.org/acme/def/ontology/Container">Copy</button></p><p><span class="label">Short form</span> <code>acmeo:Container</code> · <span class="label">File</span> <code>vocab/shipping/_ontology/Container.ttl</code></p><pre class="source"><code>@prefix acme: &lt;https://example.org/acme/def/&gt; .
+@prefix acmeo: &lt;https://example.org/acme/def/ontology/&gt; .
+@prefix adms: &lt;http://www.w3.org/ns/adms#&gt; .
+@prefix admsstatus: &lt;http://purl.org/adms/status/&gt; .
+@prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
+@prefix owl: &lt;http://www.w3.org/2002/07/owl#&gt; .
+@prefix rdfs: &lt;http://www.w3.org/2000/01/rdf-schema#&gt; .
+@prefix skos: &lt;http://www.w3.org/2004/02/skos/core#&gt; .
+
+acmeo:Container
+    a owl:Class ;
+    rdfs:label &quot;Container&quot;@en,
+        &quot;Container&quot;@nl ;
+    skos:definition &quot;A standardised, reusable steel box used to move goods between ships, trains and trucks without unpacking them.&quot;@en,
+        &quot;Een gestandaardiseerde, herbruikbare stalen doos waarmee goederen zonder uitpakken tussen schip, trein en vrachtwagen worden overgezet.&quot;@nl ;
+    rdfs:subClassOf acmeo:ShippingUnit ;
+    adms:status admsstatus:Completed ;
+    dcterms:subject acme:container ;
+    rdfs:isDefinedBy acme:shipping .
+</code></pre></details>
+</div></article>
+  </div>  <aside class="feedback" aria-labelledby="fb-title">
+<h2 id="fb-title">Is this right?</h2>    <p>This page shows a <strong>proposed</strong> version. Tell the authors what you think of it before it is accepted.</p>
+<a class="btn primary" href="https://github.com/mluttikh/acme-logistics-demo/pull/18" target="_blank" rel="noopener">Discuss this proposal</a>    <a class="btn" href="../changes.html">See everything that changes</a>
+<a class="btn" href="https://mluttikh.github.io/acme-logistics-demo/o/Container.html">Official version of this page</a>  </aside></div>
+</div></main>
+<footer class="wrap foot">
+  <span>Acme Logistics Vocabulary · version 1.0.1 · this page: b6ef487, changed 5 December 2026</span>
+  <div class="theme-switch js-only" role="group" aria-label="Theme">
+    <button type="button" data-theme-choice="" aria-pressed="true"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg>System</button><button type="button" data-theme-choice="light" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>Light</button><button type="button" data-theme-choice="dark" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>Dark</button>
+  </div>
+  <span><a href="../feedback.html">How to give feedback</a> · <a href="../picker.html">Use these terms in your forms</a> · made with termloom 0.13.0</span>
+</footer>
+</body>
+</html>

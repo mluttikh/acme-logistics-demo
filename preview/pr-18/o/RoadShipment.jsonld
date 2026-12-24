@@ -1,0 +1,74 @@
+{
+ "@context": {
+  "acme": "https://example.org/acme/def/",
+  "acmeid": "https://example.org/acme/id/",
+  "acmeo": "https://example.org/acme/def/ontology/",
+  "adms": "http://www.w3.org/ns/adms#",
+  "admsstatus": "http://purl.org/adms/status/",
+  "owl": "http://www.w3.org/2002/07/owl#",
+  "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+  "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+  "skos": "http://www.w3.org/2004/02/skos/core#"
+ },
+ "@graph": [
+  {
+   "@id": "acmeo:RoadShipment",
+   "@type": "owl:Class",
+   "rdfs:label": {
+    "@value": "Road shipment",
+    "@language": "en"
+   },
+   "skos:definition": {
+    "@value": "A shipment that travels by road, such as by truck.",
+    "@language": "en"
+   },
+   "rdfs:subClassOf": {
+    "@id": "acmeo:Shipment"
+   },
+   "adms:status": {
+    "@id": "admsstatus:UnderDevelopment"
+   },
+   "owl:equivalentClass": {
+    "@id": "_:b0"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "acme:shipping"
+   }
+  },
+  {
+   "@id": "_:b0",
+   "@type": "owl:Class",
+   "owl:intersectionOf": {
+    "@id": "_:b2"
+   }
+  },
+  {
+   "@id": "_:b1",
+   "@type": "owl:Restriction",
+   "owl:hasValue": {
+    "@id": "acmeid:road"
+   },
+   "owl:onProperty": {
+    "@id": "acmeo:usesTransportMode"
+   }
+  },
+  {
+   "@id": "_:b2",
+   "rdf:first": {
+    "@id": "acmeo:Shipment"
+   },
+   "rdf:rest": {
+    "@id": "_:b3"
+   }
+  },
+  {
+   "@id": "_:b3",
+   "rdf:first": {
+    "@id": "_:b1"
+   },
+   "rdf:rest": {
+    "@id": "rdf:nil"
+   }
+  }
+ ]
+}

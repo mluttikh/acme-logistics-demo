@@ -1,0 +1,19 @@
+@prefix acme: <https://example.org/acme/def/> .
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix admsstatus: <http://purl.org/adms/status/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+acme:twenty-foot-container
+    a skos:Concept ;
+    skos:prefLabel "Twenty-foot container"@en,
+        "Twintigvoetscontainer"@nl ;
+    skos:altLabel "20ft container"@en,
+        "TEU"@en ;
+    skos:definition "A container 20 feet (6.06 m) long on the outside, counted as one twenty-foot equivalent unit (TEU)."@en,
+        "Een container van 20 voet lang, gelijk aan één TEU."@nl ;
+    skos:broader acme:container ;
+    skos:inScheme acme:shipping ;
+    adms:status admsstatus:Completed .
+
+# Built: articles about it (not in the vocabulary's files)
+<https://example.org/acme/def/twenty-foot-container> <https://schema.org/subjectOf> <https://mluttikh.github.io/acme-logistics-demo/preview/pr-18/a/shipping/two-container-terms> .
