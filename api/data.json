@@ -339,6 +339,15 @@
     "page": "https://mluttikh.github.io/acme-logistics-mart-demo/tables/shipping-unit-type.html#shipping_unit_type_code"
    }
   ],
+  "https://example.org/acme/def/quantity-on-hand": [
+   {
+    "source": "logistics-mart",
+    "table": "mart.fct_inventory_snapshot",
+    "column": "quantity_on_hand",
+    "how": "about",
+    "page": "https://mluttikh.github.io/acme-logistics-mart-demo/tables/inventory-snapshot.html#quantity_on_hand"
+   }
+  ],
   "https://example.org/acme/def/rail-transport": [
    {
     "source": "logistics-mart",
