@@ -1,0 +1,43 @@
+{
+ "@context": {
+  "acme": "https://example.org/acme/def/",
+  "skos": "http://www.w3.org/2004/02/skos/core#"
+ },
+ "@graph": [
+  {
+   "@id": "acme:customer-tracking",
+   "@type": "skos:Collection",
+   "skos:prefLabel": [
+    {
+     "@value": "Customer tracking",
+     "@language": "en"
+    },
+    {
+     "@value": "Volgen door klanten",
+     "@language": "nl"
+    }
+   ],
+   "skos:definition": {
+    "@value": "The terms the tracking page shows customers, from shipping and from the warehouse.",
+    "@language": "en"
+   },
+   "skos:member": [
+    {
+     "@id": "acme:dispatch"
+    },
+    {
+     "@id": "acme:last-mile-delivery"
+    },
+    {
+     "@id": "acme:parcel"
+    },
+    {
+     "@id": "acme:proof-of-delivery"
+    },
+    {
+     "@id": "acme:shipment"
+    }
+   ]
+  }
+ ]
+}

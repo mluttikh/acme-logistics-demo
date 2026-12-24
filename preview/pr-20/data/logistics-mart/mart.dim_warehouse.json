@@ -1,0 +1,1 @@
+{"columns": {"warehouse_code": {"type": "string"}, "warehouse_key": {"type": "integer"}, "warehouse_name": {"type": "string"}, "warehouse_type": {"type": "string"}}, "description": "A building where Acme stores and handles goods.", "kind": "Dimension", "name": "mart.dim_warehouse", "owner": "Warehousing", "source": "Logistics data mart", "title": "Warehouse"}
