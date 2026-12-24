@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Preview · Shipping · Acme Logistics Vocabulary</title>
+<link rel="stylesheet" href="../assets/tokens.css?v=51b156c5f9">
+<link rel="stylesheet" href="../assets/style.css?v=51b156c5f9">
+<script>(function () {
+  var root = document.documentElement, dark = [], locked = false;
+  root.classList.add("js");
+  for (var i = 0; i < document.styleSheets.length; i++) {
+    var sheet = document.styleSheets[i], rules;
+    try { rules = sheet.cssRules; } catch (e) { locked = locked || /(tokens|style|editor)\.css/.test(sheet.href); continue; }
+    for (var j = 0; j < rules.length; j++) {
+      var m = rules[j].media;
+      if (m && /prefers-color-scheme:\s*dark/.test(m.mediaText)) dark.push([m, m.mediaText]);
+    }
+  }
+  function apply() {
+    var t;
+    try { t = localStorage.getItem("termloom-theme"); } catch (e) {}
+    if (locked || (t !== "light" && t !== "dark")) t = "";
+    dark.forEach(function (d) { d[0].mediaText = t ? (t === "dark" ? "all" : "not all") : d[1]; });
+    if (t) root.setAttribute("data-theme", t); else root.removeAttribute("data-theme");
+    root.style.colorScheme = t;
+    return t;
+  }
+  window.termloomTheme = function (theme) {
+    if (theme === undefined) return apply();
+    try { if (theme) localStorage.setItem("termloom-theme", theme); else localStorage.removeItem("termloom-theme"); } catch (e) {}
+    theme = apply();
+    dispatchEvent(new Event("termloom-theme"));
+    return theme;
+  };
+  window.termloomTheme.locked = locked; /* pages opened from a file: the browser keeps their rules from scripts */
+  addEventListener("storage", function (e) {
+    if (e.key === "termloom-theme") { apply(); dispatchEvent(new Event("termloom-theme")); }
+  });
+  apply();
+})();</script><script src="../assets/search.js?v=51b156c5f9" defer></script>
+<script src="../assets/app.js?v=51b156c5f9" defer></script>
+<script type="speculationrules">{"prerender": [{"where": {"and": [{"href_matches": {"pathname": "/*.html"}}, {"not": {"href_matches": {"pathname": "/edit/*"}}}, {"not": {"href_matches": {"pathname": "/*/edit/*"}}}, {"not": {"selector_matches": "[target], [download], [rel~=nofollow]"}}]}, "eagerness": "moderate"}]}</script></head>
+<body class="site" data-root="../" data-v="51b156c5f9" data-mermaid="https://cdn.jsdelivr.net/npm/mermaid@12.4.1/dist/mermaid.min.js" data-mermaid-sri="sha384-z0cuOi4jvuyyFKlaE/uufTDT1IuX+FasUgwIYWcQpTQbzihEruzZs4waB7YMxREO">
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="../index.html">Acme Logistics Vocabulary</a><nav class="site-nav" aria-label="Sections">
+      <ul class="nav-list">
+        <li><a href="../terms.html">Terms</a></li>
+        <li class="nav-keep"><details class="nav-menu nav-modules">
+          <summary aria-current="page">Modules</summary>
+          <ul class="nav-menu-list">
+<li><a href="../m/shipping.html" aria-current="page">Shipping</a></li><li><a href="../m/warehousing.html">Warehousing</a></li>            <li class="nav-all"><a href="../index.html#modules">All 2 modules, with their progress</a></li>
+          </ul>
+        </details></li>        <li><a href="../a/index.html">Articles</a></li>        <li><a href="../changes.html">Changes</a></li>
+        <li class="nav-keep"><details class="nav-menu nav-explore">
+          <summary>Explore</summary>
+          <ul class="nav-menu-list">
+            <li class="js-only"><a href="../map.html">Map</a></li>            <li class="js-only"><a href="../network.html">Network</a></li>            <li><a href="../views.html">Pictures</a></li>            <li><a href="../data/index.html">Data</a></li>          </ul>
+        </details></li>      </ul>
+      <details class="nav-menu nav-more js-only" hidden>
+        <summary>More</summary>
+        <ul class="nav-menu-list nav-more-list"></ul>
+      </details>
+    </nav>
+    <div class="search js-only">
+      <input id="q" type="search" placeholder="Search terms (/ or ⌘K)" autocomplete="off" aria-label="Search terms"
+        role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="results">
+      <div class="search-pop" hidden>
+        <div class="search-facets" hidden>
+          <select id="q-module" aria-label="Only in module"></select>
+          <select id="q-status" aria-label="Only with status"></select>
+        </div>
+        <ol id="results" class="results" role="listbox" aria-label="Search results"></ol>
+      </div>
+    </div>
+    <button type="button" class="theme-toggle js-only" data-theme-now="" hidden><span data-for=""><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg>System</span><span data-for="light"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>Light</span><span data-for="dark"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>Dark</span></button>
+  </div>
+</header>
+<div class="preview-bar" role="note">
+  <div class="wrap">
+    <strong>Preview of proposal #16.</strong> This is not the official vocabulary.    <a href="../changes.html">What changed (0)</a>
+ · <a href="https://github.com/mluttikh/acme-logistics-demo/pull/16">Discuss this proposal</a> · <a href="https://mluttikh.github.io/acme-logistics-demo/">Official version</a>  </div>
+</div>
+<main class="wrap">
+<nav class="crumbs"><a href="../index.html">Home</a> › Shipping</nav>
+<h1>Shipping</h1>
+<p class="muted">24 terms · 21 approved · 1 deprecated · 2 draft · steward @mluttikh · stage <a href="shipping/progress.html" title="How far this module is">Ontology</a>: classes and properties with rules describe things in data</p>
+<h2 id="terms">Terms</h2>
+<div class="toolbar js-only">
+  <button type="button" data-tree="open">Expand all</button>
+  <button type="button" data-tree="close">Collapse all</button>
+  <a href="../map.html#terms&amp;m=shipping">See it on the map</a>
+</div>
+<ul class="tree root">
+  <li>
+    <span class="leaf"><a href="../c/carrier.html" title="A company that physically transports shipments on our behalf.">Carrier</a></span>
+  </li>
+  <li>
+    <details open>
+      <summary><a href="../c/delivery.html" title="The handover of a shipment to the consignee at the agreed place and time.">Delivery</a><span class="count">2</span></summary>
+      <ul class="tree">
+  <li>
+    <span class="leaf"><a href="../c/last-mile-delivery.html" title="The final stage of delivery, from a local hub to the consignee&#39;s address.">Last-mile delivery</a><span class="badge s-draft"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10.1 2.182a10 10 0 0 1 3.8 0"/><path d="M13.9 21.818a10 10 0 0 1-3.8 0"/><path d="M17.609 3.721a10 10 0 0 1 2.69 2.7"/><path d="M2.182 13.9a10 10 0 0 1 0-3.8"/><path d="M20.279 17.609a10 10 0 0 1-2.7 2.69"/><path d="M21.818 10.1a10 10 0 0 1 0 3.8"/><path d="M3.721 6.391a10 10 0 0 1 2.7-2.69"/><path d="M6.391 20.279a10 10 0 0 1-2.69-2.7"/></svg>Draft</span></span>
+  </li>
+  <li>
+    <span class="leaf"><a href="../c/proof-of-delivery.html" title="A record confirming that the consignee received the shipment, such as a signature or photo.">Proof of delivery</a></span>
+  </li>
+</ul>
+
+    </details>
+  </li>
+  <li>
+    <span class="leaf"><a href="../c/package-unit.html" title="Former name for a shipping unit.">Package unit</a><span class="badge s-deprecated"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></svg>Deprecated</span></span>
+  </li>
+  <li>
+    <details open>
+      <summary><a href="../c/party.html" title="A person or organisation that plays a role in a shipment.">Party</a><span class="count">2</span></summary>
+      <ul class="tree">
+  <li>
+    <span class="leaf"><a href="../c/consignee.html" title="The party to whom a shipment is delivered.">Consignee</a></span>
+  </li>
+  <li>
+    <span class="leaf"><a href="../c/shipper.html" title="The party that sends a shipment.">Shipper</a></span>
+  </li>
+</ul>
+
+    </details>
+  </li>
+  <li>
+    <details open>
+      <summary><a href="../c/shipment.html" title="A collection of goods transported together from one shipper to one consignee under a single transport contract.">Shipment</a><span class="count">3</span></summary>
+      <ul class="tree">
+  <li>
+    <span class="leaf"><a href="../c/inbound-shipment.html" title="A shipment that arrives at one of our facilities from a supplier.">Inbound shipment</a></span>
+  </li>
+  <li>
+    <span class="leaf"><a href="../c/outbound-shipment.html" title="A shipment that leaves one of our facilities for a customer.">Outbound shipment</a></span>
+  </li>
+  <li>
+    <span class="leaf"><a href="../c/return-shipment.html" title="A shipment sent back by a customer to one of our facilities.">Return shipment</a></span>
+  </li>
+</ul>
+
+    </details>
+  </li>
+  <li>
+    <details open>
+      <summary><a href="../c/shipping-unit.html" title="A physical unit in which goods are handled and transported as one piece.">Shipping unit</a><span class="count">3</span></summary>
+      <ul class="tree">
+  <li>
+    <details>
+      <summary><a href="../c/container.html" title="A standardised, reusable steel box used to move goods between ships, trains and trucks without unpacking them.">Container</a><span class="count">2</span></summary>
+      <ul class="tree">
+  <li>
+    <span class="leaf"><a href="../c/forty-foot-container.html" title="A container 40 feet long, equal to two twenty-foot equivalent units.">Forty-foot container</a></span>
+  </li>
+  <li>
+    <span class="leaf"><a href="../c/twenty-foot-container.html" title="A container 20 feet (6.06 m) long on the outside, counted as one twenty-foot equivalent unit (TEU).">Twenty-foot container</a></span>
+  </li>
+</ul>
+
+    </details>
+  </li>
+  <li>
+    <details>
+      <summary><a href="../c/pallet.html" title="A flat transport structure that supports goods so that they can be lifted by a forklift or pallet jack.">Pallet</a><span class="count">1</span></summary>
+      <ul class="tree">
+  <li>
+    <span class="leaf"><a href="../c/euro-pallet.html" title="A pallet of 1200 by 800 millimetres that conforms to the EPAL standard.">Euro pallet</a></span>
+  </li>
+</ul>
+
+    </details>
+  </li>
+  <li>
+    <span class="leaf"><a href="../c/parcel.html" title="A shipping unit small enough for one person to lift, usually sent through a parcel carrier.">Parcel</a></span>
+  </li>
+</ul>
+
+    </details>
+  </li>
+  <li>
+    <details open>
+      <summary><a href="../c/transport-mode.html" title="The means by which a shipment is moved from one place to another.">Transport mode</a><span class="count">4</span></summary>
+      <ul class="tree">
+  <li>
+    <span class="leaf"><a href="../c/air-transport.html" title="Moving shipments by aircraft.">Air transport</a></span>
+  </li>
+  <li>
+    <span class="leaf"><a href="../c/rail-transport.html" title="Moving shipments by train on a railway network.">Rail transport</a><span class="badge s-draft"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10.1 2.182a10 10 0 0 1 3.8 0"/><path d="M13.9 21.818a10 10 0 0 1-3.8 0"/><path d="M17.609 3.721a10 10 0 0 1 2.69 2.7"/><path d="M2.182 13.9a10 10 0 0 1 0-3.8"/><path d="M20.279 17.609a10 10 0 0 1-2.7 2.69"/><path d="M21.818 10.1a10 10 0 0 1 0 3.8"/><path d="M3.721 6.391a10 10 0 0 1 2.7-2.69"/><path d="M6.391 20.279a10 10 0 0 1-2.69-2.7"/></svg>Draft</span></span>
+  </li>
+  <li>
+    <span class="leaf"><a href="../c/road-transport.html" title="Moving shipments by truck or van over public roads.">Road transport</a></span>
+  </li>
+  <li>
+    <span class="leaf"><a href="../c/sea-transport.html" title="Moving shipments by ship across seas and oceans.">Sea transport</a></span>
+  </li>
+</ul>
+
+    </details>
+  </li>
+</ul>
+<p class="muted small">Easier in a spreadsheet? <a href="../downloads/shipping.xlsx" download>Download the terms for Excel</a>, change them or add new ones, and send the file to @mluttikh. Changed cells are imported as one proposed change.</p><h2 id="groups">Groups of terms</h2>
+<p class="muted small">Terms picked from any level, or any module, for a purpose: the choices a system offers, the steps of a process.</p>
+<ul class="article-list">
+<li><a href="../g/customer-tracking.html">Customer tracking</a> <span class="muted small">5 terms</span><br><span class="muted small">The terms the tracking page shows customers, from shipping and from the warehouse.</span></li>
+<li><a href="../g/load-carriers.html">Load carriers</a> <span class="muted small">3 terms</span><br><span class="muted small">The things goods are stacked on or packed in for transport, as the warehouse system lists them.</span></li>
+</ul>
+<details class="guidance ref-fold" id="guidance">
+<summary><h2>Guidance for this module</h2> <span class="muted small">what holds across its terms</span></summary>
+<p class="muted small">For people and AI assistants. A term's usage rule comes before it where the two differ.</p>
+<h3>Covers</h3>
+<p>Shipments from our facilities to customers, returns from customers, and the parties and carriers involved. Warehouse work (receiving, storing, picking, packing, dispatch) is in Warehousing.</p>
+<h3>Defaults</h3>
+<ul><li>Weights are gross weights in kilograms.</li><li>Delivery dates are the consignee&#x27;s local date.</li><li>A month without a year means the current year.</li></ul>
+<h3>Ask first</h3>
+<ul><li>If someone asks about &#x27;volume&#x27; without a unit, ask whether they mean shipments, parcels or kilograms.</li></ul>
+<h3>Common mistakes</h3>
+<ul><li>Counting parcels as shipments: one shipment can travel as several parcels.</li></ul>
+</details><h2 id="articles">Articles</h2>
+<p class="muted small">Longer explanations, with pictures, formulas and diagrams. They explain the terms; the definitions decide.</p>
+<ul class="article-list">
+<li><a href="../a/shipping/two-container-terms.html">Decision: one term per container size</a> <span class="chip stale" title="the definition of Twenty-foot container changed on 15 Dec 2026">may be out of date</span><br><span class="muted small">Why the vocabulary has a term for each container size instead of one term with a size.</span></li>
+<li><a href="../a/shipping/euro-pallet.html">Euro pallets in practice</a><br><span class="muted small">How big a Euro pallet is, how many fit in a trailer, and why we swap them.</span></li>
+</ul>
+<h2 id="answers">Questions this module answers</h2>
+<ul class="answers">
+  <li><span class="chip">start here</span> Which kinds of shipping unit are there?<br><span class="muted small">Also asked as: “What can goods be shipped in?” · “Which shipping units do we use?”</span></li>
+  <li><span class="chip">start here</span> Which carrier handles shipment ACME-1001?<br><span class="muted small">Also asked as: “Who transports shipment ACME-1001?” · “Which company carries ACME-1001?”</span></li>
+  <li>Which parties can be involved in a shipment?</li>
+  <li>Which shipments go to Contoso?</li>
+  <li>Which shipments weigh more than 100 kg?<br><span class="muted small">Also asked as: “Which shipments are heavier than 100 kilograms?”</span></li>
+  <li>Which kinds of party are there?</li>
+  <li>Which transport modes can a shipment use?</li>
+  <li>Which shipments go by road?</li>
+</ul>
+<details class="onto-more" id="classes">
+<summary><h2>Ontology</h2> <span class="muted">11 classes and 8 properties, 4 individuals: for data and AI teams</span></summary>
+<p class="muted">Classes say what things are and what they have; they model the terms above.</p>
+<h3>Classes</h3><ul class="tree root">
+  <li>
+    <details open>
+      <summary><a href="../o/Party.html" title="A person or organisation that plays a role in a shipment.">Party</a><span class="count">3</span></summary>
+      <ul class="tree">
+  <li>
+    <span class="leaf"><a href="../o/Carrier.html" title="A company that physically transports shipments on our behalf.">Carrier</a></span>
+  </li>
+  <li>
+    <span class="leaf"><a href="../o/Consignee.html" title="The party to whom a shipment is delivered.">Consignee</a></span>
+  </li>
+  <li>
+    <span class="leaf"><a href="../o/Shipper.html" title="The party that sends a shipment.">Shipper</a></span>
+  </li>
+</ul>
+
+    </details>
+  </li>
+  <li>
+    <details open>
+      <summary><a href="../o/Shipment.html" title="A collection of goods transported together from one shipper to one consignee under a single transport contract.">Shipment</a><span class="count">1</span></summary>
+      <ul class="tree">
+  <li>
+    <span class="leaf"><a href="../o/RoadShipment.html" title="A shipment that travels by road, such as by truck.">Road shipment</a><span class="badge s-draft"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10.1 2.182a10 10 0 0 1 3.8 0"/><path d="M13.9 21.818a10 10 0 0 1-3.8 0"/><path d="M17.609 3.721a10 10 0 0 1 2.69 2.7"/><path d="M2.182 13.9a10 10 0 0 1 0-3.8"/><path d="M20.279 17.609a10 10 0 0 1-2.7 2.69"/><path d="M21.818 10.1a10 10 0 0 1 0 3.8"/><path d="M3.721 6.391a10 10 0 0 1 2.7-2.69"/><path d="M6.391 20.279a10 10 0 0 1-2.69-2.7"/></svg>Draft</span></span>
+  </li>
+</ul>
+
+    </details>
+  </li>
+  <li>
+    <details open>
+      <summary><a href="../o/ShippingUnit.html" title="A physical unit in which goods are handled and transported as one piece.">Shipping unit</a><span class="count">3</span></summary>
+      <ul class="tree">
+  <li>
+    <span class="leaf"><a href="../o/Container.html" title="A standardised, reusable steel box used to move goods between ships, trains and trucks without unpacking them.">Container</a></span>
+  </li>
+  <li>
+    <span class="leaf"><a href="../o/Pallet.html" title="A flat transport structure that supports goods so that they can be lifted by a forklift or pallet jack.">Pallet</a></span>
+  </li>
+  <li>
+    <span class="leaf"><a href="../o/Parcel.html" title="A shipping unit small enough for one person to lift, usually sent through a parcel carrier.">Parcel</a></span>
+  </li>
+</ul>
+
+    </details>
+  </li>
+  <li>
+    <span class="leaf"><a href="../o/TransportMode.html" title="The means by which a shipment is moved from one place to another.">Transport mode</a><span class="badge s-draft"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10.1 2.182a10 10 0 0 1 3.8 0"/><path d="M13.9 21.818a10 10 0 0 1-3.8 0"/><path d="M17.609 3.721a10 10 0 0 1 2.69 2.7"/><path d="M2.182 13.9a10 10 0 0 1 0-3.8"/><path d="M20.279 17.609a10 10 0 0 1-2.7 2.69"/><path d="M21.818 10.1a10 10 0 0 1 0 3.8"/><path d="M3.721 6.391a10 10 0 0 1 2.7-2.69"/><path d="M6.391 20.279a10 10 0 0 1-2.69-2.7"/></svg>Draft</span></span>
+  </li>
+</ul>
+<p class="small js-only"><a href="../map.html#classes&amp;m=shipping">See the classes on the map</a></p><h3>Properties</h3>
+<table class="props">
+  <thead><tr><th>Property</th><th>Used on</th><th>Value</th></tr></thead>
+  <tbody>
+    <tr><td><a href="../o/containsUnit.html" title="A shipping unit that is part of the shipment.">contains unit</a></td><td><a href="../o/Shipment.html" title="A collection of goods transported together from one shipper to one consignee under a single transport contract.">Shipment</a></td><td><a href="../o/ShippingUnit.html" title="A physical unit in which goods are handled and transported as one piece.">Shipping unit</a></td></tr>
+    <tr><td><a href="../o/grossWeight.html" title="The weight of the unit including packaging, in kilograms.">gross weight</a></td><td><a href="../o/ShippingUnit.html" title="A physical unit in which goods are handled and transported as one piece.">Shipping unit</a></td><td>number</td></tr>
+    <tr><td><a href="../o/hasCarrier.html" title="The party that transports the shipment.">has carrier</a></td><td><a href="../o/Shipment.html" title="A collection of goods transported together from one shipper to one consignee under a single transport contract.">Shipment</a></td><td><a href="../o/Carrier.html" title="A company that physically transports shipments on our behalf.">Carrier</a></td></tr>
+    <tr><td><a href="../o/hasConsignee.html" title="The party that receives the shipment.">has consignee</a></td><td><a href="../o/Shipment.html" title="A collection of goods transported together from one shipper to one consignee under a single transport contract.">Shipment</a></td><td><a href="../o/Consignee.html" title="The party to whom a shipment is delivered.">Consignee</a></td></tr>
+    <tr><td><a href="../o/hasShipper.html" title="The party that sends the shipment.">has shipper</a></td><td><a href="../o/Shipment.html" title="A collection of goods transported together from one shipper to one consignee under a single transport contract.">Shipment</a></td><td><a href="../o/Shipper.html" title="The party that sends a shipment.">Shipper</a></td></tr>
+    <tr><td><a href="../o/shippedOn.html" title="The date the shipment left the shipper.">shipped on</a></td><td><a href="../o/Shipment.html" title="A collection of goods transported together from one shipper to one consignee under a single transport contract.">Shipment</a></td><td>date</td></tr>
+    <tr><td><a href="../o/trackingNumber.html" title="The number customers use to follow the shipment.">tracking number</a></td><td><a href="../o/Shipment.html" title="A collection of goods transported together from one shipper to one consignee under a single transport contract.">Shipment</a></td><td>text</td></tr>
+    <tr><td><a href="../o/usesTransportMode.html" title="How the shipment travels: by road, rail, sea or air.">uses transport mode</a></td><td><a href="../o/Shipment.html" title="A collection of goods transported together from one shipper to one consignee under a single transport contract.">Shipment</a></td><td><a href="../o/TransportMode.html" title="The means by which a shipment is moved from one place to another.">Transport mode</a></td></tr>
+  </tbody>
+</table>
+<h3>Individuals</h3>
+<table class="props">
+  <thead><tr><th>Individual</th><th>Is a</th></tr></thead>
+  <tbody>
+    <tr><td><a href="../i/air.html" title="Transport by aircraft.">Air</a></td><td>Transport mode</td></tr>
+    <tr><td><a href="../i/rail.html" title="Transport by train over the rail network.">Rail</a></td><td>Transport mode</td></tr>
+    <tr><td><a href="../i/road.html" title="Transport by truck or van over public roads.">Road</a></td><td>Transport mode</td></tr>
+    <tr><td><a href="../i/sea.html" title="Transport by ship.">Sea</a></td><td>Transport mode</td></tr>
+  </tbody>
+</table>
+</details>
+<p class="muted small"><a href="shipping/progress.html">How far this module is</a>: its stage, what it still needs, its readiness for data and AI, and its test cards.</p>
+</main>
+<footer class="wrap foot">
+  <span>Acme Logistics Vocabulary · version 1.0.0 (af152b3) · built 2026-12-24</span>
+  <div class="theme-switch js-only" role="group" aria-label="Theme">
+    <button type="button" data-theme-choice="" aria-pressed="true"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg>System</button><button type="button" data-theme-choice="light" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>Light</button><button type="button" data-theme-choice="dark" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>Dark</button>
+  </div>
+  <span><a href="../feedback.html">How to give feedback</a> · <a href="../picker.html">Use these terms in your forms</a> · made with termloom 0.13.0</span>
+</footer>
+</body>
+</html>

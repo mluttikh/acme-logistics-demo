@@ -1,0 +1,69 @@
+{
+ "@context": {
+  "acme": "https://example.org/acme/def/",
+  "adms": "http://www.w3.org/ns/adms#",
+  "admsstatus": "http://purl.org/adms/status/",
+  "cmns-av": "https://www.omg.org/spec/Commons/AnnotationVocabulary/",
+  "skos": "http://www.w3.org/2004/02/skos/core#"
+ },
+ "@graph": [
+  {
+   "@id": "acme:dispatch",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Dispatch",
+     "@language": "en"
+    },
+    {
+     "@value": "Expeditie",
+     "@language": "nl"
+    }
+   ],
+   "skos:altLabel": [
+    {
+     "@value": "goods-out",
+     "@language": "en"
+    },
+    {
+     "@value": "shipping",
+     "@language": "en"
+    },
+    {
+     "@value": "uitslag",
+     "@language": "nl"
+    }
+   ],
+   "skos:definition": [
+    {
+     "@value": "Handing over packed shipping units to a carrier.",
+     "@language": "en"
+    },
+    {
+     "@value": "Het overdragen van verpakte verzendeenheden aan een vervoerder.",
+     "@language": "nl"
+    }
+   ],
+   "skos:scopeNote": {
+    "@value": "Covers handing packed units to a carrier at our facility. For the handover to the consignee, see Delivery.",
+    "@language": "en"
+   },
+   "cmns-av:usageNote": {
+    "@value": "Use the dispatch date, not the delivery date, for warehouse throughput, because dispatch is the handover to the carrier at our facility.",
+    "@language": "en"
+   },
+   "skos:broader": {
+    "@id": "acme:warehouse-process"
+   },
+   "skos:related": {
+    "@id": "acme:carrier"
+   },
+   "skos:inScheme": {
+    "@id": "acme:warehousing"
+   },
+   "adms:status": {
+    "@id": "admsstatus:Completed"
+   }
+  }
+ ]
+}
