@@ -3,21 +3,21 @@
 // open form. What differs between a term and a class it brings itself: save(), draw() again, reopen() as it is saved,
 // and problems(), when they aren't the ones of a term.
 
-import { consequences } from "./consequences.js?v=e52341dc18";
-import { openBeside } from "./beside.js?v=e52341dc18";
-import { dataEffects, usedBy, usesOf } from "./datause.js?v=e52341dc18";
-import { definitionHelp } from "./define.js?v=e52341dc18";
-import { similarNames } from "./duplicates.js?v=e52341dc18";
-import { drawStatusMark, markChanges, panelBelow, previewTab, showFile, showingChanges, showPage } from "./inspectorview.js?v=e52341dc18";
-import { mentionsIn } from "./mentions.js?v=e52341dc18";
-import { go, pageCtx, pageHash } from "./nav.js?v=e52341dc18";
-import { entity, pageHtml, summaryHtml, usedByHtml } from "./page.js?v=e52341dc18";
-import { plural } from "./parts.js?v=e52341dc18";
-import { joinsOf, plural as pluralOf, relationship, relationshipText } from "./relationships.js?v=e52341dc18";
-import { savedNote, saveStatus } from "./saving.js?v=e52341dc18";
-import { dataUse, editor, moduleTitle, O, provenance, S, SHP, testCards, V } from "./state.js?v=e52341dc18";
-import { NS } from "./turtle.js?v=e52341dc18";
-import { $, h, sameJson } from "./ui.js?v=e52341dc18";
+import { consequences } from "./consequences.js?v=080023dad1";
+import { openBeside } from "./beside.js?v=080023dad1";
+import { dataEffects, usedBy, usesOf } from "./datause.js?v=080023dad1";
+import { definitionHelp } from "./define.js?v=080023dad1";
+import { similarNames } from "./duplicates.js?v=080023dad1";
+import { drawStatusMark, markChanges, panelBelow, previewTab, showFile, showingChanges, showPage } from "./inspectorview.js?v=080023dad1";
+import { mentionsIn } from "./mentions.js?v=080023dad1";
+import { go, pageCtx, pageHash } from "./nav.js?v=080023dad1";
+import { entity, pageHtml, summaryHtml, usedByHtml } from "./page.js?v=080023dad1";
+import { plural } from "./parts.js?v=080023dad1";
+import { joinsOf, plural as pluralOf, relationship, relationshipText } from "./relationships.js?v=080023dad1";
+import { savedNote, saveStatus } from "./saving.js?v=080023dad1";
+import { dataUse, editor, moduleTitle, O, provenance, S, SHP, testCards, V } from "./state.js?v=080023dad1";
+import { NS } from "./turtle.js?v=080023dad1";
+import { $, h, sameJson } from "./ui.js?v=080023dad1";
 
 /** The key of what the open form is about (for a new one: the key it would get). */
 function formKey() {

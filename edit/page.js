@@ -9,17 +9,17 @@
 // `entity(V, O, key, {lang})` collects what the page shows, as plain data; `pageHtml(data, ctx)` makes the
 // HTML. Both are pure: no document, no fetch, so they run in the browser, in V8 and in Node.js alike.
 
-import { mentionsIn, linkMentions } from "./mentions.js?v=e52341dc18";
-import { contrastIndex, notConfusedWith, whereWords } from "./contrasts.js?v=e52341dc18";
-import { NS, compareStrings } from "./turtle.js?v=e52341dc18";
-import { handle as expertHandle, stewardHref } from "./experts.js?v=e52341dc18";
-import { LINK_KINDS } from "./model.js?v=e52341dc18";
-import { CHARACTERISTICS, KIND_NAMES, classIndex } from "./ontology.js?v=e52341dc18";
-import { pathsTo } from "./tree.js?v=e52341dc18";
-import { codesOf } from "./codes.js?v=e52341dc18";
-import { iconSvg } from "./icons.js?v=e52341dc18";
-import { countWords, relationship, relationshipShort, relationshipText } from "./relationships.js?v=e52341dc18";
-import { groupIndex, groupsOf as groupsHolding, membersInOrder } from "./groups.js?v=e52341dc18";
+import { mentionsIn, linkMentions } from "./mentions.js?v=080023dad1";
+import { contrastIndex, notConfusedWith, whereWords } from "./contrasts.js?v=080023dad1";
+import { NS, compareStrings } from "./turtle.js?v=080023dad1";
+import { handle as expertHandle, stewardHref } from "./experts.js?v=080023dad1";
+import { LINK_KINDS } from "./model.js?v=080023dad1";
+import { CHARACTERISTICS, KIND_NAMES, classIndex } from "./ontology.js?v=080023dad1";
+import { pathsTo } from "./tree.js?v=080023dad1";
+import { codesOf } from "./codes.js?v=080023dad1";
+import { iconSvg } from "./icons.js?v=080023dad1";
+import { countWords, relationship, relationshipShort, relationshipText } from "./relationships.js?v=080023dad1";
+import { groupIndex, groupsOf as groupsHolding, membersInOrder } from "./groups.js?v=080023dad1";
 
 const RDF_TYPE = NS.rdf + "type";
 const SKOS = (x) => NS.skos + x;
@@ -80,6 +80,13 @@ export const STATUS_ICONS = { approved: "circle-check", draft: "circle-dashed", 
 /** A status as a badge, with its icon. */
 export function statusBadge(status) {
   return `<span class="badge s-${esc(status)}">${STATUS_ICONS[status] ? iconSvg(STATUS_ICONS[status]) : ""}${esc(status.charAt(0).toUpperCase() + status.slice(1))}</span>`;
+}
+/** A file's text in a box, with a quiet icon in its corner that copies it: a check mark says it is done, and screen
+ * readers hear it. The website's app.js and the editor's wireCopy (widgets.js) make it work. */
+export function sourceHtml(text) {
+  return `<div class="copy-box"><pre class="source" tabindex="0"><code>${esc(text)}</code></pre>`
+    + `<button type="button" class="copy-icon js-only" title="Copy the file" aria-label="Copy the file">${iconSvg("copy")}${iconSvg("check")}</button>`
+    + '<span class="copy-said" role="status"></span></div>';
 }
 const WHAT = { term: "term", group: "group", class: "class", individual: "individual" };
 const what = (kind) => WHAT[kind] || "property";
@@ -776,7 +783,7 @@ export function pageHtml(d, ctx) {
     + `<p>${label("Identifier", `<code class="iri">${esc(d.key)}</code>`)} <button type="button" class="copy js-only" data-copy="${esc(d.key)}">Copy</button></p>`
     + `<p>${label("Short form", `<code>${esc(curie(V, d.key))}</code>`)}${ctx.file ? ` · ${label("File", `<code>${esc(ctx.file)}</code>`)}` : ""}</p>`
     + (ctx.repo && !ctx.formats ? `<p><a href="${esc(ctx.repo.view)}">View on GitHub</a> · <a href="${esc(ctx.repo.history)}">Change history</a> · <a href="${esc(ctx.repo.edit)}">Edit file</a></p>` : "")
-    + (ctx.source ? `<pre class="source"><code>${esc(ctx.source)}</code></pre>` : "")
+    + (ctx.source ? sourceHtml(ctx.source) : "")
     + "</details>");
   out.push("</div>");
   return `<article class="entity entity-${esc(d.kind)}" data-key="${esc(d.key)}">${out.join("\n")}</article>`;

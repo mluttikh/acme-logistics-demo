@@ -1,28 +1,28 @@
 // Read mode: a term, class or individual as on the website (page.js), with a pencil on the parts that can be edited in
 // place.
 
-import { articleSection, fillArticleSection, writeAction } from "./articleparts.js?v=e52341dc18";
-import { ConflictError } from "./backends.js?v=e52341dc18";
-import { termActions } from "./bulkview.js?v=e52341dc18";
-import { reportChecks } from "./checking.js?v=e52341dc18";
-import { chips } from "./chips.js?v=e52341dc18";
-import { usedBy, usesOf } from "./datause.js?v=e52341dc18";
-import { pictureSaving } from "./facetsview.js?v=e52341dc18";
-import { TITLES } from "./fields.js?v=e52341dc18";
-import { dataPlaces, markDirty, oldNameBox, savedForm } from "./formview.js?v=e52341dc18";
-import { askDeleteGroup } from "./groupview.js?v=e52341dc18";
-import { renderInspector } from "./inspectorview.js?v=e52341dc18";
-import { BAND } from "./lens.js?v=e52341dc18";
-import { lensView } from "./lensview.js?v=e52341dc18";
-import { Vocabulary } from "./model.js?v=e52341dc18";
-import { go, inForm, pageCtx, pageHash, renderTree, setReading, termUrl } from "./nav.js?v=e52341dc18";
-import { entity, pageHtml } from "./page.js?v=e52341dc18";
-import { copyLink, moreMenu } from "./parts.js?v=e52341dc18";
-import { picturesOnRequest, remember, slowWay } from "./prefs.js?v=e52341dc18";
-import { changesNow, refreshChanges, savedAt, savedNote, saveFirst, saveStatus } from "./saving.js?v=e52341dc18";
-import { B, canWrite, changed, dataUse, editor, isDirty, O, provenance, S, setState, V } from "./state.js?v=e52341dc18";
-import { $, clone, failed, h, icon, notice, toast } from "./ui.js?v=e52341dc18";
-import { exampleList, usageRules } from "./widgets.js?v=e52341dc18";
+import { articleSection, fillArticleSection, writeAction } from "./articleparts.js?v=080023dad1";
+import { ConflictError } from "./backends.js?v=080023dad1";
+import { termActions } from "./bulkview.js?v=080023dad1";
+import { reportChecks } from "./checking.js?v=080023dad1";
+import { chips } from "./chips.js?v=080023dad1";
+import { usedBy, usesOf } from "./datause.js?v=080023dad1";
+import { pictureSaving } from "./facetsview.js?v=080023dad1";
+import { TITLES } from "./fields.js?v=080023dad1";
+import { dataPlaces, markDirty, oldNameBox, savedForm } from "./formview.js?v=080023dad1";
+import { askDeleteGroup } from "./groupview.js?v=080023dad1";
+import { renderInspector } from "./inspectorview.js?v=080023dad1";
+import { BAND } from "./lens.js?v=080023dad1";
+import { lensView } from "./lensview.js?v=080023dad1";
+import { Vocabulary } from "./model.js?v=080023dad1";
+import { go, inForm, pageCtx, pageHash, renderTree, setReading, termUrl } from "./nav.js?v=080023dad1";
+import { entity, pageHtml } from "./page.js?v=080023dad1";
+import { copyLink, moreMenu } from "./parts.js?v=080023dad1";
+import { picturesOnRequest, remember, slowWay } from "./prefs.js?v=080023dad1";
+import { changesNow, refreshChanges, savedAt, savedNote, saveFirst, saveStatus } from "./saving.js?v=080023dad1";
+import { B, canWrite, changed, dataUse, editor, isDirty, O, provenance, S, setState, V } from "./state.js?v=080023dad1";
+import { $, clone, failed, h, icon, notice, toast, wireCopy } from "./ui.js?v=080023dad1";
+import { exampleList, usageRules } from "./widgets.js?v=080023dad1";
 
 /** Read mode: the entity page (page.js), as the website shows it, built from the files as they are now,
  * with this editor's own additions: Edit, the open feedback and the history of the file. */
@@ -52,6 +52,7 @@ export function renderPage(v) {
   else if (lens) slot.replaceWith(lens);
   else if (slot) { if (slot.previousElementSibling?.textContent === "Connections" && kind !== "term") slot.previousElementSibling.remove(); slot.remove(); }
   for (const b of article.querySelectorAll("button.copy")) b.addEventListener("click", () => { navigator.clipboard?.writeText(b.dataset.copy); toast("Copied."); });
+  wireCopy(article);
   const site = kind === "term" ? termUrl(d.id) : `${S.siteUrl || "../"}${kind === "individual" ? "i" : kind === "group" ? "g" : "o"}/${encodeURIComponent(d.id)}.html`;
   const bar = h("div", { class: "ed-page-bar" },
     editable ? h("button", { class: "ed-btn primary", type: "button", title: "Edit (E)", onclick: (e) => { slowWay(e, "edit"); go(`${pageHash(v)}&edit`); } }, icon("pencil"), "Edit") : null,
