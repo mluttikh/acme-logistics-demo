@@ -1,0 +1,110 @@
+{
+ "@context": {
+  "acme": "https://example.org/acme/def/",
+  "acmeo": "https://example.org/acme/def/ontology/",
+  "adms": "http://www.w3.org/ns/adms#",
+  "admsstatus": "http://purl.org/adms/status/",
+  "dcterms": "http://purl.org/dc/terms/",
+  "owl": "http://www.w3.org/2002/07/owl#",
+  "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+  "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+  "skos": "http://www.w3.org/2004/02/skos/core#",
+  "xsd": "http://www.w3.org/2001/XMLSchema#"
+ },
+ "@graph": [
+  {
+   "@id": "acmeo:Shipment",
+   "@type": "owl:Class",
+   "rdfs:label": [
+    {
+     "@value": "Shipment",
+     "@language": "en"
+    },
+    {
+     "@value": "Zending",
+     "@language": "nl"
+    }
+   ],
+   "skos:definition": [
+    {
+     "@value": "A collection of goods transported together from one shipper to one consignee under a single transport contract.",
+     "@language": "en"
+    },
+    {
+     "@value": "Een verzameling goederen die samen worden vervoerd van één verzender naar één ontvanger onder één vervoerscontract.",
+     "@language": "nl"
+    }
+   ],
+   "rdfs:subClassOf": [
+    {
+     "@id": "_:b0"
+    },
+    {
+     "@id": "_:b1"
+    },
+    {
+     "@id": "_:b2"
+    }
+   ],
+   "adms:status": {
+    "@id": "admsstatus:Completed"
+   },
+   "dcterms:subject": {
+    "@id": "acme:shipment"
+   },
+   "owl:hasKey": {
+    "@id": "_:b3"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "acme:shipping"
+   }
+  },
+  {
+   "@id": "_:b0",
+   "@type": "owl:Restriction",
+   "owl:onClass": {
+    "@id": "acmeo:Consignee"
+   },
+   "owl:onProperty": {
+    "@id": "acmeo:hasConsignee"
+   },
+   "owl:qualifiedCardinality": {
+    "@value": "1",
+    "@type": "xsd:nonNegativeInteger"
+   }
+  },
+  {
+   "@id": "_:b1",
+   "@type": "owl:Restriction",
+   "owl:onClass": {
+    "@id": "acmeo:Shipper"
+   },
+   "owl:onProperty": {
+    "@id": "acmeo:hasShipper"
+   },
+   "owl:qualifiedCardinality": {
+    "@value": "1",
+    "@type": "xsd:nonNegativeInteger"
+   }
+  },
+  {
+   "@id": "_:b2",
+   "@type": "owl:Restriction",
+   "owl:onProperty": {
+    "@id": "acmeo:containsUnit"
+   },
+   "owl:someValuesFrom": {
+    "@id": "acmeo:ShippingUnit"
+   }
+  },
+  {
+   "@id": "_:b3",
+   "rdf:first": {
+    "@id": "acmeo:trackingNumber"
+   },
+   "rdf:rest": {
+    "@id": "rdf:nil"
+   }
+  }
+ ]
+}

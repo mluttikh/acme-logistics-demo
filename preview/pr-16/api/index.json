@@ -1,0 +1,54 @@
+{
+ "title": "Acme Logistics Vocabulary",
+ "description": "Shared terms for shipping and warehousing at Acme Logistics, a fictional company used to demonstrate termloom.",
+ "version": "1.0.0",
+ "site": "https://mluttikh.github.io/acme-logistics-demo/preview/pr-16/",
+ "modules": [
+  {
+   "id": "shipping",
+   "title": "Shipping",
+   "page": "m/shipping.html",
+   "json": "api/m/shipping.json",
+   "terms": 24,
+   "classes": 11,
+   "properties": 8,
+   "individuals": 4,
+   "groups": 2
+  },
+  {
+   "id": "warehousing",
+   "title": "Warehousing",
+   "page": "m/warehousing.html",
+   "json": "api/m/warehousing.json",
+   "terms": 15,
+   "classes": 0,
+   "properties": 0,
+   "individuals": 0,
+   "groups": 1
+  }
+ ],
+ "groups": "api/groups.json",
+ "downloads": [
+  "downloads/acme.ttl",
+  "downloads/acme.jsonld",
+  "downloads/acme-shapes.ttl",
+  "downloads/acme.csv",
+  "downloads/articles.ttl"
+ ],
+ "llms": "llms.txt",
+ "digest": "api/digest.json",
+ "readiness": "api/readiness.json",
+ "packs": [
+  "packs/shipping.json",
+  "packs/warehousing.json"
+ ],
+ "picker": {
+  "script": "assets/picker.js",
+  "page": "picker.html",
+  "modules": {
+   "shipping": "api/picker/shipping.json",
+   "warehousing": "api/picker/warehousing.json"
+  }
+ },
+ "data": "api/data.json"
+}
