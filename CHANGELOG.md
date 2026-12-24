@@ -2,6 +2,11 @@
 
 The releases of this vocabulary, newest first (written by `termloom release prepare`).
 
+## 1.1.1 (2026-12-24)
+
+No term changes. The digest, which data models read, now says how to open a term in the editor on the website, and how to
+start a new one there.
+
 ## 1.1.0 (2026-12-24)
 
 1 change since 1.0.1: 1 new, 0 changed, 0 removed.
