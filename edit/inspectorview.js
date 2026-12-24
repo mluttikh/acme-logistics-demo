@@ -1,14 +1,14 @@
 // The panel beside a term, class or individual: its checks, open feedback, proposals and history; and what a form
 // says about its changes (the version pill, Show changes).
 
-import { projectChecks } from "./checking.js?v=be68b5eeb4";
-import { changed as changedWords, FIELDS } from "./fields.js?v=be68b5eeb4";
-import { pageCtx, pageHash, readLink } from "./nav.js?v=be68b5eeb4";
-import { entity, historyHtml, pageHtml, statusBadge } from "./page.js?v=be68b5eeb4";
-import { kindLine } from "./parts.js?v=be68b5eeb4";
-import { changesNow, officially, versionState } from "./saving.js?v=be68b5eeb4";
-import { B, changed, editor, feedback, moduleOf, moduleTitle, O, S, V } from "./state.js?v=be68b5eeb4";
-import { $, day, h, plainError, sameJson } from "./ui.js?v=be68b5eeb4";
+import { projectChecks } from "./checking.js?v=317dc910c0";
+import { changed as changedWords, FIELDS } from "./fields.js?v=317dc910c0";
+import { pageCtx, pageHash, readLink } from "./nav.js?v=317dc910c0";
+import { entity, historyHtml, pageHtml, statusBadge } from "./page.js?v=317dc910c0";
+import { kindLine } from "./parts.js?v=317dc910c0";
+import { changesNow, officially, versionState } from "./saving.js?v=317dc910c0";
+import { B, changed, editor, feedback, moduleOf, moduleTitle, O, S, V } from "./state.js?v=317dc910c0";
+import { $, day, h, plainError, sameJson } from "./ui.js?v=317dc910c0";
 
 // -- history ------------------------------------------------------------------------------------------
 
