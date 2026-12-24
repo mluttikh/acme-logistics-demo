@@ -1,35 +1,35 @@
 // The ontology's screens: a module's classes and properties, their connections and map, and the form of a class,
 // property or individual.
 
-import { ConflictError } from "./backends.js?v=51b156c5f9";
-import { askRename } from "./bulkview.js?v=51b156c5f9";
-import { dataVerdict, reportChecks } from "./checking.js?v=51b156c5f9";
-import { chips } from "./chips.js?v=51b156c5f9";
-import { facetDatatype } from "./expressions.js?v=51b156c5f9";
-import { checksSection, expressionBox, facetRows, inheritedRules, newRule } from "./expressionview.js?v=51b156c5f9";
-import { readView } from "./facets.js?v=51b156c5f9";
-import { pictureSaving, saveViewDialog } from "./facetsview.js?v=51b156c5f9";
-import { TITLES } from "./fields.js?v=51b156c5f9";
+import { ConflictError } from "./backends.js?v=551d3b2227";
+import { askRename } from "./bulkview.js?v=551d3b2227";
+import { dataVerdict, reportChecks } from "./checking.js?v=551d3b2227";
+import { chips } from "./chips.js?v=551d3b2227";
+import { facetDatatype } from "./expressions.js?v=551d3b2227";
+import { checksSection, expressionBox, facetRows, inheritedRules, newRule } from "./expressionview.js?v=551d3b2227";
+import { readView } from "./facets.js?v=551d3b2227";
+import { pictureSaving, saveViewDialog } from "./facetsview.js?v=551d3b2227";
+import { TITLES } from "./fields.js?v=551d3b2227";
 import { assistBox, discard, effectsBox, HOW_MANY, howManyField, liveSummary, markDirty, trackVisits, updateFormState,
-  usedBySection } from "./formview.js?v=51b156c5f9";
-import { changedFields, renderInspector, statusMark } from "./inspectorview.js?v=51b156c5f9";
-import { kindOf } from "./lens.js?v=51b156c5f9";
-import { lensView } from "./lensview.js?v=51b156c5f9";
-import { mapTree } from "./map.js?v=51b156c5f9";
-import { mapView } from "./mapview.js?v=51b156c5f9";
-import { slugify } from "./model.js?v=51b156c5f9";
-import { moduleHead } from "./modulehead.js?v=51b156c5f9";
-import { go, itemHref, pageCtx, pageHash, readLink, renderTree } from "./nav.js?v=51b156c5f9";
-import { CHARACTERISTICS, classId, classIndex, KIND_NAMES, propertyId } from "./ontology.js?v=51b156c5f9";
-import { addHelp, breadcrumbs, copyLink, foldSections, kindLine, moreMenu, plural, renderMessage } from "./parts.js?v=51b156c5f9";
-import { remember, slowWay } from "./prefs.js?v=51b156c5f9";
+  usedBySection } from "./formview.js?v=551d3b2227";
+import { changedFields, renderInspector, statusMark } from "./inspectorview.js?v=551d3b2227";
+import { kindOf } from "./lens.js?v=551d3b2227";
+import { lensView } from "./lensview.js?v=551d3b2227";
+import { mapTree } from "./map.js?v=551d3b2227";
+import { mapView } from "./mapview.js?v=551d3b2227";
+import { slugify } from "./model.js?v=551d3b2227";
+import { moduleHead } from "./modulehead.js?v=551d3b2227";
+import { go, itemHref, pageCtx, pageHash, readLink, renderTree } from "./nav.js?v=551d3b2227";
+import { CHARACTERISTICS, classId, classIndex, KIND_NAMES, propertyId } from "./ontology.js?v=551d3b2227";
+import { addHelp, breadcrumbs, copyLink, foldSections, kindLine, moreMenu, plural, renderMessage } from "./parts.js?v=551d3b2227";
+import { remember, slowWay } from "./prefs.js?v=551d3b2227";
 import { changesNow, nothingToSave, refreshChanges, removedOf, saveButtons, savedAt, savedNote, saveFirst, saveStatus,
-  saveThen } from "./saving.js?v=51b156c5f9";
+  saveThen } from "./saving.js?v=551d3b2227";
 import { B, canWrite, changed, editor, langName, moduleOf, moduleTitle, O, S, setState, SHP, snapshotFiles, V, views,
-  what } from "./state.js?v=51b156c5f9";
-import { NS } from "./turtle.js?v=51b156c5f9";
-import { $, clone, failed, h, notice, plainError, toast } from "./ui.js?v=51b156c5f9";
-import { picker, SOURCES } from "./widgets.js?v=51b156c5f9";
+  what } from "./state.js?v=551d3b2227";
+import { NS } from "./turtle.js?v=551d3b2227";
+import { $, clone, failed, h, notice, plainError, toast } from "./ui.js?v=551d3b2227";
+import { picker, SOURCES } from "./widgets.js?v=551d3b2227";
 
 /** What a class's, property's or individual's folded sections hold (foldSections). */
 function itemSummaries(form, others) {

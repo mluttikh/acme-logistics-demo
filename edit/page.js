@@ -9,17 +9,17 @@
 // `entity(V, O, key, {lang})` collects what the page shows, as plain data; `pageHtml(data, ctx)` makes the
 // HTML. Both are pure: no document, no fetch, so they run in the browser, in V8 and in Node.js alike.
 
-import { mentionsIn, linkMentions } from "./mentions.js?v=51b156c5f9";
-import { contrastIndex, notConfusedWith, whereWords } from "./contrasts.js?v=51b156c5f9";
-import { NS, compareStrings } from "./turtle.js?v=51b156c5f9";
-import { handle as expertHandle, stewardHref } from "./experts.js?v=51b156c5f9";
-import { LINK_KINDS } from "./model.js?v=51b156c5f9";
-import { CHARACTERISTICS, KIND_NAMES, classIndex } from "./ontology.js?v=51b156c5f9";
-import { pathsTo } from "./tree.js?v=51b156c5f9";
-import { codesOf } from "./codes.js?v=51b156c5f9";
-import { iconSvg } from "./icons.js?v=51b156c5f9";
-import { countWords, relationship, relationshipShort, relationshipText } from "./relationships.js?v=51b156c5f9";
-import { groupIndex, groupsOf as groupsHolding, membersInOrder } from "./groups.js?v=51b156c5f9";
+import { mentionsIn, linkMentions } from "./mentions.js?v=551d3b2227";
+import { contrastIndex, notConfusedWith, whereWords } from "./contrasts.js?v=551d3b2227";
+import { NS, compareStrings } from "./turtle.js?v=551d3b2227";
+import { handle as expertHandle, stewardHref } from "./experts.js?v=551d3b2227";
+import { LINK_KINDS } from "./model.js?v=551d3b2227";
+import { CHARACTERISTICS, KIND_NAMES, classIndex } from "./ontology.js?v=551d3b2227";
+import { pathsTo } from "./tree.js?v=551d3b2227";
+import { codesOf } from "./codes.js?v=551d3b2227";
+import { iconSvg } from "./icons.js?v=551d3b2227";
+import { countWords, relationship, relationshipShort, relationshipText } from "./relationships.js?v=551d3b2227";
+import { groupIndex, groupsOf as groupsHolding, membersInOrder } from "./groups.js?v=551d3b2227";
 
 const RDF_TYPE = NS.rdf + "type";
 const SKOS = (x) => NS.skos + x;
@@ -300,7 +300,7 @@ function propertyFacts(V, O, key, order) {
 
 /** How many each side of a relationship has (relationships.js), in words: {shape, text, short, toWords, from, to, forward,
  * reverse}; toWords: "exactly one Shipper". */
-function relationshipFacts(V, O, key) {
+export function relationshipFacts(V, O, key) {
   const rel = relationship(O.g, key);
   const name = (v) => nameOf(V, O, v);
   return { ...rel, text: relationshipText(rel, name), short: relationshipShort(rel, name), toWords: countWords(rel.forward, rel.to, name) };
