@@ -1,15 +1,15 @@
 // The panel beside a term, class or individual: its checks, open feedback, proposals and history; and what a form
 // says about its changes (the version pill, Show changes).
 
-import { projectChecks } from "./checking.js?v=e52341dc18";
-import { changed as changedWords, FIELDS } from "./fields.js?v=e52341dc18";
-import { pageCtx, pageHash, readLink } from "./nav.js?v=e52341dc18";
-import { entity, historyHtml, pageHtml, statusBadge } from "./page.js?v=e52341dc18";
-import { kindLine } from "./parts.js?v=e52341dc18";
-import { essentials } from "./prefs.js?v=e52341dc18";
-import { changesNow, officially, versionState } from "./saving.js?v=e52341dc18";
-import { B, changed, editor, feedback, moduleOf, moduleTitle, O, S, V } from "./state.js?v=e52341dc18";
-import { $, day, h, plainError, sameJson } from "./ui.js?v=e52341dc18";
+import { projectChecks } from "./checking.js?v=080023dad1";
+import { changed as changedWords, FIELDS } from "./fields.js?v=080023dad1";
+import { pageCtx, pageHash, readLink } from "./nav.js?v=080023dad1";
+import { entity, historyHtml, pageHtml, sourceHtml, statusBadge } from "./page.js?v=080023dad1";
+import { kindLine } from "./parts.js?v=080023dad1";
+import { essentials } from "./prefs.js?v=080023dad1";
+import { changesNow, officially, versionState } from "./saving.js?v=080023dad1";
+import { B, changed, editor, feedback, moduleOf, moduleTitle, O, S, V } from "./state.js?v=080023dad1";
+import { $, day, h, plainError, sameJson, wireCopy } from "./ui.js?v=080023dad1";
 
 // -- history ------------------------------------------------------------------------------------------
 
@@ -118,8 +118,11 @@ export function showFile(changes, wrong) {
   if (!changes) return el.replaceChildren(h("p", { class: "muted" }, `The file can't be made. ${wrong}`));
   const { own, others } = changes;
   if (preview.html === (preview.html = JSON.stringify(changes))) return;
+  const source = h("div");
+  source.innerHTML = sourceHtml(own.text);
+  wireCopy(source);
   el.replaceChildren(h("p", { class: "ed-hint" }, h("code", {}, own.path), " as it will be saved. To change what the form can't, edit the file itself."),
-    h("pre", { class: "ed-source", tabindex: "0" }, own.text),
+    source,
     others.length ? h("p", { class: "ed-hint" }, "Saving also changes ", others.flatMap((c, i) => [i ? ", " : "", h("code", {}, c.path), c.text === null ? " (it goes away)" : ""]), ".") : "");
 }
 

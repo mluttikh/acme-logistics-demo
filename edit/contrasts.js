@@ -16,8 +16,8 @@
 //
 // `textsOf(iri)` gives a term's texts: [{field: "scope" | "usage", lang, text}]. Pure, without the DOM.
 
-import { mentionsIn } from "./mentions.js?v=e52341dc18";
-import { NS, compareStrings } from "./turtle.js?v=e52341dc18";
+import { mentionsIn } from "./mentions.js?v=080023dad1";
+import { NS, compareStrings } from "./turtle.js?v=080023dad1";
 
 const USAGE = NS.cmnsav + "usageNote";
 const SCOPE = NS.skos + "scopeNote";
