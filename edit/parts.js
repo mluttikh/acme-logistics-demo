@@ -1,8 +1,8 @@
 // Small parts that several screens use: the dialog, menus, the help links and sections of a form.
 
-import { PAGE_KINDS } from "./page.js?v=080023dad1";
-import { pathsTo } from "./tree.js?v=080023dad1";
-import { $, h, toast } from "./ui.js?v=080023dad1";
+import { PAGE_KINDS } from "./page.js?v=54d5a43ef2";
+import { pathsTo } from "./tree.js?v=54d5a43ef2";
+import { $, h, toast } from "./ui.js?v=54d5a43ef2";
 
 /** A note that something couldn't be worked out in the browser: what to try, and the command that gives the
  * same answer folded away for maintainers. */
@@ -55,6 +55,7 @@ export const HELP = {
   "Links to other vocabularies": "guides/stewards/editor/#link-terms-to-other-vocabularies",
   Status: "concepts/statuses/",
   "Place among the classes": "guides/engineers/ontology/#add-classes-for-your-terms",
+  "How it is used": "guides/engineers/ontology/#domain-and-range",
   Rules: "guides/engineers/ontology/#add-rules",
   "Full definition (equivalent class)": "guides/engineers/ontology/#full-definitions",
   Keys: "guides/engineers/ontology/#keys-and-kinds-without-overlap",

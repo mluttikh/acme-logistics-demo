@@ -51,7 +51,7 @@
  "subproperties": [],
  "inverse": [],
  "characteristics": [
-  "at most one value"
+  "functional"
  ],
  "same": [],
  "disjointProperties": [],
@@ -88,10 +88,6 @@
   {
    "aspect": "has",
    "text": "Each Shipment links to at most one Carrier; each Carrier is linked from any number of Shipments (many-to-one)."
-  },
-  {
-   "aspect": "has",
-   "text": "It is at most one value."
   }
  ]
 }

@@ -2,8 +2,8 @@
 // (beside.py) goes first, and its link appears once it answers, also when it is started later. Else the one on the data's
 // website, if its manifest names it (data.py).
 
-import { B, dataUse } from "./state.js?v=080023dad1";
-import { h } from "./ui.js?v=080023dad1";
+import { B, dataUse } from "./state.js?v=54d5a43ef2";
+import { h } from "./ui.js?v=54d5a43ef2";
 
 const FRESH = 5000; // ms an answer is kept, as a page asks once per link
 let asked = null, at = 0;
