@@ -1,1 +1,1 @@
-TermloomShard("d/sk",{"sku":[87]});
+TermloomShard("d/sk",{"sku":[50]});

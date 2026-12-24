@@ -1,1 +1,1 @@
-TermloomShard("n/pi",[[13,"Picking","Orderpicken","order picking","verzamelen"]]);
+TermloomShard("n/pi",[[17,"Picking","Orderpicken","order picking","verzamelen"]]);

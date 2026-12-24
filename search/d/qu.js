@@ -1,1 +1,1 @@
-TermloomShard("d/qu",{"quantity":[25]});
+TermloomShard("d/qu",{"quantity":[30]});

@@ -1,14 +1,14 @@
 // The sidebar: its tree (tree.js), its tabs, and the module it shows.
 
-import { articleRows, drawArticleRow } from "./articleparts.js?v=551d3b2227";
-import { reason } from "./find.js?v=551d3b2227";
-import { itemHref, readingKey, renderTree } from "./nav.js?v=551d3b2227";
-import { KIND_NAMES } from "./ontology.js?v=551d3b2227";
-import { compact } from "./prefs.js?v=551d3b2227";
+import { articleRows, drawArticleRow } from "./articleparts.js?v=be68b5eeb4";
+import { reason } from "./find.js?v=be68b5eeb4";
+import { itemHref, readingKey, renderTree } from "./nav.js?v=be68b5eeb4";
+import { KIND_NAMES } from "./ontology.js?v=be68b5eeb4";
+import { compact } from "./prefs.js?v=be68b5eeb4";
 import { canWrite, changed, editor, feedback, hasOntology, module, moduleTitle, O, S, setState, side,
-  V } from "./state.js?v=551d3b2227";
-import { treeRows, VirtualList } from "./tree.js?v=551d3b2227";
-import { $, h } from "./ui.js?v=551d3b2227";
+  V } from "./state.js?v=be68b5eeb4";
+import { treeRows, VirtualList } from "./tree.js?v=be68b5eeb4";
+import { $, h } from "./ui.js?v=be68b5eeb4";
 
 let switcher = null; // the module switcher (switcher.js), which app.js makes
 export const setSwitcher = (x) => { switcher = x; };

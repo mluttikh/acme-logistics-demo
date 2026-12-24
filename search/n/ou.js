@@ -1,1 +1,1 @@
-TermloomShard("n/ou",[[17,"Dispatch","Expeditie","goods-out","shipping","uitslag"],[60,"Outbound shipment","Uitgaande zending"]]);
+TermloomShard("n/ou",[[21,"Dispatch","Expeditie","goods-out","shipping","uitslag"],[65,"Outbound shipment","Uitgaande zending"]]);

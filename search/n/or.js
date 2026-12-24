@@ -1,1 +1,1 @@
-TermloomShard("n/or",[[13,"Picking","Orderpicken","order picking","verzamelen"]]);
+TermloomShard("n/or",[[17,"Picking","Orderpicken","order picking","verzamelen"]]);

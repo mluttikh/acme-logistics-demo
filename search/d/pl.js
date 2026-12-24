@@ -1,1 +1,1 @@
-TermloomShard("d/pl",{"place":[16,49,50,56,82],"placing":[12],"plays":[4,5]});
+TermloomShard("d/pl",{"place":[20,54,56,61,62],"placing":[16],"plays":[6,8]});

@@ -1,1 +1,1 @@
-TermloomShard("d/co",{"code":[65,71],"collecting":[13],"collection":[19,20],"comes":[88],"company":[10,11,55],"confirming":[61],"conforms":[30],"consignee":[16,19,20,61,63],"container":[68,73,75,108],"contains":[92],"contract":[19,20],"counted":[73],"country":[85]});
+TermloomShard("d/co",{"code":[70,76],"collecting":[17],"collection":[23,25],"comes":[88],"company":[13,14,15],"confirming":[66],"conforms":[36],"consignee":[20,23,25,66,68],"container":[47,73,78,108],"contains":[92],"contract":[23,25],"counted":[78],"country":[87]});

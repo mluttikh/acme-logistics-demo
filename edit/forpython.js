@@ -1,14 +1,14 @@
 // What Python asks about a project (engine.py ask), in V8: the project's files are loaded once, and kept for the calls that
 // follow. Suggestions (suggestions.py) and spreadsheets (spreadsheet.py) are planned here, by the editor's own code, and
 // what changed since another version (diff.py) and how many each side of a relationship has (digest.py) is said here.
-import { describeChanges } from "./changes.js?v=551d3b2227";
-import { EditError, findTerm, planSuggestion } from "./edits.js?v=551d3b2227";
-import { Vocabulary } from "./model.js?v=551d3b2227";
-import { Ontology } from "./ontology.js?v=551d3b2227";
-import { relationshipFacts } from "./page.js?v=551d3b2227";
-import { parse } from "./turtle.js?v=551d3b2227";
-import { makeEdits } from "./scriptedits.js?v=551d3b2227";
-import { columnHelp as helpFor, exportSheet, planImport, sentence } from "./sheet.js?v=551d3b2227";
+import { describeChanges } from "./changes.js?v=be68b5eeb4";
+import { EditError, findTerm, planSuggestion } from "./edits.js?v=be68b5eeb4";
+import { Vocabulary } from "./model.js?v=be68b5eeb4";
+import { Ontology } from "./ontology.js?v=be68b5eeb4";
+import { relationshipFacts } from "./page.js?v=be68b5eeb4";
+import { parse } from "./turtle.js?v=be68b5eeb4";
+import { makeEdits } from "./scriptedits.js?v=be68b5eeb4";
+import { columnHelp as helpFor, exportSheet, planImport, sentence } from "./sheet.js?v=be68b5eeb4";
 
 let V = null;
 

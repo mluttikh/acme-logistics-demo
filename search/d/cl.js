@@ -1,1 +1,1 @@
-TermloomShard("d/cl",{"close":[87,118]});
+TermloomShard("d/cl",{"close":[50,118]});

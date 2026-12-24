@@ -1,1 +1,1 @@
-TermloomShard("d/lo",{"local":[63],"location":[18,48,70,87],"locations":[13],"long":[66,68,73]});
+TermloomShard("d/lo",{"local":[68],"location":[22,50,53,75],"locations":[17],"long":[71,73,78]});

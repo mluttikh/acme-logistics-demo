@@ -1,1 +1,1 @@
-TermloomShard("n/bi",[[56,"Storage location","Opslaglocatie","bin location","slot","locatie"]]);
+TermloomShard("n/bi",[[61,"Storage location","Opslaglocatie","bin location","slot","locatie"],[62,"Storage location","mart.dim_storage_location","Storage location","bin location","locatie","slot"]]);
