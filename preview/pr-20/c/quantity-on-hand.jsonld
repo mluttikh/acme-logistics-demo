@@ -1,0 +1,50 @@
+{
+ "@context": {
+  "acme": "https://example.org/acme/def/",
+  "adms": "http://www.w3.org/ns/adms#",
+  "admsstatus": "http://purl.org/adms/status/",
+  "skos": "http://www.w3.org/2004/02/skos/core#"
+ },
+ "@graph": [
+  {
+   "@id": "acme:quantity-on-hand",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Quantity on hand",
+     "@language": "en"
+    },
+    {
+     "@value": "Beschikbare voorraad",
+     "@language": "nl"
+    }
+   ],
+   "skos:altLabel": {
+    "@value": "stock on hand",
+    "@language": "en"
+   },
+   "skos:definition": [
+    {
+     "@value": "The number of units of a stock-keeping unit in stock at one moment.",
+     "@language": "en"
+    },
+    {
+     "@value": "Het aantal eenheden van een artikel dat op een bepaald moment op voorraad is.",
+     "@language": "nl"
+    }
+   ],
+   "skos:related": {
+    "@id": "acme:inventory"
+   },
+   "skos:topConceptOf": {
+    "@id": "acme:warehousing"
+   },
+   "skos:inScheme": {
+    "@id": "acme:warehousing"
+   },
+   "adms:status": {
+    "@id": "admsstatus:UnderDevelopment"
+   }
+  }
+ ]
+}

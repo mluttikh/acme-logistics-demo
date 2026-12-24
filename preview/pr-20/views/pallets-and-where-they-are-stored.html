@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Preview · Pallets and where they are stored · Acme Logistics Vocabulary</title>
+<link rel="stylesheet" href="../assets/tokens.css?v=3138b65d32">
+<link rel="stylesheet" href="../assets/style.css?v=3138b65d32">
+<script>(function () {
+  var root = document.documentElement, dark = [], locked = false;
+  root.classList.add("js");
+  for (var i = 0; i < document.styleSheets.length; i++) {
+    var sheet = document.styleSheets[i], rules;
+    try { rules = sheet.cssRules; } catch (e) { locked = locked || /(tokens|style|site|editor)\.css/.test(sheet.href); continue; }
+    for (var j = 0; j < rules.length; j++) {
+      var m = rules[j].media;
+      if (m && /prefers-color-scheme:\s*dark/.test(m.mediaText)) dark.push([m, m.mediaText]);
+    }
+  }
+  function apply() {
+    var t;
+    try { t = localStorage.getItem("termloom-theme"); } catch (e) {}
+    if (locked || (t !== "light" && t !== "dark")) t = "";
+    dark.forEach(function (d) { d[0].mediaText = t ? (t === "dark" ? "all" : "not all") : d[1]; });
+    if (t) root.setAttribute("data-theme", t); else root.removeAttribute("data-theme");
+    root.style.colorScheme = t;
+    return t;
+  }
+  window.termloomTheme = function (theme) {
+    if (theme === undefined) return apply();
+    try { if (theme) localStorage.setItem("termloom-theme", theme); else localStorage.removeItem("termloom-theme"); } catch (e) {}
+    theme = apply();
+    dispatchEvent(new Event("termloom-theme"));
+    return theme;
+  };
+  window.termloomTheme.locked = locked; /* pages opened from a file: the browser keeps their rules from scripts */
+  addEventListener("storage", function (e) {
+    if (e.key === "termloom-theme") { apply(); dispatchEvent(new Event("termloom-theme")); }
+  });
+  apply();
+})();</script><script src="../assets/search.js?v=3138b65d32" defer></script>
+<script src="../assets/app.js?v=3138b65d32" defer></script>
+<script type="speculationrules">{"prerender": [{"where": {"and": [{"href_matches": {"pathname": "/*.html"}}, {"not": {"href_matches": {"pathname": "/edit/*"}}}, {"not": {"href_matches": {"pathname": "/*/edit/*"}}}, {"not": {"selector_matches": "[target], [download], [rel~=nofollow]"}}]}, "eagerness": "moderate"}]}</script></head>
+<body class="site" data-root="../" data-v="3138b65d32" data-mermaid="https://cdn.jsdelivr.net/npm/mermaid@12.4.1/dist/mermaid.min.js" data-mermaid-sri="sha384-z0cuOi4jvuyyFKlaE/uufTDT1IuX+FasUgwIYWcQpTQbzihEruzZs4waB7YMxREO">
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="../index.html">Acme Logistics Vocabulary</a>    <nav class="site-switch" aria-label="Vocabulary or data"><a href="../index.html" aria-current="true">Vocabulary</a><a href="https://mluttikh.github.io/acme-logistics-mart-demo/" title="Logistics data mart">Data</a></nav><nav class="site-nav" aria-label="Sections">
+      <ul class="nav-list">
+        <li><a href="../terms.html">Terms</a></li>
+        <li class="nav-keep"><details class="nav-menu nav-modules">
+          <summary>Modules</summary>
+          <ul class="nav-menu-list">
+<li><a href="../m/shipping.html">Shipping</a></li><li><a href="../m/warehousing.html">Warehousing</a></li>            <li class="nav-all"><a href="../index.html#modules">All 2 modules, with their progress</a></li>
+          </ul>
+        </details></li>        <li><a href="../a/index.html">Articles</a></li>        <li><a href="../changes.html">Changes</a></li>
+        <li class="nav-keep"><details class="nav-menu nav-explore">
+          <summary aria-current="page">Explore</summary>
+          <ul class="nav-menu-list">
+            <li class="js-only"><a href="../map.html">Map</a></li>            <li class="js-only"><a href="../network.html">Network</a></li>            <li><a href="../views.html" aria-current="page">Pictures</a></li>            <li><a href="../data/index.html">Data sources</a></li>          </ul>
+        </details></li>      </ul>
+      <details class="nav-menu nav-more js-only" hidden>
+        <summary>More</summary>
+        <ul class="nav-menu-list nav-more-list"></ul>
+      </details>
+    </nav>
+    <div class="search js-only">
+      <input id="q" type="search" placeholder="Search terms and tables" autocomplete="off" aria-label="Search terms and tables"
+        role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="results">
+      <div class="search-pop" hidden>
+        <div class="search-facets" hidden>
+          <select id="q-module" aria-label="Only in module"></select>
+          <select id="q-status" aria-label="Only with status"></select>
+        </div>
+        <ol id="results" class="results" role="listbox" aria-label="Search results"></ol>
+      </div>
+    </div>
+    <button type="button" class="theme-toggle js-only" data-theme-now="" hidden><span data-for=""><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg>System</span><span data-for="light"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>Light</span><span data-for="dark"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>Dark</span></button>
+  </div>
+</header>
+<div class="preview-bar" role="note">
+  <div class="wrap">
+    <strong>Preview of proposal #20.</strong> This is not the official vocabulary.    <a href="../changes.html">What changed (1)</a>
+ · <a href="https://github.com/mluttikh/acme-logistics-demo/pull/20">Discuss this proposal</a> · <a href="https://mluttikh.github.io/acme-logistics-demo/">Official version</a>  </div>
+</div>
+<main class="wrap">
+<nav class="crumbs"><a href="../index.html">Home</a> › <a href="../views.html">Pictures</a> › Pallets and where they are stored</nav>
+<h1>Pallets and where they are stored</h1>
+<p class="lead">How a pallet in shipping meets the rack locations of the warehouse: for the logistics and warehouse teams together.</p><figure class="graph-wrap lens-wrap"><div class="lens-scroll"><svg class="lens" style="min-width:390px" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 444 280" width="444" height="280" aria-hidden="true" data-focus="https://example.org/acme/def/pallet"><defs><marker id="view-pallets-and-where-they-are-stored-to" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" class="lens-head"/></marker></defs><path d="M214.5,122 C214.5,93 214,93 214,64" class="lens-e lens-broader"/><path d="M214.5,214 C214.5,185 214.5,185 214.5,156" class="lens-e lens-broader"/><path d="M214.5,122 Q285.25,49.7 356,122" class="lens-e lens-related"/><path d="M76,139 C128.5,139 128.5,139 181,139" class="lens-e lens-term" marker-end="url(#view-pallets-and-where-they-are-stored-to)"/><path d="M356,122 C356,93 356.5,93 356.5,64" class="lens-e lens-broader"/><text x="84" y="132" class="lens-el" text-anchor="start">models</text><a href="../c/pallet.html" tabindex="-1"><g class="lens-n lens-term lens-focus" transform="translate(181,122)" data-key="https://example.org/acme/def/pallet"><title>Pallet (term)</title><rect x="0" y="0" width="67" height="34" rx="7"/><text x="33.5" y="17" text-anchor="middle" dominant-baseline="central" class="lens-name">Pallet</text></g></a><a href="../c/shipping-unit.html" tabindex="-1"><g class="lens-n lens-term" transform="translate(159,30)" data-key="https://example.org/acme/def/shipping-unit"><title>Shipping unit (term)</title><rect x="0" y="0" width="110" height="34" rx="7"/><text x="55" y="17" text-anchor="middle" dominant-baseline="central" class="lens-name">Shipping unit</text></g></a><a href="../c/euro-pallet.html" tabindex="-1"><g class="lens-n lens-term" transform="translate(167,214)" data-key="https://example.org/acme/def/euro-pallet"><title>Euro pallet (term)</title><rect x="0" y="0" width="95" height="34" rx="7"/><text x="47.5" y="17" text-anchor="middle" dominant-baseline="central" class="lens-name">Euro pallet</text></g></a><a href="../c/pallet-rack-location.html" tabindex="-1"><g class="lens-n lens-term" transform="translate(280,122)" data-key="https://example.org/acme/def/pallet-rack-location"><title>Pallet rack location (term)</title><rect x="0" y="0" width="152" height="34" rx="7"/><text x="76" y="17" text-anchor="middle" dominant-baseline="central" class="lens-name">Pallet rack location</text></g></a><a href="../o/Pallet.html" tabindex="-1"><g class="lens-n lens-class" transform="translate(12,122)" data-key="https://example.org/acme/def/ontology/Pallet"><title>Pallet (class)</title><rect x="0" y="0" width="64" height="34" rx="17"/><text x="32" y="17" text-anchor="middle" dominant-baseline="central" class="lens-name">Pallet</text></g></a><a href="../c/storage-location.html" tabindex="-1"><g class="lens-n lens-term" transform="translate(291,30)" data-key="https://example.org/acme/def/storage-location"><title>Storage location (term)</title><rect x="0" y="0" width="131" height="34" rx="7"/><text x="65.5" y="17" text-anchor="middle" dominant-baseline="central" class="lens-name">Storage location</text></g></a></svg></div><figcaption><details class="lens-words"><summary>The picture in words</summary><ul class="lens-list"><li><a href="../c/pallet.html">Pallet</a> is narrower than <a href="../c/shipping-unit.html">Shipping unit</a></li><li><a href="../c/euro-pallet.html">Euro pallet</a> is narrower than <a href="../c/pallet.html">Pallet</a></li><li><a href="../c/pallet.html">Pallet</a> is related to <a href="../c/pallet-rack-location.html">Pallet rack location</a></li><li><a href="../o/Pallet.html">Pallet</a> models the term <a href="../c/pallet.html">Pallet</a></li><li><a href="../c/pallet-rack-location.html">Pallet rack location</a> is narrower than <a href="../c/storage-location.html">Storage location</a></li></ul></details></figcaption></figure>
+<p class="small"><a href="../c/pallet.html">The page of Pallet</a> · <a href="pallets-and-where-they-are-stored.svg" download>Download as SVG</a></p>
+<details class="view-mermaid">
+  <summary>As Mermaid, for Markdown</summary>
+  <p class="small muted">GitHub, GitLab and many wikis draw this text as the picture: put it between <code>```mermaid</code> and <code>```</code>.</p>
+  <pre><code>flowchart BT
+  n0[&#34;Pallet&#34;]:::focus
+  n1[&#34;Shipping unit&#34;]
+  n2[&#34;Euro pallet&#34;]
+  n3[&#34;Pallet rack location&#34;]
+  n4[&#34;Pallet&#34;]
+  n5[&#34;Storage location&#34;]
+  n0 --&gt;|&#34;is narrower than&#34;| n1
+  n2 --&gt;|&#34;is narrower than&#34;| n0
+  n0 -.-|&#34;is related to&#34;| n3
+  n4 --&gt;|&#34;models the term&#34;| n0
+  n3 --&gt;|&#34;is narrower than&#34;| n5
+  classDef focus fill:#e8eefb,stroke:#2457c5,stroke-width:2px
+  classDef group fill:#f7f8fa,stroke:#5b6576,stroke-dasharray:4 3
+  classDef added fill:#e3f4ea,stroke:#1f7a4d
+  classDef changed fill:#fff3d6,stroke:#9a6200
+  classDef removed fill:#fde7e5,stroke:#b42318,stroke-dasharray:6 4
+</code></pre>
+</details>
+</main>
+<footer class="wrap foot">
+  <span>Acme Logistics Vocabulary · version 1.0.1 (c00a450) · built 2026-12-24</span>
+  <div class="theme-switch js-only" role="group" aria-label="Theme">
+    <button type="button" data-theme-choice="" aria-pressed="true"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg>System</button><button type="button" data-theme-choice="light" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>Light</button><button type="button" data-theme-choice="dark" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>Dark</button>
+  </div>
+  <span><a href="../feedback.html">How to give feedback</a> · <a href="../picker.html">Use these terms in your forms</a> · made with termloom 0.13.0</span>
+</footer>
+</body>
+</html>
