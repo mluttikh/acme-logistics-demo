@@ -1,0 +1,1 @@
+{"columns": {"sku_code": {"title": "SKU code", "type": "string"}, "sku_description": {"title": "SKU description", "type": "string"}, "sku_key": {"type": "integer"}}, "description": "A product as Acme stocks it.", "kind": "Dimension", "name": "mart.dim_sku", "owner": "Warehousing", "source": "Logistics data mart", "title": "SKU"}
