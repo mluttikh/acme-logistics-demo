@@ -1,22 +1,22 @@
 // The command palette (find or do), the keyboard shortcuts and the tips that teach them.
 
-import { articleHits } from "./articleparts.js?v=521a9f4e04";
-import { askDelete, askDeprecate, askMerge, askMoveBranch, askRename, askReplace } from "./bulkview.js?v=521a9f4e04";
-import { currentRows } from "./checking.js?v=521a9f4e04";
-import { filterRows, queryOrder, readView } from "./facets.js?v=521a9f4e04";
-import { rank, reason } from "./find.js?v=521a9f4e04";
-import { updateFormState } from "./formview.js?v=521a9f4e04";
-import { newModuleDialog } from "./moduleview.js?v=521a9f4e04";
-import { facetHash, go, inForm, itemHref, pageHash, readingKey, showChanges, termUrl } from "./nav.js?v=521a9f4e04";
-import { closeButton, dialog } from "./parts.js?v=521a9f4e04";
-import { compact, essentials, recentlyOpened, recentName, setDensity, setView, whatsHidden } from "./prefs.js?v=521a9f4e04";
-import { quickAdd } from "./quickaddview.js?v=521a9f4e04";
-import { saveOpen } from "./saving.js?v=521a9f4e04";
-import { downloadSheet } from "./sheetview.js?v=521a9f4e04";
-import { openSidebar } from "./sidebar.js?v=521a9f4e04";
+import { articleHits } from "./articleparts.js?v=e52341dc18";
+import { askDelete, askDeprecate, askMerge, askMoveBranch, askRename, askReplace } from "./bulkview.js?v=e52341dc18";
+import { currentRows } from "./checking.js?v=e52341dc18";
+import { filterRows, queryOrder, readView } from "./facets.js?v=e52341dc18";
+import { rank, reason } from "./find.js?v=e52341dc18";
+import { openTab } from "./inspectorview.js?v=e52341dc18";
+import { newModuleDialog } from "./moduleview.js?v=e52341dc18";
+import { facetHash, go, inForm, itemHref, pageHash, readingKey, showChanges, termUrl } from "./nav.js?v=e52341dc18";
+import { closeButton, dialog } from "./parts.js?v=e52341dc18";
+import { compact, essentials, recentlyOpened, recentName, setDensity, setView, whatsHidden } from "./prefs.js?v=e52341dc18";
+import { quickAdd } from "./quickaddview.js?v=e52341dc18";
+import { saveOpen } from "./saving.js?v=e52341dc18";
+import { downloadSheet } from "./sheetview.js?v=e52341dc18";
+import { openSidebar } from "./sidebar.js?v=e52341dc18";
 import { B, canAddModule, canWrite, editor, hasOntology, module, moduleTitle, O, patterns, S, side, V, views,
-  what } from "./state.js?v=521a9f4e04";
-import { $, h, MAC, markActive, MOD } from "./ui.js?v=521a9f4e04";
+  what } from "./state.js?v=e52341dc18";
+import { $, h, MAC, markActive, MOD } from "./ui.js?v=e52341dc18";
 
 // -- command palette and keyboard shortcuts --------------------------------------------------------------
 
@@ -43,7 +43,7 @@ function actions() {
   }
   if (term) { // in its form, or read: then the form opens first (as More actions does)
     const inIt = form ? (run) => run : (run) => inForm(term.iri, run);
-    if (form) add("Show the Turtle of this term", showSource, "", true, { also: "source rdf ttl code file", rare: true });
+    if (form) add("Show the file of this term, in Turtle", () => openTab("file"), "", true, { also: "source rdf ttl code technical", rare: true });
     add("Add a narrower term", () => quickAdd({ module: term.module, broader: [term.iri] }), "", canWrite, { also: "child sub-term below under" });
     add("Merge this term into another…", inIt(askMerge), "", canWrite, { also: "duplicate combine same", rare: true });
     add("Deprecate this term…", inIt(askDeprecate), "", canWrite && !["deprecated", "withdrawn"].includes(V.terms.get(term.iri)?.status), { also: "retire obsolete outdated replace replaced", rare: true });
@@ -52,7 +52,8 @@ function actions() {
     add("Delete this term…", inIt(askDelete), "", canWrite, { also: "remove erase", rare: true });
     add("View this term on the website", () => window.open(termUrl(V.terms.get(term.iri)?.id || ""), "_blank", "noopener"), "", true, { also: "published page open", rare: true });
   }
-  if (item && !item.isNew) add(`Show the Turtle of this ${what(O.items.get(item.iri)?.kind)}`, showSource, "", true, { also: "source rdf ttl code file", rare: true });
+  if (item) add(`Show the file of this ${what(item.kind)}, in Turtle`, () => openTab("file"), "", true, { also: "source rdf ttl code technical", rare: true });
+  if (form || item) add("Show the page beside the form", () => openTab("page"), "", true, { also: "preview website look live", rare: true });
   const title = moduleTitle(module);
   add(`New term in ${title}`, () => quickAdd({ module }), "N", canWrite, { also: "add create concept" });
   add(`New term in ${title}, with every field`, () => go(`new=${module}`), "", canWrite, { also: "add create concept full form", rare: true });
@@ -118,14 +119,6 @@ function toField(iri, key) {
   };
   if (editor && editor.form && editor.form.iri === iri) return focus();
   inForm(iri, focus)();
-}
-
-function showSource() {
-  const box = editor && editor.sourceBox;
-  if (!box) return;
-  box.open = true;
-  updateFormState();
-  box.scrollIntoView({ block: "start", behavior: "smooth" });
 }
 
 function showShortcuts() {

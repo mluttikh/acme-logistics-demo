@@ -1,17 +1,17 @@
 // "Add a term": a short panel beside the page.
 
-import { ConflictError } from "./backends.js?v=521a9f4e04";
-import { chipList } from "./chips.js?v=521a9f4e04";
-import { similarNames } from "./duplicates.js?v=521a9f4e04";
-import { TITLES } from "./fields.js?v=521a9f4e04";
-import { slugify } from "./model.js?v=521a9f4e04";
-import { go, mayChange, pageCtx, pageHash, renderTree } from "./nav.js?v=521a9f4e04";
-import { entity, summaryHtml } from "./page.js?v=521a9f4e04";
-import { busy } from "./parts.js?v=521a9f4e04";
-import { refreshChanges, savedAt } from "./saving.js?v=521a9f4e04";
-import { atStage, B, canWrite, moduleTitle, O, S, setState, V } from "./state.js?v=521a9f4e04";
-import { h, plainError, toast } from "./ui.js?v=521a9f4e04";
-import { picker } from "./widgets.js?v=521a9f4e04";
+import { ConflictError } from "./backends.js?v=e52341dc18";
+import { chipList } from "./chips.js?v=e52341dc18";
+import { similarNames } from "./duplicates.js?v=e52341dc18";
+import { TITLES } from "./fields.js?v=e52341dc18";
+import { slugify } from "./model.js?v=e52341dc18";
+import { go, mayChange, pageCtx, pageHash, renderTree } from "./nav.js?v=e52341dc18";
+import { entity, summaryHtml } from "./page.js?v=e52341dc18";
+import { busy } from "./parts.js?v=e52341dc18";
+import { refreshChanges, savedAt } from "./saving.js?v=e52341dc18";
+import { atStage, B, canWrite, moduleTitle, O, S, setState, V } from "./state.js?v=e52341dc18";
+import { h, plainError, toast } from "./ui.js?v=e52341dc18";
+import { picker } from "./widgets.js?v=e52341dc18";
 
 /** "Add a term": a short panel beside the page with the four fields most new terms need (name, definition,
  * broader, other names), the "In short" read-back and the near-duplicate guard. Add term saves it as it
@@ -38,15 +38,14 @@ export function quickAdd({ module: moduleId, name = "", broader = [], onAdded = 
     const id = idOf();
     const iriValue = S.baseIri + (id || "new");
     const path = V.pathFor(moduleId, id || "new");
-    const before = V.files.has(path) ? V.files.get(path).text : null;
     let html = "";
     const clash = V.check(form, id).some((p) => p.field === "id" && p.level === "error"); // the preview would replace that term
     if (form.labels[lang].trim() && !clash) {
       try {
-        V.setFile(path, V.write(V.applyForm([], { ...form, iri: iriValue }), {}));
-        const d = entity(V, O, iriValue);
-        html = d ? summaryHtml(d, pageCtx(), { all: true }) : "";
-      } catch { html = ""; } finally { V.setFile(path, before); }
+        const text = V.write(V.applyForm([], { ...form, iri: iriValue }), {});
+        const d = () => entity(V, O, iriValue);
+        html = V.asIf([{ path, text }], () => (d() ? summaryHtml(d(), pageCtx(), { all: true }) : ""));
+      } catch { html = ""; }
     }
     readBack.innerHTML = html;
     readBack.hidden = !html;

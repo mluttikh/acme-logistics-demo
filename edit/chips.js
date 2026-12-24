@@ -1,8 +1,8 @@
 // Several values in one control: a chip each.
 
-import { markDirty } from "./formview.js?v=521a9f4e04";
-import { langName } from "./state.js?v=521a9f4e04";
-import { h } from "./ui.js?v=521a9f4e04";
+import { markDirty } from "./formview.js?v=e52341dc18";
+import { langName } from "./state.js?v=e52341dc18";
+import { h } from "./ui.js?v=e52341dc18";
 
 /** The names of `form[key]` in one language, as chips. */
 export function chips(form, lang, ro, key = "synonyms", what = "Other names") {

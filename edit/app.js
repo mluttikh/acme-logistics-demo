@@ -5,38 +5,40 @@
 // This file starts the editor, signs in, and draws the screen for an address (drawPage). Nothing imports it: it is the
 // page's script, and importing it would start a second editor.
 
-import { isAnswersPath } from "./answers.js?v=521a9f4e04";
-import { articlesOn, isArticleFile, loadStale, overlayArticle, setupArticles } from "./articleparts.js?v=521a9f4e04";
-import { checkToken, GitHubBackend, LocalBackend, refusal, tokenUrl } from "./backends.js?v=521a9f4e04";
-import { showChanges } from "./changesview.js?v=521a9f4e04";
-import { statusChecks } from "./checking.js?v=521a9f4e04";
-import { readView } from "./facets.js?v=521a9f4e04";
-import { renderFacets } from "./facetsview.js?v=521a9f4e04";
-import { renderGroupForm } from "./groupview.js?v=521a9f4e04";
-import { changedFields, renderInspector } from "./inspectorview.js?v=521a9f4e04";
-import { load, loaded, loadRest } from "./loading.js?v=521a9f4e04";
-import { Vocabulary } from "./model.js?v=521a9f4e04";
-import { renderModule } from "./moduleview.js?v=521a9f4e04";
-import { go, mayChange, pageHash, renderTree, route, setDrawing } from "./nav.js?v=521a9f4e04";
-import { Ontology } from "./ontology.js?v=521a9f4e04";
-import { renderPage } from "./pageview.js?v=521a9f4e04";
-import { openPalette, shortcut } from "./paletteview.js?v=521a9f4e04";
-import { closeButton, dialog, renderMessage, sectionIndex } from "./parts.js?v=521a9f4e04";
-import { readPattern } from "./patterns.js?v=521a9f4e04";
-import { renderPattern } from "./patternsview.js?v=521a9f4e04";
-import { applyDensity, slowWay } from "./prefs.js?v=521a9f4e04";
-import { quickAdd } from "./quickaddview.js?v=521a9f4e04";
-import { editorSubject, refreshChanges, renderState, saveOpen, saveStatus } from "./saving.js?v=521a9f4e04";
-import { Shapes } from "./shapes.js?v=521a9f4e04";
-import { setupSidebar } from "./sidebar.js?v=521a9f4e04";
+import { isAnswersPath } from "./answers.js?v=e52341dc18";
+import { articlesOn, isArticleFile, loadStale, overlayArticle, setupArticles } from "./articleparts.js?v=e52341dc18";
+import { checkToken, GitHubBackend, LocalBackend, refusal, tokenUrl } from "./backends.js?v=e52341dc18";
+import { showChanges } from "./changesview.js?v=e52341dc18";
+import { statusChecks } from "./checking.js?v=e52341dc18";
+import { readView } from "./facets.js?v=e52341dc18";
+import { renderFacets } from "./facetsview.js?v=e52341dc18";
+import { renderGroupForm } from "./groupview.js?v=e52341dc18";
+import { changedFields, renderInspector } from "./inspectorview.js?v=e52341dc18";
+import { load, loaded, loadRest } from "./loading.js?v=e52341dc18";
+import { Vocabulary } from "./model.js?v=e52341dc18";
+import { renderModule } from "./moduleview.js?v=e52341dc18";
+import { go, mayChange, pageHash, renderTree, route, setDrawing } from "./nav.js?v=e52341dc18";
+import { Ontology } from "./ontology.js?v=e52341dc18";
+import { renderPage } from "./pageview.js?v=e52341dc18";
+import { openPalette, shortcut } from "./paletteview.js?v=e52341dc18";
+import { closeButton, dialog, renderMessage, sectionIndex } from "./parts.js?v=e52341dc18";
+import { readPattern } from "./patterns.js?v=e52341dc18";
+import { renderPattern } from "./patternsview.js?v=e52341dc18";
+import { applyDensity, slowWay } from "./prefs.js?v=e52341dc18";
+import { quickAdd } from "./quickaddview.js?v=e52341dc18";
+import { editorSubject, refreshChanges, renderState, saveOpen, saveStatus } from "./saving.js?v=e52341dc18";
+import { Shapes } from "./shapes.js?v=e52341dc18";
+import { setupSidebar } from "./sidebar.js?v=e52341dc18";
 import { B, canWrite, editor, feedback, groupSeed, isDirty, isViewPath, lastHash, module, moduleOf, moduleTitle, O, S,
-  setAnswers, setState, side, V, views } from "./state.js?v=521a9f4e04";
-import { moduleSwitcher } from "./switcher.js?v=521a9f4e04";
-import { drawTree, fitSidebar, setModule, setSide, setSwitcher, showCurrent } from "./treeview.js?v=521a9f4e04";
-import { $, day, failed, h, MOD, notice, placeIcons } from "./ui.js?v=521a9f4e04";
-import { drawInbox, drawWaiting, refreshInbox, renderInbox } from "./workspaceview.js?v=521a9f4e04";
+  setAnswers, setState, side, V, views } from "./state.js?v=e52341dc18";
+import { moduleSwitcher } from "./switcher.js?v=e52341dc18";
+import { drawTree, fitSidebar, setModule, setSide, setSwitcher, showCurrent } from "./treeview.js?v=e52341dc18";
+import { $, day, failed, h, MOD, notice, placeIcons } from "./ui.js?v=e52341dc18";
+import { drawInbox, drawWaiting, refreshInbox, renderInbox } from "./workspaceview.js?v=e52341dc18";
 
 const TOKEN_KEY = "termloom-editor-token";
+const BACK_KEY = "termloom-editor-back"; // the page to go back to, while somebody signs in at GitHub
+let pageBefore = ""; // the page that was open before the sign-in page
 let suppressHash = false;
 let signInProblem = ""; // why the last sign-in didn't hold (refusal), for the sign-in page
 let baseNotice = { text: "", error: false }; // what to show when no message is pending (e.g. "viewing only")
@@ -123,8 +125,12 @@ async function connect() {
   } else {
     const m = location.hash.match(/(?:^#|&)token=([^&]+)/);
     if (m) {
-      sessionStorage.setItem(TOKEN_KEY, decodeURIComponent(m[1]));
-      history.replaceState(null, "", location.pathname + location.search);
+      // Only when this tab went to sign in: a link from elsewhere could hold somebody else's token.
+      const back = sessionStorage.getItem(BACK_KEY);
+      sessionStorage.removeItem(BACK_KEY);
+      if (back === null) signInProblem = "It was not started in this tab. Please sign in here.";
+      else sessionStorage.setItem(TOKEN_KEY, decodeURIComponent(m[1]));
+      history.replaceState(null, "", location.pathname + location.search + (back === null ? "#signin" : back && `#${back}`));
     }
     const token = sessionStorage.getItem(TOKEN_KEY);
     setState({ B: token ? new GitHubBackend(S, token) : null });
@@ -281,6 +287,7 @@ function drawPage() {
     $("#ed-content").scrollTop = 0;
   }
   setState({ lastHash: hash });
+  if (hash !== "signin") pageBefore = hash;
   drawing++;
   $("#ed-sb-save").textContent = "";
   queueMicrotask(statusChecks); // once the page has set the module
@@ -424,7 +431,7 @@ function renderSignIn() {
     result.textContent = `Signed in as ${check.login}.`;
     sessionStorage.setItem(TOKEN_KEY, tokenInput.value.trim());
     await connect();
-    go("");
+    go(pageBefore);
   } }, "Check and sign in");
   tokenInput.addEventListener("keydown", (ev) => { if (ev.key === "Enter") signIn.click(); });
   content.append(h("details", { open: !S.feedbackEndpoint },
@@ -447,7 +454,7 @@ function renderSignIn() {
     fetch(S.feedbackEndpoint.replace(/\/+$/, "") + "/auth/config").then((r) => r.json()).then((c) => {
       if (!c.enabled) throw new Error("off");
       const back = location.href.split("#")[0];
-      loginBox.replaceChildren(h("a", { class: "ed-btn primary", href: `${S.feedbackEndpoint.replace(/\/+$/, "")}/auth/login?return=${encodeURIComponent(back)}` }, "Sign in with GitHub"));
+      loginBox.replaceChildren(h("a", { class: "ed-btn primary", onclick: () => sessionStorage.setItem(BACK_KEY, pageBefore), href: `${S.feedbackEndpoint.replace(/\/+$/, "")}/auth/login?return=${encodeURIComponent(back)}` }, "Sign in with GitHub"));
     }).catch(() => loginBox.replaceChildren());
   } else loginBox.replaceChildren();
 }

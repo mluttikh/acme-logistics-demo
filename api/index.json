@@ -1,7 +1,7 @@
 {
  "title": "Acme Logistics Vocabulary",
  "description": "Shared terms for shipping and warehousing at Acme Logistics, a fictional company used to demonstrate termloom.",
- "version": "1.1.0",
+ "version": "1.1.1",
  "site": "https://mluttikh.github.io/acme-logistics-demo/",
  "modules": [
   {
