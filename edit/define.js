@@ -4,7 +4,7 @@
 // apart from the others of that kind, without using the name being defined.
 //
 // Pure functions over the model (no DOM): the editor shows what they find under the definition field.
-import { nameOf } from "./page.js?v=317dc910c0";
+import { nameOf } from "./page.js?v=f215fa81a4";
 
 /** Words a definition may start with before its genus, per language. */
 const ARTICLES = {

@@ -2,19 +2,19 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-wm6eJM5ZQtlB4kP/J9tt48kMwE73X5RgVFJTOWCBcPI=' https://cdn.jsdelivr.net/npm/mermaid@12.4.1/dist/mermaid.min.js; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-3rshZqvWS3HglxQQJ7Wo+5+AQgVrBPw82bTjU6pMw9c=' https://cdn.jsdelivr.net/npm/mermaid@12.4.1/dist/mermaid.min.js; object-src 'none'; base-uri 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Editor</title>
-<link rel="stylesheet" href="../assets/tokens.css?v=317dc910c0">
-<link rel="stylesheet" href="../assets/style.css?v=317dc910c0">
-<link rel="stylesheet" href="editor.css?v=317dc910c0">
+<link rel="stylesheet" href="../assets/tokens.css?v=f215fa81a4">
+<link rel="stylesheet" href="../assets/style.css?v=f215fa81a4">
+<link rel="stylesheet" href="editor.css?v=f215fa81a4">
 <script>(function () {
   var root = document.documentElement, dark = [], locked = false;
   root.classList.add("js");
   for (var i = 0; i < document.styleSheets.length; i++) {
     var sheet = document.styleSheets[i], rules;
-    try { rules = sheet.cssRules; } catch (e) { locked = locked || /(tokens|style|editor)\.css/.test(sheet.href); continue; }
+    try { rules = sheet.cssRules; } catch (e) { locked = locked || /(tokens|style|site|editor)\.css/.test(sheet.href); continue; }
     for (var j = 0; j < rules.length; j++) {
       var m = rules[j].media;
       if (m && /prefers-color-scheme:\s*dark/.test(m.mediaText)) dark.push([m, m.mediaText]);
@@ -42,75 +42,75 @@
   });
   apply();
 })();</script>
-<link rel="modulepreload" href="app.js?v=317dc910c0">
-<link rel="modulepreload" href="articleparts.js?v=317dc910c0">
-<link rel="modulepreload" href="backends.js?v=317dc910c0">
-<link rel="modulepreload" href="changesview.js?v=317dc910c0">
-<link rel="modulepreload" href="checking.js?v=317dc910c0">
-<link rel="modulepreload" href="facets.js?v=317dc910c0">
-<link rel="modulepreload" href="facetsview.js?v=317dc910c0">
-<link rel="modulepreload" href="groupview.js?v=317dc910c0">
-<link rel="modulepreload" href="inspectorview.js?v=317dc910c0">
-<link rel="modulepreload" href="loading.js?v=317dc910c0">
-<link rel="modulepreload" href="model.js?v=317dc910c0">
-<link rel="modulepreload" href="moduleview.js?v=317dc910c0">
-<link rel="modulepreload" href="nav.js?v=317dc910c0">
-<link rel="modulepreload" href="ontology.js?v=317dc910c0">
-<link rel="modulepreload" href="pageview.js?v=317dc910c0">
-<link rel="modulepreload" href="paletteview.js?v=317dc910c0">
-<link rel="modulepreload" href="parts.js?v=317dc910c0">
-<link rel="modulepreload" href="patterns.js?v=317dc910c0">
-<link rel="modulepreload" href="patternsview.js?v=317dc910c0">
-<link rel="modulepreload" href="prefs.js?v=317dc910c0">
-<link rel="modulepreload" href="quickaddview.js?v=317dc910c0">
-<link rel="modulepreload" href="saving.js?v=317dc910c0">
-<link rel="modulepreload" href="shapes.js?v=317dc910c0">
-<link rel="modulepreload" href="sidebar.js?v=317dc910c0">
-<link rel="modulepreload" href="state.js?v=317dc910c0">
-<link rel="modulepreload" href="switcher.js?v=317dc910c0">
-<link rel="modulepreload" href="treeview.js?v=317dc910c0">
-<link rel="modulepreload" href="ui.js?v=317dc910c0">
-<link rel="modulepreload" href="workspaceview.js?v=317dc910c0">
-<link rel="modulepreload" href="articleindex.js?v=317dc910c0">
-<link rel="modulepreload" href="find.js?v=317dc910c0">
-<link rel="modulepreload" href="page.js?v=317dc910c0">
-<link rel="modulepreload" href="waiting.js?v=317dc910c0">
-<link rel="modulepreload" href="datause.js?v=317dc910c0">
-<link rel="modulepreload" href="aiready.js?v=317dc910c0">
-<link rel="modulepreload" href="bulkview.js?v=317dc910c0">
-<link rel="modulepreload" href="tree.js?v=317dc910c0">
-<link rel="modulepreload" href="turtle.js?v=317dc910c0">
-<link rel="modulepreload" href="widgets.js?v=317dc910c0">
-<link rel="modulepreload" href="fields.js?v=317dc910c0">
-<link rel="modulepreload" href="store.js?v=317dc910c0">
-<link rel="modulepreload" href="codes.js?v=317dc910c0">
-<link rel="modulepreload" href="usage.js?v=317dc910c0">
-<link rel="modulepreload" href="writing.js?v=317dc910c0">
-<link rel="modulepreload" href="experts.js?v=317dc910c0">
-<link rel="modulepreload" href="termrules.js?v=317dc910c0">
-<link rel="modulepreload" href="groups.js?v=317dc910c0">
-<link rel="modulepreload" href="modulehead.js?v=317dc910c0">
-<link rel="modulepreload" href="sheetview.js?v=317dc910c0">
-<link rel="modulepreload" href="expressions.js?v=317dc910c0">
-<link rel="modulepreload" href="chips.js?v=317dc910c0">
-<link rel="modulepreload" href="formview.js?v=317dc910c0">
-<link rel="modulepreload" href="lens.js?v=317dc910c0">
-<link rel="modulepreload" href="lensview.js?v=317dc910c0">
-<link rel="modulepreload" href="duplicates.js?v=317dc910c0">
-<link rel="modulepreload" href="compare.js?v=317dc910c0">
-<link rel="modulepreload" href="icons.js?v=317dc910c0">
-<link rel="modulepreload" href="inbox.js?v=317dc910c0">
-<link rel="modulepreload" href="mentions.js?v=317dc910c0">
-<link rel="modulepreload" href="contrasts.js?v=317dc910c0">
-<link rel="modulepreload" href="relationships.js?v=317dc910c0">
-<link rel="modulepreload" href="bulk.js?v=317dc910c0">
-<link rel="modulepreload" href="consequences.js?v=317dc910c0">
-<link rel="modulepreload" href="define.js?v=317dc910c0">
-<link rel="modulepreload" href="gestures.js?v=317dc910c0">
-<link rel="modulepreload" href="edits.js?v=317dc910c0">
-<link rel="modulepreload" href="el.js?v=317dc910c0">
-<link rel="modulepreload" href="testcards.js?v=317dc910c0">
-<script type="module" src="app.js?v=317dc910c0"></script>
+<link rel="modulepreload" href="app.js?v=f215fa81a4">
+<link rel="modulepreload" href="articleparts.js?v=f215fa81a4">
+<link rel="modulepreload" href="backends.js?v=f215fa81a4">
+<link rel="modulepreload" href="changesview.js?v=f215fa81a4">
+<link rel="modulepreload" href="checking.js?v=f215fa81a4">
+<link rel="modulepreload" href="facets.js?v=f215fa81a4">
+<link rel="modulepreload" href="facetsview.js?v=f215fa81a4">
+<link rel="modulepreload" href="groupview.js?v=f215fa81a4">
+<link rel="modulepreload" href="inspectorview.js?v=f215fa81a4">
+<link rel="modulepreload" href="loading.js?v=f215fa81a4">
+<link rel="modulepreload" href="model.js?v=f215fa81a4">
+<link rel="modulepreload" href="moduleview.js?v=f215fa81a4">
+<link rel="modulepreload" href="nav.js?v=f215fa81a4">
+<link rel="modulepreload" href="ontology.js?v=f215fa81a4">
+<link rel="modulepreload" href="pageview.js?v=f215fa81a4">
+<link rel="modulepreload" href="paletteview.js?v=f215fa81a4">
+<link rel="modulepreload" href="parts.js?v=f215fa81a4">
+<link rel="modulepreload" href="patterns.js?v=f215fa81a4">
+<link rel="modulepreload" href="patternsview.js?v=f215fa81a4">
+<link rel="modulepreload" href="prefs.js?v=f215fa81a4">
+<link rel="modulepreload" href="quickaddview.js?v=f215fa81a4">
+<link rel="modulepreload" href="saving.js?v=f215fa81a4">
+<link rel="modulepreload" href="shapes.js?v=f215fa81a4">
+<link rel="modulepreload" href="sidebar.js?v=f215fa81a4">
+<link rel="modulepreload" href="state.js?v=f215fa81a4">
+<link rel="modulepreload" href="switcher.js?v=f215fa81a4">
+<link rel="modulepreload" href="treeview.js?v=f215fa81a4">
+<link rel="modulepreload" href="ui.js?v=f215fa81a4">
+<link rel="modulepreload" href="workspaceview.js?v=f215fa81a4">
+<link rel="modulepreload" href="articleindex.js?v=f215fa81a4">
+<link rel="modulepreload" href="find.js?v=f215fa81a4">
+<link rel="modulepreload" href="page.js?v=f215fa81a4">
+<link rel="modulepreload" href="waiting.js?v=f215fa81a4">
+<link rel="modulepreload" href="datause.js?v=f215fa81a4">
+<link rel="modulepreload" href="aiready.js?v=f215fa81a4">
+<link rel="modulepreload" href="bulkview.js?v=f215fa81a4">
+<link rel="modulepreload" href="tree.js?v=f215fa81a4">
+<link rel="modulepreload" href="turtle.js?v=f215fa81a4">
+<link rel="modulepreload" href="widgets.js?v=f215fa81a4">
+<link rel="modulepreload" href="fields.js?v=f215fa81a4">
+<link rel="modulepreload" href="store.js?v=f215fa81a4">
+<link rel="modulepreload" href="codes.js?v=f215fa81a4">
+<link rel="modulepreload" href="usage.js?v=f215fa81a4">
+<link rel="modulepreload" href="writing.js?v=f215fa81a4">
+<link rel="modulepreload" href="experts.js?v=f215fa81a4">
+<link rel="modulepreload" href="termrules.js?v=f215fa81a4">
+<link rel="modulepreload" href="groups.js?v=f215fa81a4">
+<link rel="modulepreload" href="modulehead.js?v=f215fa81a4">
+<link rel="modulepreload" href="sheetview.js?v=f215fa81a4">
+<link rel="modulepreload" href="expressions.js?v=f215fa81a4">
+<link rel="modulepreload" href="chips.js?v=f215fa81a4">
+<link rel="modulepreload" href="formview.js?v=f215fa81a4">
+<link rel="modulepreload" href="lens.js?v=f215fa81a4">
+<link rel="modulepreload" href="lensview.js?v=f215fa81a4">
+<link rel="modulepreload" href="duplicates.js?v=f215fa81a4">
+<link rel="modulepreload" href="compare.js?v=f215fa81a4">
+<link rel="modulepreload" href="icons.js?v=f215fa81a4">
+<link rel="modulepreload" href="inbox.js?v=f215fa81a4">
+<link rel="modulepreload" href="mentions.js?v=f215fa81a4">
+<link rel="modulepreload" href="contrasts.js?v=f215fa81a4">
+<link rel="modulepreload" href="relationships.js?v=f215fa81a4">
+<link rel="modulepreload" href="bulk.js?v=f215fa81a4">
+<link rel="modulepreload" href="consequences.js?v=f215fa81a4">
+<link rel="modulepreload" href="define.js?v=f215fa81a4">
+<link rel="modulepreload" href="gestures.js?v=f215fa81a4">
+<link rel="modulepreload" href="edits.js?v=f215fa81a4">
+<link rel="modulepreload" href="el.js?v=f215fa81a4">
+<link rel="modulepreload" href="testcards.js?v=f215fa81a4">
+<script type="module" src="app.js?v=f215fa81a4"></script>
 </head>
 <body class="ed">
 <header class="ed-top">
