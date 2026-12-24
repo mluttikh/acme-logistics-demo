@@ -2,7 +2,7 @@
 // what it uses, so its imports say what it depends on. An import is live: `V` is always the vocabulary as it is now.
 // Only setState, at the end, changes which one it is. Below the state are short questions about it.
 
-import { readAnswers, sourceOf } from "./answers.js?v=080023dad1";
+import { readAnswers, sourceOf } from "./answers.js?v=54d5a43ef2";
 
 /** The settings (settings.json). @type {import("./project-data").EditorSettings} */
 export let S = null;

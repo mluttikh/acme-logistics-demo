@@ -6,4 +6,3 @@ The party that transports the shipment.
 
 - has carrier links Shipment to Carrier.
 - Each Shipment links to at most one Carrier; each Carrier is linked from any number of Shipments (many-to-one).
-- It is at most one value.

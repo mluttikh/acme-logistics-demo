@@ -3,21 +3,22 @@
 // open form. What differs between a term and a class it brings itself: save(), draw() again, reopen() as it is saved,
 // and problems(), when they aren't the ones of a term.
 
-import { consequences } from "./consequences.js?v=080023dad1";
-import { openBeside } from "./beside.js?v=080023dad1";
-import { dataEffects, usedBy, usesOf } from "./datause.js?v=080023dad1";
-import { definitionHelp } from "./define.js?v=080023dad1";
-import { similarNames } from "./duplicates.js?v=080023dad1";
-import { drawStatusMark, markChanges, panelBelow, previewTab, showFile, showingChanges, showPage } from "./inspectorview.js?v=080023dad1";
-import { mentionsIn } from "./mentions.js?v=080023dad1";
-import { go, pageCtx, pageHash } from "./nav.js?v=080023dad1";
-import { entity, pageHtml, summaryHtml, usedByHtml } from "./page.js?v=080023dad1";
-import { plural } from "./parts.js?v=080023dad1";
-import { joinsOf, plural as pluralOf, relationship, relationshipText } from "./relationships.js?v=080023dad1";
-import { savedNote, saveStatus } from "./saving.js?v=080023dad1";
-import { dataUse, editor, moduleTitle, O, provenance, S, SHP, testCards, V } from "./state.js?v=080023dad1";
-import { NS } from "./turtle.js?v=080023dad1";
-import { $, h, sameJson } from "./ui.js?v=080023dad1";
+import { consequences } from "./consequences.js?v=54d5a43ef2";
+import { openBeside } from "./beside.js?v=54d5a43ef2";
+import { dataEffects, usedBy, usesOf } from "./datause.js?v=54d5a43ef2";
+import { definitionHelp } from "./define.js?v=54d5a43ef2";
+import { similarNames } from "./duplicates.js?v=54d5a43ef2";
+import { drawStatusMark, markChanges, panelBelow, previewTab, showFile, showingChanges, showPage } from "./inspectorview.js?v=54d5a43ef2";
+import { mentionsIn } from "./mentions.js?v=54d5a43ef2";
+import { go, pageCtx, pageHash } from "./nav.js?v=54d5a43ef2";
+import { CHARACTERISTICS } from "./ontology.js?v=54d5a43ef2";
+import { entity, pageHtml, summaryHtml, usedByHtml } from "./page.js?v=54d5a43ef2";
+import { plural } from "./parts.js?v=54d5a43ef2";
+import { joinsOf, plural as pluralOf, relationship, relationshipText } from "./relationships.js?v=54d5a43ef2";
+import { savedNote, saveStatus } from "./saving.js?v=54d5a43ef2";
+import { dataUse, editor, moduleTitle, O, provenance, S, SHP, testCards, V } from "./state.js?v=54d5a43ef2";
+import { NS } from "./turtle.js?v=54d5a43ef2";
+import { $, h, sameJson } from "./ui.js?v=54d5a43ef2";
 
 /** The key of what the open form is about (for a new one: the key it would get). */
 function formKey() {
@@ -146,14 +147,14 @@ function refreshLive() {
 // The characteristics a relationship's form asks as "how many" (one side each), not as checkboxes.
 export const HOW_MANY = ["functional", "inverseFunctional"];
 
-/** "How many" on a relationship's form: for each side, at most one or any number (the characteristics At most one
- * value and Identifies), and under it the whole in words, with what the rules of the classes on each side add
+/** "How many" on a relationship's form: for each side, at most one or any number (the characteristics
+ * functional and inverse functional), and under it the whole in words, with what the rules of the classes on each side add
  * (relationships.js), and the foreign keys in data bound to it. The questions and the sentence follow the form
  * (drawHowMany, from refreshLive); the choices are made once, so a choice keeps the focus. */
 export function howManyField(form, ro) {
   const choice = (k) => h("select", { disabled: ro, name: k, onchange: (e) => { form.characteristics[k] = e.target.value === "one"; markDirty(); } },
     h("option", { value: "many", selected: !form.characteristics[k] }, "Any number"),
-    h("option", { value: "one", selected: !!form.characteristics[k] }, "At most one"));
+    h("option", { value: "one", selected: !!form.characteristics[k] }, `At most one (${CHARACTERISTICS[k].label.toLowerCase()})`));
   const parts = { forward: h("span", {}), reverse: h("span", {}), words: h("p", { class: "ed-hint", "aria-live": "polite" }), data: h("p", { class: "ed-hint" }) };
   editor.howMany = parts;
   const box = h("fieldset", { class: "ed-checks ed-howmany", dataset: { field: "howMany" } }, h("legend", {}, "How many"),

@@ -1,26 +1,47 @@
 // The command palette (find or do), the keyboard shortcuts and the tips that teach them.
 
-import { articleHits } from "./articleparts.js?v=080023dad1";
-import { askDelete, askDeprecate, askMerge, askMoveBranch, askRename, askReplace } from "./bulkview.js?v=080023dad1";
-import { currentRows } from "./checking.js?v=080023dad1";
-import { filterRows, queryOrder, readView } from "./facets.js?v=080023dad1";
-import { rank, reason } from "./find.js?v=080023dad1";
-import { openTab } from "./inspectorview.js?v=080023dad1";
-import { newModuleDialog } from "./moduleview.js?v=080023dad1";
-import { facetHash, go, inForm, itemHref, pageHash, readingKey, showChanges, termUrl } from "./nav.js?v=080023dad1";
-import { closeButton, dialog } from "./parts.js?v=080023dad1";
-import { compact, essentials, recentlyOpened, recentName, setDensity, setView, whatsHidden } from "./prefs.js?v=080023dad1";
-import { quickAdd } from "./quickaddview.js?v=080023dad1";
-import { saveOpen } from "./saving.js?v=080023dad1";
-import { downloadSheet } from "./sheetview.js?v=080023dad1";
-import { openSidebar } from "./sidebar.js?v=080023dad1";
+import { articleHits } from "./articleparts.js?v=54d5a43ef2";
+import { askDelete, askDeprecate, askMerge, askMoveBranch, askRename, askReplace } from "./bulkview.js?v=54d5a43ef2";
+import { currentRows } from "./checking.js?v=54d5a43ef2";
+import { filterRows, queryOrder, readView } from "./facets.js?v=54d5a43ef2";
+import { rank, reason } from "./find.js?v=54d5a43ef2";
+import { openTab } from "./inspectorview.js?v=54d5a43ef2";
+import { newModuleDialog } from "./moduleview.js?v=54d5a43ef2";
+import { facetHash, go, inForm, itemHref, pageHash, readingKey, showChanges, termUrl } from "./nav.js?v=54d5a43ef2";
+import { closeButton, dialog } from "./parts.js?v=54d5a43ef2";
+import { compact, essentials, recentlyOpened, recentName, setDensity, setView, whatsHidden } from "./prefs.js?v=54d5a43ef2";
+import { quickAdd } from "./quickaddview.js?v=54d5a43ef2";
+import { saveOpen } from "./saving.js?v=54d5a43ef2";
+import { downloadSheet } from "./sheetview.js?v=54d5a43ef2";
+import { openSidebar } from "./sidebar.js?v=54d5a43ef2";
 import { B, canAddModule, canWrite, editor, hasOntology, module, moduleTitle, O, patterns, S, side, V, views,
-  what } from "./state.js?v=080023dad1";
-import { $, h, MAC, markActive, MOD } from "./ui.js?v=080023dad1";
+  what } from "./state.js?v=54d5a43ef2";
+import { $, h, MAC, markActive, MOD } from "./ui.js?v=54d5a43ef2";
 
 // -- command palette and keyboard shortcuts --------------------------------------------------------------
 
-/** Everything the editor can do from where you are, for the palette (and its shortcuts). */
+/** The fields of a class's or property's form, for the palette: found by the standard name and by everyday words.
+ * [data-field, name, everyday words, the kinds that have it (both kinds of property, when left out)].
+ * @type {[string, string, string, string[]?][]} */
+const ITEM_FIELDS = [
+  ["domain", "domain", "used for class subject source from who has it rdfs:domain"],
+  ["range", "range", "links to value target datatype kind of value limits rdfs:range"],
+  ["howMany", "cardinality: how many each side can have", "functional inverse functional at most one identifies number", ["object"]],
+  ["characteristics", "characteristics", "transitive symmetric asymmetric reflexive irreflexive functional passes along both ways at most one"],
+  ["superproperties", "superproperties", "subproperty of broader property kind of parent"],
+  ["inverse", "inverse", "other direction opposite way round inverse of", ["object"]],
+  ["sameProperties", "equivalent properties", "same as"],
+  ["disjointProperties", "disjoint properties", "never together with"],
+  ["chains", "property chains", "follows from implied by chain", ["object"]],
+  ["superclasses", "superclasses", "subclass of kind of broader class parent hierarchy", ["class"]],
+  ["equivalent", "equivalent classes", "exactly the same as", ["class"]],
+  ["disjoint", "disjoint classes", "never overlaps with", ["class"]],
+  ["divisions", "disjoint union", "divided into kinds partition", ["class"]],
+  ["defined", "full definition", "equivalent class defined necessary sufficient", ["class"]],
+  ["rules", "rules", "restrictions restriction exactly at least cardinality", ["class"]],
+  ["keys", "keys", "identified by identifies unique haskey", ["class"]],
+];
+
 /** Everything the palette can do from here: {title, run, keys, also, rare}. `also`: the words people use for it
  * ("retire" for Deprecate, "synonym" for Other names), so it is found by what they want to do; `rare`: shown
  * only when typed for, so the list without a search holds what is used most. */
@@ -51,6 +72,12 @@ function actions() {
     add("Change the identifier of this term…", inIt(askRename), "", canWrite && !["deprecated", "withdrawn"].includes(V.terms.get(term.iri)?.status), { also: "rename id iri slug address", rare: true });
     add("Delete this term…", inIt(askDelete), "", canWrite, { also: "remove erase", rare: true });
     add("View this term on the website", () => window.open(termUrl(V.terms.get(term.iri)?.id || ""), "_blank", "noopener"), "", true, { also: "published page open", rare: true });
+  }
+  const thing = item || (reading && O.items.has(reading) ? O.items.get(reading) : null); // a class or property: its form, or read
+  if (thing && canWrite && !(item && editor.readOnly)) {
+    for (const [key, name, also, kinds = ["object", "datatype"]] of ITEM_FIELDS) {
+      if (kinds.includes(thing.kind)) add(`Change the ${name}`, () => toField(thing.iri, key), "", true, { also, rare: true });
+    }
   }
   if (item) add(`Show the file of this ${what(item.kind)}, in Turtle`, () => openTab("file"), "", true, { also: "source rdf ttl code technical", rare: true });
   if (form || item) add("Show the page beside the form", () => openTab("page"), "", true, { also: "preview website look live", rare: true });

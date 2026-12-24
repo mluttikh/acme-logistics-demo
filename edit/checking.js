@@ -1,12 +1,12 @@
 // The checks (checks.js) on the project as it is now, run in a worker, and what they found.
 
-import { usedBy, usesOf } from "./datause.js?v=080023dad1";
-import { facetRows as tableRows } from "./facets.js?v=080023dad1";
-import { facetHash } from "./nav.js?v=080023dad1";
-import { plural } from "./parts.js?v=080023dad1";
+import { usedBy, usesOf } from "./datause.js?v=54d5a43ef2";
+import { facetRows as tableRows } from "./facets.js?v=54d5a43ef2";
+import { facetHash } from "./nav.js?v=54d5a43ef2";
+import { plural } from "./parts.js?v=54d5a43ef2";
 import { changed, checksRun, dataUse, externalTexts, feedback, module, moduleTitle, O, provenance, questionResults, S,
-  setState, testCards, V } from "./state.js?v=080023dad1";
-import { $, h, notice } from "./ui.js?v=080023dad1";
+  setState, testCards, V } from "./state.js?v=54d5a43ef2";
+import { $, h, notice } from "./ui.js?v=54d5a43ef2";
 
 /** The status bar's right end: how many terms, classes and properties of the module have problems, as a link to
  * them (the checks run in a worker, so this comes a moment later). */
@@ -51,7 +51,7 @@ export function projectChecks() {
   // that crashed is replaced, and a failure is tried once more before the page says so.
   const once = () => new Promise((resolve) => {
     try {
-      if (!checksWorker) checksWorker = new Worker("checks-worker.js?v=080023dad1", { type: "module" });
+      if (!checksWorker) checksWorker = new Worker("checks-worker.js?v=54d5a43ef2", { type: "module" });
       const worker = checksWorker;
       const id = `${Date.now()}-${Math.random()}`;
       const done = (result, why) => {
@@ -84,7 +84,7 @@ export function projectChecks() {
 }
 
 export async function loadRules() {
-  if (!rulesInfo) rulesInfo = await fetch("rules.json?v=080023dad1").then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
+  if (!rulesInfo) rulesInfo = await fetch("rules.json?v=54d5a43ef2").then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
   return rulesInfo;
 }
 
