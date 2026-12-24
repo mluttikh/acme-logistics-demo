@@ -1,0 +1,98 @@
+{
+ "iri": "https://example.org/acme/def/ontology/containsUnit",
+ "page": "o/containsUnit.html",
+ "name": "contains unit",
+ "kind": "object",
+ "id": "containsUnit",
+ "path": "vocab/shipping/_ontology/containsUnit.ttl",
+ "module": {
+  "id": "shipping",
+  "title": "Shipping"
+ },
+ "labels": {
+  "en": "contains unit"
+ },
+ "definitions": {
+  "en": "A shipping unit that is part of the shipment."
+ },
+ "synonyms": {},
+ "ai": [],
+ "examples": {
+  "texts": {},
+  "items": []
+ },
+ "scope": {},
+ "usage": {},
+ "notes": {},
+ "history": {},
+ "sources": [],
+ "status": "approved",
+ "deprecated": false,
+ "replacedBy": null,
+ "replacements": [],
+ "why": "",
+ "paths": [],
+ "terms": [],
+ "domain": [
+  [
+   {
+    "key": "https://example.org/acme/def/ontology/Shipment"
+   }
+  ]
+ ],
+ "range": [
+  [
+   {
+    "key": "https://example.org/acme/def/ontology/ShippingUnit"
+   }
+  ]
+ ],
+ "superproperties": [],
+ "subproperties": [],
+ "inverse": [],
+ "characteristics": [],
+ "same": [],
+ "disjointProperties": [],
+ "chains": [],
+ "relationship": {
+  "from": "https://example.org/acme/def/ontology/Shipment",
+  "to": "https://example.org/acme/def/ontology/ShippingUnit",
+  "forward": {
+   "min": 1,
+   "max": null
+  },
+  "reverse": {
+   "min": 0,
+   "max": null
+  },
+  "shape": "many-to-many",
+  "text": "Each Shipment links to at least one Shipping unit; each Shipping unit is linked from any number of Shipments.",
+  "short": "at least one Shipping unit per Shipment; any number of Shipments per Shipping unit",
+  "toWords": "at least one Shipping unit"
+ },
+ "usedBy": [
+  {
+   "how": "In the rules of",
+   "keys": [
+    "https://example.org/acme/def/ontology/Shipment"
+   ]
+  }
+ ],
+ "nonExamples": [],
+ "stewards": [
+  "@mluttikh"
+ ],
+ "where": [
+  "Shipping"
+ ],
+ "summary": [
+  {
+   "aspect": "is",
+   "text": "contains unit links Shipment to Shipping unit."
+  },
+  {
+   "aspect": "has",
+   "text": "Each Shipment links to at least one Shipping unit; each Shipping unit is linked from any number of Shipments (many-to-many)."
+  }
+ ]
+}

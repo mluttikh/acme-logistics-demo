@@ -1,0 +1,57 @@
+{
+ "@context": {
+  "acme": "https://example.org/acme/def/",
+  "adms": "http://www.w3.org/ns/adms#",
+  "admsstatus": "http://purl.org/adms/status/",
+  "skos": "http://www.w3.org/2004/02/skos/core#"
+ },
+ "@graph": [
+  {
+   "@id": "acme:storage-location",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Storage location",
+     "@language": "en"
+    },
+    {
+     "@value": "Opslaglocatie",
+     "@language": "nl"
+    }
+   ],
+   "skos:altLabel": [
+    {
+     "@value": "bin location",
+     "@language": "en"
+    },
+    {
+     "@value": "slot",
+     "@language": "en"
+    },
+    {
+     "@value": "locatie",
+     "@language": "nl"
+    }
+   ],
+   "skos:definition": [
+    {
+     "@value": "An addressable place in a warehouse where goods can be stored.",
+     "@language": "en"
+    },
+    {
+     "@value": "Een adresseerbare plek in een magazijn waar goederen kunnen worden opgeslagen.",
+     "@language": "nl"
+    }
+   ],
+   "skos:topConceptOf": {
+    "@id": "acme:warehousing"
+   },
+   "skos:inScheme": {
+    "@id": "acme:warehousing"
+   },
+   "adms:status": {
+    "@id": "admsstatus:Completed"
+   }
+  }
+ ]
+}
