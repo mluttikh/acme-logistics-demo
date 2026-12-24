@@ -1,22 +1,22 @@
 // The Review room: the open proposals, and one proposal's changes to accept or leave out one by one (its logic is in
 // reviewroom.js).
 
-import { articlesLeftOut, articlesReviewLines } from "./articleedit.js?v=f215fa81a4";
-import { articleChanges } from "./articleview.js?v=f215fa81a4";
-import { ConflictError } from "./backends.js?v=f215fa81a4";
-import { proposalEffects } from "./consequences.js?v=f215fa81a4";
-import { requests } from "./datause.js?v=f215fa81a4";
-import { Vocabulary } from "./model.js?v=f215fa81a4";
-import { pageCtx, pageHash, renderTree } from "./nav.js?v=f215fa81a4";
-import { Ontology } from "./ontology.js?v=f215fa81a4";
-import { entity, pageHtml } from "./page.js?v=f215fa81a4";
-import { busy, plural, renderMessage } from "./parts.js?v=f215fa81a4";
+import { articlesLeftOut, articlesReviewLines } from "./articleedit.js?v=3138b65d32";
+import { articleChanges } from "./articleview.js?v=3138b65d32";
+import { ConflictError } from "./backends.js?v=3138b65d32";
+import { proposalEffects } from "./consequences.js?v=3138b65d32";
+import { Vocabulary } from "./model.js?v=3138b65d32";
+import { pageCtx, pageHash, renderTree } from "./nav.js?v=3138b65d32";
+import { Ontology } from "./ontology.js?v=3138b65d32";
+import { entity, pageHtml } from "./page.js?v=3138b65d32";
+import { busy, plural, renderMessage } from "./parts.js?v=3138b65d32";
+import { answeredIn, dataRequests } from "./requestsview.js?v=3138b65d32";
 import { aboutComment, changesKey, leaveOut, overlaps, proposalChanges, proposalSummary, reviewBody, threads,
-  unreadable, wordDiff } from "./reviewroom.js?v=f215fa81a4";
-import { B, canWrite, dataUse, lastHash, module, O, S, snapshotFiles, testCards, V } from "./state.js?v=f215fa81a4";
-import { parse } from "./turtle.js?v=f215fa81a4";
-import { $, day, failed, h, plainError, toast } from "./ui.js?v=f215fa81a4";
-import { inboxChanged } from "./workspaceview.js?v=f215fa81a4";
+  unreadable, wordDiff } from "./reviewroom.js?v=3138b65d32";
+import { B, canWrite, lastHash, O, S, snapshotFiles, testCards, V } from "./state.js?v=3138b65d32";
+import { parse } from "./turtle.js?v=3138b65d32";
+import { $, day, failed, h, plainError, toast } from "./ui.js?v=3138b65d32";
+import { inboxChanged } from "./workspaceview.js?v=3138b65d32";
 
 // -- the Review room: a proposal's changes, accepted or left out one by one --------------------------
 
@@ -242,6 +242,7 @@ export async function renderReviewRoom(n) {
       `GitHub gave only part of this proposal's files: ${plural(p.missing, "changed file")} ${p.missing === 1 ? "is" : "are"} missing below.`) : null,
     unread.length ? h("p", { class: "ed-review-state bad", role: "alert" }, h("strong", {}, "Not all of it is shown. "),
       `${unread.join(", ")} can't be read: the checks on the pull request say why.`) : null,
+    p.answers.length ? h("div", { class: "ed-review-state" }, h("strong", {}, "It answers what data asks for: "), h("ul", {}, answeredIn(p.answers).map((x) => h("li", {}, x)))) : null,
     p.others.length ? h("p", { class: "ed-review-state" }, h("strong", {}, "It also changes files that aren't shown here: "),
       `${p.others.slice(0, 8).join(", ")}${p.others.length > 8 ? ` and ${p.others.length - 8} more` : ""}. `,
       h("a", { href: `${p.url}/files`, target: "_blank", rel: "noopener" }, "See them on GitHub")) : null].filter(Boolean);
@@ -340,18 +341,4 @@ export async function renderReviewRoom(n) {
         h("span", { class: "ed-effect-mark", "aria-hidden": "true" }, c.sign), c.text))),
       items.length > 20 ? h("p", { class: "muted small" }, `And ${items.length - 20} more.`) : "");
   }, 0);
-}
-
-/** The terms data teams ask for (the `wanted` of their manifests), each with a button that starts the term. */
-function dataRequests() {
-  const asked = requests(dataUse);
-  if (!asked.length) return null;
-  const start = (r) => `new=${encodeURIComponent(module)}&name=${encodeURIComponent(r.name)}&definition=${encodeURIComponent(r.description)}`;
-  return h("section", { class: "ed-section ed-requests" },
-    h("h2", {}, "Requests from data"),
-    h("p", { class: "ed-sub" }, "Columns and tables the data teams want a term for. Their description says what the term should mean; once the term is in a release, they bind to it."),
-    h("ul", { class: "ed-proposals" }, asked.map((r) => h("li", {},
-      h("strong", {}, r.place), h("small", { class: "muted" }, ` · ${r.label}`),
-      r.description ? h("p", { class: "ed-comment" }, r.description) : null,
-      canWrite ? h("a", { class: "ed-btn", href: `#${start(r)}` }, "Start a term…") : null))));
 }

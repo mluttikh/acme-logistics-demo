@@ -1,15 +1,15 @@
 // The form of a group of terms (skos:Collection), and deleting one.
 
-import { blobSha, ConflictError } from "./backends.js?v=f215fa81a4";
-import { reportChecks } from "./checking.js?v=f215fa81a4";
-import { slugify } from "./model.js?v=f215fa81a4";
-import { go, renderTree } from "./nav.js?v=f215fa81a4";
-import { closeButton, dialog } from "./parts.js?v=f215fa81a4";
-import { nothingToSave, refreshChanges } from "./saving.js?v=f215fa81a4";
-import { B, canWrite, langName, moduleTitle, S, setState, V } from "./state.js?v=f215fa81a4";
-import { compareStrings } from "./turtle.js?v=f215fa81a4";
-import { $, failed, h, icon, toast } from "./ui.js?v=f215fa81a4";
-import { picker, SOURCES } from "./widgets.js?v=f215fa81a4";
+import { blobSha, ConflictError } from "./backends.js?v=3138b65d32";
+import { reportChecks } from "./checking.js?v=3138b65d32";
+import { slugify } from "./model.js?v=3138b65d32";
+import { go, renderTree } from "./nav.js?v=3138b65d32";
+import { closeButton, dialog } from "./parts.js?v=3138b65d32";
+import { nothingToSave, refreshChanges } from "./saving.js?v=3138b65d32";
+import { B, canWrite, langName, moduleTitle, S, setState, V } from "./state.js?v=3138b65d32";
+import { compareStrings } from "./turtle.js?v=3138b65d32";
+import { $, failed, h, icon, toast } from "./ui.js?v=3138b65d32";
+import { picker, SOURCES } from "./widgets.js?v=3138b65d32";
 
 /** The group form (groups.js, model.js groupForm): its name and definition in each language, its members and
  * whether their order counts. An ordered group's members are moved by dragging, with Alt+↑/↓, or with the arrow

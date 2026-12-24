@@ -62,11 +62,11 @@
   }
  ],
  "minimum": null,
- "score": 0.981,
- "passed": 415,
- "applicable": 423,
+ "score": 0.979,
+ "passed": 422,
+ "applicable": 431,
  "ready": 49,
- "total": 57,
+ "total": 58,
  "modules": {
   "shipping": {
    "score": 0.977,
@@ -107,11 +107,11 @@
    }
   },
   "warehousing": {
-   "score": 0.992,
-   "passed": 120,
-   "applicable": 121,
+   "score": 0.984,
+   "passed": 127,
+   "applicable": 129,
    "ready": 14,
-   "total": 15,
+   "total": 16,
    "complete": false,
    "gaps": {
     "definition": 0,
@@ -119,7 +119,7 @@
     "synonyms": 0,
     "datatype": 0,
     "owner": 0,
-    "approved": 1,
+    "approved": 2,
     "ai-checked": 0,
     "disambiguated": 0,
     "clean-text": 0,
@@ -132,7 +132,8 @@
     "datatype": [],
     "owner": [],
     "approved": [
-     "Fulfilment centre (acme:fulfilment-centre)"
+     "Fulfilment centre (acme:fulfilment-centre)",
+     "Quantity on hand (acme:quantity-on-hand)"
     ],
     "ai-checked": [],
     "disambiguated": [],
@@ -199,6 +200,9 @@
   "https://example.org/acme/def/picking": [],
   "https://example.org/acme/def/proof-of-delivery": [],
   "https://example.org/acme/def/put-away": [],
+  "https://example.org/acme/def/quantity-on-hand": [
+   "approved"
+  ],
   "https://example.org/acme/def/rail-transport": [
    "approved"
   ],

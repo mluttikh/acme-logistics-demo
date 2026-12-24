@@ -85,6 +85,7 @@
     "Inventory must not be summed across dates; for a period, use the quantity on its last day, because inventory is a stock, not a flow."
    ],
    "related": [
+    "Quantity on hand",
     "Stock-keeping unit",
     "Warehouse"
    ]

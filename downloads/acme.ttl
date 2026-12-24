@@ -56,6 +56,7 @@ What happens inside our warehouses: receiving, storing, picking, packing and dis
 ## Common mistakes
 - Adding up inventory over several days: inventory is a stock, so use the quantity on the last day."""@en ;
     skos:hasTopConcept acme:inventory,
+        acme:quantity-on-hand,
         acme:stock-keeping-unit,
         acme:storage-location,
         acme:warehouse,
@@ -619,6 +620,18 @@ acme:put-away
     skos:related acme:storage-location ;
     skos:inScheme acme:warehousing ;
     adms:status admsstatus:Completed .
+
+acme:quantity-on-hand
+    a skos:Concept ;
+    skos:prefLabel "Quantity on hand"@en,
+        "Beschikbare voorraad"@nl ;
+    skos:altLabel "stock on hand"@en ;
+    skos:definition "The number of units of a stock-keeping unit in stock at one moment."@en,
+        "Het aantal eenheden van een artikel dat op een bepaald moment op voorraad is."@nl ;
+    skos:related acme:inventory ;
+    skos:topConceptOf acme:warehousing ;
+    skos:inScheme acme:warehousing ;
+    adms:status admsstatus:UnderDevelopment .
 
 acme:rail-transport
     a skos:Concept ;

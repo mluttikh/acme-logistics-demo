@@ -1,1 +1,1 @@
-TermloomShard("d/ty",{"type":[70],"typically":[64]});
+TermloomShard("d/ty",{"type":[71],"typically":[65]});

@@ -112,6 +112,18 @@
    "md": "c/put-away.md"
   },
   {
+   "iri": "https://example.org/acme/def/quantity-on-hand",
+   "id": "quantity-on-hand",
+   "name": "Quantity on hand",
+   "kind": "term",
+   "status": "draft",
+   "page": "c/quantity-on-hand.html",
+   "json": "c/quantity-on-hand.json",
+   "ttl": "c/quantity-on-hand.ttl",
+   "jsonld": "c/quantity-on-hand.jsonld",
+   "md": "c/quantity-on-hand.md"
+  },
+  {
    "iri": "https://example.org/acme/def/receiving",
    "id": "receiving",
    "name": "Receiving",
