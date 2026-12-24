@@ -1,12 +1,12 @@
 // What Python asks about a project (engine.py ask), in V8: the project's files are loaded once, and kept for the calls that
 // follow. Suggestions (suggestions.py) and spreadsheets (spreadsheet.py) are planned here, by the editor's own code, and
 // what changed since another version (diff.py) is described here.
-import { describeChanges } from "./changes.js?v=1e8e801ef1";
-import { EditError, findTerm, planSuggestion } from "./edits.js?v=1e8e801ef1";
-import { Vocabulary } from "./model.js?v=1e8e801ef1";
-import { parse } from "./turtle.js?v=1e8e801ef1";
-import { makeEdits } from "./scriptedits.js?v=1e8e801ef1";
-import { columnHelp as helpFor, exportSheet, planImport, sentence } from "./sheet.js?v=1e8e801ef1";
+import { describeChanges } from "./changes.js?v=51b156c5f9";
+import { EditError, findTerm, planSuggestion } from "./edits.js?v=51b156c5f9";
+import { Vocabulary } from "./model.js?v=51b156c5f9";
+import { parse } from "./turtle.js?v=51b156c5f9";
+import { makeEdits } from "./scriptedits.js?v=51b156c5f9";
+import { columnHelp as helpFor, exportSheet, planImport, sentence } from "./sheet.js?v=51b156c5f9";
 
 let V = null;
 

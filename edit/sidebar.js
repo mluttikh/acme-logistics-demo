@@ -2,7 +2,7 @@
 // you came for out of view. So it is a panel over the page, which the button with the module's name opens, first in
 // the top bar. Picking something in it closes it, and so do Escape and a click beside it; the module, the tabs and the filter keep it open.
 
-import { $, h } from "./ui.js?v=1e8e801ef1";
+import { $, h } from "./ui.js?v=51b156c5f9";
 
 /** Too narrow for the sidebar beside the page (editor.css, the same width). */
 const narrow = () => window.matchMedia("(max-width: 760px)");

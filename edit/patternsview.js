@@ -1,13 +1,13 @@
 // Pattern forms: many similar terms or classes at once (patterns.js).
 
-import { reportChecks } from "./checking.js?v=1e8e801ef1";
-import { go, renderTree } from "./nav.js?v=1e8e801ef1";
-import { busy, plural, renderMessage } from "./parts.js?v=1e8e801ef1";
-import { fillPattern } from "./patterns.js?v=1e8e801ef1";
-import { refreshChanges } from "./saving.js?v=1e8e801ef1";
-import { B, canWrite, hasOntology, module, O, patterns, S, V } from "./state.js?v=1e8e801ef1";
-import { setModule } from "./treeview.js?v=1e8e801ef1";
-import { $, failed, h, toast } from "./ui.js?v=1e8e801ef1";
+import { reportChecks } from "./checking.js?v=51b156c5f9";
+import { go, renderTree } from "./nav.js?v=51b156c5f9";
+import { busy, plural, renderMessage } from "./parts.js?v=51b156c5f9";
+import { fillPattern } from "./patterns.js?v=51b156c5f9";
+import { refreshChanges } from "./saving.js?v=51b156c5f9";
+import { B, canWrite, hasOntology, module, O, patterns, S, V } from "./state.js?v=51b156c5f9";
+import { setModule } from "./treeview.js?v=51b156c5f9";
+import { $, failed, h, toast } from "./ui.js?v=51b156c5f9";
 
 /** On a module's page: the patterns to make many similar terms or classes with. */
 export function patternSection(id) {

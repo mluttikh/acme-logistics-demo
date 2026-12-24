@@ -6,6 +6,7 @@
    "version": "1.0.0",
    "publish": "full",
    "page": "data/logistics-mart.html",
+   "site": "https://mluttikh.github.io/acme-logistics-mart-demo/",
    "tables": 11,
    "columns": 47
   }
@@ -16,7 +17,8 @@
     "source": "logistics-mart",
     "table": "mart.dim_sku",
     "column": "sku_description",
-    "how": "is"
+    "how": "is",
+    "page": "https://mluttikh.github.io/acme-logistics-mart-demo/tables/sku.html#sku_description"
    }
   ],
   "http://purl.org/dc/terms/identifier": [
@@ -24,37 +26,43 @@
     "source": "logistics-mart",
     "table": "mart.dim_carrier",
     "column": "scac",
-    "how": "is"
+    "how": "is",
+    "page": "https://mluttikh.github.io/acme-logistics-mart-demo/tables/carrier.html#scac"
    },
    {
     "source": "logistics-mart",
     "table": "mart.dim_party",
     "column": "party_code",
-    "how": "is"
+    "how": "is",
+    "page": "https://mluttikh.github.io/acme-logistics-mart-demo/tables/party.html#party_code"
    },
    {
     "source": "logistics-mart",
     "table": "mart.dim_sku",
     "column": "sku_code",
-    "how": "is"
+    "how": "is",
+    "page": "https://mluttikh.github.io/acme-logistics-mart-demo/tables/sku.html#sku_code"
    },
    {
     "source": "logistics-mart",
     "table": "mart.dim_storage_location",
     "column": "location_code",
-    "how": "is"
+    "how": "is",
+    "page": "https://mluttikh.github.io/acme-logistics-mart-demo/tables/storage-location.html#location_code"
    },
    {
     "source": "logistics-mart",
     "table": "mart.dim_warehouse",
     "column": "warehouse_code",
-    "how": "is"
+    "how": "is",
+    "page": "https://mluttikh.github.io/acme-logistics-mart-demo/tables/warehouse.html#warehouse_code"
    },
    {
     "source": "logistics-mart",
     "table": "mart.fct_shipment",
     "column": "shipment_number",
-    "how": "is"
+    "how": "is",
+    "page": "https://mluttikh.github.io/acme-logistics-mart-demo/tables/shipment.html#shipment_number"
    }
   ],
   "http://www.w3.org/2000/01/rdf-schema#label": [
@@ -62,25 +70,29 @@
     "source": "logistics-mart",
     "table": "mart.dim_carrier",
     "column": "carrier_name",
-    "how": "is"
+    "how": "is",
+    "page": "https://mluttikh.github.io/acme-logistics-mart-demo/tables/carrier.html#carrier_name"
    },
    {
     "source": "logistics-mart",
     "table": "mart.dim_party",
     "column": "party_name",
-    "how": "is"
+    "how": "is",
+    "page": "https://mluttikh.github.io/acme-logistics-mart-demo/tables/party.html#party_name"
    },
    {
     "source": "logistics-mart",
     "table": "mart.dim_transport_mode",
     "column": "transport_mode_name",
-    "how": "is"
+    "how": "is",
+    "page": "https://mluttikh.github.io/acme-logistics-mart-demo/tables/transport-mode.html#transport_mode_name"
    },
    {
     "source": "logistics-mart",
     "table": "mart.dim_warehouse",
     "column": "warehouse_name",
-    "how": "is"
+    "how": "is",
+    "page": "https://mluttikh.github.io/acme-logistics-mart-demo/tables/warehouse.html#warehouse_name"
    }
   ],
   "https://example.org/acme/def/air-transport": [
@@ -89,7 +101,8 @@
     "table": "mart.dim_transport_mode",
     "column": "transport_mode_code",
     "how": "code",
-    "code": "AIR"
+    "code": "AIR",
+    "page": "https://mluttikh.github.io/acme-logistics-mart-demo/tables/transport-mode.html#transport_mode_code"
    }
   ],
   "https://example.org/acme/def/cross-dock": [
@@ -98,7 +111,8 @@
     "table": "mart.dim_warehouse",
     "column": "warehouse_type",
     "how": "code",
-    "code": "XD"
+    "code": "XD",
+    "page": "https://mluttikh.github.io/acme-logistics-mart-demo/tables/warehouse.html#warehouse_type"
    }
   ],
   "https://example.org/acme/def/distribution-centre": [
@@ -107,7 +121,8 @@
     "table": "mart.dim_warehouse",
     "column": "warehouse_type",
     "how": "code",
-    "code": "DC"
+    "code": "DC",
+    "page": "https://mluttikh.github.io/acme-logistics-mart-demo/tables/warehouse.html#warehouse_type"
    }
   ],
   "https://example.org/acme/def/euro-pallet": [
@@ -116,7 +131,8 @@
     "table": "mart.dim_shipping_unit_type",
     "column": "shipping_unit_type_code",
     "how": "code",
-    "code": "EUR"
+    "code": "EUR",
+    "page": "https://mluttikh.github.io/acme-logistics-mart-demo/tables/shipping-unit-type.html#shipping_unit_type_code"
    }
   ],
   "https://example.org/acme/def/forty-foot-container": [
@@ -125,7 +141,8 @@
     "table": "mart.dim_shipping_unit_type",
     "column": "shipping_unit_type_code",
     "how": "code",
-    "code": "C40"
+    "code": "C40",
+    "page": "https://mluttikh.github.io/acme-logistics-mart-demo/tables/shipping-unit-type.html#shipping_unit_type_code"
    }
   ],
   "https://example.org/acme/def/fulfilment-centre": [
@@ -134,7 +151,8 @@
     "table": "mart.dim_warehouse",
     "column": "warehouse_type",
     "how": "code",
-    "code": "FC"
+    "code": "FC",
+    "page": "https://mluttikh.github.io/acme-logistics-mart-demo/tables/warehouse.html#warehouse_type"
    }
   ],
   "https://example.org/acme/def/inbound-shipment": [
@@ -143,49 +161,56 @@
     "table": "mart.fct_shipment",
     "column": "direction",
     "how": "code",
-    "code": "IN"
+    "code": "IN",
+    "page": "https://mluttikh.github.io/acme-logistics-mart-demo/tables/shipment.html#direction"
    }
   ],
   "https://example.org/acme/def/inventory": [
    {
     "source": "logistics-mart",
     "table": "mart.fct_inventory_snapshot",
-    "how": "about"
+    "how": "about",
+    "page": "https://mluttikh.github.io/acme-logistics-mart-demo/tables/inventory-snapshot.html"
    }
   ],
   "https://example.org/acme/def/ontology/Carrier": [
    {
     "source": "logistics-mart",
     "table": "mart.dim_carrier",
-    "how": "is"
+    "how": "is",
+    "page": "https://mluttikh.github.io/acme-logistics-mart-demo/tables/carrier.html"
    }
   ],
   "https://example.org/acme/def/ontology/Party": [
    {
     "source": "logistics-mart",
     "table": "mart.dim_party",
-    "how": "is"
+    "how": "is",
+    "page": "https://mluttikh.github.io/acme-logistics-mart-demo/tables/party.html"
    }
   ],
   "https://example.org/acme/def/ontology/Shipment": [
    {
     "source": "logistics-mart",
     "table": "mart.fct_shipment",
-    "how": "is"
+    "how": "is",
+    "page": "https://mluttikh.github.io/acme-logistics-mart-demo/tables/shipment.html"
    }
   ],
   "https://example.org/acme/def/ontology/ShippingUnit": [
    {
     "source": "logistics-mart",
     "table": "mart.fct_shipment_unit",
-    "how": "is"
+    "how": "is",
+    "page": "https://mluttikh.github.io/acme-logistics-mart-demo/tables/shipment-unit.html"
    }
   ],
   "https://example.org/acme/def/ontology/TransportMode": [
    {
     "source": "logistics-mart",
     "table": "mart.dim_transport_mode",
-    "how": "is"
+    "how": "is",
+    "page": "https://mluttikh.github.io/acme-logistics-mart-demo/tables/transport-mode.html"
    }
   ],
   "https://example.org/acme/def/ontology/containsUnit": [
@@ -193,13 +218,15 @@
     "source": "logistics-mart",
     "table": "mart.fct_shipment",
     "column": "unit_count",
-    "how": "about"
+    "how": "about",
+    "page": "https://mluttikh.github.io/acme-logistics-mart-demo/tables/shipment.html#unit_count"
    },
    {
     "source": "logistics-mart",
     "table": "mart.fct_shipment_unit",
     "column": "shipment_number",
-    "how": "about"
+    "how": "about",
+    "page": "https://mluttikh.github.io/acme-logistics-mart-demo/tables/shipment-unit.html#shipment_number"
    }
   ],
   "https://example.org/acme/def/ontology/grossWeight": [
@@ -207,13 +234,15 @@
     "source": "logistics-mart",
     "table": "mart.fct_shipment",
     "column": "total_gross_weight_kg",
-    "how": "about"
+    "how": "about",
+    "page": "https://mluttikh.github.io/acme-logistics-mart-demo/tables/shipment.html#total_gross_weight_kg"
    },
    {
     "source": "logistics-mart",
     "table": "mart.fct_shipment_unit",
     "column": "gross_weight_kg",
-    "how": "is"
+    "how": "is",
+    "page": "https://mluttikh.github.io/acme-logistics-mart-demo/tables/shipment-unit.html#gross_weight_kg"
    }
   ],
   "https://example.org/acme/def/ontology/hasCarrier": [
@@ -221,7 +250,8 @@
     "source": "logistics-mart",
     "table": "mart.fct_shipment",
     "column": "carrier_key",
-    "how": "is"
+    "how": "is",
+    "page": "https://mluttikh.github.io/acme-logistics-mart-demo/tables/shipment.html#carrier_key"
    }
   ],
   "https://example.org/acme/def/ontology/hasConsignee": [
@@ -229,7 +259,8 @@
     "source": "logistics-mart",
     "table": "mart.fct_shipment",
     "column": "consignee_key",
-    "how": "is"
+    "how": "is",
+    "page": "https://mluttikh.github.io/acme-logistics-mart-demo/tables/shipment.html#consignee_key"
    }
   ],
   "https://example.org/acme/def/ontology/hasShipper": [
@@ -237,7 +268,8 @@
     "source": "logistics-mart",
     "table": "mart.fct_shipment",
     "column": "shipper_key",
-    "how": "is"
+    "how": "is",
+    "page": "https://mluttikh.github.io/acme-logistics-mart-demo/tables/shipment.html#shipper_key"
    }
   ],
   "https://example.org/acme/def/ontology/shippedOn": [
@@ -245,7 +277,8 @@
     "source": "logistics-mart",
     "table": "mart.fct_shipment",
     "column": "shipped_date_key",
-    "how": "is"
+    "how": "is",
+    "page": "https://mluttikh.github.io/acme-logistics-mart-demo/tables/shipment.html#shipped_date_key"
    }
   ],
   "https://example.org/acme/def/ontology/trackingNumber": [
@@ -253,7 +286,8 @@
     "source": "logistics-mart",
     "table": "mart.fct_shipment",
     "column": "tracking_number",
-    "how": "is"
+    "how": "is",
+    "page": "https://mluttikh.github.io/acme-logistics-mart-demo/tables/shipment.html#tracking_number"
    }
   ],
   "https://example.org/acme/def/ontology/usesTransportMode": [
@@ -261,7 +295,8 @@
     "source": "logistics-mart",
     "table": "mart.fct_shipment",
     "column": "transport_mode_key",
-    "how": "is"
+    "how": "is",
+    "page": "https://mluttikh.github.io/acme-logistics-mart-demo/tables/shipment.html#transport_mode_key"
    }
   ],
   "https://example.org/acme/def/outbound-shipment": [
@@ -270,7 +305,8 @@
     "table": "mart.fct_shipment",
     "column": "direction",
     "how": "code",
-    "code": "OUT"
+    "code": "OUT",
+    "page": "https://mluttikh.github.io/acme-logistics-mart-demo/tables/shipment.html#direction"
    }
   ],
   "https://example.org/acme/def/pallet": [
@@ -279,7 +315,8 @@
     "table": "mart.dim_shipping_unit_type",
     "column": "shipping_unit_type_code",
     "how": "code",
-    "code": "PAL"
+    "code": "PAL",
+    "page": "https://mluttikh.github.io/acme-logistics-mart-demo/tables/shipping-unit-type.html#shipping_unit_type_code"
    }
   ],
   "https://example.org/acme/def/pallet-rack-location": [
@@ -288,7 +325,8 @@
     "table": "mart.dim_storage_location",
     "column": "location_type",
     "how": "code",
-    "code": "RACK"
+    "code": "RACK",
+    "page": "https://mluttikh.github.io/acme-logistics-mart-demo/tables/storage-location.html#location_type"
    }
   ],
   "https://example.org/acme/def/parcel": [
@@ -297,7 +335,8 @@
     "table": "mart.dim_shipping_unit_type",
     "column": "shipping_unit_type_code",
     "how": "code",
-    "code": "PCL"
+    "code": "PCL",
+    "page": "https://mluttikh.github.io/acme-logistics-mart-demo/tables/shipping-unit-type.html#shipping_unit_type_code"
    }
   ],
   "https://example.org/acme/def/rail-transport": [
@@ -306,7 +345,8 @@
     "table": "mart.dim_transport_mode",
     "column": "transport_mode_code",
     "how": "code",
-    "code": "RAIL"
+    "code": "RAIL",
+    "page": "https://mluttikh.github.io/acme-logistics-mart-demo/tables/transport-mode.html#transport_mode_code"
    }
   ],
   "https://example.org/acme/def/return-shipment": [
@@ -315,7 +355,8 @@
     "table": "mart.fct_shipment",
     "column": "direction",
     "how": "code",
-    "code": "RET"
+    "code": "RET",
+    "page": "https://mluttikh.github.io/acme-logistics-mart-demo/tables/shipment.html#direction"
    }
   ],
   "https://example.org/acme/def/road-transport": [
@@ -324,7 +365,8 @@
     "table": "mart.dim_transport_mode",
     "column": "transport_mode_code",
     "how": "code",
-    "code": "ROAD"
+    "code": "ROAD",
+    "page": "https://mluttikh.github.io/acme-logistics-mart-demo/tables/transport-mode.html#transport_mode_code"
    }
   ],
   "https://example.org/acme/def/sea-transport": [
@@ -333,7 +375,8 @@
     "table": "mart.dim_transport_mode",
     "column": "transport_mode_code",
     "how": "code",
-    "code": "SEA"
+    "code": "SEA",
+    "page": "https://mluttikh.github.io/acme-logistics-mart-demo/tables/transport-mode.html#transport_mode_code"
    }
   ],
   "https://example.org/acme/def/shelf-location": [
@@ -342,7 +385,8 @@
     "table": "mart.dim_storage_location",
     "column": "location_type",
     "how": "code",
-    "code": "SHLF"
+    "code": "SHLF",
+    "page": "https://mluttikh.github.io/acme-logistics-mart-demo/tables/storage-location.html#location_type"
    }
   ],
   "https://example.org/acme/def/shipment": [
@@ -350,40 +394,46 @@
     "source": "logistics-mart",
     "table": "mart.fct_shipment",
     "column": "direction",
-    "how": "codes"
+    "how": "codes",
+    "page": "https://mluttikh.github.io/acme-logistics-mart-demo/tables/shipment.html#direction"
    }
   ],
   "https://example.org/acme/def/shipping-unit": [
    {
     "source": "logistics-mart",
     "table": "mart.dim_shipping_unit_type",
-    "how": "about"
+    "how": "about",
+    "page": "https://mluttikh.github.io/acme-logistics-mart-demo/tables/shipping-unit-type.html"
    },
    {
     "source": "logistics-mart",
     "table": "mart.dim_shipping_unit_type",
     "column": "shipping_unit_type_code",
-    "how": "codes"
+    "how": "codes",
+    "page": "https://mluttikh.github.io/acme-logistics-mart-demo/tables/shipping-unit-type.html#shipping_unit_type_code"
    }
   ],
   "https://example.org/acme/def/stock-keeping-unit": [
    {
     "source": "logistics-mart",
     "table": "mart.dim_sku",
-    "how": "about"
+    "how": "about",
+    "page": "https://mluttikh.github.io/acme-logistics-mart-demo/tables/sku.html"
    }
   ],
   "https://example.org/acme/def/storage-location": [
    {
     "source": "logistics-mart",
     "table": "mart.dim_storage_location",
-    "how": "about"
+    "how": "about",
+    "page": "https://mluttikh.github.io/acme-logistics-mart-demo/tables/storage-location.html"
    },
    {
     "source": "logistics-mart",
     "table": "mart.dim_storage_location",
     "column": "location_type",
-    "how": "codes"
+    "how": "codes",
+    "page": "https://mluttikh.github.io/acme-logistics-mart-demo/tables/storage-location.html#location_type"
    }
   ],
   "https://example.org/acme/def/transport-mode": [
@@ -391,7 +441,8 @@
     "source": "logistics-mart",
     "table": "mart.dim_transport_mode",
     "column": "transport_mode_code",
-    "how": "codes"
+    "how": "codes",
+    "page": "https://mluttikh.github.io/acme-logistics-mart-demo/tables/transport-mode.html#transport_mode_code"
    }
   ],
   "https://example.org/acme/def/twenty-foot-container": [
@@ -400,20 +451,23 @@
     "table": "mart.dim_shipping_unit_type",
     "column": "shipping_unit_type_code",
     "how": "code",
-    "code": "C20"
+    "code": "C20",
+    "page": "https://mluttikh.github.io/acme-logistics-mart-demo/tables/shipping-unit-type.html#shipping_unit_type_code"
    }
   ],
   "https://example.org/acme/def/warehouse": [
    {
     "source": "logistics-mart",
     "table": "mart.dim_warehouse",
-    "how": "about"
+    "how": "about",
+    "page": "https://mluttikh.github.io/acme-logistics-mart-demo/tables/warehouse.html"
    },
    {
     "source": "logistics-mart",
     "table": "mart.dim_warehouse",
     "column": "warehouse_type",
-    "how": "codes"
+    "how": "codes",
+    "page": "https://mluttikh.github.io/acme-logistics-mart-demo/tables/warehouse.html#warehouse_type"
    }
   ]
  }

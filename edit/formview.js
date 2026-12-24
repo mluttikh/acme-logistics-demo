@@ -3,20 +3,20 @@
 // open form. What differs between a term and a class it brings itself: save(), draw() again, reopen() as it is saved,
 // and problems(), when they aren't the ones of a term.
 
-import { consequences } from "./consequences.js?v=1e8e801ef1";
-import { dataEffects, usedBy, usesOf } from "./datause.js?v=1e8e801ef1";
-import { definitionHelp } from "./define.js?v=1e8e801ef1";
-import { similarNames } from "./duplicates.js?v=1e8e801ef1";
-import { drawStatusMark, markChanges, showingChanges } from "./inspectorview.js?v=1e8e801ef1";
-import { mentionsIn } from "./mentions.js?v=1e8e801ef1";
-import { go, pageCtx, pageHash } from "./nav.js?v=1e8e801ef1";
-import { entity, summaryHtml, usedByHtml } from "./page.js?v=1e8e801ef1";
-import { plural } from "./parts.js?v=1e8e801ef1";
-import { joinsOf, plural as pluralOf, relationship, relationshipText } from "./relationships.js?v=1e8e801ef1";
-import { savedNote, saveStatus } from "./saving.js?v=1e8e801ef1";
-import { dataUse, editor, moduleTitle, O, S, testCards, V } from "./state.js?v=1e8e801ef1";
-import { NS } from "./turtle.js?v=1e8e801ef1";
-import { $, h, sameJson } from "./ui.js?v=1e8e801ef1";
+import { consequences } from "./consequences.js?v=51b156c5f9";
+import { dataEffects, usedBy, usesOf } from "./datause.js?v=51b156c5f9";
+import { definitionHelp } from "./define.js?v=51b156c5f9";
+import { similarNames } from "./duplicates.js?v=51b156c5f9";
+import { drawStatusMark, markChanges, showingChanges } from "./inspectorview.js?v=51b156c5f9";
+import { mentionsIn } from "./mentions.js?v=51b156c5f9";
+import { go, pageCtx, pageHash } from "./nav.js?v=51b156c5f9";
+import { entity, summaryHtml, usedByHtml } from "./page.js?v=51b156c5f9";
+import { plural } from "./parts.js?v=51b156c5f9";
+import { joinsOf, plural as pluralOf, relationship, relationshipText } from "./relationships.js?v=51b156c5f9";
+import { savedNote, saveStatus } from "./saving.js?v=51b156c5f9";
+import { dataUse, editor, moduleTitle, O, S, testCards, V } from "./state.js?v=51b156c5f9";
+import { NS } from "./turtle.js?v=51b156c5f9";
+import { $, h, sameJson } from "./ui.js?v=51b156c5f9";
 
 /** The key of what the open form is about (for a new one: the key it would get). */
 function formKey() {
