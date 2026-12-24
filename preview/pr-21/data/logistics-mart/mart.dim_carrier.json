@@ -1,0 +1,1 @@
+{"columns": {"carrier_key": {"type": "integer"}, "carrier_name": {"type": "string"}, "scac": {"description": "Standard Carrier Alpha Code.", "title": "SCAC", "type": "string"}}, "description": "A transport company that moves shipments for Acme.", "kind": "Dimension", "name": "mart.dim_carrier", "owner": "Transport", "source": "Logistics data mart", "title": "Carrier"}

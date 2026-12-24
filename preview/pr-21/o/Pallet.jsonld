@@ -1,0 +1,50 @@
+{
+ "@context": {
+  "acme": "https://example.org/acme/def/",
+  "acmeo": "https://example.org/acme/def/ontology/",
+  "adms": "http://www.w3.org/ns/adms#",
+  "admsstatus": "http://purl.org/adms/status/",
+  "dcterms": "http://purl.org/dc/terms/",
+  "owl": "http://www.w3.org/2002/07/owl#",
+  "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+  "skos": "http://www.w3.org/2004/02/skos/core#"
+ },
+ "@graph": [
+  {
+   "@id": "acmeo:Pallet",
+   "@type": "owl:Class",
+   "rdfs:label": [
+    {
+     "@value": "Pallet",
+     "@language": "en"
+    },
+    {
+     "@value": "Pallet",
+     "@language": "nl"
+    }
+   ],
+   "skos:definition": [
+    {
+     "@value": "A flat transport structure that supports goods so that they can be lifted by a forklift or pallet jack.",
+     "@language": "en"
+    },
+    {
+     "@value": "Een platte draagconstructie waarop goederen staan zodat ze met een heftruck of palletwagen kunnen worden opgetild.",
+     "@language": "nl"
+    }
+   ],
+   "rdfs:subClassOf": {
+    "@id": "acmeo:ShippingUnit"
+   },
+   "adms:status": {
+    "@id": "admsstatus:Completed"
+   },
+   "dcterms:subject": {
+    "@id": "acme:pallet"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "acme:shipping"
+   }
+  }
+ ]
+}
