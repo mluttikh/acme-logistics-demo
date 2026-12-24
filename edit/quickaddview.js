@@ -1,17 +1,17 @@
 // "Add a term": a short panel beside the page.
 
-import { ConflictError } from "./backends.js?v=f215fa81a4";
-import { chipList } from "./chips.js?v=f215fa81a4";
-import { similarNames } from "./duplicates.js?v=f215fa81a4";
-import { TITLES } from "./fields.js?v=f215fa81a4";
-import { slugify } from "./model.js?v=f215fa81a4";
-import { go, mayChange, pageCtx, pageHash, renderTree } from "./nav.js?v=f215fa81a4";
-import { entity, summaryHtml } from "./page.js?v=f215fa81a4";
-import { busy } from "./parts.js?v=f215fa81a4";
-import { refreshChanges, savedAt } from "./saving.js?v=f215fa81a4";
-import { atStage, B, canWrite, moduleTitle, O, S, setState, V } from "./state.js?v=f215fa81a4";
-import { h, plainError, toast } from "./ui.js?v=f215fa81a4";
-import { picker } from "./widgets.js?v=f215fa81a4";
+import { ConflictError } from "./backends.js?v=3138b65d32";
+import { chipList } from "./chips.js?v=3138b65d32";
+import { similarNames } from "./duplicates.js?v=3138b65d32";
+import { TITLES } from "./fields.js?v=3138b65d32";
+import { slugify } from "./model.js?v=3138b65d32";
+import { go, mayChange, pageCtx, pageHash, renderTree } from "./nav.js?v=3138b65d32";
+import { entity, summaryHtml } from "./page.js?v=3138b65d32";
+import { busy } from "./parts.js?v=3138b65d32";
+import { refreshChanges, savedAt } from "./saving.js?v=3138b65d32";
+import { atStage, B, canWrite, moduleTitle, O, S, setState, V } from "./state.js?v=3138b65d32";
+import { h, plainError, toast } from "./ui.js?v=3138b65d32";
+import { picker } from "./widgets.js?v=3138b65d32";
 
 /** "Add a term": a short panel beside the page with the four fields most new terms need (name, definition,
  * broader, other names), the "In short" read-back and the near-duplicate guard. Add term saves it as it

@@ -182,7 +182,7 @@ Term in Warehousing, approved. Page: https://mluttikh.github.io/acme-logistics-d
 The quantity of goods held in stock at a given moment.
 
 - Inventory is a top term of Warehousing.
-- It is related to Stock-keeping unit and Warehouse.
+- It is related to Quantity on hand, Stock-keeping unit and Warehouse.
 - Also called: stock.
 - Usage: Inventory must not be summed across dates; for a period, use the quantity on its last day, because inventory is a stock, not a flow.
 
@@ -307,6 +307,16 @@ Moving received goods to the storage location where they will be kept.
 - It is related to Storage location.
 - Also called: putaway.
 - Member of: Warehouse flow.
+
+## Quantity on hand
+
+Term in Warehousing, draft. Page: https://mluttikh.github.io/acme-logistics-demo/c/quantity-on-hand.html. IRI: <https://example.org/acme/def/quantity-on-hand>
+
+The number of units of a stock-keeping unit in stock at one moment.
+
+- Quantity on hand is a top term of Warehousing.
+- It is related to Inventory.
+- Also called: stock on hand.
 
 ## Rail transport
 
