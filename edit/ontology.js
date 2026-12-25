@@ -3,12 +3,12 @@
 // Mirrors src/termloom/model/ontology.py (identifiers, datatypes in words, describe, values), consistency.py
 // (classes that can never have members) and validate.py (_individual_checks).
 
-import { NS, iri, lit, bnode, parse, termKey, compareStrings } from "./turtle.js?v=54d5a43ef2";
-import { fieldOf, labelOf } from "./fields.js?v=54d5a43ef2";
-import { closureOf } from "./model.js?v=54d5a43ef2";
-import { Graph, Lookup } from "./store.js?v=54d5a43ef2";
-import { rank } from "./find.js?v=54d5a43ef2";
-import { readExpression, writeExpression, expressionText, parseExpression, incomplete, restrictionsIn, partsOf, facetDatatype, ruleWords } from "./expressions.js?v=54d5a43ef2";
+import { NS, iri, lit, bnode, parse, termKey, compareStrings } from "./turtle.js?v=7d17956178";
+import { fieldOf, labelOf } from "./fields.js?v=7d17956178";
+import { closureOf } from "./model.js?v=7d17956178";
+import { Graph, Lookup } from "./store.js?v=7d17956178";
+import { rank } from "./find.js?v=7d17956178";
+import { readExpression, writeExpression, expressionText, parseExpression, incomplete, restrictionsIn, partsOf, facetDatatype, ruleWords } from "./expressions.js?v=7d17956178";
 
 const RDF_TYPE = NS.rdf + "type";
 const RDF_FIRST = NS.rdf + "first";
@@ -78,7 +78,7 @@ const PREDICATE_WORDS = {
 const predicateWords = (p) => PREDICATE_WORDS[p] || (fieldOf(p) && labelOf(fieldOf(p)).toLowerCase());
 // Statements of an individual that its form's own fields make: everything else (but blank nodes) is a value.
 const INDIVIDUAL_FIELDS = new Set([RDF_TYPE, RDFS("label"), PREF_LABEL, ALT_LABEL, SKOS("definition"), COMMENT, STATUS, DEPRECATED, REPLACED_BY, MODULE_LINK,
-  OWL("sameAs"), OWL("differentFrom")]);
+  OWL("sameAs"), OWL("differentFrom"), CONCEPT_LINK]);
 
 /** All plain texts of `s` for `p`, per language: {lang: [values]}. */
 function groupTexts(g, s, p) {
@@ -147,10 +147,15 @@ export class Ontology {
 
   /** The classes, properties and terms of the external ontologies (external.json), used read-only. */
   setExternal(data) {
-    if (this.g) this.g.forget();
-    this.external = new Map((data && data.items || []).map((x) => [x.i, {
+    const items = data && data.items || [];
+    this.external = new Map(items.map((x) => [x.i, {
       iri: x.i, kind: x.k, label: x.l, definition: x.d || "", parents: x.p || [], domain: x.dm || [], range: x.r || [], source: x.s,
     }]));
+    // What they say about their classes, for the checks while typing (classIndex).
+    const classes = items.filter((x) => x.k === "class");
+    this.outside = new Graph(classes.flatMap((x) => [...(x.p || []).map((p) => [iri(x.i), iri(RDFS("subClassOf")), iri(p)]),
+      ...(x.x || []).map((c) => [iri(x.i), iri(OWL("disjointWith")), iri(c)])]));
+    if (this.g) { this.g.outside = this.outside; this.g.forget(); }
   }
 
   /** The title of the external ontology an IRI is from, or "". */
@@ -162,6 +167,7 @@ export class Ontology {
   /** Rebuild the store and the index of classes, properties and individuals from every file. */
   reindex() {
     this.g = new Graph();
+    this.g.outside = this.outside || null;
     this.items = new Map(); // iri -> { iri, id, path, kind, module, labels, definition, status, parents, term }
     this.kinds = new Map(); // iri -> Map(path -> kinds the file gives it), in file order
     this.itemIds = new Lookup(); // lower-case id -> iris
@@ -246,7 +252,7 @@ export class Ontology {
       labels: Object.fromEntries((texts(RDFS("label")).length ? texts(RDFS("label")) : texts(PREF_LABEL)).reverse().map((o) => [o.lang || "", o.v])),
       definition,
       status: this.V.statusByIri[(this.g.value(s, STATUS) || {}).v] || "",
-      parents: this.g.objects(s, RDFS("subClassOf")).filter(isNamed).map((o) => o.v),
+      parents: [...new Set([...this.g.objects(s, RDFS("subClassOf")).filter(isNamed).map((o) => o.v), ...(kind === "class" ? definedKinds(this.g, v) : [])])],
       term: (this.g.objects(s, CONCEPT_LINK).find(isNamed) || { v: "" }).v,
       replacedBy: this.g.objects(s, NS.dcterms + "isReplacedBy").filter(isNamed).map((o) => o.v),
     };
@@ -570,7 +576,7 @@ export class Ontology {
       characteristics: Object.fromEntries(Object.keys(CHARACTERISTICS).map((k) => [k, false])), rules: [], kept: [],
     };
     const t = term && this.V.terms.get(term);
-    if (t) { // a class that models a term: its names and definitions, as termloom add-class --term
+    if (t) { // a class or individual that is a term: its names and definitions, as termloom add-class --term
       form.term = t.iri;
       const tt = this.V.files.get(t.path).triples.filter(([s]) => s.v === t.iri);
       for (const [, p, o] of tt) {
@@ -957,16 +963,39 @@ const MIN = ["minCardinality", "minQualifiedCardinality"].map(OWL);
 const MAX = ["maxCardinality", "maxQualifiedCardinality"].map(OWL);
 const EXACT = ["cardinality", "qualifiedCardinality"].map(OWL);
 
+/** The classes that the full definition of class `v` makes it a kind of: "exactly a Train service that ..." makes it a
+ * Train service, also when nothing says so apart (owl:equivalentClass with owl:intersectionOf). */
+export function definedKinds(g, v) {
+  const out = [];
+  for (const x of g.objects(iri(v), OWL("equivalentClass"))) {
+    if (x.t !== "bnode") continue;
+    for (const head of g.objects(x, OWL("intersectionOf"))) for (const o of g.list(head)) if (isNamed(o) && o.v !== v) out.push(o.v);
+  }
+  return out;
+}
+
 /** The named class hierarchy and disjointness of a graph: up(c) (c and its broader classes, nearest first)
- * and neverOverlap(a, b), as consistency.Classes. Kept with the graph until it changes. */
+ * and neverOverlap(a, b), as consistency.Classes. Kept with the graph until it changes. What the ontologies used
+ * read-only say (`g.outside`) counts too: a class can't be a kind of two of theirs that never overlap. */
 export function classIndex(g) {
   return g.memo("classIndex", () => {
     const parents = new Map();
     const addParent = (a, b) => { if (!parents.has(a)) parents.set(a, new Set()); parents.get(a).add(b); };
-    for (const [s, , o] of g.withPredicate(RDFS("subClassOf"))) if (s.t === "iri" && o.t === "iri") addParent(s.v, o.v);
-    for (const [s, , o] of g.withPredicate(OWL("equivalentClass"))) if (s.t === "iri" && o.t === "iri") { addParent(s.v, o.v); addParent(o.v, s.v); }
-    const unions = g.withPredicate(OWL("disjointUnionOf"));
-    for (const [s, , o] of unions) if (s.t === "iri") for (const part of g.list(o)) if (part.t === "iri") addParent(part.v, s.v); // each part is a kind of the whole
+    const graphs = g.outside ? [g, g.outside] : [g];
+    const groups = [];
+    for (const x of graphs) {
+      for (const [s, , o] of x.withPredicate(RDFS("subClassOf"))) if (s.t === "iri" && o.t === "iri") addParent(s.v, o.v);
+      for (const [s, , o] of x.withPredicate(OWL("equivalentClass"))) {
+        if (s.t === "iri" && o.t === "iri") { addParent(s.v, o.v); addParent(o.v, s.v); }
+        else if (s.t === "iri") for (const c of definedKinds(x, s.v)) addParent(s.v, c);
+      }
+      for (const [s, , o] of x.withPredicate(OWL("disjointUnionOf"))) {
+        const parts = x.list(o);
+        groups.push(parts);
+        if (s.t === "iri") for (const part of parts) if (part.t === "iri") addParent(part.v, s.v); // each part is a kind of the whole
+      }
+      for (const c of x.subjects(RDF_TYPE, iri(OWL("AllDisjointClasses")))) for (const m of x.objects(c, OWL("members"))) groups.push(x.list(m));
+    }
     const disjoint = new Map(); // class -> classes it never overlaps with (both ways)
     const never = (a, b) => {
       if (a === b) return;
@@ -975,10 +1004,7 @@ export function classIndex(g) {
       disjoint.get(a).add(b);
       disjoint.get(b).add(a);
     };
-    for (const [s, , o] of g.withPredicate(OWL("disjointWith"))) if (s.t === "iri" && o.t === "iri") never(s.v, o.v);
-    const groups = [];
-    for (const x of g.subjects(RDF_TYPE, iri(OWL("AllDisjointClasses")))) for (const m of g.objects(x, OWL("members"))) groups.push(g.list(m));
-    for (const [, , o] of unions) groups.push(g.list(o));
+    for (const x of graphs) for (const [s, , o] of x.withPredicate(OWL("disjointWith"))) if (s.t === "iri" && o.t === "iri") never(s.v, o.v);
     for (const group of groups) {
       const named = group.filter(isNamed).map((x) => x.v);
       named.forEach((a, i) => named.slice(i + 1).forEach((b) => never(a, b)));

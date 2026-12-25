@@ -3,22 +3,22 @@
 // open form. What differs between a term and a class it brings itself: save(), draw() again, reopen() as it is saved,
 // and problems(), when they aren't the ones of a term.
 
-import { consequences } from "./consequences.js?v=54d5a43ef2";
-import { openBeside } from "./beside.js?v=54d5a43ef2";
-import { dataEffects, usedBy, usesOf } from "./datause.js?v=54d5a43ef2";
-import { definitionHelp } from "./define.js?v=54d5a43ef2";
-import { similarNames } from "./duplicates.js?v=54d5a43ef2";
-import { drawStatusMark, markChanges, panelBelow, previewTab, showFile, showingChanges, showPage } from "./inspectorview.js?v=54d5a43ef2";
-import { mentionsIn } from "./mentions.js?v=54d5a43ef2";
-import { go, pageCtx, pageHash } from "./nav.js?v=54d5a43ef2";
-import { CHARACTERISTICS } from "./ontology.js?v=54d5a43ef2";
-import { entity, pageHtml, summaryHtml, usedByHtml } from "./page.js?v=54d5a43ef2";
-import { plural } from "./parts.js?v=54d5a43ef2";
-import { joinsOf, plural as pluralOf, relationship, relationshipText } from "./relationships.js?v=54d5a43ef2";
-import { savedNote, saveStatus } from "./saving.js?v=54d5a43ef2";
-import { dataUse, editor, moduleTitle, O, provenance, S, SHP, testCards, V } from "./state.js?v=54d5a43ef2";
-import { NS } from "./turtle.js?v=54d5a43ef2";
-import { $, h, sameJson } from "./ui.js?v=54d5a43ef2";
+import { consequences } from "./consequences.js?v=7d17956178";
+import { openBeside } from "./beside.js?v=7d17956178";
+import { dataEffects, usedBy, usesOf } from "./datause.js?v=7d17956178";
+import { definitionHelp } from "./define.js?v=7d17956178";
+import { similarNames } from "./duplicates.js?v=7d17956178";
+import { drawStatusMark, markChanges, panelBelow, previewTab, showFile, showingChanges, showPage } from "./inspectorview.js?v=7d17956178";
+import { mentionsIn } from "./mentions.js?v=7d17956178";
+import { go, pageCtx, pageHash } from "./nav.js?v=7d17956178";
+import { CHARACTERISTICS } from "./ontology.js?v=7d17956178";
+import { entity, pageHtml, readyToTry, summaryHtml, usedByHtml } from "./page.js?v=7d17956178";
+import { plural } from "./parts.js?v=7d17956178";
+import { joinsOf, plural as pluralOf, relationship, relationshipText } from "./relationships.js?v=7d17956178";
+import { savedNote, saveStatus } from "./saving.js?v=7d17956178";
+import { dataUse, editor, moduleTitle, O, provenance, S, SHP, testCards, V } from "./state.js?v=7d17956178";
+import { NS } from "./turtle.js?v=7d17956178";
+import { $, h, sameJson } from "./ui.js?v=7d17956178";
 
 /** The key of what the open form is about (for a new one: the key it would get). */
 function formKey() {
@@ -131,6 +131,7 @@ function refreshLive() {
   let changes = null, wrong = file.error;
   try { if (!wrong) changes = formChanges(); } catch (e) { wrong = e.message; }
   const empty = form.isNew && ![...Object.values(form.labels), ...Object.values(form.definitions)].some((x) => x.trim());
+  if (changes && !empty) readyToTry(V, O);
   const drawn = changes && !empty ? V.asIf([changes.own, ...changes.others], () => {
     const d = entity(V, O, formKey(), { provenance });
     return d && { summary: summaryHtml(d, pageCtx(), { all: true }), page: tab === "page" ? pageHtml(d, { ...pageCtx(), history: null, file: changes.own.path, source: "" }) : "" };

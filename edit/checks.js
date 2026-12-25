@@ -4,22 +4,22 @@
 // The rules are described in rules.json. Rules that need other tools stay in Python: SHACL shapes
 // (pyshacl), competency questions (SPARQL), review campaigns and the layout of the files on disk.
 
-import { NS, iri, parse, compareStrings } from "./turtle.js?v=54d5a43ef2";
-import { Graph } from "./store.js?v=54d5a43ef2";
-import { FIELDS, propertyOf, withArticle, fieldNamed } from "./fields.js?v=54d5a43ef2";
-import { classIndex, severalClasses, unsatisfiable, valueProblem } from "./ontology.js?v=54d5a43ef2";
-import { runTests, OUTCOMES } from "./testcards.js?v=54d5a43ef2";
-import { Reasoner } from "./el.js?v=54d5a43ef2";
-import { reviewCards } from "./reviewcards.js?v=54d5a43ef2";
-import { NOTATION, codesOf, codeSystems, systemOf } from "./codes.js?v=54d5a43ef2";
-import { ALLOWED, aiReadiness } from "./aiready.js?v=54d5a43ef2";
-import { LIMITS, length, injection } from "./usage.js?v=54d5a43ef2";
-import { graphIndex, notConfusedWith, oneSided, whereWords } from "./contrasts.js?v=54d5a43ef2";
-import { contentWords, normalised, writingProblems } from "./writing.js?v=54d5a43ef2";
-import { MAX_EXPERTS, handle as expertHandle } from "./experts.js?v=54d5a43ef2";
-import { conceptShapes, termRules } from "./termrules.js?v=54d5a43ef2";
-import { joinChecks } from "./relationships.js?v=54d5a43ef2";
-import { groupIndex, groupLoops } from "./groups.js?v=54d5a43ef2";
+import { NS, iri, parse, compareStrings } from "./turtle.js?v=7d17956178";
+import { Graph } from "./store.js?v=7d17956178";
+import { FIELDS, propertyOf, withArticle, fieldNamed } from "./fields.js?v=7d17956178";
+import { classIndex, severalClasses, unsatisfiable, valueProblem } from "./ontology.js?v=7d17956178";
+import { runTests, OUTCOMES } from "./testcards.js?v=7d17956178";
+import { Reasoner } from "./el.js?v=7d17956178";
+import { reviewCards } from "./reviewcards.js?v=7d17956178";
+import { NOTATION, codesOf, codeSystems, systemOf } from "./codes.js?v=7d17956178";
+import { ALLOWED, aiReadiness } from "./aiready.js?v=7d17956178";
+import { LIMITS, length, injection } from "./usage.js?v=7d17956178";
+import { graphIndex, notConfusedWith, oneSided, whereWords } from "./contrasts.js?v=7d17956178";
+import { contentWords, normalised, writingProblems } from "./writing.js?v=7d17956178";
+import { MAX_EXPERTS, handle as expertHandle } from "./experts.js?v=7d17956178";
+import { conceptShapes, termRules } from "./termrules.js?v=7d17956178";
+import { joinChecks } from "./relationships.js?v=7d17956178";
+import { groupIndex, groupLoops } from "./groups.js?v=7d17956178";
 
 const RDF_TYPE = NS.rdf + "type";
 const SKOS = (n) => NS.skos + n;
@@ -110,6 +110,7 @@ export class Project {
       try { for (const t of parse(external[path]).triples) if (!this.external.has(t[0], t[1].v, t[2])) this.external.add(t); }
       catch (e) { this.errors.push({ path, message: e.message }); }
     }
+    if (this.external.size) this.data.outside = this.external;
     this.prefixUses = Object.fromEntries([...uses].filter(([, ps]) => ps.size > 1).map(([v, ps]) => [v, sortedStrings(ps)]));
     this.lang = settings.defaultLanguage;
     this.schemes = new Map(settings.modules.map((m) => [settings.baseIri + m.id, m]));
@@ -218,12 +219,12 @@ export function checkProject({ settings, files, external = {}, paths = [], prefi
   // binding manifests as data.py for_editor gives them.
   for (const r of joinChecks(P.data, data, { name: (v) => P.label(iri(v)), own: (v) => P.inNs(iri(v)) })) add(r.severity, r.rule, iri(r.prop), r.text);
   // Test cards (testcards.js): one that contradicts the ontology is a warning, as a competency question it
-  // doesn't answer; one that can't be checked (a name that doesn't exist, a sentence termloom doesn't
-  // understand) an error, as a query that fails. "Doesn't follow yet" is what to model next: not a problem.
+  // doesn't answer; a sentence termloom doesn't understand an error, as a query that fails. A name that isn't
+  // there yet is a note: tests are written first. "Doesn't follow yet" is what to model next: not a problem.
   const cards = runTests(P.data, tests, { name: (v) => P.label(iri(v)) });
   for (const r of cards) {
     if (r.outcome === "contradicts") issues.push({ severity: WARNING, rule: "test-card", message: `${r.file}: the test "${r.text}" ${OUTCOMES.contradicts}: ${r.words}`, focus: r.about[0] || "", file: r.file });
-    if (r.outcome === "cannot-run") issues.push({ severity: ERROR, rule: "test-card", message: `${r.file}: the test "${r.text}" ${OUTCOMES["cannot-run"]}: ${r.words}`, focus: "", file: r.file });
+    if (r.outcome === "cannot-run") issues.push({ severity: r.missing ? INFO : ERROR, rule: "test-card", message: `${r.file}: the test "${r.text}" ${OUTCOMES["cannot-run"]}: ${r.words}`, focus: "", file: r.file });
   }
   issues.sort((a, b) => ORDER[a.severity] - ORDER[b.severity] || compareStrings(a.file, b.file) || compareStrings(a.message, b.message));
   // Review cards (reviewcards.js) for the terms of review campaigns that ask with cards.
@@ -512,15 +513,20 @@ function codeChecks(P, add) {
     }
   }
   // Below or beside coded terms: the systems a term's broader terms and the terms beside it (the other
-  // narrower terms of its broader terms) use.
+  // narrower terms of its broader terms) use. A broader term's system doesn't count when the terms below it
+  // have codes, but all in other systems: groups of causes have one list of codes, and the causes another.
   const narrower = new Map();
   for (const c of concepts) for (const b of g.objects(c, SKOS("broader"))) (narrower.get(b.v) || narrower.set(b.v, []).get(b.v)).push(c.v);
+  const used = new Map(); // term -> the scopes of the codes of its narrower terms
+  const usedBelow = (t) => used.get(t) || used.set(t, new Set((narrower.get(t) || []).filter((k) => !retired(iri(k)))
+    .flatMap((k) => codes.get(k).map((x) => scope(iri(k), x.system))))).get(t);
   for (const c of concepts) {
     if (retired(c)) continue;
     const mine = new Set(codes.get(c.v).map((x) => scope(c, x.system)));
     const wanted = new Map(); // scope -> [system, why]
     for (const b of g.objects(c, SKOS("broader"))) {
-      for (const x of codes.get(b.v) || []) if (!x.system || systems.has(x.system)) wanted.set(scope(c, x.system), [x.system, `its broader term ${P.label(b)} has one`]);
+      const below = usedBelow(b.v);
+      for (const x of codes.get(b.v) || []) if ((!x.system || systems.has(x.system)) && (!below.size || below.has(scope(c, x.system)))) wanted.set(scope(c, x.system), [x.system, `its broader term ${P.label(b)} has one`]);
       for (const k of narrower.get(b.v) || []) {
         if (k === c.v || retired(iri(k))) continue;
         for (const x of codes.get(k)) {
@@ -673,8 +679,8 @@ function owlChecks(P, add) {
     else if (propPreds.has(p) && P.inNs(o) && !ownProps.has(o.v)) missing(owner, o, "property");
     else if (listPreds.has(p) && o.t === "bnode") {
       for (const m of g.list(o)) if (P.inNs(m) && !ownClasses.has(m.v)) missing(owner, m, "class");
-    } else if (p === CONCEPT_LINK && P.isClass(s) && isIri(o) && !P.inNs(o) && o.v.startsWith(P.s.baseIri) && !P.isA(o, SKOS("Concept"))) {
-      add(ERROR, "unknown-term", owner, `models a term that does not exist: ${P.curie(o)}.`);
+    } else if (p === CONCEPT_LINK && (P.isClass(s) || P.isIndividual(s)) && isIri(o) && !P.inNs(o) && o.v.startsWith(P.s.baseIri) && !P.isA(o, SKOS("Concept"))) {
+      add(ERROR, "unknown-term", owner, `${P.isClass(s) ? "models" : "is linked to"} a term that does not exist: ${P.curie(o)}.`);
     }
   }
   // Characteristics and links of a property that contradict each other, or that OWL 2 reasoners can't use.
