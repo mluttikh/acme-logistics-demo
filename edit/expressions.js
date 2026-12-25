@@ -14,7 +14,7 @@
 // where a term is { t: "iri", v } or { t: "lit", v, lang, dt }. A restriction's value is "" for owl:Thing (some,
 // only) or for no class at all (min, max, exactly).
 
-import { NS, iri, lit, bnode, termKey } from "./turtle.js?v=7d17956178";
+import { NS, iri, lit, bnode, termKey } from "./turtle.js?v=3196578db4";
 
 const OWL = (n) => NS.owl + n;
 const RDF_TYPE = NS.rdf + "type";
@@ -489,6 +489,16 @@ export function expressionWords(x, name) {
   if (x.how === "self") return `${p}: itself`;
   const words = { min: "at least", max: "at most", exactly: "exactly" }[x.how];
   return `${p}: ${words} ${x.n}${value && value !== OWL("Thing") ? ` ${sub(value)}` : ""}`;
+}
+
+/** Whether `x`, one of the rules or full definitions `all` of a class, says "only" about a property for which none of them asks for at least
+ * one: then it is also true of something that has none, which people often don't expect. */
+export function onlyAlone(x, all) {
+  const parts = (y) => (y && y.t === "and" ? y.items : [y]);
+  const same = (a, b) => a.prop === b.prop && !a.inverse === !b.inverse;
+  const has = (r) => ["some", "value", "self"].includes(r.how) || (["min", "exactly"].includes(r.how) && Number(r.n) > 0);
+  const every = all.flatMap(parts);
+  return parts(x).some((r) => r && r.how === "only" && r.prop && r.value && !every.some((y) => y && y.how && same(y, r) && has(y)));
 }
 
 const FACET_WORDS = { minInclusive: "at least %", minExclusive: "more than %", maxInclusive: "at most %", maxExclusive: "less than %",

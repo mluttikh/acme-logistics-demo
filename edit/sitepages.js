@@ -1,20 +1,20 @@
 // The website's entity pages, made with the editor's own page (page.js) when the site is built: termloom
 // build calls load() once with the project, then render() for the pages, a few hundred at a time (engine.py).
 
-import { neighbours as agentNeighbours, search as agentSearch } from "./agent.js?v=7d17956178";
-import { articlesFor, curieOf, moduleOfArticle } from "./articleindex.js?v=7d17956178";
-import { articleText, indexArticles, renderArticle } from "./articles.js?v=7d17956178";
-import { beforeModel, changesBetween } from "./compare.js?v=7d17956178";
-import { similarNames } from "./duplicates.js?v=7d17956178";
-import { rank } from "./find.js?v=7d17956178";
-import { BAND, edgesOf, lensFigure, lensLayout, lensMermaid, lensModel, lensSvgFile } from "./lens.js?v=7d17956178";
-import { mapData, mapTree } from "./map.js?v=7d17956178";
-import { Vocabulary } from "./model.js?v=7d17956178";
-import { networkData, networkGraph, networkLayout } from "./network.js?v=7d17956178";
-import { Ontology } from "./ontology.js?v=7d17956178";
-import { entity, entityJson, entityText, nameOf, pageHtml } from "./page.js?v=7d17956178";
-import { toJsonLd } from "./turtle.js?v=7d17956178";
-import { injection, withhold } from "./usage.js?v=7d17956178";
+import { neighbours as agentNeighbours, search as agentSearch } from "./agent.js?v=3196578db4";
+import { articlesFor, curieOf, moduleOfArticle } from "./articleindex.js?v=3196578db4";
+import { articleText, indexArticles, renderArticle } from "./articles.js?v=3196578db4";
+import { beforeModel, changesBetween } from "./compare.js?v=3196578db4";
+import { similarNames } from "./duplicates.js?v=3196578db4";
+import { rank } from "./find.js?v=3196578db4";
+import { BAND, edgesOf, lensFigure, lensLayout, lensMermaid, lensModel, lensSvgFile } from "./lens.js?v=3196578db4";
+import { mapData, mapTree } from "./map.js?v=3196578db4";
+import { Vocabulary } from "./model.js?v=3196578db4";
+import { networkData, networkGraph, networkLayout } from "./network.js?v=3196578db4";
+import { Ontology } from "./ontology.js?v=3196578db4";
+import { entity, entityJson, entityText, nameOf, pageHtml } from "./page.js?v=3196578db4";
+import { toJsonLd } from "./turtle.js?v=3196578db4";
+import { injection, withhold } from "./usage.js?v=3196578db4";
 
 let V = null, O = null, urls = {}, site = "", diff = null, provenance = [], chats = [];
 // The articles (articles.js): {index, texts: {path: text}, url: {id: "a/x.html"}, assets: {path: "a/x.png"},
@@ -201,7 +201,7 @@ export function render({ pages }) {
     const section = articleSection(p.key);
     const seen = new Set(); // what its picture shows: its siblings too (deps)
     const html = pageHtml(d, {
-      V, O, href,
+      V, O, href, words: true,
       home: { href: "../index.html", label: "Home" },
       moduleHref: (m) => `../m/${m.id}.html${d.kind === "term" || d.kind === "group" ? "" : "#classes"}`,
       history: p.history || [], historyMore: p.repo ? p.repo.history : "",

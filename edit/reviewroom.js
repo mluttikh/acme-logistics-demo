@@ -13,9 +13,9 @@
 //   changesKey(entity)                                  a short key that changes when the entity's changes do
 //
 // Pure, without the DOM.
-import { describeChanges, exactly, shortKey, unnamedRules } from "./changes.js?v=7d17956178";
-import { Graph } from "./store.js?v=7d17956178";
-import { parse, serialize, prefixesFor } from "./turtle.js?v=7d17956178";
+import { describeChanges, exactly, shortKey, unnamedRules } from "./changes.js?v=3196578db4";
+import { Graph } from "./store.js?v=3196578db4";
+import { parse, serialize, prefixesFor } from "./turtle.js?v=3196578db4";
 
 /** A file's triples, or null when there is no file. */
 const read = (text) => (text === null || text === undefined ? null : parse(text));

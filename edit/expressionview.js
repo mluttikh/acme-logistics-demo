@@ -1,13 +1,13 @@
 // The class-expression builder: a rule or full definition in words or as text (expressions.js), and the checks on
 // data (shapes.js) and inherited rules beside it.
 
-import { ExpressionError, expressionWords, facetDatatype } from "./expressions.js?v=7d17956178";
-import { markDirty } from "./formview.js?v=7d17956178";
-import { SEVERITIES } from "./shapes.js?v=7d17956178";
-import { editor, O, S, SHP } from "./state.js?v=7d17956178";
-import { NS } from "./turtle.js?v=7d17956178";
-import { h, markActive, toast } from "./ui.js?v=7d17956178";
-import { picker, SOURCES } from "./widgets.js?v=7d17956178";
+import { ExpressionError, expressionWords, facetDatatype, onlyAlone } from "./expressions.js?v=3196578db4";
+import { markDirty } from "./formview.js?v=3196578db4";
+import { SEVERITIES } from "./shapes.js?v=3196578db4";
+import { editor, O, S, SHP } from "./state.js?v=3196578db4";
+import { NS } from "./turtle.js?v=3196578db4";
+import { h, markActive, toast } from "./ui.js?v=3196578db4";
+import { picker, SOURCES } from "./widgets.js?v=3196578db4";
 
 const HOW = { some: "at least one", only: "only", exactly: "exactly", min: "at least", max: "at most" };
 
@@ -31,7 +31,8 @@ export function expressionBox(holder, key, { ro = false, remove = null, field = 
   const body = h("div", { class: "ed-expr-body" });
   const words = h("p", { class: "ed-expr-words muted small", "aria-live": "polite" });
   const toggle = h("button", { class: "ed-btn link", type: "button", "aria-pressed": "false", title: "Write it in Manchester syntax, as in Protégé" });
-  const say = () => { words.textContent = `Means: ${expressionWords(holder[key], (v) => (v === NS.owl + "Thing" ? "thing" : O.name(v)))}.`; };
+  const say = () => { words.textContent = `Means: ${expressionWords(holder[key], (v) => (v === NS.owl + "Thing" ? "thing" : O.name(v)))}.${
+    onlyAlone(holder[key], Array.isArray(holder) ? holder : [holder[key]]) ? " That is also true of one that has none." : ""}`; };
   const changed = () => { say(); markDirty(); };
   const redraw = () => { draw(); changed(); };
   function draw() {

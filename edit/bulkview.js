@@ -1,19 +1,19 @@
 // The actions on a term, and changes to many terms at once, each planned first and shown before it is saved (bulk.js):
 // merge, deprecate, change the identifier, move a branch, replace words, add to a group; and deleting a term.
 
-import { ConflictError } from "./backends.js?v=7d17956178";
-import { branchOf, deprecatePlan, mergePlan, moveBranchPlan, renamePlan, replacePlan } from "./bulk.js?v=7d17956178";
-import { dataVerdict } from "./checking.js?v=7d17956178";
-import { usedBy, usesOf } from "./datause.js?v=7d17956178";
-import { FIELDS } from "./fields.js?v=7d17956178";
-import { changeMembers } from "./groups.js?v=7d17956178";
-import { go } from "./nav.js?v=7d17956178";
-import { busy, closeButton, copyLink, dialog, listOf, plural } from "./parts.js?v=7d17956178";
-import { essentials, fullOnly } from "./prefs.js?v=7d17956178";
-import { commitAll, refreshChanges, saveFirst } from "./saving.js?v=7d17956178";
-import { B, canWrite, dataUse, editor, moduleTitle, O, S, setState, snapshotFiles, V, views, what } from "./state.js?v=7d17956178";
-import { $, failed, h, toast } from "./ui.js?v=7d17956178";
-import { picker, SOURCES } from "./widgets.js?v=7d17956178";
+import { ConflictError } from "./backends.js?v=3196578db4";
+import { branchOf, deprecatePlan, mergePlan, moveBranchPlan, renamePlan, replacePlan } from "./bulk.js?v=3196578db4";
+import { dataVerdict } from "./checking.js?v=3196578db4";
+import { usedBy, usesOf } from "./datause.js?v=3196578db4";
+import { FIELDS } from "./fields.js?v=3196578db4";
+import { changeMembers } from "./groups.js?v=3196578db4";
+import { go } from "./nav.js?v=3196578db4";
+import { busy, closeButton, copyLink, dialog, listOf, plural } from "./parts.js?v=3196578db4";
+import { essentials, fullOnly } from "./prefs.js?v=3196578db4";
+import { commitAll, refreshChanges, saveFirst } from "./saving.js?v=3196578db4";
+import { B, canWrite, dataUse, editor, moduleTitle, O, S, setState, snapshotFiles, V, views, what } from "./state.js?v=3196578db4";
+import { $, failed, h, toast } from "./ui.js?v=3196578db4";
+import { picker, SOURCES } from "./widgets.js?v=3196578db4";
 
 /** Merge the open term into another: it is deprecated, and everything that pointed to it points to the other. */
 export function askMerge() {

@@ -1,36 +1,38 @@
 // The ontology's screens: a module's classes and properties, their connections and map, and the form of a class,
 // property or individual.
 
-import { ConflictError } from "./backends.js?v=7d17956178";
-import { askRename } from "./bulkview.js?v=7d17956178";
-import { dataVerdict, reportChecks } from "./checking.js?v=7d17956178";
-import { chips } from "./chips.js?v=7d17956178";
-import { facetDatatype } from "./expressions.js?v=7d17956178";
-import { checksSection, expressionBox, facetRows, inheritedRules, newRule } from "./expressionview.js?v=7d17956178";
-import { readView } from "./facets.js?v=7d17956178";
-import { pictureSaving, saveViewDialog } from "./facetsview.js?v=7d17956178";
-import { TITLES } from "./fields.js?v=7d17956178";
+import { ConflictError } from "./backends.js?v=3196578db4";
+import { askRename } from "./bulkview.js?v=3196578db4";
+import { dataVerdict, reportChecks } from "./checking.js?v=3196578db4";
+import { chips } from "./chips.js?v=3196578db4";
+import { consequences } from "./consequences.js?v=3196578db4";
+import { facetDatatype } from "./expressions.js?v=3196578db4";
+import { checksSection, expressionBox, facetRows, inheritedRules, newRule } from "./expressionview.js?v=3196578db4";
+import { readView } from "./facets.js?v=3196578db4";
+import { pictureSaving, saveViewDialog } from "./facetsview.js?v=3196578db4";
+import { TITLES } from "./fields.js?v=3196578db4";
+import { addHelp } from "./formhelp.js?v=3196578db4";
 import { assistBox, discard, effectsBox, HOW_MANY, howManyField, liveSummary, markDirty, trackVisits, updateFormState,
-  usedBySection } from "./formview.js?v=7d17956178";
-import { changedFields, renderInspector, statusMark } from "./inspectorview.js?v=7d17956178";
-import { kindOf } from "./lens.js?v=7d17956178";
-import { lensView } from "./lensview.js?v=7d17956178";
-import { mapTree } from "./map.js?v=7d17956178";
-import { mapView } from "./mapview.js?v=7d17956178";
-import { slugify } from "./model.js?v=7d17956178";
-import { moduleHead } from "./modulehead.js?v=7d17956178";
-import { go, itemHref, pageCtx, pageHash, readLink, renderTree } from "./nav.js?v=7d17956178";
-import { CHARACTERISTICS, classId, classIndex, KIND_NAMES, propertyId } from "./ontology.js?v=7d17956178";
-import { PAGE_KINDS } from "./page.js?v=7d17956178";
-import { addHelp, breadcrumbs, copyLink, foldSections, kindLine, moreMenu, plural, renderMessage } from "./parts.js?v=7d17956178";
-import { remember, slowWay } from "./prefs.js?v=7d17956178";
+  usedBySection } from "./formview.js?v=3196578db4";
+import { changedFields, renderInspector, statusMark } from "./inspectorview.js?v=3196578db4";
+import { kindOf } from "./lens.js?v=3196578db4";
+import { lensView } from "./lensview.js?v=3196578db4";
+import { mapTree } from "./map.js?v=3196578db4";
+import { mapView } from "./mapview.js?v=3196578db4";
+import { slugify } from "./model.js?v=3196578db4";
+import { moduleHead } from "./modulehead.js?v=3196578db4";
+import { go, itemHref, pageCtx, pageHash, readLink, renderTree } from "./nav.js?v=3196578db4";
+import { CHARACTERISTICS, classId, classIndex, KIND_NAMES, propertyId } from "./ontology.js?v=3196578db4";
+import { PAGE_KINDS } from "./page.js?v=3196578db4";
+import { breadcrumbs, copyLink, foldSections, kindLine, moreMenu, plural, renderMessage } from "./parts.js?v=3196578db4";
+import { remember, slowWay } from "./prefs.js?v=3196578db4";
 import { changesNow, nothingToSave, refreshChanges, removedOf, saveButtons, savedAt, savedNote, saveFirst, saveStatus,
-  saveThen } from "./saving.js?v=7d17956178";
+  saveThen } from "./saving.js?v=3196578db4";
 import { B, canWrite, changed, editor, langName, moduleOf, moduleTitle, O, S, setState, SHP, snapshotFiles, V, views,
-  what } from "./state.js?v=7d17956178";
-import { NS } from "./turtle.js?v=7d17956178";
-import { $, clone, failed, h, notice, plainError, toast } from "./ui.js?v=7d17956178";
-import { picker, SOURCES } from "./widgets.js?v=7d17956178";
+  what } from "./state.js?v=3196578db4";
+import { NS } from "./turtle.js?v=3196578db4";
+import { $, clone, failed, h, notice, plainError, toast } from "./ui.js?v=3196578db4";
+import { picker, SOURCES } from "./widgets.js?v=3196578db4";
 
 /** What a class's, property's or individual's folded sections hold (foldSections). */
 function itemSummaries(form, others) {
@@ -247,11 +249,13 @@ export function renderItemForm() {
       h("p", { class: "ed-hint" }, `What makes something ${name ? `a ${name}` : "a member"}, and nothing else: for example, "Vehicle and has driver: at least one Person". `
         + "A reasoner then counts everything that fits as a member, even if nobody said so."),
       definedBox,
-      ro ? null : h("button", { class: "ed-btn", type: "button", onclick: () => { form.defined.push({ t: "and", items: [form.superclasses[0] || "", newRule()] }); drawDefined(); markDirty(); } }, "+ Add a full definition")));
+      ro ? null : h("button", { class: "ed-btn", type: "button", onclick: () => { form.defined.push({ t: "and", items: [form.superclasses[0] || "", newRule()] }); drawDefined(); markDirty(); } }, "+ Add a full definition"),
+      h("p", { class: "ed-hint", dataset: { mark: "and-or-not" } }, "What \"all of\", \"any of\" and \"not\" mean")));
     sections.push(h("section", { class: "ed-section" }, h("h2", {}, "Rules"),
       h("p", { class: "ed-hint" }, `What is true of every ${name || "member"}: for example, "has shipper: exactly 1 Shipper".`),
       rulesBox,
       ro ? null : h("button", { class: "ed-btn", type: "button", onclick: () => { form.rules.push(newRule()); drawRules(); markDirty(); } }, "+ Add rule"),
+      h("p", { class: "ed-hint", dataset: { mark: "some-only" } }, "The difference between \"at least one\" and \"only\""),
       inherited.length ? h("div", { class: "ed-inherited" }, h("h3", {}, "From broader classes"),
         h("ul", {}, inherited.map(([owner, words]) => h("li", {}, words, h("span", { class: "muted small" }, " · from ", h("a", { href: itemHref(owner) }, O.name(owner))))))) : null));
     sections.push(h("section", { class: "ed-section" }, h("h2", {}, "Keys"), keysField(form, name)));
@@ -331,7 +335,7 @@ export function renderItemForm() {
     h("p", { class: "ed-sub" }, form.isNew ? "Fill in at least a name; a definition helps everyone."
       : [moduleTitle(form.module), " · ", readLink(form.iri), view ? " · " : "", view]),
     liveSummary(),
-    ...sections, detailsBox, effectsBox(), problems,
+    ...sections, detailsBox, effectsBox(consequences), problems,
     ro ? h("p", { class: "muted" }, B ? `You can't change this ${what(form.kind)} here.` : ["Viewing only. ", h("a", { href: "#signin" }, "Sign in"), " to make changes."])
       : h("div", { class: "ed-actions" }, ...saveButtons(saveBtn, saveItem),
         h("button", { class: "ed-btn", type: "button", onclick: discard }, form.isNew ? "Cancel" : "Undo changes"),
@@ -343,7 +347,7 @@ export function renderItemForm() {
           { label: "Copy link", run: copyLink },
           { label: `Delete ${what(form.kind)}…`, run: askDeleteItem, danger: true }]))));
   foldSections($(".ed-form"), itemSummaries(form, others));
-  addHelp($(".ed-form"));
+  addHelp($(".ed-form"), form.kind);
   trackVisits($(".ed-form"));
   updateFormState();
   renderTree();

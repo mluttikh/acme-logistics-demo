@@ -1,17 +1,18 @@
 // "Add a term": a short panel beside the page.
 
-import { ConflictError } from "./backends.js?v=7d17956178";
-import { chipList } from "./chips.js?v=7d17956178";
-import { similarNames } from "./duplicates.js?v=7d17956178";
-import { TITLES } from "./fields.js?v=7d17956178";
-import { slugify } from "./model.js?v=7d17956178";
-import { go, mayChange, pageCtx, pageHash, renderTree } from "./nav.js?v=7d17956178";
-import { entity, readyToTry, summaryHtml } from "./page.js?v=7d17956178";
-import { busy } from "./parts.js?v=7d17956178";
-import { refreshChanges, savedAt } from "./saving.js?v=7d17956178";
-import { atStage, B, canWrite, moduleTitle, O, S, setState, V } from "./state.js?v=7d17956178";
-import { h, plainError, toast } from "./ui.js?v=7d17956178";
-import { picker } from "./widgets.js?v=7d17956178";
+import { ConflictError } from "./backends.js?v=3196578db4";
+import { chipList } from "./chips.js?v=3196578db4";
+import { similarNames } from "./duplicates.js?v=3196578db4";
+import { TITLES } from "./fields.js?v=3196578db4";
+import { slugify } from "./model.js?v=3196578db4";
+import { go, mayChange, pageCtx, pageHash, renderTree } from "./nav.js?v=3196578db4";
+import { entity, readyToTry, summaryHtml } from "./page.js?v=3196578db4";
+import { addWords } from "./formhelp.js?v=3196578db4";
+import { busy } from "./parts.js?v=3196578db4";
+import { refreshChanges, savedAt } from "./saving.js?v=3196578db4";
+import { atStage, B, canWrite, moduleTitle, O, S, setState, V } from "./state.js?v=3196578db4";
+import { h, plainError, toast } from "./ui.js?v=3196578db4";
+import { picker } from "./widgets.js?v=3196578db4";
 
 /** "Add a term": a short panel beside the page with the four fields most new terms need (name, definition,
  * broader, other names), the "In short" read-back and the near-duplicate guard. Add term saves it as it
@@ -90,11 +91,12 @@ export function quickAdd({ module: moduleId, name = "", broader = [], onAdded = 
     h("h2", { id: "ed-panel-title" }, `Add a term to ${moduleTitle(moduleId)}`),
     field(TITLES.name, "The preferred name, as people in the domain say it.", nameIn),
     field(TITLES.definition, "One or two sentences: what kind of thing it is, and what makes it different.", defIn),
-    atStage(moduleId, "taxonomy") || broader.length ? h("div", { class: "ed-field" }, h("span", {}, "Broader term"),
+    atStage(moduleId, "taxonomy") || broader.length ? h("div", { class: "ed-field", dataset: { field: "broader" } }, h("span", {}, "Broader term"),
       h("span", { class: "ed-hint" }, "The more general term it is a kind or part of. Leave empty for a top term."), broaderBox) : null,
     field(TITLES.otherName, "Synonyms or abbreviations. Press Enter after each.", otherIn),
     readBack, notes,
     h("div", { class: "ed-actions" }, add, addOpen, h("button", { class: "ed-btn link", type: "button", onclick: () => panel.close() }, "Cancel"))));
+  addWords(panel.querySelector("form"));
   update();
   panel.showModal();
   nameIn.focus();
