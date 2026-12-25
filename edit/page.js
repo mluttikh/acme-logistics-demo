@@ -9,18 +9,18 @@
 // `entity(V, O, key, {lang})` collects what the page shows, as plain data; `pageHtml(data, ctx)` makes the
 // HTML. Both are pure: no document, no fetch, so they run in the browser, in V8 and in Node.js alike.
 
-import { mentionsIn, linkMentions } from "./mentions.js?v=54d5a43ef2";
-import { contrastIndex, notConfusedWith, whereWords } from "./contrasts.js?v=54d5a43ef2";
-import { NS, compareStrings } from "./turtle.js?v=54d5a43ef2";
-import { handle as expertHandle, stewardHref } from "./experts.js?v=54d5a43ef2";
-import { LINK_KINDS } from "./model.js?v=54d5a43ef2";
-import { CHARACTERISTICS, KIND_NAMES, classIndex } from "./ontology.js?v=54d5a43ef2";
-import { TITLES } from "./fields.js?v=54d5a43ef2";
-import { pathsTo } from "./tree.js?v=54d5a43ef2";
-import { codesOf } from "./codes.js?v=54d5a43ef2";
-import { iconSvg } from "./icons.js?v=54d5a43ef2";
-import { countWords, relationship, relationshipShort, relationshipText } from "./relationships.js?v=54d5a43ef2";
-import { groupIndex, groupsOf as groupsHolding, membersInOrder } from "./groups.js?v=54d5a43ef2";
+import { mentionsIn, linkMentions } from "./mentions.js?v=7d17956178";
+import { contrastIndex, notConfusedWith, whereWords } from "./contrasts.js?v=7d17956178";
+import { NS, compareStrings } from "./turtle.js?v=7d17956178";
+import { handle as expertHandle, stewardHref } from "./experts.js?v=7d17956178";
+import { LINK_KINDS } from "./model.js?v=7d17956178";
+import { CHARACTERISTICS, KIND_NAMES, classIndex, definedKinds } from "./ontology.js?v=7d17956178";
+import { TITLES } from "./fields.js?v=7d17956178";
+import { pathsTo } from "./tree.js?v=7d17956178";
+import { codesOf } from "./codes.js?v=7d17956178";
+import { iconSvg } from "./icons.js?v=7d17956178";
+import { countWords, relationship, relationshipShort, relationshipText } from "./relationships.js?v=7d17956178";
+import { groupIndex, groupsOf as groupsHolding, membersInOrder } from "./groups.js?v=7d17956178";
 
 const RDF_TYPE = NS.rdf + "type";
 const SKOS = (x) => NS.skos + x;
@@ -251,6 +251,13 @@ export function termTexts(V, O) {
   });
 }
 
+/** Make what a page needs of every term, before a form tries its changes (Vocabulary.asIf): it then stays for each
+ * pause in the typing, until something is saved. */
+export function readyToTry(V, O) {
+  for (const kind of ["term", "class"]) mentionsIn(V, O, "-", { kind });
+  termTexts(V, O);
+}
+
 function classFacts(V, O, key, order) {
   const g = O.g, s = node(key);
   const k = classIndex(g);
@@ -271,7 +278,7 @@ function classFacts(V, O, key, order) {
   const siblings = new Set(parents(key).flatMap((p) => O.subclassesOf(p)));
   return {
     paths: paths(V, O, key, parents),
-    superclasses: order(supers.filter(named).map((o) => o.v)),
+    superclasses: order(uniq([...supers.filter(named), ...definedKinds(g, key).map(node)], (o) => o.v).map((o) => o.v)),
     subclasses: order(O.subclassesOf(key)),
     disjoint: order([...disjoint]),
     disjointSiblings: order([...disjoint].filter((x) => siblings.has(x))),
@@ -321,7 +328,7 @@ function individualFacts(V, O, key, order) {
     DEPRECATED, REPLACED_BY, RDFS("isDefinedBy"), SKOS("note"), SKOS("changeNote"), SKOS("historyNote"), SKOS("scopeNote"), USAGE_NOTE, SKOS("example"), OWL("sameAs"), OWL("differentFrom"),
     // shown elsewhere on the page (sources), or not at all (search-only names; notes for editors, but in the editor)
     NS.dcterms + "source", SKOS("hiddenLabel"), SKOS("editorialNote")]);
-  const values = g.about(s).filter(([, p, o]) => !own.has(p.v) && o.t !== "bnode")
+  const values = g.about(s).filter(([, p, o]) => !own.has(p.v) && o.t !== "bnode" && !(p.v === CONCEPT_LINK && named(o))) // the term it is
     .map(([, p, o]) => ({ prop: p.v, value: o.t === "iri" ? { key: o.v } : { text: o.v + (o.dt && V.s.datatypeNames?.[o.dt] && o.dt !== NS.xsd + "string" ? ` (${V.s.datatypeNames[o.dt]})` : "") } }));
   values.sort((a, b) => byName(O, a.prop, b.prop) || (a.value.key || a.value.text).localeCompare(b.value.key || b.value.text));
   return {
@@ -440,7 +447,7 @@ function usedBy(V, O, key, kind, order) {
     else if (p.v === REPLACED_BY) add("Replaces", owner);
     else if (x.t === "bnode" && O.items.get(owner)?.kind === "class") add("In the rules of", owner);
     else if (x.t === "bnode") add(SHOWN.has(p.v) ? null : "Mentioned by", owner);
-    else if (O.items.get(owner)?.kind === "individual") add("The value of, for", owner);
+    else if (O.items.get(owner)?.kind === "individual") add(`The value of “${O.name(p.v)}” for`, owner);
     else add("Mentioned by", owner);
   }
   if (kind !== "term" && kind !== "class" && kind !== "individual") {

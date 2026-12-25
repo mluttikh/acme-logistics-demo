@@ -1,7 +1,7 @@
 // Where things are in the editor: the address of each page, and going there. app.js draws the page for an address.
 
-import { B, canWrite, editor, O, S, setState, V } from "./state.js?v=54d5a43ef2";
-import { h, toast } from "./ui.js?v=54d5a43ef2";
+import { B, canWrite, editor, O, S, setState, V } from "./state.js?v=7d17956178";
+import { h, toast } from "./ui.js?v=7d17956178";
 
 // What app.js draws with, so that a screen can ask for it without importing app.js or the other screens.
 /** @type {{page: () => void, tree: () => void, changes: () => void, addTerm: (options: object) => void}} */
@@ -13,7 +13,7 @@ export const route = () => draw.page();
 export const renderTree = () => draw.tree();
 /** Open Your changes. */
 export const showChanges = () => draw.changes();
-/** Open the panel that adds a term (quickaddview.js), from a picker, which that panel uses itself. */
+/** Open the panel that adds a term (quickaddview.js). */
 export const addTerm = (options) => draw.addTerm(options);
 
 /** Whether this person may change the vocabulary. If not, it shows how they could: without a sign-in, the sign-in

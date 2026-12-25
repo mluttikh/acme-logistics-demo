@@ -1,17 +1,17 @@
 // A module's page: how far it is, its guidance and groups, the row of views above it; and making a new module.
 
-import { blobSha, moduleRequest } from "./backends.js?v=54d5a43ef2";
-import { projectChecks, reportChecks } from "./checking.js?v=54d5a43ef2";
-import { slugify } from "./model.js?v=54d5a43ef2";
-import { moduleHead } from "./modulehead.js?v=54d5a43ef2";
-import { facetHash, mayChange, renderTree } from "./nav.js?v=54d5a43ef2";
-import { busy, cantCheck } from "./parts.js?v=54d5a43ef2";
-import { patternSection } from "./patternsview.js?v=54d5a43ef2";
-import { refreshChanges, saveFirst } from "./saving.js?v=54d5a43ef2";
-import { sheetSection } from "./sheetview.js?v=54d5a43ef2";
-import { B, canWrite, isDirty, lastHash, moduleOf, moduleTitle, O, S, setState, STAGE_ORDER, V } from "./state.js?v=54d5a43ef2";
-import { $, failed, h, plainError, toast } from "./ui.js?v=54d5a43ef2";
-import { injection, length, LIMITS } from "./usage.js?v=54d5a43ef2";
+import { blobSha, moduleRequest } from "./backends.js?v=7d17956178";
+import { projectChecks, reportChecks } from "./checking.js?v=7d17956178";
+import { slugify } from "./model.js?v=7d17956178";
+import { moduleHead } from "./modulehead.js?v=7d17956178";
+import { facetHash, mayChange, renderTree } from "./nav.js?v=7d17956178";
+import { busy, cantCheck } from "./parts.js?v=7d17956178";
+import { patternSection } from "./patternsview.js?v=7d17956178";
+import { refreshChanges, saveFirst } from "./saving.js?v=7d17956178";
+import { sheetSection } from "./sheetview.js?v=7d17956178";
+import { B, canWrite, isDirty, lastHash, moduleOf, moduleTitle, O, S, setState, STAGE_ORDER, V } from "./state.js?v=7d17956178";
+import { $, failed, h, plainError, toast } from "./ui.js?v=7d17956178";
+import { injection, length, LIMITS } from "./usage.js?v=7d17956178";
 
 /** What a module still needs for its next stage: readiness `r` ({next, nextLabel, ready, checks}). `live`:
  * worked out in the editor from the files as they are now (else: as of the published version). */
