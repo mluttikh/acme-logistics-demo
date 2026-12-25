@@ -1,21 +1,21 @@
 // The command palette (find or do), the keyboard shortcuts and the tips that teach them.
 
-import { articleHits } from "./articleparts.js?v=7d17956178";
-import { askDelete, askDeprecate, askMerge, askMoveBranch, askRename, askReplace } from "./bulkview.js?v=7d17956178";
-import { currentRows } from "./checking.js?v=7d17956178";
-import { filterRows, queryOrder, readView } from "./facets.js?v=7d17956178";
-import { rank, reason } from "./find.js?v=7d17956178";
-import { openTab } from "./inspectorview.js?v=7d17956178";
-import { newModuleDialog } from "./moduleview.js?v=7d17956178";
-import { addTerm, facetHash, go, inForm, itemHref, pageHash, readingKey, showChanges, termUrl } from "./nav.js?v=7d17956178";
-import { closeButton, dialog } from "./parts.js?v=7d17956178";
-import { compact, essentials, recentlyOpened, recentName, setDensity, setView, whatsHidden } from "./prefs.js?v=7d17956178";
-import { saveOpen } from "./saving.js?v=7d17956178";
-import { downloadSheet } from "./sheetview.js?v=7d17956178";
-import { openSidebar } from "./sidebar.js?v=7d17956178";
+import { articleHits } from "./articleparts.js?v=3196578db4";
+import { askDelete, askDeprecate, askMerge, askMoveBranch, askRename, askReplace } from "./bulkview.js?v=3196578db4";
+import { currentRows } from "./checking.js?v=3196578db4";
+import { filterRows, queryOrder, readView } from "./facets.js?v=3196578db4";
+import { rank, reason } from "./find.js?v=3196578db4";
+import { openTab } from "./inspectorview.js?v=3196578db4";
+import { newModuleDialog } from "./moduleview.js?v=3196578db4";
+import { addTerm, facetHash, go, inForm, itemHref, pageHash, readingKey, showChanges, termUrl } from "./nav.js?v=3196578db4";
+import { closeButton, dialog } from "./parts.js?v=3196578db4";
+import { compact, essentials, recentlyOpened, recentName, setDensity, setView, whatsHidden } from "./prefs.js?v=3196578db4";
+import { saveOpen } from "./saving.js?v=3196578db4";
+import { downloadSheet } from "./sheetview.js?v=3196578db4";
+import { openSidebar } from "./sidebar.js?v=3196578db4";
 import { B, canAddModule, canWrite, editor, hasOntology, module, moduleTitle, O, patterns, S, side, V, views,
-  what } from "./state.js?v=7d17956178";
-import { $, h, MAC, markActive, MOD } from "./ui.js?v=7d17956178";
+  what } from "./state.js?v=3196578db4";
+import { $, h, MAC, markActive, MOD } from "./ui.js?v=3196578db4";
 
 // -- command palette and keyboard shortcuts --------------------------------------------------------------
 
@@ -152,7 +152,7 @@ function showShortcuts() {
     h("table", { class: "ed-keys" }, h("tbody", {}, [
       [`${MOD}K`, "Find a term, class or action"], [`${MOD}S`, "Save the open form"], ["/", "Find a term, class or action"],
       ["N", "New term in this module"], ["E", "Edit the page you're reading"], ["J / K", "The next or previous item of the Inbox"],
-      ["?", "These shortcuts"], ["Esc", "Close a dialog"],
+      ["F1", "Explain the field you are in"], ["?", "These shortcuts"], ["Esc", "Close a dialog"],
     ].map(([k, t]) => h("tr", {}, h("td", {}, h("kbd", {}, k)), h("td", {}, t))))),
     h("div", { class: "ed-actions" }, closeButton("Close")));
 }
@@ -164,6 +164,12 @@ export function shortcut(e) {
   if (mod && !e.shiftKey && !e.altKey && e.key.toLowerCase() === "k") { e.preventDefault(); return openPalette(); }
   if (mod && !e.shiftKey && !e.altKey && e.key.toLowerCase() === "s") {
     if (editor && editor.saveBtn && !editor.readOnly) { e.preventDefault(); saveOpen(); }
+    return;
+  }
+  if (e.key === "F1" && !mod) {
+    const near = document.activeElement?.closest(".ed-field[data-field], fieldset[data-field], .ed-section");
+    const ask = /** @type {HTMLElement | null} */ (near?.querySelector(".explain") || near?.closest(".ed-section")?.querySelector("h2 .explain"));
+    if (ask) { e.preventDefault(); ask.click(); }
     return;
   }
   if (mod || e.altKey || typing(document.activeElement) || document.querySelector("dialog[open]")) return;

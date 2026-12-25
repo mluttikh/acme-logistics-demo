@@ -5,18 +5,18 @@
 // What other screens show of articles is in articleparts.js.
 
 import { applyTool, articlePathFor, completeLink, composeArticle, fieldsOf, linkChoices, linkQuery, newArticleText,
-  pictureExtension, pictureTarget, relinkText, textDiff, TOOLS } from "./articleedit.js?v=7d17956178";
-import { curieOf, indexFrom, namesToDefine, pageOf, PICTURE_LIMIT, PICTURE_WARN, resolveLink } from "./articleindex.js?v=7d17956178";
+  pictureExtension, pictureTarget, relinkText, textDiff, TOOLS } from "./articleedit.js?v=3196578db4";
+import { curieOf, indexFrom, namesToDefine, pageOf, PICTURE_LIMIT, PICTURE_WARN, resolveLink } from "./articleindex.js?v=3196578db4";
 import { articleHash, byId, drawDiagrams, hashOf, linkCtx, moduleOf, needKatex, sorted, staleKnown, textOf,
-  X } from "./articleparts.js?v=7d17956178";
-import { draftArticle, renderArticle, svgProblem, updateArticle } from "./articles.js?v=7d17956178";
-import { blobSha, ConflictError } from "./backends.js?v=7d17956178";
-import { caretPoint } from "./caret.js?v=7d17956178";
-import { go, renderTree } from "./nav.js?v=7d17956178";
-import { closeButton, dialog, moreMenu } from "./parts.js?v=7d17956178";
-import { refreshChanges } from "./saving.js?v=7d17956178";
-import { B, canWrite, changed, langName, moduleTitle, O, S, setState, V } from "./state.js?v=7d17956178";
-import { $, failed, h, MOD, notice, toast } from "./ui.js?v=7d17956178";
+  X } from "./articleparts.js?v=3196578db4";
+import { draftArticle, renderArticle, svgProblem, updateArticle } from "./articles.js?v=3196578db4";
+import { blobSha, ConflictError } from "./backends.js?v=3196578db4";
+import { caretPoint } from "./caret.js?v=3196578db4";
+import { go, renderTree } from "./nav.js?v=3196578db4";
+import { closeButton, dialog, moreMenu, whyLink } from "./parts.js?v=3196578db4";
+import { refreshChanges } from "./saving.js?v=3196578db4";
+import { B, canWrite, changed, langName, moduleTitle, O, S, setState, V } from "./state.js?v=3196578db4";
+import { $, failed, h, MOD, notice, toast } from "./ui.js?v=3196578db4";
 
 const VIEW_KEY = "termloom.editor.articleView";
 const GUIDE = "https://mluttikh.github.io/termloom/guides/stewards/articles/";
@@ -384,7 +384,7 @@ function articleScreen({ path, text, isNew, module }) {
     }
     const list = d.issues;
     problems.replaceChildren(...(list.length ? [h("p", { class: "small" }, list.length === 1 ? "1 problem:" : `${list.length} problems:`),
-      h("ul", {}, list.map((i) => h("li", { class: `ed-field-msg ${i.severity}` }, i.message.replace(/^Article "[^"]*": /, ""),
+      h("ul", {}, list.map((i) => h("li", { class: `ed-field-msg ${i.severity}` }, i.message.replace(/^Article "[^"]*": /, ""), whyLink(i.rule),
         i.fix && !ro ? [" ", h("button", { type: "button", class: "ed-btn small", onclick: () => relink(i.fix) }, `Link [[${i.fix.to}]]`)] : null)))] : []));
   }
 

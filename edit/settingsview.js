@@ -1,11 +1,11 @@
 // Settings: this person's choices, then the project's (ontology.yaml).
 
-import { CHANGES_KEY, INSPECTOR_KEY, showingChanges } from "./inspectorview.js?v=7d17956178";
-import { closeButton, dialog, DOCS } from "./parts.js?v=7d17956178";
-import { compact, essentials, PICTURES_KEY, picturesOnRequest, setDensity, setView, TIPS_KEY } from "./prefs.js?v=7d17956178";
-import { SAVE_KEY, submitAfter } from "./saving.js?v=7d17956178";
-import { B, S } from "./state.js?v=7d17956178";
-import { $, h, icon, toast } from "./ui.js?v=7d17956178";
+import { CHANGES_KEY, INSPECTOR_KEY, showingChanges } from "./inspectorview.js?v=3196578db4";
+import { closeButton, dialog, DOCS } from "./parts.js?v=3196578db4";
+import { compact, essentials, PICTURES_KEY, picturesOnRequest, setDensity, setView, TIPS_KEY } from "./prefs.js?v=3196578db4";
+import { SAVE_KEY, submitAfter } from "./saving.js?v=3196578db4";
+import { B, S } from "./state.js?v=3196578db4";
+import { $, h, icon, toast } from "./ui.js?v=3196578db4";
 
 // -- Settings: this person's choices, then the project's (ontology.yaml) --------------------------------
 

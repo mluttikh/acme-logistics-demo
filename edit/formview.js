@@ -3,22 +3,21 @@
 // open form. What differs between a term and a class it brings itself: save(), draw() again, reopen() as it is saved,
 // and problems(), when they aren't the ones of a term.
 
-import { consequences } from "./consequences.js?v=7d17956178";
-import { openBeside } from "./beside.js?v=7d17956178";
-import { dataEffects, usedBy, usesOf } from "./datause.js?v=7d17956178";
-import { definitionHelp } from "./define.js?v=7d17956178";
-import { similarNames } from "./duplicates.js?v=7d17956178";
-import { drawStatusMark, markChanges, panelBelow, previewTab, showFile, showingChanges, showPage } from "./inspectorview.js?v=7d17956178";
-import { mentionsIn } from "./mentions.js?v=7d17956178";
-import { go, pageCtx, pageHash } from "./nav.js?v=7d17956178";
-import { CHARACTERISTICS } from "./ontology.js?v=7d17956178";
-import { entity, pageHtml, readyToTry, summaryHtml, usedByHtml } from "./page.js?v=7d17956178";
-import { plural } from "./parts.js?v=7d17956178";
-import { joinsOf, plural as pluralOf, relationship, relationshipText } from "./relationships.js?v=7d17956178";
-import { savedNote, saveStatus } from "./saving.js?v=7d17956178";
-import { dataUse, editor, moduleTitle, O, provenance, S, SHP, testCards, V } from "./state.js?v=7d17956178";
-import { NS } from "./turtle.js?v=7d17956178";
-import { $, h, sameJson } from "./ui.js?v=7d17956178";
+import { openBeside } from "./beside.js?v=3196578db4";
+import { dataEffects, usedBy, usesOf } from "./datause.js?v=3196578db4";
+import { definitionHelp } from "./define.js?v=3196578db4";
+import { similarNames } from "./duplicates.js?v=3196578db4";
+import { drawStatusMark, markChanges, panelBelow, previewTab, showFile, showingChanges, showPage } from "./inspectorview.js?v=3196578db4";
+import { mentionsIn } from "./mentions.js?v=3196578db4";
+import { go, pageCtx, pageHash } from "./nav.js?v=3196578db4";
+import { CHARACTERISTICS } from "./ontology.js?v=3196578db4";
+import { entity, pageHtml, readyToTry, summaryHtml, usedByHtml } from "./page.js?v=3196578db4";
+import { plural, whyLink } from "./parts.js?v=3196578db4";
+import { joinsOf, plural as pluralOf, relationship, relationshipText } from "./relationships.js?v=3196578db4";
+import { savedNote, saveStatus } from "./saving.js?v=3196578db4";
+import { dataUse, editor, moduleTitle, O, provenance, S, SHP, testCards, V } from "./state.js?v=3196578db4";
+import { NS } from "./turtle.js?v=3196578db4";
+import { $, h, sameJson } from "./ui.js?v=3196578db4";
 
 /** The key of what the open form is about (for a new one: the key it would get). */
 function formKey() {
@@ -297,7 +296,7 @@ export function updateFormState() {
     const el = p.field && document.querySelector(`.ed-form [data-field="${p.field}"]`);
     if (!el || el.closest("[hidden]")) return elsewhere.push(p);
     if (!visible(p)) return;
-    const msg = h("p", { class: `ed-field-msg ${p.level}`, id: `ed-msg-${n}` }, p.message,
+    const msg = h("p", { class: `ed-field-msg ${p.level}`, id: `ed-msg-${n}` }, p.message, whyLink(p.rule),
       p.fix && !editor.readOnly ? [" ", h("button", { type: "button", class: "ed-btn small", onclick: () => applyFix(p.fix) }, p.fix.label)] : null);
     if (el.tagName === "LABEL") el.after(msg); else el.append(msg);
     const control = el.querySelector("input, textarea, select");
@@ -313,7 +312,7 @@ export function updateFormState() {
     el.querySelector("input, textarea, select")?.focus({ preventScroll: true });
   } }, fieldName(el));
   const worst = (list) => (list.some((p) => p.level === "error") ? "error" : list.some((p) => p.level === "warning") ? "warning" : "info");
-  editor.problemsEl.replaceChildren(...elsewhere.map((p) => h("li", { class: p.level }, p.message)),
+  editor.problemsEl.replaceChildren(...elsewhere.map((p) => h("li", { class: p.level }, p.message, whyLink(p.rule))),
     atField.length ? h("li", { class: worst(atField.map((x) => x.p)) },
       `${plural(atField.length, "note")} at ${atField.length === 1 ? "its field" : "their fields"}: `, ...atField.map(({ el }, i) => [i ? " · " : "", jump(el)])) : "");
   // After Save was tried with errors: a summary at the top, with a link to each, which takes focus.
@@ -340,14 +339,15 @@ export function updateFormState() {
   scheduleLive();
 }
 
-/** The Consequence panel: what saving the change does, beyond the statements it changes. On a class or
- * individual form, what follows from it (consequences.js), each line with the steps of why; on every form,
- * what it does to the data that uses it (datause.js). */
-export function effectsBox() {
-  const logical = editor.onto && (editor.form.kind === "class" || editor.form.kind === "individual");
-  if (!logical && (editor.form.isNew || !usesOf(dataUse, editor.form.iri).length)) return null;
+/** The Consequence panel: what saving the change does, beyond the statements it changes. On the form of a
+ * class, a property or an individual, what follows from it (consequences.js), each line with the steps of why; on every form,
+ * what it does to the data that uses it (datause.js). The form of an ontology gives it `consequences`, which a term's
+ * doesn't need, so that it isn't loaded at the start. */
+export function effectsBox(consequences = null) {
+  if (!editor.onto && (editor.form.isNew || !usesOf(dataUse, editor.form.iri).length)) return null;
   editor.effectsEl = h("section", { class: "ed-effects", hidden: true, "aria-live": "polite", "aria-label": "What this change does" });
   editor.effectsKey = null;
+  editor.consequences = consequences;
   return editor.effectsEl;
 }
 
@@ -356,7 +356,7 @@ function drawEffects() {
   if (!box) return;
   const { form } = editor;
   const file = form.isNew ? null : editor.file;
-  const logical = editor.onto && (form.kind === "class" || form.kind === "individual");
+  const logical = editor.onto;
   const used = !form.isNew && usesOf(dataUse, form.iri).length > 0;
   const change = !editor.dirty || (!logical && !used) ? null : editor.onto ? O.afterSave(form, editor.id, file)
     : { self: form.iri, after: O.g.with(file.triples, V.applyForm(file.triples, savedForm())), key: "", same: true };
@@ -370,7 +370,7 @@ function drawEffects() {
   const own = form.labels[S.defaultLanguage] || editor.id;
   const name = (v) => (v === change.self ? own : V.terms.has(v) ? V.label(v) : O.name(v));
   const found = [...(dataKey ? dataEffects(O.g, change.after, change.self, dataUse, { name, lang: S.defaultLanguage }) : []),
-    ...(logicalKey ? consequences(O.g, change.after, { self: change.self, kind: form.kind, names, name, tests: testCards }) : [])];
+    ...(logicalKey ? editor.consequences(O.g, change.after, { self: change.self, kind: ["class", "individual"].includes(form.kind) ? form.kind : "property", names, name, tests: testCards }) : [])];
   const link = (v, text) => { const href = v && v !== change.self && (V.terms.has(v) || O.items.has(v)) ? `#${pageHash(v)}` : null; return href ? h("a", { href }, text) : text; };
   const shown = found.slice(0, 12);
   box.hidden = !found.length;
