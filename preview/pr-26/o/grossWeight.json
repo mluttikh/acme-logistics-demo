@@ -1,0 +1,76 @@
+{
+ "iri": "https://example.org/acme/def/ontology/grossWeight",
+ "page": "o/grossWeight.html",
+ "name": "gross weight",
+ "kind": "datatype",
+ "id": "grossWeight",
+ "path": "vocab/shipping/_ontology/grossWeight.ttl",
+ "module": {
+  "id": "shipping",
+  "title": "Shipping"
+ },
+ "labels": {
+  "en": "gross weight"
+ },
+ "definitions": {
+  "en": "The weight of a shipping unit or a shipment, including packaging, in kilograms."
+ },
+ "synonyms": {},
+ "ai": [],
+ "examples": {
+  "texts": {},
+  "items": []
+ },
+ "scope": {},
+ "usage": {},
+ "notes": {},
+ "history": {},
+ "sources": [],
+ "status": "approved",
+ "deprecated": false,
+ "replacedBy": null,
+ "replacements": [],
+ "why": "",
+ "paths": [],
+ "terms": [],
+ "domain": [
+  [
+   {
+    "key": "https://example.org/acme/def/ontology/ShippingUnit"
+   },
+   " or ",
+   {
+    "key": "https://example.org/acme/def/ontology/Shipment"
+   }
+  ]
+ ],
+ "range": [
+  [
+   {
+    "key": "http://www.w3.org/2001/XMLSchema#decimal"
+   }
+  ]
+ ],
+ "superproperties": [],
+ "subproperties": [],
+ "inverse": [],
+ "characteristics": [],
+ "same": [],
+ "disjointProperties": [],
+ "chains": [],
+ "relationship": null,
+ "usedBy": [],
+ "nonExamples": [],
+ "stewards": [
+  "@mluttikh"
+ ],
+ "where": [
+  "Shipping"
+ ],
+ "summary": [
+  {
+   "aspect": "is",
+   "text": "gross weight gives Shipping unit or Shipment a value: number."
+  }
+ ]
+}

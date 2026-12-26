@@ -1,0 +1,908 @@
+@prefix acme: <https://example.org/acme/def/> .
+@prefix acmeid: <https://example.org/acme/id/> .
+@prefix acmeo: <https://example.org/acme/def/ontology/> .
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix admsstatus: <http://purl.org/adms/status/> .
+@prefix cmns-av: <https://www.omg.org/spec/Commons/AnnotationVocabulary/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+acme:ontology
+    a owl:Ontology ;
+    dcterms:title "Acme Logistics Vocabulary ontology"@en ;
+    dcterms:description "Shared terms for shipping and warehousing at Acme Logistics, a fictional company used to demonstrate termloom."@en ;
+    owl:versionIRI acmeo:1.1.1 ;
+    owl:versionInfo "1.1.1" .
+
+acme:shipping
+    a skos:ConceptScheme ;
+    skos:prefLabel "Shipping"@en ;
+    cmns-av:usageNote """## Covers
+Shipments from our facilities to customers, returns from customers, and the parties and carriers involved. Warehouse work (receiving, storing, picking, packing, dispatch) is in Warehousing.
+
+## Defaults
+- Weights are gross weights in kilograms.
+- Delivery dates are the consignee's local date.
+- A month without a year means the current year.
+
+## Ask first
+- If someone asks about 'volume' without a unit, ask whether they mean shipments, parcels or kilograms.
+
+## Common mistakes
+- Counting parcels as shipments: one shipment can travel as several parcels."""@en ;
+    skos:hasTopConcept acme:carrier,
+        acme:delivery,
+        acme:package-unit,
+        acme:party,
+        acme:shipment,
+        acme:shipping-unit,
+        acme:transport-mode ;
+    owl:versionInfo "1.1.1" .
+
+acme:warehousing
+    a skos:ConceptScheme ;
+    skos:prefLabel "Warehousing"@en ;
+    cmns-av:usageNote """## Covers
+What happens inside our warehouses: receiving, storing, picking, packing and dispatch. Transport to the customer and the parties involved are in Shipping.
+
+## Defaults
+- Stock quantities are in units of the article, not in cartons or pallets.
+- A day ends at midnight in the warehouse's time zone.
+
+## Common mistakes
+- Adding up inventory over several days: inventory is a stock, so use the quantity on the last day."""@en ;
+    skos:hasTopConcept acme:inventory,
+        acme:quantity-on-hand,
+        acme:stock-keeping-unit,
+        acme:storage-location,
+        acme:warehouse,
+        acme:warehouse-process ;
+    owl:versionInfo "1.1.1" .
+
+acme:air-transport
+    a skos:Concept ;
+    skos:prefLabel "Air transport"@en,
+        "Luchtvervoer"@nl ;
+    skos:altLabel "air freight"@en ;
+    skos:definition "Moving shipments by aircraft."@en,
+        "Het vervoeren van zendingen per vliegtuig."@nl ;
+    skos:broader acme:transport-mode ;
+    skos:inScheme acme:shipping ;
+    adms:status admsstatus:Completed ;
+    skos:notation "AIR"^^acme:transport-codes .
+
+acme:carrier
+    a skos:Concept ;
+    skos:prefLabel "Carrier"@en,
+        "Vervoerder"@nl ;
+    skos:altLabel "haulier"@en,
+        "transporter"@en,
+        "transporteur"@nl ;
+    skos:definition "A company that physically transports shipments on our behalf."@en,
+        "Een bedrijf dat namens ons zendingen fysiek vervoert."@nl ;
+    skos:related acme:transport-mode ;
+    skos:topConceptOf acme:shipping ;
+    skos:inScheme acme:shipping ;
+    adms:status admsstatus:Completed .
+
+acme:consignee
+    a skos:Concept ;
+    skos:prefLabel "Consignee"@en,
+        "Ontvanger"@nl ;
+    skos:altLabel "receiver"@en,
+        "recipient"@en,
+        "geadresseerde"@nl ;
+    skos:definition "The party to whom a shipment is delivered."@en,
+        "De partij aan wie een zending wordt afgeleverd."@nl ;
+    skos:broader acme:party ;
+    skos:related acme:delivery ;
+    skos:inScheme acme:shipping ;
+    adms:status admsstatus:Completed .
+
+acme:container
+    a skos:Concept ;
+    skos:prefLabel "Container"@en,
+        "Container"@nl ;
+    skos:altLabel "intermodal container"@en,
+        "shipping container"@en,
+        "zeecontainer"@nl ;
+    skos:definition "A standardised, reusable steel box used to move goods between ships, trains and trucks without unpacking them."@en,
+        "Een gestandaardiseerde, herbruikbare stalen doos waarmee goederen zonder uitpakken tussen schip, trein en vrachtwagen worden overgezet."@nl ;
+    skos:broader acme:shipping-unit ;
+    skos:narrower acme:forty-foot-container,
+        acme:twenty-foot-container ;
+    skos:related acme:sea-transport ;
+    skos:inScheme acme:shipping ;
+    rdfs:seeAlso <https://en.wikipedia.org/wiki/Intermodal_container> ;
+    adms:status admsstatus:Completed .
+
+acme:cross-dock
+    a skos:Concept ;
+    skos:prefLabel "Cross-dock"@en,
+        "Crossdock"@nl ;
+    skos:altLabel "cross-docking terminal"@en ;
+    skos:definition "A facility where incoming goods are moved directly to outbound vehicles with little or no storage."@en,
+        "Een locatie waar binnenkomende goederen zonder of met zeer korte opslag direct naar uitgaande voertuigen gaan."@nl ;
+    skos:broader acme:warehouse ;
+    skos:inScheme acme:warehousing ;
+    rdfs:seeAlso <https://en.wikipedia.org/wiki/Cross-docking> ;
+    adms:status admsstatus:Completed .
+
+acme:customer-tracking
+    a skos:Collection ;
+    skos:prefLabel "Customer tracking"@en,
+        "Volgen door klanten"@nl ;
+    skos:definition "The terms the tracking page shows customers, from shipping and from the warehouse."@en ;
+    skos:member acme:dispatch,
+        acme:last-mile-delivery,
+        acme:parcel,
+        acme:proof-of-delivery,
+        acme:shipment .
+
+acme:delivery
+    a skos:Concept ;
+    skos:prefLabel "Delivery"@en,
+        "Aflevering"@nl ;
+    skos:altLabel "levering"@nl ;
+    skos:definition "The handover of a shipment to the consignee at the agreed place and time."@en,
+        "De overdracht van een zending aan de ontvanger op de afgesproken plaats en tijd."@nl ;
+    skos:scopeNote "Covers completed handovers only; a failed attempt is not a delivery. For handing goods to a carrier, see Dispatch. For the record that it happened, see Proof of delivery."@en ;
+    cmns-av:usageNote "If someone asks for 'delivery time' without saying which, ask whether they mean the promised time or the actual handover time."@en,
+        "Use the delivery date, not the dispatch date, for on-time performance, because the promise to the consignee is about the handover."@en ;
+    skos:narrower acme:last-mile-delivery,
+        acme:proof-of-delivery ;
+    skos:topConceptOf acme:shipping ;
+    skos:inScheme acme:shipping ;
+    adms:status admsstatus:Completed .
+
+acme:dispatch
+    a skos:Concept ;
+    skos:prefLabel "Dispatch"@en,
+        "Expeditie"@nl ;
+    skos:altLabel "goods-out"@en,
+        "shipping"@en,
+        "uitslag"@nl ;
+    skos:definition "Handing over packed shipping units to a carrier."@en,
+        "Het overdragen van verpakte verzendeenheden aan een vervoerder."@nl ;
+    skos:scopeNote "Covers handing packed units to a carrier at our facility. For the handover to the consignee, see Delivery."@en ;
+    cmns-av:usageNote "Use the dispatch date, not the delivery date, for warehouse throughput, because dispatch is the handover to the carrier at our facility."@en ;
+    skos:broader acme:warehouse-process ;
+    skos:related acme:carrier ;
+    skos:inScheme acme:warehousing ;
+    adms:status admsstatus:Completed .
+
+acme:distribution-centre
+    a skos:Concept ;
+    skos:prefLabel "Distribution centre"@en,
+        "Distributiecentrum"@nl ;
+    skos:altLabel "DC"@en,
+        "distribution center"@en,
+        "DC"@nl ;
+    skos:definition "A warehouse designed for fast throughput of goods to customers or stores rather than long-term storage."@en,
+        "Een magazijn dat is ingericht op snelle doorstroom van goederen naar klanten of winkels in plaats van langdurige opslag."@nl ;
+    skos:broader acme:warehouse ;
+    skos:narrower acme:fulfilment-centre ;
+    skos:inScheme acme:warehousing ;
+    adms:status admsstatus:Completed .
+
+acme:euro-pallet
+    a skos:Concept ;
+    skos:prefLabel "Euro pallet"@en,
+        "Europallet"@nl ;
+    skos:altLabel "EPAL pallet"@en,
+        "EUR pallet"@en ;
+    skos:definition "A pallet of 1200 by 800 millimetres that conforms to the EPAL standard."@en,
+        "Een pallet van 1200 bij 800 millimeter volgens de EPAL-norm."@nl ;
+    dcterms:source <https://www.epal-pallets.org/>,
+        "EN 13698-1:2003" ;
+    skos:broader acme:pallet ;
+    skos:inScheme acme:shipping ;
+    adms:status admsstatus:Completed ;
+    skos:note "Licensed makers burn the EPAL mark into the corner blocks; a pallet of the same size without it is not a Euro pallet."@en .
+
+acme:forty-foot-container
+    a skos:Concept ;
+    skos:prefLabel "Forty-foot container"@en,
+        "Veertigvoetscontainer"@nl ;
+    skos:altLabel "40ft container"@en,
+        "FEU"@en ;
+    skos:definition "A container 40 feet long, equal to two twenty-foot equivalent units."@en,
+        "Een container van 40 voet lang, gelijk aan twee TEU."@nl ;
+    skos:broader acme:container ;
+    skos:inScheme acme:shipping ;
+    adms:status admsstatus:Completed .
+
+acme:fulfilment-centre
+    a skos:Concept ;
+    skos:prefLabel "Fulfilment centre"@en,
+        "Fulfilmentcentrum"@nl ;
+    skos:altLabel "fulfillment center"@en ;
+    skos:definition "A distribution centre that picks and packs individual customer orders, typically for online shops."@en,
+        "Een distributiecentrum dat individuele klantorders verzamelt en verpakt, meestal voor webwinkels."@nl ;
+    skos:broader acme:distribution-centre ;
+    skos:related acme:picking ;
+    skos:inScheme acme:warehousing ;
+    adms:status admsstatus:UnderDevelopment .
+
+acme:inbound-shipment
+    a skos:Concept ;
+    skos:prefLabel "Inbound shipment"@en,
+        "Inkomende zending"@nl ;
+    skos:definition "A shipment that arrives at one of our facilities from a supplier."@en,
+        "Een zending die vanaf een leverancier bij een van onze locaties aankomt."@nl ;
+    cmns-av:usageNote "Use Inbound shipment, not Return shipment, for goods from a supplier, because a return shipment comes from a customer."@en ;
+    skos:broader acme:shipment ;
+    skos:related acme:receiving ;
+    skos:inScheme acme:shipping ;
+    adms:status admsstatus:Completed .
+
+acme:inventory
+    a skos:Concept ;
+    skos:prefLabel "Inventory"@en,
+        "Voorraad"@nl ;
+    skos:altLabel "stock"@en ;
+    skos:definition "The quantity of goods held in stock at a given moment."@en,
+        "De hoeveelheid goederen die op een bepaald moment op voorraad is."@nl ;
+    cmns-av:usageNote "Inventory must not be summed across dates; for a period, use the quantity on its last day, because inventory is a stock, not a flow."@en ;
+    skos:topConceptOf acme:warehousing ;
+    skos:inScheme acme:warehousing ;
+    adms:status admsstatus:Completed .
+
+acme:last-mile-delivery
+    a skos:Concept ;
+    skos:prefLabel "Last-mile delivery"@en,
+        "Laatste-kilometerlevering"@nl ;
+    skos:altLabel "final-mile delivery"@en ;
+    skos:definition "The final stage of delivery, from a local hub to the consignee's address."@en,
+        "De laatste stap van de aflevering, van een lokale hub naar het adres van de ontvanger."@nl ;
+    skos:broader acme:delivery ;
+    skos:related acme:parcel ;
+    skos:inScheme acme:shipping ;
+    rdfs:seeAlso <https://en.wikipedia.org/wiki/Last_mile_(transportation)> ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:editorialNote "Ask the delivery team whether drop-offs at parcel lockers count as last-mile delivery."@en .
+
+acme:load-carriers
+    a skos:Collection ;
+    skos:prefLabel "Load carriers"@en,
+        "Ladingdragers"@nl ;
+    skos:definition "The things goods are stacked on or packed in for transport, as the warehouse system lists them."@en ;
+    skos:member acme:container,
+        acme:euro-pallet,
+        acme:pallet .
+
+acmeo:Carrier
+    a owl:Class ;
+    rdfs:label "Carrier"@en,
+        "Vervoerder"@nl ;
+    skos:definition "A company that physically transports shipments on our behalf."@en,
+        "Een bedrijf dat namens ons zendingen fysiek vervoert."@nl ;
+    rdfs:subClassOf acmeo:Party ;
+    adms:status admsstatus:Completed ;
+    dcterms:subject acme:carrier ;
+    rdfs:isDefinedBy acme:shipping .
+
+acmeo:Consignee
+    a owl:Class ;
+    rdfs:label "Consignee"@en,
+        "Ontvanger"@nl ;
+    skos:definition "The party to whom a shipment is delivered."@en,
+        "De partij aan wie een zending wordt afgeleverd."@nl ;
+    rdfs:subClassOf acmeo:Party ;
+    adms:status admsstatus:Completed ;
+    dcterms:subject acme:consignee ;
+    rdfs:isDefinedBy acme:shipping .
+
+acmeo:Container
+    a owl:Class ;
+    rdfs:label "Container"@en,
+        "Container"@nl ;
+    skos:definition "A standardised, reusable steel box used to move goods between ships, trains and trucks without unpacking them."@en,
+        "Een gestandaardiseerde, herbruikbare stalen doos waarmee goederen zonder uitpakken tussen schip, trein en vrachtwagen worden overgezet."@nl ;
+    rdfs:subClassOf acmeo:ShippingUnit ;
+    adms:status admsstatus:Completed ;
+    dcterms:subject acme:container ;
+    rdfs:isDefinedBy acme:shipping .
+
+acmeo:Pallet
+    a owl:Class ;
+    rdfs:label "Pallet"@en,
+        "Pallet"@nl ;
+    skos:definition "A flat transport structure that supports goods so that they can be lifted by a forklift or pallet jack."@en,
+        "Een platte draagconstructie waarop goederen staan zodat ze met een heftruck of palletwagen kunnen worden opgetild."@nl ;
+    rdfs:subClassOf acmeo:ShippingUnit ;
+    adms:status admsstatus:Completed ;
+    dcterms:subject acme:pallet ;
+    rdfs:isDefinedBy acme:shipping .
+
+acmeo:Parcel
+    a owl:Class ;
+    rdfs:label "Parcel"@en,
+        "Pakket"@nl ;
+    skos:definition "A shipping unit small enough for one person to lift, usually sent through a parcel carrier."@en,
+        "Een verzendeenheid die klein genoeg is om door één persoon te worden getild."@nl ;
+    rdfs:subClassOf acmeo:ShippingUnit ;
+    adms:status admsstatus:Completed ;
+    dcterms:subject acme:parcel ;
+    rdfs:isDefinedBy acme:shipping .
+
+acmeo:Party
+    a owl:Class ;
+    rdfs:label "Party"@en,
+        "Partij"@nl ;
+    skos:definition "A person or organisation that plays a role in a shipment."@en,
+        "Een persoon of organisatie met een rol in een zending."@nl ;
+    rdfs:subClassOf prov:Agent ;
+    adms:status admsstatus:Completed ;
+    dcterms:subject acme:party ;
+    rdfs:isDefinedBy acme:shipping .
+
+acmeo:RoadShipment
+    a owl:Class ;
+    rdfs:label "Road shipment"@en ;
+    skos:definition "A shipment that travels by road, such as by truck."@en ;
+    rdfs:subClassOf acmeo:Shipment ;
+    adms:status admsstatus:UnderDevelopment ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:intersectionOf (
+            acmeo:Shipment
+            [
+                a owl:Restriction ;
+                owl:hasValue acmeid:road ;
+                owl:onProperty acmeo:usesTransportMode
+            ]
+        )
+    ] ;
+    rdfs:isDefinedBy acme:shipping .
+
+acmeo:Shipment
+    a owl:Class ;
+    rdfs:label "Shipment"@en,
+        "Zending"@nl ;
+    skos:definition "A collection of goods transported together from one shipper to one consignee under a single transport contract."@en,
+        "Een verzameling goederen die samen worden vervoerd van één verzender naar één ontvanger onder één vervoerscontract."@nl ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onClass acmeo:Consignee ;
+        owl:onProperty acmeo:hasConsignee ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger
+    ],
+        [
+            a owl:Restriction ;
+            owl:onClass acmeo:Shipper ;
+            owl:onProperty acmeo:hasShipper ;
+            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger
+        ],
+        [
+            a owl:Restriction ;
+            owl:onProperty acmeo:containsUnit ;
+            owl:someValuesFrom acmeo:ShippingUnit
+        ] ;
+    adms:status admsstatus:Completed ;
+    dcterms:subject acme:shipment ;
+    owl:hasKey ( acmeo:trackingNumber ) ;
+    rdfs:isDefinedBy acme:shipping .
+
+acmeo:Shipper
+    a owl:Class ;
+    rdfs:label "Shipper"@en,
+        "Verzender"@nl ;
+    skos:definition "The party that sends a shipment."@en,
+        "De partij die een zending verstuurt."@nl ;
+    rdfs:subClassOf acmeo:Party ;
+    adms:status admsstatus:Completed ;
+    dcterms:subject acme:shipper ;
+    rdfs:isDefinedBy acme:shipping .
+
+acmeo:ShippingUnit
+    a owl:Class ;
+    rdfs:label "Shipping unit"@en,
+        "Verzendeenheid"@nl ;
+    skos:definition "A physical unit in which goods are handled and transported as one piece."@en,
+        "Een fysieke eenheid waarin goederen als één geheel worden behandeld en vervoerd."@nl ;
+    adms:status admsstatus:Completed ;
+    dcterms:subject acme:shipping-unit ;
+    rdfs:isDefinedBy acme:shipping .
+
+acmeo:TransportMode
+    a owl:Class ;
+    rdfs:label "Transport mode"@en,
+        "Vervoerswijze"@nl ;
+    skos:definition "The means by which a shipment is moved from one place to another."@en,
+        "De manier waarop een zending van de ene naar de andere plaats wordt verplaatst."@nl ;
+    adms:status admsstatus:UnderDevelopment ;
+    dcterms:subject acme:transport-mode ;
+    rdfs:isDefinedBy acme:shipping .
+
+acmeo:containsUnit
+    a owl:ObjectProperty ;
+    rdfs:label "contains unit"@en ;
+    skos:definition "A shipping unit that is part of the shipment."@en ;
+    adms:status admsstatus:Completed ;
+    rdfs:domain acmeo:Shipment ;
+    rdfs:isDefinedBy acme:shipping ;
+    rdfs:range acmeo:ShippingUnit .
+
+acmeo:grossWeight
+    a owl:DatatypeProperty ;
+    rdfs:label "gross weight"@en ;
+    skos:definition "The weight of a shipping unit or a shipment, including packaging, in kilograms."@en ;
+    adms:status admsstatus:Completed ;
+    rdfs:domain [
+        a owl:Class ;
+        owl:unionOf ( acmeo:ShippingUnit acmeo:Shipment )
+    ] ;
+    rdfs:isDefinedBy acme:shipping ;
+    rdfs:range xsd:decimal .
+
+acmeo:hasCarrier
+    a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "has carrier"@en ;
+    skos:definition "The party that transports the shipment."@en ;
+    adms:status admsstatus:UnderDevelopment ;
+    rdfs:domain acmeo:Shipment ;
+    rdfs:isDefinedBy acme:shipping ;
+    rdfs:range acmeo:Carrier .
+
+acmeo:hasConsignee
+    a owl:ObjectProperty ;
+    rdfs:label "has consignee"@en ;
+    skos:definition "The party that receives the shipment."@en ;
+    adms:status admsstatus:Completed ;
+    rdfs:domain acmeo:Shipment ;
+    rdfs:isDefinedBy acme:shipping ;
+    rdfs:range acmeo:Consignee .
+
+acmeo:hasShipper
+    a owl:ObjectProperty ;
+    rdfs:label "has shipper"@en ;
+    skos:definition "The party that sends the shipment."@en ;
+    adms:status admsstatus:Completed ;
+    rdfs:domain acmeo:Shipment ;
+    rdfs:isDefinedBy acme:shipping ;
+    rdfs:range acmeo:Shipper .
+
+acmeo:shippedOn
+    a owl:DatatypeProperty ;
+    rdfs:label "shipped on"@en ;
+    skos:definition "The date the shipment left the shipper."@en ;
+    adms:status admsstatus:UnderDevelopment ;
+    rdfs:domain acmeo:Shipment ;
+    rdfs:isDefinedBy acme:shipping ;
+    rdfs:range xsd:date .
+
+acmeo:trackingNumber
+    a owl:DatatypeProperty ;
+    rdfs:label "tracking number"@en ;
+    skos:definition "The number customers use to follow the shipment."@en ;
+    adms:status admsstatus:Completed ;
+    rdfs:domain acmeo:Shipment ;
+    rdfs:isDefinedBy acme:shipping ;
+    rdfs:range xsd:string .
+
+acmeo:usesTransportMode
+    a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "uses transport mode"@en ;
+    skos:definition "How the shipment travels: by road, rail, sea or air."@en ;
+    adms:status admsstatus:UnderDevelopment ;
+    rdfs:domain acmeo:Shipment ;
+    rdfs:isDefinedBy acme:shipping ;
+    rdfs:range acmeo:TransportMode .
+
+acme:outbound-shipment
+    a skos:Concept ;
+    skos:prefLabel "Outbound shipment"@en,
+        "Uitgaande zending"@nl ;
+    skos:definition "A shipment that leaves one of our facilities for a customer."@en,
+        "Een zending die een van onze locaties verlaat richting een klant."@nl ;
+    skos:broader acme:shipment ;
+    skos:related acme:dispatch ;
+    skos:inScheme acme:shipping ;
+    adms:status admsstatus:Completed .
+
+acme:package-unit
+    a skos:Concept ;
+    skos:prefLabel "Package unit"@en,
+        "Colli"@nl ;
+    skos:definition "Former name for a shipping unit."@en,
+        "Voormalige naam voor een verzendeenheid."@nl ;
+    skos:topConceptOf acme:shipping ;
+    skos:inScheme acme:shipping ;
+    adms:status admsstatus:Deprecated ;
+    owl:deprecated true ;
+    dcterms:isReplacedBy acme:shipping-unit .
+
+acme:packing
+    a skos:Concept ;
+    skos:prefLabel "Packing"@en,
+        "Inpakken"@nl ;
+    skos:definition "Placing picked goods in shipping units and preparing them for dispatch."@en,
+        "Het plaatsen van verzamelde goederen in verzendeenheden en ze gereedmaken voor verzending."@nl ;
+    skos:broader acme:warehouse-process ;
+    skos:related acme:shipping-unit ;
+    skos:inScheme acme:warehousing ;
+    adms:status admsstatus:Completed .
+
+acme:pallet
+    a skos:Concept ;
+    skos:prefLabel "Pallet"@en,
+        "Pallet"@nl ;
+    skos:altLabel "skid"@en ;
+    skos:hiddenLabel "palet"@en,
+        "palet"@nl ;
+    skos:definition "A flat transport structure that supports goods so that they can be lifted by a forklift or pallet jack."@en,
+        "Een platte draagconstructie waarop goederen staan zodat ze met een heftruck of palletwagen kunnen worden opgetild."@nl ;
+    skos:broader acme:shipping-unit ;
+    skos:narrower acme:euro-pallet ;
+    skos:related acme:pallet-rack-location ;
+    skos:inScheme acme:shipping ;
+    rdfs:seeAlso <https://en.wikipedia.org/wiki/Pallet> ;
+    adms:status admsstatus:Completed ;
+    skos:historyNote "Called skid in the 2019 warehouse glossary; Pallet since the shipping and warehouse glossaries were merged in 2021."@en ;
+    dcterms:created "2019-03-04"^^xsd:date .
+
+acme:pallet-rack-location
+    a skos:Concept ;
+    skos:prefLabel "Pallet rack location"@en,
+        "Palletlocatie"@nl ;
+    skos:altLabel "pallet position"@en ;
+    skos:definition "A storage location in a pallet racking system that holds one pallet."@en,
+        "Een opslaglocatie in een palletstelling waarin één pallet past."@nl ;
+    skos:broader acme:storage-location ;
+    skos:inScheme acme:warehousing ;
+    adms:status admsstatus:Completed .
+
+acme:parcel
+    a skos:Concept ;
+    skos:prefLabel "Parcel"@en,
+        "Pakket"@nl ;
+    skos:altLabel "package"@en,
+        "pakje"@nl ;
+    skos:definition "A shipping unit small enough for one person to lift, usually sent through a parcel carrier."@en,
+        "Een verzendeenheid die klein genoeg is om door één persoon te worden getild."@nl ;
+    skos:scopeNote "Covers one packed piece. For everything sent to one consignee at one time, which can travel as several parcels, see Shipment."@en ;
+    skos:broader acme:shipping-unit ;
+    skos:related acme:packing ;
+    skos:inScheme acme:shipping ;
+    adms:status admsstatus:Completed .
+
+acme:party
+    a skos:Concept ;
+    skos:prefLabel "Party"@en,
+        "Partij"@nl ;
+    skos:definition "A person or organisation that plays a role in a shipment."@en,
+        "Een persoon of organisatie met een rol in een zending."@nl ;
+    skos:narrower acme:consignee,
+        acme:shipper ;
+    skos:topConceptOf acme:shipping ;
+    skos:inScheme acme:shipping ;
+    adms:status admsstatus:Completed .
+
+acme:picking
+    a skos:Concept ;
+    skos:prefLabel "Picking"@en,
+        "Orderpicken"@nl ;
+    skos:altLabel "order picking"@en,
+        "verzamelen"@nl ;
+    skos:definition "Collecting goods from storage locations to fulfil an order."@en,
+        "Het verzamelen van goederen uit opslaglocaties om een order uit te leveren."@nl ;
+    skos:broader acme:warehouse-process ;
+    skos:related acme:storage-location ;
+    skos:inScheme acme:warehousing ;
+    rdfs:seeAlso <https://en.wikipedia.org/wiki/Order_picking> ;
+    adms:status admsstatus:Completed .
+
+acme:proof-of-delivery
+    a skos:Concept ;
+    skos:prefLabel "Proof of delivery"@en,
+        "Afleverbewijs"@nl ;
+    skos:altLabel "POD"@en ;
+    skos:definition "A record confirming that the consignee received the shipment, such as a signature or photo."@en,
+        "Een vastlegging die bevestigt dat de ontvanger de zending heeft ontvangen, zoals een handtekening of foto."@nl ;
+    cmns-av:usageNote "Use Proof of delivery, not Delivery, as the evidence that the consignee received a shipment, because the delivery is the handover itself and the proof is its record."@en ;
+    skos:broader acme:delivery ;
+    skos:inScheme acme:shipping ;
+    adms:status admsstatus:Completed .
+
+acme:put-away
+    a skos:Concept ;
+    skos:prefLabel "Put-away"@en,
+        "Wegzetten"@nl ;
+    skos:altLabel "putaway"@en,
+        "inslag"@nl ;
+    skos:definition "Moving received goods to the storage location where they will be kept."@en,
+        "Het verplaatsen van ontvangen goederen naar de opslaglocatie waar ze worden bewaard."@nl ;
+    skos:broader acme:warehouse-process ;
+    skos:related acme:storage-location ;
+    skos:inScheme acme:warehousing ;
+    adms:status admsstatus:Completed .
+
+acme:quantity-on-hand
+    a skos:Concept ;
+    skos:prefLabel "Quantity on hand"@en,
+        "Beschikbare voorraad"@nl ;
+    skos:altLabel "stock on hand"@en ;
+    skos:definition "The number of units of a stock-keeping unit in stock at one moment."@en,
+        "Het aantal eenheden van een artikel dat op een bepaald moment op voorraad is."@nl ;
+    skos:related acme:inventory ;
+    skos:topConceptOf acme:warehousing ;
+    skos:inScheme acme:warehousing ;
+    adms:status admsstatus:UnderDevelopment .
+
+acme:rail-transport
+    a skos:Concept ;
+    skos:prefLabel "Rail transport"@en,
+        "Spoorvervoer"@nl ;
+    skos:altLabel "rail freight"@en ;
+    skos:definition "Moving shipments by train on a railway network."@en,
+        "Het vervoeren van zendingen per trein over het spoorwegnet."@nl ;
+    skos:broader acme:transport-mode ;
+    skos:inScheme acme:shipping ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "RAIL"^^acme:transport-codes .
+
+acme:receiving
+    a skos:Concept ;
+    skos:prefLabel "Receiving"@en,
+        "Ontvangst"@nl ;
+    skos:altLabel "goods receipt"@en,
+        "goods-in"@en,
+        "goederenontvangst"@nl ;
+    skos:definition "Accepting and checking goods that arrive at the warehouse."@en,
+        "Het in ontvangst nemen en controleren van goederen die bij het magazijn aankomen."@nl ;
+    skos:broader acme:warehouse-process ;
+    skos:inScheme acme:warehousing ;
+    adms:status admsstatus:Completed .
+
+acme:return-shipment
+    a skos:Concept ;
+    skos:prefLabel "Return shipment"@en,
+        "Retourzending"@nl ;
+    skos:altLabel "return"@en,
+        "reverse shipment"@en,
+        "retour"@nl ;
+    skos:definition "A shipment sent back by a customer to one of our facilities."@en,
+        "Een zending die een klant terugstuurt naar een van onze locaties."@nl ;
+    cmns-av:usageNote "Use Return shipment, not Inbound shipment, for goods a customer sends back, because an inbound shipment comes from a supplier."@en ;
+    skos:broader acme:shipment ;
+    skos:inScheme acme:shipping ;
+    adms:status admsstatus:Completed .
+
+acme:road-transport
+    a skos:Concept ;
+    skos:prefLabel "Road transport"@en,
+        "Wegvervoer"@nl ;
+    skos:altLabel "trucking"@en ;
+    skos:definition "Moving shipments by truck or van over public roads."@en,
+        "Het vervoeren van zendingen per vrachtwagen of bestelbus over de openbare weg."@nl ;
+    skos:broader acme:transport-mode ;
+    skos:inScheme acme:shipping ;
+    adms:status admsstatus:Completed ;
+    skos:notation "ROAD"^^acme:transport-codes .
+
+acme:sea-transport
+    a skos:Concept ;
+    skos:prefLabel "Sea transport"@en,
+        "Zeevervoer"@nl ;
+    skos:altLabel "maritime transport"@en,
+        "ocean freight"@en ;
+    skos:definition "Moving shipments by ship across seas and oceans."@en,
+        "Het vervoeren van zendingen per schip over zeeën en oceanen."@nl ;
+    skos:broader acme:transport-mode ;
+    skos:inScheme acme:shipping ;
+    adms:status admsstatus:Completed ;
+    skos:notation "SEA"^^acme:transport-codes .
+
+acme:shelf-location
+    a skos:Concept ;
+    skos:prefLabel "Shelf location"@en,
+        "Legbordlocatie"@nl ;
+    skos:definition "A storage location on a shelf, used for small items or cartons."@en,
+        "Een opslaglocatie op een legbord, voor kleine artikelen of dozen."@nl ;
+    skos:broader acme:storage-location ;
+    skos:inScheme acme:warehousing ;
+    adms:status admsstatus:Completed .
+
+acme:shipment
+    a skos:Concept ;
+    skos:prefLabel "Shipment"@en,
+        "Zending"@nl ;
+    skos:altLabel "consignment"@en ;
+    skos:definition "A collection of goods transported together from one shipper to one consignee under a single transport contract."@en,
+        "Een verzameling goederen die samen worden vervoerd van één verzender naar één ontvanger onder één vervoerscontract."@nl ;
+    cmns-av:usageNote "Count shipments, not parcels, for shipment volume, because one shipment can travel as several parcels."@en ;
+    skos:example "Forty cartons of coffee sent from the Rotterdam warehouse to one café chain."@en ;
+    skos:narrower acme:inbound-shipment,
+        acme:outbound-shipment,
+        acme:return-shipment ;
+    skos:related acme:carrier,
+        acme:delivery ;
+    skos:topConceptOf acme:shipping ;
+    skos:inScheme acme:shipping ;
+    adms:status admsstatus:Completed .
+
+acme:shipper
+    a skos:Concept ;
+    skos:prefLabel "Shipper"@en,
+        "Verzender"@nl ;
+    skos:altLabel "consignor"@en,
+        "sender"@en,
+        "afzender"@nl ;
+    skos:definition "The party that sends a shipment."@en,
+        "De partij die een zending verstuurt."@nl ;
+    cmns-av:usageNote "If someone asks about the customer of a shipment without saying which, ask whether they mean the shipper or the consignee."@en ;
+    skos:broader acme:party ;
+    skos:inScheme acme:shipping ;
+    adms:status admsstatus:Completed .
+
+acme:shipping-unit
+    a skos:Concept ;
+    skos:prefLabel "Shipping unit"@en,
+        "Verzendeenheid"@nl ;
+    skos:altLabel "handling unit"@en,
+        "logistic unit"@en,
+        "ladingdrager"@nl ;
+    skos:definition "A physical unit in which goods are handled and transported as one piece."@en,
+        "Een fysieke eenheid waarin goederen als één geheel worden behandeld en vervoerd."@nl ;
+    skos:narrower acme:container,
+        acme:pallet,
+        acme:parcel ;
+    skos:topConceptOf acme:shipping ;
+    skos:inScheme acme:shipping ;
+    adms:status admsstatus:Completed .
+
+acme:stock-keeping-unit
+    a skos:Concept ;
+    skos:prefLabel "Stock-keeping unit"@en,
+        "Artikel"@nl ;
+    skos:altLabel "SKU"@en,
+        "article"@en,
+        "SKU"@nl ;
+    skos:definition "A distinct type of item tracked in inventory and identified by a unique code."@en,
+        "Een afzonderlijk soort artikel dat in de voorraad wordt bijgehouden en een unieke code heeft."@nl ;
+    skos:related acme:inventory ;
+    skos:topConceptOf acme:warehousing ;
+    skos:inScheme acme:warehousing ;
+    rdfs:seeAlso <https://en.wikipedia.org/wiki/Stock_keeping_unit> ;
+    adms:status admsstatus:Completed .
+
+acme:storage-location
+    a skos:Concept ;
+    skos:prefLabel "Storage location"@en,
+        "Opslaglocatie"@nl ;
+    skos:altLabel "bin location"@en,
+        "slot"@en,
+        "locatie"@nl ;
+    skos:definition "An addressable place in a warehouse where goods can be stored."@en,
+        "Een adresseerbare plek in een magazijn waar goederen kunnen worden opgeslagen."@nl ;
+    skos:narrower acme:pallet-rack-location,
+        acme:shelf-location ;
+    skos:topConceptOf acme:warehousing ;
+    skos:inScheme acme:warehousing ;
+    adms:status admsstatus:Completed .
+
+acme:transport-codes
+    a rdfs:Datatype ;
+    rdfs:label "Transport codes"@en,
+        "Vervoerscodes"@nl ;
+    skos:definition "The codes Acme's systems store for a transport mode."@en ;
+    rdfs:isDefinedBy acme:shipping .
+
+acme:transport-mode
+    a skos:Concept ;
+    skos:prefLabel "Transport mode"@en,
+        "Vervoerswijze"@nl ;
+    skos:altLabel "mode of transport"@en,
+        "modaliteit"@nl ;
+    skos:definition "The means by which a shipment is moved from one place to another."@en,
+        "De manier waarop een zending van de ene naar de andere plaats wordt verplaatst."@nl ;
+    skos:narrower acme:air-transport,
+        acme:rail-transport,
+        acme:road-transport,
+        acme:sea-transport ;
+    skos:topConceptOf acme:shipping ;
+    skos:inScheme acme:shipping ;
+    adms:status admsstatus:Completed .
+
+acme:twenty-foot-container
+    a skos:Concept ;
+    skos:prefLabel "Twenty-foot container"@en,
+        "Twintigvoetscontainer"@nl ;
+    skos:altLabel "20ft container"@en,
+        "TEU"@en ;
+    skos:definition "A container 20 feet (6.06 m) long on the outside, counted as one twenty-foot equivalent unit (TEU)."@en,
+        "Een container van 20 voet lang, gelijk aan één TEU."@nl ;
+    skos:broader acme:container ;
+    skos:inScheme acme:shipping ;
+    adms:status admsstatus:Completed .
+
+acme:warehouse
+    a skos:Concept ;
+    skos:prefLabel "Warehouse"@en,
+        "Magazijn"@nl ;
+    skos:altLabel "pakhuis"@nl ;
+    skos:definition "A building where goods are stored and handled before they are shipped onward."@en,
+        "Een gebouw waar goederen worden opgeslagen en behandeld voordat ze verder worden verzonden."@nl ;
+    skos:narrower acme:cross-dock,
+        acme:distribution-centre ;
+    skos:related acme:inventory ;
+    skos:topConceptOf acme:warehousing ;
+    skos:inScheme acme:warehousing ;
+    rdfs:seeAlso <https://en.wikipedia.org/wiki/Warehouse> ;
+    adms:status admsstatus:Completed .
+
+acme:warehouse-flow
+    a skos:OrderedCollection ;
+    skos:prefLabel "Warehouse flow"@en,
+        "Magazijnstroom"@nl ;
+    skos:definition "The steps an order goes through in a warehouse, in the order they happen."@en ;
+    skos:member acme:dispatch,
+        acme:packing,
+        acme:picking,
+        acme:put-away,
+        acme:receiving ;
+    skos:memberList ( acme:receiving acme:put-away acme:picking acme:packing acme:dispatch ) .
+
+acme:warehouse-process
+    a skos:Concept ;
+    skos:prefLabel "Warehouse process"@en,
+        "Magazijnproces"@nl ;
+    skos:definition "An activity performed on goods inside a warehouse."@en,
+        "Een handeling die in een magazijn met goederen wordt uitgevoerd."@nl ;
+    skos:narrower acme:dispatch,
+        acme:packing,
+        acme:picking,
+        acme:put-away,
+        acme:receiving ;
+    skos:topConceptOf acme:warehousing ;
+    skos:inScheme acme:warehousing ;
+    adms:status admsstatus:Completed .
+
+acmeid:air
+    a acmeo:TransportMode,
+        owl:NamedIndividual ;
+    rdfs:label "Air"@en ;
+    skos:definition "Transport by aircraft."@en ;
+    adms:status admsstatus:Completed ;
+    rdfs:isDefinedBy acme:shipping .
+
+acmeid:rail
+    a acmeo:TransportMode,
+        owl:NamedIndividual ;
+    rdfs:label "Rail"@en ;
+    skos:definition "Transport by train over the rail network."@en ;
+    adms:status admsstatus:Completed ;
+    rdfs:isDefinedBy acme:shipping .
+
+acmeid:road
+    a acmeo:TransportMode,
+        owl:NamedIndividual ;
+    rdfs:label "Road"@en ;
+    skos:definition "Transport by truck or van over public roads."@en ;
+    adms:status admsstatus:Completed ;
+    rdfs:isDefinedBy acme:shipping .
+
+acmeid:sea
+    a acmeo:TransportMode,
+        owl:NamedIndividual ;
+    rdfs:label "Sea"@en ;
+    skos:definition "Transport by ship."@en ;
+    adms:status admsstatus:Completed ;
+    rdfs:isDefinedBy acme:shipping .
+
+cmns-av:usageNote
+    a owl:AnnotationProperty ;
+    rdfs:label "usage note"@en ;
+    skos:definition "note that provides information about how a given resource is used or may be extended"@en ;
+    rdfs:subPropertyOf skos:note .
+
+_:b0
+    a owl:AllDisjointClasses ;
+    owl:members ( acmeo:Pallet acmeo:Container acmeo:Parcel ) .
