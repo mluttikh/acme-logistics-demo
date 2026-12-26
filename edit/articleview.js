@@ -5,18 +5,18 @@
 // What other screens show of articles is in articleparts.js.
 
 import { applyTool, articlePathFor, completeLink, composeArticle, fieldsOf, linkChoices, linkQuery, newArticleText,
-  pictureExtension, pictureTarget, relinkText, textDiff, TOOLS } from "./articleedit.js?v=3196578db4";
-import { curieOf, indexFrom, namesToDefine, pageOf, PICTURE_LIMIT, PICTURE_WARN, resolveLink } from "./articleindex.js?v=3196578db4";
+  pictureExtension, pictureTarget, relinkText, textDiff, TOOLS } from "./articleedit.js?v=131b55f900";
+import { curieOf, indexFrom, namesToDefine, pageOf, PICTURE_LIMIT, PICTURE_WARN, resolveLink } from "./articleindex.js?v=131b55f900";
 import { articleHash, byId, drawDiagrams, hashOf, linkCtx, moduleOf, needKatex, sorted, staleKnown, textOf,
-  X } from "./articleparts.js?v=3196578db4";
-import { draftArticle, renderArticle, svgProblem, updateArticle } from "./articles.js?v=3196578db4";
-import { blobSha, ConflictError } from "./backends.js?v=3196578db4";
-import { caretPoint } from "./caret.js?v=3196578db4";
-import { go, renderTree } from "./nav.js?v=3196578db4";
-import { closeButton, dialog, moreMenu, whyLink } from "./parts.js?v=3196578db4";
-import { refreshChanges } from "./saving.js?v=3196578db4";
-import { B, canWrite, changed, langName, moduleTitle, O, S, setState, V } from "./state.js?v=3196578db4";
-import { $, failed, h, MOD, notice, toast } from "./ui.js?v=3196578db4";
+  X } from "./articleparts.js?v=131b55f900";
+import { draftArticle, renderArticle, svgProblem, updateArticle } from "./articles.js?v=131b55f900";
+import { blobSha, ConflictError } from "./backends.js?v=131b55f900";
+import { caretPoint } from "./caret.js?v=131b55f900";
+import { go, renderTree } from "./nav.js?v=131b55f900";
+import { closeButton, dialog, moreMenu, whyLink } from "./parts.js?v=131b55f900";
+import { refreshChanges } from "./saving.js?v=131b55f900";
+import { B, canWrite, changed, langName, moduleTitle, O, S, setState, V } from "./state.js?v=131b55f900";
+import { $, failed, h, MOD, notice, toast } from "./ui.js?v=131b55f900";
 
 const VIEW_KEY = "termloom.editor.articleView";
 const GUIDE = "https://mluttikh.github.io/termloom/guides/stewards/articles/";

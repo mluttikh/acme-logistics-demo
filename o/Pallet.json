@@ -59,23 +59,7 @@
  "divisions": [],
  "keys": [],
  "properties": [],
- "inheritedProperties": [
-  {
-   "from": "https://example.org/acme/def/ontology/ShippingUnit",
-   "properties": [
-    {
-     "key": "https://example.org/acme/def/ontology/grossWeight",
-     "range": [
-      [
-       {
-        "key": "http://www.w3.org/2001/XMLSchema#decimal"
-       }
-      ]
-     ]
-    }
-   ]
-  }
- ],
+ "inheritedProperties": [],
  "members": [],
  "usedBy": [],
  "nonExamples": [

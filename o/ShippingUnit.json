@@ -50,21 +50,16 @@
  "equivalent": [],
  "divisions": [],
  "keys": [],
- "properties": [
-  {
-   "key": "https://example.org/acme/def/ontology/grossWeight",
-   "range": [
-    [
-     {
-      "key": "http://www.w3.org/2001/XMLSchema#decimal"
-     }
-    ]
-   ]
-  }
- ],
+ "properties": [],
  "inheritedProperties": [],
  "members": [],
  "usedBy": [
+  {
+   "how": "Mentioned by",
+   "keys": [
+    "https://example.org/acme/def/ontology/grossWeight"
+   ]
+  },
   {
    "how": "In the rules of",
    "keys": [

@@ -13,7 +13,7 @@
   "en": "gross weight"
  },
  "definitions": {
-  "en": "The weight of the unit including packaging, in kilograms."
+  "en": "The weight of a shipping unit or a shipment, including packaging, in kilograms."
  },
  "synonyms": {},
  "ai": [],
@@ -37,6 +37,10 @@
   [
    {
     "key": "https://example.org/acme/def/ontology/ShippingUnit"
+   },
+   " or ",
+   {
+    "key": "https://example.org/acme/def/ontology/Shipment"
    }
   ]
  ],
@@ -66,7 +70,7 @@
  "summary": [
   {
    "aspect": "is",
-   "text": "gross weight gives Shipping unit a value: number."
+   "text": "gross weight gives Shipping unit or Shipment a value: number."
   }
  ]
 }

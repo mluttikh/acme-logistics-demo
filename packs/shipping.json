@@ -525,9 +525,9 @@
    "iri": "https://example.org/acme/def/ontology/grossWeight",
    "id": "acmeo:grossWeight",
    "name": "gross weight",
-   "definition": "The weight of the unit including packaging, in kilograms.",
+   "definition": "The weight of a shipping unit or a shipment, including packaging, in kilograms.",
    "from": [
-    "Shipping unit"
+    "Shipping unit or Shipment"
    ],
    "to": [
     "number"

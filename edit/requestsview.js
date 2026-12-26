@@ -1,16 +1,16 @@
 // The terms that data asks for, in the Review room and on a new term's form, and answering them (answers.js): with a new
 // term, with one that is there, or with a no. The answer is a file in the project, so it is reviewed with the term.
 
-import { answersPath, withAnswer } from "./answers.js?v=3196578db4";
-import { ConflictError } from "./backends.js?v=3196578db4";
-import { openBeside } from "./beside.js?v=3196578db4";
-import { requests } from "./datause.js?v=3196578db4";
-import { itemHref, route } from "./nav.js?v=3196578db4";
-import { busy, closeButton, dialog } from "./parts.js?v=3196578db4";
-import { refreshChanges } from "./saving.js?v=3196578db4";
-import { B, canWrite, dataUse, module, O, S, setAnswers, standing, V } from "./state.js?v=3196578db4";
-import { $, failed, h, notice, toast } from "./ui.js?v=3196578db4";
-import { picker, SOURCES } from "./widgets.js?v=3196578db4";
+import { answersPath, withAnswer } from "./answers.js?v=131b55f900";
+import { ConflictError } from "./backends.js?v=131b55f900";
+import { openBeside } from "./beside.js?v=131b55f900";
+import { requests } from "./datause.js?v=131b55f900";
+import { itemHref, route } from "./nav.js?v=131b55f900";
+import { busy, closeButton, dialog } from "./parts.js?v=131b55f900";
+import { refreshChanges } from "./saving.js?v=131b55f900";
+import { B, canWrite, dataUse, module, O, S, setAnswers, standing, V } from "./state.js?v=131b55f900";
+import { $, failed, h, notice, toast } from "./ui.js?v=131b55f900";
+import { picker, SOURCES } from "./widgets.js?v=131b55f900";
 
 const nameOf = (iri) => (V.terms.has(iri) ? V.label(iri) : O.name(iri));
 const hrefOf = (iri) => (V.terms.has(iri) ? `#term=${encodeURIComponent(V.terms.get(iri).id)}` : itemHref(iri));

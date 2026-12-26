@@ -166,6 +166,12 @@
    "keys": [
     "https://example.org/acme/def/ontology/RoadShipment"
    ]
+  },
+  {
+   "how": "Mentioned by",
+   "keys": [
+    "https://example.org/acme/def/ontology/grossWeight"
+   ]
   }
  ],
  "nonExamples": [],
