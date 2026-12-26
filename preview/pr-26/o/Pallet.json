@@ -1,0 +1,86 @@
+{
+ "iri": "https://example.org/acme/def/ontology/Pallet",
+ "page": "o/Pallet.html",
+ "name": "Pallet",
+ "kind": "class",
+ "id": "Pallet",
+ "path": "vocab/shipping/_ontology/Pallet.ttl",
+ "module": {
+  "id": "shipping",
+  "title": "Shipping"
+ },
+ "labels": {
+  "en": "Pallet",
+  "nl": "Pallet"
+ },
+ "definitions": {
+  "en": "A flat transport structure that supports goods so that they can be lifted by a forklift or pallet jack.",
+  "nl": "Een platte draagconstructie waarop goederen staan zodat ze met een heftruck of palletwagen kunnen worden opgetild."
+ },
+ "synonyms": {},
+ "ai": [],
+ "examples": {
+  "texts": {},
+  "items": []
+ },
+ "scope": {},
+ "usage": {},
+ "notes": {},
+ "history": {},
+ "sources": [],
+ "status": "approved",
+ "deprecated": false,
+ "replacedBy": null,
+ "replacements": [],
+ "why": "",
+ "paths": [
+  [
+   "https://example.org/acme/def/ontology/ShippingUnit"
+  ]
+ ],
+ "terms": [
+  "https://example.org/acme/def/pallet"
+ ],
+ "superclasses": [
+  "https://example.org/acme/def/ontology/ShippingUnit"
+ ],
+ "subclasses": [],
+ "disjoint": [
+  "https://example.org/acme/def/ontology/Container",
+  "https://example.org/acme/def/ontology/Parcel"
+ ],
+ "disjointSiblings": [
+  "https://example.org/acme/def/ontology/Container",
+  "https://example.org/acme/def/ontology/Parcel"
+ ],
+ "rules": [],
+ "inheritedRules": [],
+ "equivalent": [],
+ "divisions": [],
+ "keys": [],
+ "properties": [],
+ "inheritedProperties": [],
+ "members": [],
+ "usedBy": [],
+ "nonExamples": [
+  "https://example.org/acme/def/ontology/Container",
+  "https://example.org/acme/def/ontology/Parcel"
+ ],
+ "stewards": [
+  "@mluttikh"
+ ],
+ "where": [
+  "Shipping",
+  "Shipping unit"
+ ],
+ "summary": [
+  {
+   "aspect": "is",
+   "text": "Every Pallet is a Shipping unit."
+  },
+  {
+   "aspect": "not",
+   "text": "A Pallet is never also a Container or Parcel."
+  }
+ ]
+}

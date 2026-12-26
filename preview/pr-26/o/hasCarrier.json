@@ -1,0 +1,93 @@
+{
+ "iri": "https://example.org/acme/def/ontology/hasCarrier",
+ "page": "o/hasCarrier.html",
+ "name": "has carrier",
+ "kind": "object",
+ "id": "hasCarrier",
+ "path": "vocab/shipping/_ontology/hasCarrier.ttl",
+ "module": {
+  "id": "shipping",
+  "title": "Shipping"
+ },
+ "labels": {
+  "en": "has carrier"
+ },
+ "definitions": {
+  "en": "The party that transports the shipment."
+ },
+ "synonyms": {},
+ "ai": [],
+ "examples": {
+  "texts": {},
+  "items": []
+ },
+ "scope": {},
+ "usage": {},
+ "notes": {},
+ "history": {},
+ "sources": [],
+ "status": "draft",
+ "deprecated": false,
+ "replacedBy": null,
+ "replacements": [],
+ "why": "",
+ "paths": [],
+ "terms": [],
+ "domain": [
+  [
+   {
+    "key": "https://example.org/acme/def/ontology/Shipment"
+   }
+  ]
+ ],
+ "range": [
+  [
+   {
+    "key": "https://example.org/acme/def/ontology/Carrier"
+   }
+  ]
+ ],
+ "superproperties": [],
+ "subproperties": [],
+ "inverse": [],
+ "characteristics": [
+  "functional"
+ ],
+ "same": [],
+ "disjointProperties": [],
+ "chains": [],
+ "relationship": {
+  "from": "https://example.org/acme/def/ontology/Shipment",
+  "to": "https://example.org/acme/def/ontology/Carrier",
+  "forward": {
+   "min": 0,
+   "max": 1
+  },
+  "reverse": {
+   "min": 0,
+   "max": null
+  },
+  "shape": "many-to-one",
+  "text": "Each Shipment links to at most one Carrier; each Carrier is linked from any number of Shipments.",
+  "short": "at most one Carrier per Shipment; any number of Shipments per Carrier",
+  "toWords": "at most one Carrier"
+ },
+ "usedBy": [],
+ "nonExamples": [],
+ "stewards": [
+  "@mluttikh"
+ ],
+ "where": [
+  "Shipping"
+ ],
+ "summary": [
+  {
+   "aspect": "is",
+   "text": "has carrier links Shipment to Carrier."
+  },
+  {
+   "aspect": "has",
+   "text": "Each Shipment links to at most one Carrier; each Carrier is linked from any number of Shipments (many-to-one)."
+  }
+ ]
+}
