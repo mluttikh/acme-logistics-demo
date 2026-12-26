@@ -7,7 +7,8 @@ Configuration is in `ontology.yaml`; the published website is generated from the
 
 - `vocab/<module>/_scheme.ttl`: the module (a `skos:ConceptScheme`).
 - `vocab/<module>/<id>.ttl`: **one term per file**. The file name is the term's id. A module with
-  `layout: by-letter` in `ontology.yaml` keeps its terms in `vocab/<module>/<first letter>/<id>.ttl`;
+  `layout: by-letter` in `ontology.yaml` keeps its terms in `vocab/<module>/<first letter>/<id>.ttl`, and with
+  `letters: 2` in a folder per letter, `<first>/<second>/<id>.ttl`;
   `termloom add` puts new terms in the right place, and `termloom validate` warns about misplaced files.
   Names starting with `_` directly in a module folder are module-level (`_scheme.ttl`, `_ontology.ttl`,
   `_ontology/`), so ids never start with `_` and never contain `/`.
@@ -22,6 +23,8 @@ Configuration is in `ontology.yaml`; the published website is generated from the
 - `reviews/<name>.yaml`: review campaigns (title, deadline, reviewers, which terms).
 - `views/<name>.json`: saved views, written by the editor: a filter of *Find and filter* (title, filters, query),
   a Connections picture (`connections`: the IRI it is about, those opened, kinds hidden) or the Map (`map`).
+- `guide/<module>.json`: questions of `termloom guide` that people answered with a no, written by the editor. Don't
+  propose a subclass, relation or class that is in it.
 - `patterns/<name>.yaml`: pattern forms, to make many similar terms or classes (fields, and the name,
   definition, parents and rules with `{field}` in them); used by the editor and `termloom new-from-pattern`.
 - `articles/<module>/<name>.md`: articles, longer explanations in Markdown with pictures next to them. The
