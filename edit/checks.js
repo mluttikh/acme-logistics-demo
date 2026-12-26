@@ -4,22 +4,23 @@
 // The rules are described in rules.json. Rules that need other tools stay in Python: SHACL shapes
 // (pyshacl), competency questions (SPARQL), review campaigns and the layout of the files on disk.
 
-import { NS, iri, parse, compareStrings } from "./turtle.js?v=131b55f900";
-import { Graph } from "./store.js?v=131b55f900";
-import { FIELDS, propertyOf, withArticle, fieldNamed } from "./fields.js?v=131b55f900";
-import { classIndex, severalClasses, unsatisfiable, valueProblem } from "./ontology.js?v=131b55f900";
-import { runTests, OUTCOMES } from "./testcards.js?v=131b55f900";
-import { Reasoner } from "./el.js?v=131b55f900";
-import { reviewCards } from "./reviewcards.js?v=131b55f900";
-import { NOTATION, codesOf, codeSystems, systemOf } from "./codes.js?v=131b55f900";
-import { ALLOWED, aiReadiness } from "./aiready.js?v=131b55f900";
-import { LIMITS, length, injection } from "./usage.js?v=131b55f900";
-import { graphIndex, notConfusedWith, oneSided, whereWords } from "./contrasts.js?v=131b55f900";
-import { contentWords, normalised, writingProblems } from "./writing.js?v=131b55f900";
-import { MAX_EXPERTS, handle as expertHandle } from "./experts.js?v=131b55f900";
-import { conceptShapes, termRules } from "./termrules.js?v=131b55f900";
-import { joinChecks } from "./relationships.js?v=131b55f900";
-import { groupIndex, groupLoops } from "./groups.js?v=131b55f900";
+import { NS, iri, parse, compareStrings } from "./turtle.js?v=4f20e65ae8";
+import { Graph } from "./store.js?v=4f20e65ae8";
+import { an, FIELDS, propertyOf, withArticle, fieldNamed } from "./fields.js?v=4f20e65ae8";
+import { classIndex, severalClasses, unsatisfiable, valueProblem } from "./ontology.js?v=4f20e65ae8";
+import { runTests, OUTCOMES } from "./testcards.js?v=4f20e65ae8";
+import { followed, Reasoner } from "./el.js?v=4f20e65ae8";
+import { reviewCards } from "./reviewcards.js?v=4f20e65ae8";
+import { NOTATION, codesOf, codeSystems, systemOf } from "./codes.js?v=4f20e65ae8";
+import { ALLOWED, aiReadiness } from "./aiready.js?v=4f20e65ae8";
+import { LIMITS, length, injection } from "./usage.js?v=4f20e65ae8";
+import { graphIndex, notConfusedWith, oneSided, whereWords } from "./contrasts.js?v=4f20e65ae8";
+import { contentWords, normalised, writingProblems } from "./writing.js?v=4f20e65ae8";
+import { MAX_EXPERTS, handle as expertHandle } from "./experts.js?v=4f20e65ae8";
+import { conceptShapes, termRules } from "./termrules.js?v=4f20e65ae8";
+import { joinChecks } from "./relationships.js?v=4f20e65ae8";
+import { groupIndex, groupLoops } from "./groups.js?v=4f20e65ae8";
+import { guide } from "./guide.js?v=4f20e65ae8";
 
 const RDF_TYPE = NS.rdf + "type";
 const SKOS = (n) => NS.skos + n;
@@ -114,7 +115,6 @@ export class Project {
     this.prefixUses = Object.fromEntries([...uses].filter(([, ps]) => ps.size > 1).map(([v, ps]) => [v, sortedStrings(ps)]));
     this.lang = settings.defaultLanguage;
     this.schemes = new Map(settings.modules.map((m) => [settings.baseIri + m.id, m]));
-    this.stages = Object.keys(settings.stages || {});
   }
 
   // -- names, as project.py -------------------------------------------------------------------------
@@ -170,24 +170,32 @@ export class Project {
     const found = this.data.objects(node, MODULE_LINK).filter((o) => isIri(o) && this.schemes.has(o.v)).map((o) => this.schemes.get(o.v));
     return found.length === 1 ? found[0] : null;
   }
+  /** Whether `v` seems a mistake in a link to an external vocabulary: that has others beside it, but not `v`. Without any
+   * beside it, it may be of another list in the same namespace, one that the copy doesn't have. */
+  missingOutside(v) {
+    if (!this.externalFor(v)) return false;
+    const folder = (x) => x.slice(0, Math.max(x.lastIndexOf("/"), x.lastIndexOf("#")) + 1);
+    if (!this.outsideKnown) {
+      this.outsideKnown = new Set(this.external.triples.map(([x]) => x).filter(isIri).map((x) => x.v));
+      this.outsideFolders = new Set([...this.outsideKnown].map(folder));
+    }
+    return !this.outsideKnown.has(v) && this.outsideFolders.has(folder(v));
+  }
   externalFor(v) {
     const fits = (this.s.external || []).filter((e) => v.startsWith(e.namespace));
     return fits.reduce((a, e) => (!a || e.namespace.length > a.namespace.length ? e : a), null);
-  }
-  atLeast(module, stage) {
-    const i = this.stages.indexOf(module.stage);
-    return (i < 0 ? 0 : i) >= this.stages.indexOf(stage);
   }
   hasText(node, ...preds) { return preds.some((p) => this.data.objects(node, p).some((o) => isLit(o) && (!o.lang || o.lang === this.lang))); }
 }
 
 /** The problems of a project: { issues: [{severity, rule, message, focus, file}], unreadable: [paths],
- * readiness: {moduleId: {stage, next, checks}}, ai: readiness for data and AI (aiready.js) }. `files` are the vocabulary's Turtle files
+ * guide: what is in each module and what comes next (guide.js), ai: readiness for data and AI (aiready.js) }. `files` are the vocabulary's Turtle files
  * ({path: text}), `external` those of the external ontologies, `paths` the project's other files (for
  * names that differ only in case), `prefixes` the prefixes for short forms if the caller knows them,
  * `questions` the results of each module's competency questions ({moduleId: [{status, data}]}), for
- * readiness: per module, what it still needs for its next stage; `provenance` the records of AI-drafted text. */
-export function checkProject({ settings, files, external = {}, paths = [], prefixes = null, questions = {}, tests = [], reviewTerms = [], provenance = [], shapes = {}, data = [] }) {
+ * the guide; `provenance` the records of AI-drafted text;
+ * `guideFiles` the guide's questions that were answered with a no (guideanswers.js). */
+export function checkProject({ settings, files, external = {}, paths = [], prefixes = null, questions = {}, tests = [], reviewTerms = [], provenance = [], shapes = {}, data = [], guideFiles = {} }) {
   const P = new Project(settings, files, external);
   // The shape files ({path: text}): the rules for terms (termrules.js). Unreadable ones are left to validate.
   const shapeTriples = {};
@@ -208,7 +216,7 @@ export function checkProject({ settings, files, external = {}, paths = [], prefi
   owlChecks(P, add);
   individualChecks(P, add);
   reasonerChecks(P, add, issues);
-  stageChecks(P, add);
+  moduleChecks(P, add);
   textChecks(P, add);
   contrastChecks(P, add);
   writingChecks(P, add);
@@ -230,69 +238,8 @@ export function checkProject({ settings, files, external = {}, paths = [], prefi
   // Review cards (reviewcards.js) for the terms of review campaigns that ask with cards.
   const review = reviewTerms.length ? reviewCards(P.data, reviewTerms, { name: (v) => P.label(iri(v)), lang: P.lang }) : {};
   const f = new Facts(P);
-  return { issues, unreadable: P.errors.map((e) => e.path), readiness: readiness(P, f, questions, cards), tests: cards, reviewCards: review,
-    ai: aiReadiness(P, f, { provenance, issues }) };
-}
-
-// -- readiness: what a module still needs for its next stage (as pipeline.readiness) -----------------
-
-function readiness(P, f, questions, cards = []) {
-  const out = {};
-  const keys = P.stages;
-  for (const m of P.s.modules) {
-    const i = Math.max(0, keys.indexOf(m.stage));
-    const next = i + 1 < keys.length ? keys[i + 1] : null;
-    const wanted = new Set(keys.slice(1, Math.min(i + 2, keys.length)));
-    out[m.id] = { stage: m.stage, next, checks: moduleChecks(P, f, m, questions[m.id] || [], cards.filter((r) => r.module === m.id)).filter((c) => wanted.has(c.stage)) };
-  }
-  return out;
-}
-
-function moduleChecks(P, f, m, questions, cards = []) {
-  const g = P.data;
-  const terms = f.terms.get(m.id);
-  const n = terms.length;
-  const check = (stage, text, ok, detail = "", items = [], advice = false) => ({ stage, text, ok, detail, items, advice });
-  const first = (x) => (Array.isArray(x) ? x[0] : x);
-  const every = (stage, text, missing, of = terms, what = "terms") => check(stage, text, !missing.length && of.length > 0,
-    of.length ? `${of.length - missing.length} of ${of.length} ${what}` : `no ${what} yet`, missing.slice(0, 5).map((x) => P.describe(first(x))));
-  const none = (stage, text, found, advice = false) => check(stage, text, !found.length, found.length ? `${found.length} found` : "",
-    found.slice(0, 5).map((x) => P.describe(first(x))), advice);
-  const without = (pred) => terms.filter((c) => !f.text(c, pred));
-  const tops = f.tops(m).length;
-  const withSynonyms = terms.filter((c) => f.texts(c, SKOS("altLabel")).size).length;
-  const withRelated = terms.filter((c) => g.value(c, SKOS("related"))).length;
-  const checks = [
-    every("metadata", "Every term has a definition", without(SKOS("definition"))),
-    none("metadata", "No definition repeats the term's own name", f.circular(m)),
-    every("metadata", "Every term has a status", terms.filter((c) => !g.value(c, ADMS + "status"))),
-    check("metadata", "The module has a steward", !!m.steward, m.steward || "not set in ontology.yaml"),
-    every("taxonomy", "Every term has a broader term, or is a top term", terms.filter((c) => !g.value(c, SKOS("broader")) && !g.value(c, SKOS("topConceptOf")))),
-    check("taxonomy", `At most ${MANY_TOP_TERMS} top terms`, tops > 0 && tops <= MANY_TOP_TERMS, `${tops} top terms`, [], true),
-    none("taxonomy", "No term with only one narrower term", f.singleNarrower(m), true),
-    check("thesaurus", "Other names are recorded", withSynonyms > 0, `${withSynonyms} of ${n} terms have other names`),
-    check("thesaurus", "Related terms are linked", withRelated > 0, `${withRelated} of ${n} terms have related terms`),
-    none("thesaurus", "No other name is the name of another term", f.synonymClashes(m)),
-  ];
-  if (P.s.languages.length > 1) checks.push(every("thesaurus", `Names and definitions in every language (${P.s.languages.join(", ")})`, f.untranslated(m)));
-  const classes = f.classes.get(m.id);
-  const answered = questions.filter((r) => r.status === "pass").length;
-  const examples = questions.some((r) => r.data);
-  const never = unsatisfiable(g, sortedStrings(classes.map((c) => c.v)), (v) => P.label(iri(v))).map((p) => iri(p.cls));
-  checks.push(
-    check("ontology", "Competency questions are written down", questions.length > 0,
-      questions.length ? `${questions.length} in questions/${m.id}.yaml` : `add questions/${m.id}.yaml`),
-    check("ontology", "The ontology has classes", classes.length > 0, `${classes.length} classes`),
-    every("ontology", "Every class has a definition", classes.filter((c) => !(f.text(c, SKOS("definition")) || f.text(c, RDFS("comment")))), classes, "classes"),
-    none("ontology", "Every property has a domain and a range", f.propertiesWithoutDomainOrRange(m)),
-    none("ontology", "No class that can never have members", never),
-    ...(cards.length ? [check("ontology", "Every test card holds", cards.every((r) => r.outcome === "holds"),
-      `${cards.filter((r) => r.outcome === "holds").length} of ${cards.length} hold`, cards.filter((r) => r.outcome !== "holds").slice(0, 5).map((r) => r.text))] : []),
-    check("knowledge-graph", "Every competency question has a query that answers it", questions.length > 0 && answered === questions.length,
-      questions.length ? `${answered} of ${questions.length} answered` : "no questions yet"),
-    check("knowledge-graph", "Example data shows the ontology in use", examples, examples ? "example data files in the questions" : "none yet", [], true),
-  );
-  return checks;
+  return { issues, unreadable: P.errors.map((e) => e.path), tests: cards, reviewCards: review,
+    ai: aiReadiness(P, f, { provenance, issues }), follows: followsFrom(P), guide: guide(P, f, questions, guideFiles, cards) };
 }
 
 // -- the rules for terms, from the shapes ---------------------------------------------------------------
@@ -418,6 +365,7 @@ function qualityChecks(P, add, concepts, isConcept, ancestors) {
     for (const kind of Object.keys(MATCHES)) for (const o of g.objects(c, SKOS(kind))) if (isIri(o)) (mapped.get(o.v) || mapped.set(o.v, []).get(o.v)).push(kind);
     const mine = schemesOf(c);
     for (const [target, kinds] of mapped) {
+      if (P.missingOutside(target)) add(WARNING, "unknown-external", iri(c.v), `is linked to ${P.curie(iri(target))}, which ${P.externalFor(target).title} doesn't have.`);
       const clash = kinds.includes("exactMatch") ? kinds.filter((k) => ["broadMatch", "narrowMatch", "relatedMatch"].includes(k)) : [];
       if (clash.length) add(ERROR, "mapping-clash", iri(c.v), `has ${target} both as an exact match and as ${clash.map((k) => MATCHES[k]).join(" and as ")}. It can't be the same and different; keep one.`);
       if (isConcept.has(target) && [...schemesOf(iri(target))].some((s) => mine.has(s))) {
@@ -700,6 +648,7 @@ function owlChecks(P, add) {
       add(ERROR, "property-axioms", s, `has a chain and is ${said}, which OWL reasoners can't handle together. Remove the chain or the characteristic.`);
     }
   }
+  composedChecks(P, add);
   // A property's range must fit its kind.
   for (const s of P.properties()) {
     const kind = P.propertyKind(s);
@@ -789,6 +738,92 @@ function reasonerChecks(P, add, issues) {
   }
 }
 
+/** What each class is a kind of only because of the rules: {class: [{key, why}]}, for the classes that have any. The website
+ * keeps it, to know which pages to make again when a rule elsewhere changes. */
+function followsFrom(P) {
+  const out = {};
+  const classes = sortedStrings(P.classes().map((c) => c.v));
+  const known = new Set(classes);
+  for (const c of classes) {
+    const found = followed(P.data, c, { name: (v) => P.label(iri(v)), known: (v) => known.has(v) });
+    if (found.length) out[c] = found;
+  }
+  return out;
+}
+
+/** The object properties that follow from several steps: those with a chain or that pass along (transitive), and then their
+ * inverses, the ones that mean the same, and the broader ones too. {property: [the one with the steps, "a chain" | "transitive"]} */
+function composed(g) {
+  const found = new Map();
+  const next = new Map();
+  const link = (a, b) => (next.get(a) || next.set(a, []).get(a)).push(b);
+  for (const [p, both] of [["subPropertyOf", false], ["inverseOf", true], ["equivalentProperty", true]]) {
+    for (const [s, , o] of g.withPredicate(p === "subPropertyOf" ? RDFS(p) : OWL(p))) {
+      if (!isIri(s) || !isIri(o)) continue;
+      link(s.v, o.v);
+      if (both) link(o.v, s.v);
+    }
+  }
+  const start = (v, why) => { if (!found.has(v)) found.set(v, [v, why]); };
+  for (const [s] of g.withPredicate(OWL("propertyChainAxiom"))) if (isIri(s)) start(s.v, "a chain");
+  for (const s of g.subjects(RDF_TYPE, iri(OWL("TransitiveProperty")))) if (isIri(s)) start(s.v, "transitive");
+  const todo = [...found.keys()];
+  while (todo.length) {
+    const v = todo.pop();
+    for (const o of next.get(v) || []) if (!found.has(o)) { found.set(o, found.get(v)); todo.push(o); }
+  }
+  return found;
+}
+
+/** OWL reasoners refuse an ontology that counts the values of a property that follows from several steps. */
+function composedChecks(P, add) {
+  const g = P.data;
+  const found = composed(g);
+  if (!found.size) return;
+  const because = (v) => {
+    const [from, how] = found.get(v);
+    if (from === v) return how === "a chain" ? "it has a chain" : "it is transitive";
+    return `it follows from ${P.label(iri(from))}, which ${how === "a chain" ? "has a chain" : "is transitive"}`;
+  };
+  const counted = [[OWL("FunctionalProperty"), "functional"], [OWL("InverseFunctionalProperty"), "inverse functional"],
+    [OWL("AsymmetricProperty"), "asymmetric"], [OWL("IrreflexiveProperty"), "irreflexive"]];
+  for (const s of P.properties()) {
+    if (!found.has(s.v) || g.objects(s, OWL("propertyChainAxiom")).length) continue; // with a chain of its own: said above
+    const said = counted.filter(([t]) => g.has(s, RDF_TYPE, iri(t))).map(([, w]) => w).join(" and ");
+    if (said) add(WARNING, "property-steps", s, `is ${said}, but ${because(s.v)}. OWL reasoners can't handle that together, and stop. Remove one of the two.`);
+  }
+  for (const c of P.classes()) {
+    const seen = new Set();
+    for (const p of rulesWithNumbers(g, c)) {
+      if (!found.has(p) || seen.has(p)) continue;
+      seen.add(p);
+      add(WARNING, "property-steps", c, `has a rule with a number for ${P.label(iri(p))}, but ${because(p)}. OWL reasoners can't handle that together, and stop. Use "at least one" without a number, or remove the ${found.get(p)[1] === "a chain" ? "chain" : "characteristic"}.`);
+    }
+  }
+}
+
+/** The properties that the rules and full definitions of class `c` count: at least, at most or exactly so many. */
+function rulesWithNumbers(g, c) {
+  const out = [], seen = new Set();
+  const todo = [RDFS("subClassOf"), OWL("equivalentClass")].flatMap((p) => g.objects(c, p));
+  while (todo.length) {
+    const x = todo.pop();
+    if (x.t !== "bnode" || seen.has(x.v)) continue;
+    seen.add(x.v);
+    let counts = false, p = null;
+    for (const [, q, o] of g.about(x)) {
+      if (/ardinality$/.test(q.v)) counts = true;
+      else if (q.v === OWL("onProperty")) p = o;
+      todo.push(o);
+    }
+    if (counts && p) {
+      const inverse = p.t === "bnode" ? g.objects(p, OWL("inverseOf"))[0] : p;
+      if (inverse && isIri(inverse)) out.push(inverse.v);
+    }
+  }
+  return out.sort(compareStrings);
+}
+
 // -- individuals ------------------------------------------------------------------------------------
 
 function individualChecks(P, add) {
@@ -820,9 +855,9 @@ function individualChecks(P, add) {
     const mine = members(s);
     let clash = null;
     for (let i = 0; i < types.length && !clash; i++) for (const b of types.slice(i + 1)) if (!clash && k.neverOverlap(types[i], b)) clash = [types[i], b];
-    if (clash) add(ERROR, "individual-classes", s, `is a ${P.label(iri(clash[0]))} and a ${P.label(iri(clash[1]))}, which never overlap.`);
+    if (clash) add(ERROR, "individual-classes", s, `is ${an(P.label(iri(clash[0])))} and ${an(P.label(iri(clash[1])))}, which never overlap.`);
     for (const t of types) {
-      if (never.has(t) || k.up(t).some((c) => never.has(c))) add(ERROR, "individual-classes", s, `is a ${P.label(iri(t))}, which can never have members; see that class's problem.`);
+      if (never.has(t) || k.up(t).some((c) => never.has(c))) add(ERROR, "individual-classes", s, `is ${an(P.label(iri(t)))}, which can never have members; see that class's problem.`);
     }
     const pairs = g.about(s).map(([, p, o]) => [p, o]).sort((a, b) => byString(a[0].v, b[0].v) || byString(a[1].v, b[1].v));
     for (const [pt, o] of pairs) {
@@ -842,16 +877,16 @@ function individualChecks(P, add) {
       const domains = g.objects(pt, RDFS("domain")).filter(isIri);
       if (domains.length && types.length && !domains.every((d) => mine.has(d.v))) {
         const need = domains.filter((d) => !mine.has(d.v)).map((d) => P.label(d)).join(", ");
-        add(WARNING, "individual-fit", s, `uses ${pname}, which is meant for a ${need}, but isn't one.`);
+        add(WARNING, "individual-fit", s, `uses ${pname}, which is meant for ${an(need)}, but isn't one.`);
       }
       if (kind === "object" && isIri(rng) && P.isClass(rng) && ownSet.has(o.v) && P.typesOf(o).length && !members(o).has(rng.v)) {
-        add(WARNING, "individual-fit", s, `has ${P.label(o)} as ${pname}, which links to a ${P.label(rng)}; ${P.label(o)} isn't one.`);
+        add(WARNING, "individual-fit", s, `has ${P.label(o)} as ${pname}, which links to ${an(P.label(rng))}; ${P.label(o)} isn't one.`);
       }
     }
   }
 }
 
-// -- rules that depend on a module's stage (as pipeline.Facts and stage_checks) ----------------------
+// -- what is in each module, and the rules about it ---------------------------------------------------
 
 export class Facts {
   constructor(P) {
@@ -943,6 +978,7 @@ export class Facts {
     }
     return out;
   }
+  approved(c) { return this.P.data.objects(c, ADMS + "status").some((o) => o.v === this.P.s.statuses.approved); }
   propertiesWithoutDomainOrRange(m) {
     const out = [];
     for (const s of this.properties.get(m.id)) {
@@ -954,24 +990,22 @@ export class Facts {
   }
 }
 
-function stageChecks(P, add) {
+function moduleChecks(P, add) {
   const f = new Facts(P);
   for (const m of P.s.modules) {
+    const classes = f.classes.get(m.id).length;
+    if (m.aim === "vocabulary" && classes) add(INFO, "aim-behind", iri(P.s.baseIri + m.id), `has the aim 'vocabulary' (shared words), but it has ${classes} class${classes === 1 ? "" : "es"}. Is it an ontology? Then set 'aim: ontology' in ontology.yaml.`);
     for (const c of f.circular(m)) add(WARNING, "circular-definition", c, `has a definition that uses its own name, '${f.text(c, SKOS("prefLabel"))}'. Say what kind of thing it is and what sets it apart, in other words.`);
     for (const c of f.compound(m)) add(INFO, "compound-name", c, `has a name with 'and', 'or' or '/': '${f.text(c, SKOS("prefLabel"))}'. If it covers two things, make two terms.`);
     for (const [c, alt, other] of f.synonymClashes(m)) add(WARNING, "synonym-is-other-term", c, `has the other name '${alt}', which is the name of another term, ${P.describe(other)}. Remove the other name, or merge the terms.`);
     for (const [c, h, other] of f.searchNameClashes(m)) add(WARNING, "search-name-is-other-term", c, `has the search-only name '${h}', which is a name of another term, ${P.describe(other)}. Remove the search-only name, or merge the terms.`);
-    if (P.atLeast(m, "taxonomy")) {
-      for (const c of f.singleNarrower(m)) add(INFO, "single-narrower", c, "has only one narrower term. Is the narrower term really different, or are more kinds missing?");
-      const tops = f.tops(m);
-      if (tops.length > MANY_TOP_TERMS) add(INFO, "many-top-terms", iri(P.s.baseIri + m.id), `has ${tops.length} top terms. Group them under a few broader terms, so the tree is easier to use.`);
-    }
-    if (P.atLeast(m, "thesaurus") && P.s.languages.length > 1) {
-      for (const [c, langs] of f.untranslated(m)) add(WARNING, "missing-translation", c, `has no name or definition in ${langs.join(", ")}.`);
-    }
-    if (P.atLeast(m, "ontology")) {
-      for (const [s, missing] of f.propertiesWithoutDomainOrRange(m)) add(WARNING, "property-domain-range", s, `has no ${missing.join(" and no ")}.`);
-    }
+    for (const c of f.singleNarrower(m)) add(INFO, "single-narrower", c, "has only one narrower term. Is the narrower term really different, or are more kinds missing?");
+    const tops = f.tops(m);
+    // A list without any broader term has no tree to tidy.
+    if (tops.length > MANY_TOP_TERMS && tops.length < f.terms.get(m.id).length) add(INFO, "many-top-terms", iri(P.s.baseIri + m.id), `has ${tops.length} top terms. Group them under a few broader terms, so the tree is easier to use.`);
+    // A draft may still wait for its translation; an approved term may not.
+    if (P.s.languages.length > 1) for (const [c, langs] of f.untranslated(m)) add(f.approved(c) ? WARNING : INFO, "missing-translation", c, `has no name or definition in ${langs.join(", ")}.`);
+    for (const [s, missing] of f.propertiesWithoutDomainOrRange(m)) add(WARNING, "property-domain-range", s, `has no ${missing.join(" and no ")}.`);
   }
 }
 
@@ -1159,9 +1193,14 @@ function acrossTermChecks(P, add) {
       for (const o of texts(c, p)) {
         const ws = words(o.v);
         const said = new Set();
+        // A word can be part of a longer name: "agreement" in "a framework agreement", which is a term itself.
+        const inName = ws.map(() => 0); // how many words the longest name has that each word is in
+        for (let i = 0; i < ws.length; i++) for (let n = 2; n <= 8 && i + n <= ws.length; n++) {
+          if (prefNames.has(`${o.lang || ""}\u0000${ws.slice(i, i + n).join(" ")}`)) for (let j = i; j < i + n; j++) inName[j] = Math.max(inName[j], n);
+        }
         for (let i = 0; i < ws.length; i++) {
           for (let n = 4; n >= 1; n--) {
-            if (i + n > ws.length) continue;
+            if (i + n > ws.length || inName.slice(i, i + n).every((x) => x > n)) continue;
             const phrase = ws.slice(i, i + n).join(" ");
             const to = synonyms.get(`${o.lang || ""}\u0000${phrase}`);
             if (!to || to === c.v || said.has(to)) continue;

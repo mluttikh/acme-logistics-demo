@@ -1,6 +1,6 @@
 // Small helpers for building the editor's screens: elements, messages and copies of plain data.
 
-import { iconSvg } from "./icons.js?v=131b55f900";
+import { iconSvg } from "./icons.js?v=4f20e65ae8";
 
 /** A form value as JSON, without empty texts and lists: an emptied field is no change. */
 export const sameJson = (x) => JSON.stringify(x, (k, v) => {
@@ -10,7 +10,7 @@ export const sameJson = (x) => JSON.stringify(x, (k, v) => {
 
 export const $ = (sel) => document.querySelector(sel);
 
-/** An element: h("a", { href, onclick }, "text", child, [more children]). */
+/** An element: h("a", { href, onclick }, "text", child, [more children, also in lists of lists]). */
 export function h(tag, attrs = {}, ...children) {
   const el = document.createElement(tag);
   for (const [k, v] of Object.entries(attrs || {})) {
@@ -21,7 +21,7 @@ export function h(tag, attrs = {}, ...children) {
     else if (k in el && typeof v !== "string") el[k] = v;
     else el.setAttribute(k, v === true ? "" : v);
   }
-  for (const c of children.flat()) if (c !== null && c !== undefined && c !== false) el.append(c.nodeType ? c : String(c));
+  for (const c of children.flat(Infinity)) if (c !== null && c !== undefined && c !== false) el.append(c.nodeType ? c : String(c));
   if ((tag === "input" && !NOT_TEXT.has(el.type)) || tag === "textarea") noFill(el);
   return el;
 }

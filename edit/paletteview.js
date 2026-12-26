@@ -1,21 +1,20 @@
 // The command palette (find or do), the keyboard shortcuts and the tips that teach them.
 
-import { articleHits } from "./articleparts.js?v=131b55f900";
-import { askDelete, askDeprecate, askMerge, askMoveBranch, askRename, askReplace } from "./bulkview.js?v=131b55f900";
-import { currentRows } from "./checking.js?v=131b55f900";
-import { filterRows, queryOrder, readView } from "./facets.js?v=131b55f900";
-import { rank, reason } from "./find.js?v=131b55f900";
-import { openTab } from "./inspectorview.js?v=131b55f900";
-import { newModuleDialog } from "./moduleview.js?v=131b55f900";
-import { addTerm, facetHash, go, inForm, itemHref, pageHash, readingKey, showChanges, termUrl } from "./nav.js?v=131b55f900";
-import { closeButton, dialog } from "./parts.js?v=131b55f900";
-import { compact, essentials, recentlyOpened, recentName, setDensity, setView, whatsHidden } from "./prefs.js?v=131b55f900";
-import { saveOpen } from "./saving.js?v=131b55f900";
-import { downloadSheet } from "./sheetview.js?v=131b55f900";
-import { openSidebar } from "./sidebar.js?v=131b55f900";
-import { B, canAddModule, canWrite, editor, hasOntology, module, moduleTitle, O, patterns, S, side, V, views,
-  what } from "./state.js?v=131b55f900";
-import { $, h, MAC, markActive, MOD } from "./ui.js?v=131b55f900";
+import { articleHits } from "./articleparts.js?v=4f20e65ae8";
+import { askDelete, askDeprecate, askMerge, askMoveBranch, askRename, askReplace } from "./bulkview.js?v=4f20e65ae8";
+import { currentRows } from "./checking.js?v=4f20e65ae8";
+import { filterRows, queryOrder, readView } from "./facets.js?v=4f20e65ae8";
+import { rank, reason } from "./find.js?v=4f20e65ae8";
+import { openTab } from "./inspectorview.js?v=4f20e65ae8";
+import { addTerm, facetHash, go, inForm, itemHref, pageHash, readingKey, showChanges, termUrl, newModule } from "./nav.js?v=4f20e65ae8";
+import { closeButton, dialog } from "./parts.js?v=4f20e65ae8";
+import { compact, essentials, recentlyOpened, recentName, setDensity, setView, whatsHidden } from "./prefs.js?v=4f20e65ae8";
+import { saveOpen } from "./saving.js?v=4f20e65ae8";
+import { downloadSheet } from "./sheetview.js?v=4f20e65ae8";
+import { openSidebar } from "./sidebar.js?v=4f20e65ae8";
+import { aimOf, B, canAddModule, canWrite, editor, hasOntology, module, moduleTitle, O, patterns, S, side, V, views,
+  what } from "./state.js?v=4f20e65ae8";
+import { $, h, MAC, markActive, MOD } from "./ui.js?v=4f20e65ae8";
 
 // -- command palette and keyboard shortcuts --------------------------------------------------------------
 
@@ -85,7 +84,7 @@ function actions() {
   add(`New term in ${title}, with every field`, () => go(`new=${module}`), "", canWrite, { also: "add create concept full form", rare: true });
   add(`New group of terms in ${title}`, () => go(`newgroup=${module}`), "", canWrite, { also: "add create collection skos:Collection list", rare: true });
   for (const [, { pattern: pt }] of patterns) if (pt) add(`New from a pattern: ${pt.title}`, () => go(`pattern=${encodeURIComponent(pt.id)}&in=${module}`), "", canWrite, { also: "add create template", rare: true });
-  add(`${title}: overview and stage`, () => go(`module=${module}`), "", true, { also: "module progress" });
+  add(`${title}: overview`, () => go(`module=${module}`), "", true, { also: "module progress" });
   add(`${title}: table view`, () => go(`table=${module}`), "", true, { also: "spreadsheet grid bulk many all terms list" });
   add(`${title}: board`, () => go(`board=${module}`), "", true, { also: "kanban status columns" });
   add(`${title}: match with other vocabularies`, () => go(`mapping=${module}`), "", true, { also: "mapping map link align exact close skos", rare: true });
@@ -97,7 +96,7 @@ function actions() {
   add("New class", () => go(`newclass=${module}`), "", canWrite && hasOntology(module), { also: "add create owl", rare: true });
   add("New property", () => go(`newproperty=${module}`), "", canWrite && hasOntology(module), { also: "add create relation attribute owl", rare: true });
   add("New individual", () => go(`newindividual=${module}`), "", canWrite && O.classes().length > 0, { also: "add create instance example", rare: true });
-  add(S.mode === "local" ? "New module…" : "Ask for a new module…", newModuleDialog, "", canAddModule(), { also: "add create", rare: true });
+  add(S.mode === "local" ? "New module…" : "Ask for a new module…", newModule, "", canAddModule(), { also: "add create", rare: true });
   add("Workspace: what needs doing", () => go(""), "", true, { also: "home start dashboard to do todo" });
   add("Find and filter every term, class and property", () => go("facets="), "", true, { also: "search facets list all query" });
   add("Rules for terms: how many of each field a term may have", () => go("rules"), "", true, { also: "required fields limits cardinality shapes", rare: true });
@@ -206,7 +205,7 @@ export function openPalette() {
     const items = find ? O.find(q, { limit: 6, external: false }).map((x) => ({ title: O.name(x.key), sub: `${what(O.items.get(x.key).kind)} · ${moduleTitle(O.items.get(x.key).module)}${why(x)}`, run: () => go(itemHref(x.key).slice(1)) })) : [];
     const byId = new Map(S.modules.map((m) => [m.id, m]));
     const mods = find ? rank(q, S.modules.map((m) => [m.id, [m.title], m.id, ""]), (id) => byId.get(id).title, 3).map((x) => byId.get(x.key))
-      .map((m) => ({ title: m.title, sub: `module · ${(m.stageLabel || m.stage || "").toLowerCase()}`, run: () => go(`module=${m.id}`) })) : [];
+      .map((m) => ({ title: m.title, sub: `module · ${((S.aims || {})[aimOf(m.id)] || "").toLowerCase()}`, run: () => go(`module=${m.id}`) })) : [];
     const saved = find ? rank(q, [...views].map(([p, t]) => [p, [readView(t)?.title || p], p, readView(t)?.description || ""]),
       (p) => readView(views.get(p))?.title || p, 3).map((x) => ({ title: readView(views.get(x.key))?.title || x.key, sub: "saved view", run: () => go(`view=${encodeURIComponent(x.key)}`) })) : [];
     const recent = q ? [] : recentlyOpened().slice(0, 5).map((v) => ({ title: recentName(v), sub: "opened recently", run: () => go(pageHash(v)) }));

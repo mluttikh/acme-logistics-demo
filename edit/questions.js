@@ -3,7 +3,7 @@
 // is nothing called 'dangerous goods' in the ontology yet"), and it writes the SPARQL query that answers it,
 // so a question needs no query of its own:
 //
-//   Which kinds of X are there?               X's narrower classes (or terms)
+//   Which kinds of X are there?               X's narrower classes, or else its members (or narrower terms)
 //   Which Xs are there?                       the members of X (with example data, or individuals)
 //   Which Xs P (a / an / some) Y?             members of X with a value of P that is a Y (a class, or one
 //                                             individual: Which shipments use transport mode road?)
@@ -11,11 +11,13 @@
 //
 // P is a property's name ("has carrier", or "carrier" for it). Pure: Python runs the queries
 // (pipeline.run_questions) on the vocabulary and the question's example data.
-import { NS, parse } from "./turtle.js?v=131b55f900";
-import { Graph } from "./store.js?v=131b55f900";
-import { nameIndex, longest, norm, ARTICLES } from "./testcards.js?v=131b55f900";
+import { NS, parse } from "./turtle.js?v=4f20e65ae8";
+import { Graph } from "./store.js?v=4f20e65ae8";
+import { nameIndex, longest, norm, ARTICLES } from "./testcards.js?v=4f20e65ae8";
+import { an } from "./fields.js?v=4f20e65ae8";
 
 const SUB = `<${NS.rdfs}subClassOf>`, BROADER = `<${NS.skos}broader>`, TYPE = `<${NS.rdf}type>`;
+const CONCEPT_LINK = NS.dcterms + "subject"; // from a class to the term it models
 const QUANTITY = new Set(["a", "an", "some", "the", "any"]);
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 
@@ -30,7 +32,8 @@ function exactly(ix, words, from, to, kinds) {
 const VERB = { have: ["has"], are: ["is"], do: ["does"], go: ["goes"] };
 const verbForms = (w) => [w, ...(VERB[w] || [w + "s", w + "es", w.replace(/y$/, "ies")])];
 
-/** A property at words[from..]: its own name (with its verb as after a plural), or "has <words>" for it.
+/** A property at words[from..]: its own name (with its verb as after a plural), "has <words>" for it, or without
+ * the "are" that a sentence needs ("beans are grown in Huila", for the property "grown in").
  * {iri, end} or null. */
 function property(ix, words, from, to = words.length) {
   let own = null;
@@ -45,6 +48,7 @@ function property(ix, words, from, to = words.length) {
     const hit = (ix.names.get(["has", ...words.slice(from, end)].join(" ")) || []).find((x) => x.kind === "property");
     if (hit) has = { ...hit, end };
   }
+  if (!own && !has && ["are", "is"].includes(words[from])) return property(ix, words, from + 1, to);
   return !own ? has : !has ? own : own.end >= has.end ? own : has;
 }
 
@@ -71,8 +75,7 @@ export function readQuestion(g, text, ix = nameIndex(g)) {
     if (to > 3) {
       const x = exactly(ix, words, 3, to, ["class", "term"]);
       if (!x) return out("kinds", "", false, [nothing(3, to)]);
-      const q = x.kind === "class" ? `SELECT DISTINCT ?kind WHERE { ?kind ${SUB}+ <${x.iri}> }` : `SELECT DISTINCT ?kind WHERE { ?kind ${BROADER}+ <${x.iri}> }`;
-      return out("kinds", q, false);
+      return out("kinds", `SELECT DISTINCT ?kind WHERE { ?kind ${kindsOf(g, x)} }`, false);
     }
   }
   // What is the P of a X?
@@ -112,6 +115,17 @@ export function readQuestion(g, text, ix = nameIndex(g)) {
   return { form: null };
 }
 
+/** How to find the kinds of x: a class's narrower classes. A class without them can have its kinds as members (Procedure
+ * type: open, restricted), or only as the narrower terms of the term it models. */
+function kindsOf(g, { iri: x, kind }) {
+  if (kind !== "class") return `${BROADER}+ <${x}>`;
+  const node = { t: "iri", v: x };
+  if (g.subjects(NS.rdfs + "subClassOf", node).some((s) => s.t === "iri")) return `${SUB}+ <${x}>`;
+  if (g.subjects(NS.rdf + "type", node).length) return `${TYPE} <${x}>`;
+  const term = g.objects(node, CONCEPT_LINK).find((t) => g.subjects(NS.skos + "broader", t).length);
+  return term ? `${BROADER}+ <${term.v}>` : `${SUB}+ <${x}>`;
+}
+
 /** Notes when a property's domain doesn't fit the class it is asked of. */
 function fits(g, ix, p, x) {
   const domains = g.objects({ t: "iri", v: p }, NS.rdfs + "domain").filter((o) => o.t === "iri").map((o) => o.v);
@@ -126,7 +140,6 @@ function fits(g, ix, p, x) {
   const name = (v) => ix.label.get(v) || v.split(/[/#]/).pop();
   return [`${cap(name(p))} is for ${domains.map(name).join(" and ")}, not ${name(x)}: nothing says ${an(name(x))} has it.`];
 }
-const an = (n) => (/^[aeiou]/i.test(n) ? "an " : "a ") + n;
 
 /** Read questions against the project's files ({path: Turtle}): [readQuestion(text)] in order. */
 export function readQuestions({ files, questions }) {

@@ -3,17 +3,17 @@
 // one term per file, only skos:broader stored, skos:topConceptOf when a term has no broader term,
 // status as an ADMS status, owl:deprecated true for deprecated terms.
 
-import { NS, iri, lit, parse, serialize, prefixesFor, termKey, compareStrings } from "./turtle.js?v=131b55f900";
-import { Graph, Lookup } from "./store.js?v=131b55f900";
-import { FIELDS, changed, withArticle } from "./fields.js?v=131b55f900";
-import { rank } from "./find.js?v=131b55f900";
-import { NOTATION, codesFrom, codeLiteral, codeSystems, systemOf, systemName } from "./codes.js?v=131b55f900";
-import { LIMITS, length, injection } from "./usage.js?v=131b55f900";
-import { writingProblems } from "./writing.js?v=131b55f900";
-import { ALLOWED } from "./aiready.js?v=131b55f900";
-import { MAX_EXPERTS, handle as expertHandle, iriOf as expertIri } from "./experts.js?v=131b55f900";
-import { termRules } from "./termrules.js?v=131b55f900";
-import { GROUP, ORDERED_GROUP, MEMBER, MEMBER_LIST, describeGroup, applyGroup, setMember, replaceMember } from "./groups.js?v=131b55f900";
+import { NS, iri, lit, parse, serialize, prefixesFor, termKey, compareStrings } from "./turtle.js?v=4f20e65ae8";
+import { Graph, Lookup } from "./store.js?v=4f20e65ae8";
+import { FIELDS, changed, withArticle } from "./fields.js?v=4f20e65ae8";
+import { rank } from "./find.js?v=4f20e65ae8";
+import { NOTATION, codesFrom, codeLiteral, codeSystems, systemOf, systemName } from "./codes.js?v=4f20e65ae8";
+import { LIMITS, length, injection } from "./usage.js?v=4f20e65ae8";
+import { writingProblems } from "./writing.js?v=4f20e65ae8";
+import { ALLOWED } from "./aiready.js?v=4f20e65ae8";
+import { MAX_EXPERTS, handle as expertHandle, iriOf as expertIri } from "./experts.js?v=4f20e65ae8";
+import { termRules } from "./termrules.js?v=4f20e65ae8";
+import { GROUP, ORDERED_GROUP, MEMBER, MEMBER_LIST, describeGroup, applyGroup, setMember, replaceMember } from "./groups.js?v=4f20e65ae8";
 
 const SKOS = (n) => NS.skos + n;
 const RDF_TYPE = NS.rdf + "type";
@@ -502,8 +502,8 @@ export class Vocabulary {
     const m = this.s.modules.find((x) => x.id === moduleId);
     if (m.layout === "by-letter") {
       // the same rule as Module.term_file in Python
-      const first = id.slice(0, 1).toLowerCase();
-      return `${m.path}/${/^[a-z0-9]$/.test(first) ? first : "_"}/${id}.ttl`;
+      const folders = [...id.slice(0, m.letters ?? 1).toLowerCase()].map((c) => (/^[a-z0-9]$/.test(c) ? c : "_"));
+      return `${m.path}/${folders.join("/") || "_"}/${id}.ttl`;
     }
     return `${m.path}/${id}.ttl`;
   }

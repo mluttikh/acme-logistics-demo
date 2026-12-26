@@ -43,7 +43,9 @@
   "https://example.org/acme/def/ontology/Pallet",
   "https://example.org/acme/def/ontology/Parcel"
  ],
+ "follows": [],
  "disjoint": [],
+ "inheritedDisjoint": [],
  "disjointSiblings": [],
  "rules": [],
  "inheritedRules": [],

@@ -4,5 +4,5 @@ Class in Shipping, approved. Page: https://mluttikh.github.io/acme-logistics-dem
 
 A person or organisation that plays a role in a shipment.
 
-- Every Party is a Agent.
+- Every Party is an Agent.
 - It has 3 narrower classes: Carrier, Consignee and Shipper.

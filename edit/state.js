@@ -2,7 +2,7 @@
 // what it uses, so its imports say what it depends on. An import is live: `V` is always the vocabulary as it is now.
 // Only setState, at the end, changes which one it is. Below the state are short questions about it.
 
-import { readAnswers, sourceOf } from "./answers.js?v=131b55f900";
+import { readAnswers, sourceOf } from "./answers.js?v=4f20e65ae8";
 
 /** The settings (settings.json). @type {import("./project-data").EditorSettings} */
 export let S = null;
@@ -38,6 +38,7 @@ export let changed = new Map(); // path -> status, files changed in this session
 export let snapshotFiles = new Map(); // path -> text, the files as the editor started from them
 /** @type {Map<string, string>} */
 export let views = new Map(); // path -> text: the saved views (views/*.json)
+export let guideFiles = new Map(); // path -> text: the guide's questions answered with a no (guideanswers.js)
 /** @type {Map<string, any>} */
 export let patterns = new Map(); // patterns/<id>.yaml -> {pattern, problems} (patterns.js)
 /** @type {any[]} */
@@ -83,18 +84,18 @@ export function standing(iri) {
   }
   return "";
 }
+/** Keep the text of a file of the guide's answers, or null when it is gone: the guide is worked out again. */
+export function setGuideFile(path, text) {
+  if (text === null) guideFiles.delete(path); else guideFiles.set(path, text);
+  checksRun = null;
+}
 export const isViewPath = (p) => /^views\/[a-z0-9][a-z0-9-]*\.json$/.test(p);
 
-// A module's stage (ontology.yaml) decides what the forms offer: a vocabulary has names and definitions,
-// a taxonomy adds the hierarchy, a thesaurus related terms and links, an ontology classes and properties.
-// A field that already has a value is always shown, so nothing in a file is hidden.
-export const STAGE_ORDER = ["vocabulary", "metadata", "taxonomy", "thesaurus", "ontology", "knowledge-graph"];
-export function atStage(id, stage) {
-  const m = moduleOf(id);
-  return STAGE_ORDER.indexOf(m.stage || "ontology") >= STAGE_ORDER.indexOf(stage);
-}
-/** Whether a module has an ontology to edit: from the ontology stage, or when it has classes anyway. */
-export const hasOntology = (id) => atStage(id, "ontology") || O.classes(id).length > 0 || O.properties(id).length > 0;
+const modelled = (id) => O.classes(id).length > 0 || O.properties(id).length > 0;
+/** What a module is for: "vocabulary" (shared words) or "ontology". Not set in ontology.yaml: its contents tell. */
+export const aimOf = (id) => moduleOf(id).aim || (modelled(id) ? "ontology" : "vocabulary");
+/** Whether a module has an ontology to edit: that is its aim, or it has classes or properties anyway. */
+export const hasOntology = (id) => aimOf(id) === "ontology" || modelled(id);
 
 export const isDirty = () => !!(editor && editor.dirty);
 /** Whether Save can go on to submitting: on GitHub, with changes not yet submitted. */
@@ -122,6 +123,7 @@ const SET = {
   changed: (x) => { changed = x; },
   snapshotFiles: (x) => { snapshotFiles = x; },
   views: (x) => { views = x; },
+  guideFiles: (x) => { guideFiles = x; },
   patterns: (x) => { patterns = x; },
   testCards: (x) => { testCards = x; },
   dataUse: (x) => { dataUse = x; },

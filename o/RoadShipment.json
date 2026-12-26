@@ -41,7 +41,9 @@
   "https://example.org/acme/def/ontology/Shipment"
  ],
  "subclasses": [],
+ "follows": [],
  "disjoint": [],
+ "inheritedDisjoint": [],
  "disjointSiblings": [],
  "rules": [],
  "inheritedRules": [

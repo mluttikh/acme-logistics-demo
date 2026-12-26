@@ -1,17 +1,17 @@
 // The parts forms are made of: chips, lists of texts, sources, notes, examples and the picker of terms or classes.
 
-import { oneSided, whereWords } from "./contrasts.js?v=131b55f900";
-import { fieldNamed, TITLES } from "./fields.js?v=131b55f900";
-import { markDirty } from "./formview.js?v=131b55f900";
-import { peek } from "./inspectorview.js?v=131b55f900";
-import { isWebAddress, LINK_KINDS, textsOf } from "./model.js?v=131b55f900";
-import { addTerm, itemHref } from "./nav.js?v=131b55f900";
-import { KIND_NAMES } from "./ontology.js?v=131b55f900";
-import { termTexts } from "./page.js?v=131b55f900";
-import { atStage, canWrite, editor, langName, moduleTitle, O, S, V } from "./state.js?v=131b55f900";
-import { NS } from "./turtle.js?v=131b55f900";
-import { h, markActive } from "./ui.js?v=131b55f900";
-import { length, LIMITS } from "./usage.js?v=131b55f900";
+import { oneSided, whereWords } from "./contrasts.js?v=4f20e65ae8";
+import { fieldNamed, TITLES } from "./fields.js?v=4f20e65ae8";
+import { markDirty } from "./formview.js?v=4f20e65ae8";
+import { peek } from "./inspectorview.js?v=4f20e65ae8";
+import { isWebAddress, LINK_KINDS, textsOf } from "./model.js?v=4f20e65ae8";
+import { addTerm, itemHref } from "./nav.js?v=4f20e65ae8";
+import { KIND_NAMES } from "./ontology.js?v=4f20e65ae8";
+import { termTexts } from "./page.js?v=4f20e65ae8";
+import { canWrite, editor, langName, moduleTitle, O, S, V } from "./state.js?v=4f20e65ae8";
+import { NS } from "./turtle.js?v=4f20e65ae8";
+import { h, markActive } from "./ui.js?v=4f20e65ae8";
+import { length, LIMITS } from "./usage.js?v=4f20e65ae8";
 
 /** The usage rules of a term in one language: one text each, with its length, and patterns to start from. */
 const USAGE_PATTERNS = [
@@ -48,14 +48,13 @@ const NOTE_KINDS = [
   ["editorialNote", "Questions and to-dos for the people who keep the vocabulary. Shown here and in reviews, not on the website."],
 ].map(([id, hint]) => [fieldNamed(id).form, TITLES[id], fieldNamed(id).one, hint]);
 
-/** The Notes section of a term's form: history notes (from the thesaurus stage, or when it has some), notes,
+/** The Notes section of a term's form: history notes, notes,
  * notes for editors, and its change notes, read-only (Git records changes; the file keeps them). */
 export function notesSection(form, lang, ro) {
   const changes = form.changeNotes || [];
   const fields = NOTE_KINDS.map(([key, title, what, hint]) => {
     const has = (form[key][lang] || []).length > 0;
     if (ro && !has) return null;
-    if (key === "history" && !has && !atStage(form.module, "thesaurus")) return null;
     return h("div", { class: "ed-field", dataset: { field: key } }, h("span", {}, title), h("span", { class: "ed-hint" }, hint),
       textList(form, key, lang, ro, { what }));
   });

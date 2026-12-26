@@ -1,12 +1,12 @@
 // Mapping: the module's terms next to another vocabulary, to say which mean the same (lookup.js).
 
-import { lookupOutside, lookupSources, mappingPlan, MATCH_KINDS, matchesOf, suggestLocal } from "./lookup.js?v=131b55f900";
-import { isWebAddress } from "./model.js?v=131b55f900";
-import { go, renderTree } from "./nav.js?v=131b55f900";
-import { plural } from "./parts.js?v=131b55f900";
-import { commitAll } from "./saving.js?v=131b55f900";
-import { canWrite, lastHash, moduleTitle, O, S, setState, V } from "./state.js?v=131b55f900";
-import { $, h } from "./ui.js?v=131b55f900";
+import { lookupOutside, lookupSources, mappingPlan, MATCH_KINDS, matchesOf, suggestLocal } from "./lookup.js?v=4f20e65ae8";
+import { isWebAddress } from "./model.js?v=4f20e65ae8";
+import { go, renderTree } from "./nav.js?v=4f20e65ae8";
+import { plural } from "./parts.js?v=4f20e65ae8";
+import { commitAll } from "./saving.js?v=4f20e65ae8";
+import { canWrite, lastHash, moduleTitle, O, S, setState, V } from "./state.js?v=4f20e65ae8";
+import { $, h } from "./ui.js?v=4f20e65ae8";
 
 // -- mapping: the module's terms next to another vocabulary -------------------------------------------
 
@@ -76,6 +76,7 @@ export function renderMapping(moduleId, sourceId) {
     else if (!found.length) suggestions = h("span", { class: "muted small" }, src.kind === "local" ? "No similar names." : "Nothing found.");
     else suggestions = h("ul", { class: "ed-map-found" }, found.filter((r) => !linked.has(r.iri)).map((r) => h("li", {},
       h("a", { href: isWebAddress(r.iri) ? r.iri : null, target: "_blank", rel: "noopener", title: r.description || null }, r.label),
+      r.id ? h("span", { class: "muted small" }, ` ${r.id}`) : null,
       r.description ? h("span", { class: "muted small" }, ` · ${r.description.length > 90 ? r.description.slice(0, 88) + "…" : r.description}`) : null,
       ro ? null : h("span", { class: "ed-map-kinds" }, MATCH_KINDS.slice(0, 3).map((k) => h("button", { class: "ed-btn small", type: "button",
         title: `${V.label(t)}: ${k.label.toLowerCase()} ${r.label}`, onclick: () => add(t, k.iri, r.iri) }, k.label.replace(" match", "")))))));

@@ -1,17 +1,16 @@
 // The Workspace: the Inbox (inbox.js) in fixed sections, what else waits for a decision, the checks' findings as
 // Suggestions, and Your work beside them.
 
-import { articleTodo, staleKnown } from "./articleparts.js?v=131b55f900";
-import { currentRows, loadRules, projectChecks } from "./checking.js?v=131b55f900";
-import { queues } from "./facets.js?v=131b55f900";
-import { drawSavedViews } from "./facetsview.js?v=131b55f900";
-import { asksCount, inboxItems, notInInbox, stillOpen } from "./inbox.js?v=131b55f900";
-import { newModuleDialog } from "./moduleview.js?v=131b55f900";
-import { facetHash, pageHash, renderTree } from "./nav.js?v=131b55f900";
-import { cantCheck, helpLink, whyLink } from "./parts.js?v=131b55f900";
-import { recentlyOpened, recentName, viewSwitch } from "./prefs.js?v=131b55f900";
-import { B, canAddModule, checksRun, feedbackAll, lastHash, moduleTitle, O, S, V, what } from "./state.js?v=131b55f900";
-import { $, day, h, toast } from "./ui.js?v=131b55f900";
+import { articleTodo, staleKnown } from "./articleparts.js?v=4f20e65ae8";
+import { currentRows, loadRules, projectChecks } from "./checking.js?v=4f20e65ae8";
+import { queues } from "./facets.js?v=4f20e65ae8";
+import { drawSavedViews } from "./facetsview.js?v=4f20e65ae8";
+import { asksCount, inboxItems, notInInbox, stillOpen } from "./inbox.js?v=4f20e65ae8";
+import { facetHash, pageHash, renderTree, newModule } from "./nav.js?v=4f20e65ae8";
+import { cantCheck, helpLink, whyLink } from "./parts.js?v=4f20e65ae8";
+import { recentlyOpened, recentName, viewSwitch } from "./prefs.js?v=4f20e65ae8";
+import { aimOf, B, canAddModule, checksRun, feedbackAll, lastHash, moduleTitle, O, S, V, what } from "./state.js?v=4f20e65ae8";
+import { $, day, h, toast } from "./ui.js?v=4f20e65ae8";
 
 /** On the Workspace: the terms and classes opened last, if any. */
 function recentSection() {
@@ -123,8 +122,8 @@ export function renderInbox() {
         S.modules.length > 8 ? h("input", { type: "search", class: "module-filter", placeholder: `Filter the ${S.modules.length} modules…`, "aria-label": "Filter the modules",
           oninput: (e) => { const q = e.target.value.trim().toLowerCase(); for (const c of e.target.nextElementSibling.children) c.hidden = !!q && !c.textContent.toLowerCase().includes(q); } }) : null,
         h("ul", { class: "ed-ws-modules" }, S.modules.map((m) => h("li", {}, h("a", { href: `#module=${m.id}` }, m.title),
-          h("small", { class: "muted" }, ` · ${m.stageLabel ? m.stageLabel.toLowerCase() + ", " : ""}${counts[m.id] || 0} terms${O.classes(m.id).length ? `, ${O.classes(m.id).length} classes` : ""}${m.steward ? ` · ${m.steward}` : ""}`)))),
-        canAddModule() ? h("p", {}, h("button", { type: "button", class: "ed-btn link", onclick: newModuleDialog }, S.mode === "local" ? "+ New module" : "+ Ask for a new module")) : null,
+          h("small", { class: "muted" }, ` · ${S.aims ? S.aims[aimOf(m.id)].toLowerCase() + ", " : ""}${counts[m.id] || 0} terms${O.classes(m.id).length ? `, ${O.classes(m.id).length} classes` : ""}${m.steward ? ` · ${m.steward}` : ""}`)))),
+        canAddModule() ? h("p", {}, h("button", { type: "button", class: "ed-btn link", onclick: newModule }, S.mode === "local" ? "+ New module" : "+ Ask for a new module")) : null,
         h("h3", {}, "View"), viewSwitch(),
         h("p", { class: "small" }, h("a", { href: "#rules" }, "Rules for terms"), ": how many of each field a term may have.")))));
   drawSavedViews(saved, currentRows(checksRun && checksRun.version === V.version && checksRun.done ? checksRun.done : null));

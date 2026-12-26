@@ -2,7 +2,7 @@
 // service involved), and, only if the project switched them on (lookups in ontology.yaml), Wikidata and
 // Skosmos vocabularies. Those receive the name being looked up, and only when someone clicks.
 
-import { NS, iri } from "./turtle.js?v=131b55f900";
+import { NS, iri } from "./turtle.js?v=4f20e65ae8";
 
 const SKOS = (n) => NS.skos + n;
 export const MATCH_KINDS = [
@@ -53,7 +53,7 @@ export function suggestLocal(O, prefix, names, { limit = 5, max = 0.5 } = {}) {
     if (e.source !== prefix || (e.kind !== "concept" && e.kind !== "class")) continue;
     const id = e.iri.split(/[/#]/).pop();
     const d = Math.min(...names.flatMap((n) => [nameDistance(n, e.label), nameDistance(n, id)]));
-    if (d <= max) hits.push({ iri: e.iri, label: e.label, description: e.definition, score: d, kind: e.kind });
+    if (d <= max) hits.push({ iri: e.iri, label: e.label, ...(e.code ? { id: e.code } : {}), description: e.definition, score: d, kind: e.kind });
   }
   hits.sort((x, y) => x.score - y.score || (x.label < y.label ? -1 : x.label > y.label ? 1 : 0));
   return hits.slice(0, limit);

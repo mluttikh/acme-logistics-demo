@@ -45,7 +45,9 @@
   "https://example.org/acme/def/ontology/Consignee",
   "https://example.org/acme/def/ontology/Shipper"
  ],
+ "follows": [],
  "disjoint": [],
+ "inheritedDisjoint": [],
  "disjointSiblings": [],
  "rules": [],
  "inheritedRules": [],
@@ -66,7 +68,7 @@
  "summary": [
   {
    "aspect": "is",
-   "text": "Every Party is a Agent."
+   "text": "Every Party is an Agent."
   },
   {
    "aspect": "has",

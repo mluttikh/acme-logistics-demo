@@ -45,10 +45,12 @@
   "https://example.org/acme/def/ontology/ShippingUnit"
  ],
  "subclasses": [],
+ "follows": [],
  "disjoint": [
   "https://example.org/acme/def/ontology/Container",
   "https://example.org/acme/def/ontology/Parcel"
  ],
+ "inheritedDisjoint": [],
  "disjointSiblings": [
   "https://example.org/acme/def/ontology/Container",
   "https://example.org/acme/def/ontology/Parcel"

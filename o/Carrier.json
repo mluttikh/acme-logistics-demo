@@ -45,7 +45,9 @@
   "https://example.org/acme/def/ontology/Party"
  ],
  "subclasses": [],
+ "follows": [],
  "disjoint": [],
+ "inheritedDisjoint": [],
  "disjointSiblings": [],
  "rules": [],
  "inheritedRules": [],

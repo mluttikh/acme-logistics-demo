@@ -1,6 +1,6 @@
 // A sheet of terms (sheet.js) as a file: Excel (.xlsx) or CSV, written and read in the browser. Python has its own
 // (spreadsheet.py), and tests/test_spreadsheet.py has each read what the other wrote.
-import { VERSION } from "./sheet.js?v=131b55f900";
+import { VERSION } from "./sheet.js?v=4f20e65ae8";
 
 // -- CSV ------------------------------------------------------------------------------------------------
 
@@ -131,7 +131,7 @@ function colName(n) {
 }
 const colIndex = (ref) => [...ref.match(/^[A-Z]+/)[0]].reduce((n, ch) => n * 26 + ch.charCodeAt(0) - 64, 0) - 1;
 
-const WIDTHS = { id: 18, label: 24, synonyms: 24, search_names: 20, definition: 60, examples: 40, scope_note: 40, usage_rules: 60, codes: 22, broader: 22, related: 22, status: 12, replaced_by: 18, see_also: 30, experts: 22, note: 40, history_note: 40, editorial_note: 40, sources: 40, module: 14, [VERSION]: 10 };
+const WIDTHS = { id: 18, label: 24, synonyms: 24, search_names: 20, definition: 60, examples: 40, scope_note: 40, usage_rules: 60, codes: 22, broader: 22, related: 22, status: 12, replaced_by: 18, see_also: 30, experts: 22, note: 40, history_note: 40, editorial_note: 40, sources: 40, groups: 24, exact_match: 30, close_match: 30, broad_match: 30, narrow_match: 30, related_match: 30, module: 14, [VERSION]: 10 };
 const STYLES = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n' +
   '<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' +
   '<fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts>' +

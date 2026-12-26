@@ -1,20 +1,21 @@
 // The website's entity pages, made with the editor's own page (page.js) when the site is built: termloom
 // build calls load() once with the project, then render() for the pages, a few hundred at a time (engine.py).
 
-import { neighbours as agentNeighbours, search as agentSearch } from "./agent.js?v=131b55f900";
-import { articlesFor, curieOf, moduleOfArticle } from "./articleindex.js?v=131b55f900";
-import { articleText, indexArticles, renderArticle } from "./articles.js?v=131b55f900";
-import { beforeModel, changesBetween } from "./compare.js?v=131b55f900";
-import { similarNames } from "./duplicates.js?v=131b55f900";
-import { rank } from "./find.js?v=131b55f900";
-import { BAND, edgesOf, lensFigure, lensLayout, lensMermaid, lensModel, lensSvgFile } from "./lens.js?v=131b55f900";
-import { mapData, mapTree } from "./map.js?v=131b55f900";
-import { Vocabulary } from "./model.js?v=131b55f900";
-import { networkData, networkGraph, networkLayout } from "./network.js?v=131b55f900";
-import { Ontology } from "./ontology.js?v=131b55f900";
-import { entity, entityJson, entityText, nameOf, pageHtml } from "./page.js?v=131b55f900";
-import { toJsonLd } from "./turtle.js?v=131b55f900";
-import { injection, withhold } from "./usage.js?v=131b55f900";
+import { neighbours as agentNeighbours, search as agentSearch } from "./agent.js?v=4f20e65ae8";
+import { articlesFor, curieOf, moduleOfArticle } from "./articleindex.js?v=4f20e65ae8";
+import { articleText, indexArticles, renderArticle } from "./articles.js?v=4f20e65ae8";
+import { beforeModel, changesBetween } from "./compare.js?v=4f20e65ae8";
+import { similarNames } from "./duplicates.js?v=4f20e65ae8";
+import { rank } from "./find.js?v=4f20e65ae8";
+import { BAND, edgesOf, lensLayout, lensMermaid, lensModel, lensSvgFile } from "./lens.js?v=4f20e65ae8";
+import { lensFigure } from "./lenspage.js?v=4f20e65ae8";
+import { mapData, mapTree } from "./map.js?v=4f20e65ae8";
+import { Vocabulary } from "./model.js?v=4f20e65ae8";
+import { networkData, networkGraph, networkLayout } from "./network.js?v=4f20e65ae8";
+import { Ontology } from "./ontology.js?v=4f20e65ae8";
+import { entity, entityJson, entityText, nameOf, pageHtml } from "./page.js?v=4f20e65ae8";
+import { toJsonLd } from "./turtle.js?v=4f20e65ae8";
+import { injection, withhold } from "./usage.js?v=4f20e65ae8";
 
 let V = null, O = null, urls = {}, site = "", diff = null, provenance = [], chats = [];
 // The articles (articles.js): {index, texts: {path: text}, url: {id: "a/x.html"}, assets: {path: "a/x.png"},

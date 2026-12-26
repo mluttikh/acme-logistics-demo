@@ -1,13 +1,14 @@
 // Saving, and what you changed: the save state of the open form, your changes compared with the official version, and
 // saving many files at once.
 
-import { blobSha, ConflictError } from "./backends.js?v=131b55f900";
-import { reportChecks, statusChecks } from "./checking.js?v=131b55f900";
-import { beforeModel, changesBetween } from "./compare.js?v=131b55f900";
-import { renderTree, route, showChanges } from "./nav.js?v=131b55f900";
-import { DOCS, HELP } from "./parts.js?v=131b55f900";
-import { B, changed, editor, isDirty, O, S, setState, splitSave, V, views, what } from "./state.js?v=131b55f900";
-import { $, failed, h, notice, toast } from "./ui.js?v=131b55f900";
+import { blobSha, ConflictError } from "./backends.js?v=4f20e65ae8";
+import { reportChecks, statusChecks } from "./checking.js?v=4f20e65ae8";
+import { beforeModel, changesBetween } from "./compare.js?v=4f20e65ae8";
+import { renderTree, route, showChanges } from "./nav.js?v=4f20e65ae8";
+import { DOCS, HELP } from "./parts.js?v=4f20e65ae8";
+import { B, changed, editor, guideFiles, isDirty, O, S, setGuideFile, setState, splitSave, V, views, what } from "./state.js?v=4f20e65ae8";
+import { isGuidePath } from "./guideanswers.js?v=4f20e65ae8";
+import { $, failed, h, notice, toast } from "./ui.js?v=4f20e65ae8";
 
 /** Diff mode: the project as it officially is (your changed files as the backend has them officially) and
  * what your changes do to each entity: {before, changes}, or null without changes. The official files are
@@ -190,10 +191,10 @@ export function saveFirst() {
 export async function commitAll(changes, message, done) {
   const dlg = $("#ed-dialog");
   try {
-    const before = (p) => (V.files.has(p) ? V.files.get(p).text : views.has(p) ? views.get(p) : null);
+    const before = (p) => (V.files.has(p) ? V.files.get(p).text : views.has(p) ? views.get(p) : guideFiles.has(p) ? guideFiles.get(p) : null);
     const withSha = await Promise.all(changes.map(async (c) => ({ ...c, sha: before(c.path) !== null ? await blobSha(before(c.path)) : null })));
     await B.commit(withSha, message);
-    for (const c of withSha) if (views.has(c.path)) views.set(c.path, c.text); else V.setFile(c.path, c.text);
+    for (const c of withSha) if (views.has(c.path)) views.set(c.path, c.text); else if (isGuidePath(c.path)) setGuideFile(c.path, c.text); else V.setFile(c.path, c.text);
     dlg.close();
     await refreshChanges();
     toast(done);

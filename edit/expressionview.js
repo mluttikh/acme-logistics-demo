@@ -1,13 +1,14 @@
 // The class-expression builder: a rule or full definition in words or as text (expressions.js), and the checks on
 // data (shapes.js) and inherited rules beside it.
 
-import { ExpressionError, expressionWords, facetDatatype, onlyAlone } from "./expressions.js?v=131b55f900";
-import { markDirty } from "./formview.js?v=131b55f900";
-import { SEVERITIES } from "./shapes.js?v=131b55f900";
-import { editor, O, S, SHP } from "./state.js?v=131b55f900";
-import { NS } from "./turtle.js?v=131b55f900";
-import { h, markActive, toast } from "./ui.js?v=131b55f900";
-import { picker, SOURCES } from "./widgets.js?v=131b55f900";
+import { ExpressionError, expressionWords, facetDatatype, onlyAlone } from "./expressions.js?v=4f20e65ae8";
+import { markDirty } from "./formview.js?v=4f20e65ae8";
+import { SEVERITIES } from "./shapes.js?v=4f20e65ae8";
+import { editor, O, S, SHP } from "./state.js?v=4f20e65ae8";
+import { NS } from "./turtle.js?v=4f20e65ae8";
+import { h, markActive, toast } from "./ui.js?v=4f20e65ae8";
+import { picker, SOURCES } from "./widgets.js?v=4f20e65ae8";
+import { an } from "./fields.js?v=4f20e65ae8";
 
 const HOW = { some: "at least one", only: "only", exactly: "exactly", min: "at least", max: "at most" };
 
@@ -265,7 +266,7 @@ export function checksSection(form, ro, name) {
   draw();
   const where = form.checks.path || `${SHP.dirs[0]}/${editor.id || "…"}.ttl`;
   return h("section", { class: "ed-section" }, h("h2", {}, "Checks on data (SHACL)"),
-    h("p", { class: "ed-hint" }, `What data about a ${name || "member"} must contain to be accepted, for example "tracking number: exactly 1, text". `
+    h("p", { class: "ed-hint" }, `What data about ${an(name || "member")} must contain to be accepted, for example "tracking number: exactly 1, text". `
       + `Rules say what is true; checks catch mistakes in data. They are SHACL rules, saved in ${where}.`),
     box,
     ro ? null : h("div", { class: "ed-actions-inline" },

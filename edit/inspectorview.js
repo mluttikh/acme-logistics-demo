@@ -1,15 +1,15 @@
 // The panel beside a term, class or individual: its checks, open feedback, proposals and history; and what a form
 // says about its changes (the version pill, Show changes).
 
-import { projectChecks } from "./checking.js?v=131b55f900";
-import { changed as changedWords, FIELDS } from "./fields.js?v=131b55f900";
-import { pageCtx, pageHash, readLink } from "./nav.js?v=131b55f900";
-import { entity, historyHtml, pageHtml, sourceHtml, statusBadge } from "./page.js?v=131b55f900";
-import { kindLine, whyLink } from "./parts.js?v=131b55f900";
-import { essentials } from "./prefs.js?v=131b55f900";
-import { changesNow, officially, versionState } from "./saving.js?v=131b55f900";
-import { B, changed, editor, feedback, moduleOf, moduleTitle, O, S, V } from "./state.js?v=131b55f900";
-import { $, day, h, plainError, sameJson, wireCopy } from "./ui.js?v=131b55f900";
+import { projectChecks } from "./checking.js?v=4f20e65ae8";
+import { changed as changedWords, FIELDS } from "./fields.js?v=4f20e65ae8";
+import { pageCtx, pageHash, readLink } from "./nav.js?v=4f20e65ae8";
+import { entity, historyHtml, pageHtml, sourceHtml, statusBadge } from "./page.js?v=4f20e65ae8";
+import { kindLine, whyLink } from "./parts.js?v=4f20e65ae8";
+import { essentials } from "./prefs.js?v=4f20e65ae8";
+import { changesNow, officially, versionState } from "./saving.js?v=4f20e65ae8";
+import { B, changed, editor, feedback, moduleOf, moduleTitle, O, S, V } from "./state.js?v=4f20e65ae8";
+import { $, day, h, plainError, sameJson, wireCopy } from "./ui.js?v=4f20e65ae8";
 
 // -- history ------------------------------------------------------------------------------------------
 
@@ -47,17 +47,17 @@ export function renderInspector(v, path, { form = false } = {}) {
   const was = !box.hidden;
   box.hidden = !show;
   document.body.classList.toggle("ed-has-inspector", show);
-  if (show !== was) window.dispatchEvent(new Event("resize"));
-  if (!show) return;
   let closed = false;
   try { closed = localStorage.getItem(INSPECTOR_KEY) === "closed"; } catch { /* private mode */ }
+  document.body.classList.toggle("ed-previewing", form && !closed); // also when it goes: the page gets its width back
+  if (show !== was) window.dispatchEvent(new Event("resize"));
+  if (!show) return;
   document.body.classList.toggle("ed-inspector-closed", closed);
   const toggle = (open) => {
     try { if (open) localStorage.removeItem(INSPECTOR_KEY); else localStorage.setItem(INSPECTOR_KEY, "closed"); } catch { /* private mode */ }
     renderInspector(v, path, { form });
     box.querySelector("button")?.focus();
   };
-  document.body.classList.toggle("ed-previewing", form && !closed);
   if (closed) {
     box.replaceChildren(h("button", { type: "button", class: "ed-insp-open", "aria-expanded": "false", onclick: () => toggle(true) }, !form ? "Checks, feedback and history" : v ? "Page, checks, feedback and history" : "Page"));
     if (form) editor.drawLive?.(); // "In short" is on the form again

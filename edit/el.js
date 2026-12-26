@@ -9,7 +9,9 @@
 //
 // Each derived fact remembers the rule and the statements it came from, so why(x, y) gives the statements
 // that make it so, in order, as sentences: the first derivation found, which is usually the shortest.
-import { NS, compareStrings } from "./turtle.js?v=131b55f900";
+import { classIndex } from "./ontology.js?v=4f20e65ae8";
+import { NS, compareStrings } from "./turtle.js?v=4f20e65ae8";
+import { an } from "./fields.js?v=4f20e65ae8";
 
 const OWL = (n) => NS.owl + n;
 const RDFS = (n) => NS.rdfs + n;
@@ -17,7 +19,6 @@ const RDF_TYPE = NS.rdf + "type";
 const TOP = 0, BOT = 1;
 const named = (t) => t && t.t === "iri";
 const node = (v) => ({ t: "iri", v });
-const an = (n) => (/^[aeiou]/i.test(n) ? "an " : "a ") + n;
 const SKIP_TYPES = new Set([OWL("NamedIndividual"), OWL("Class"), RDFS("Class"), OWL("Restriction"), OWL("ObjectProperty"),
   OWL("DatatypeProperty"), OWL("AnnotationProperty"), OWL("Ontology"), OWL("AllDisjointClasses"), NS.skos + "Concept",
   NS.skos + "ConceptScheme", OWL("TransitiveProperty"), OWL("FunctionalProperty"), OWL("InverseFunctionalProperty"),
@@ -436,4 +437,16 @@ export class Reasoner {
   unsatisfiable(classes) {
     return classes.filter((c) => this.never(c)).sort(compareStrings);
   }
+}
+
+/** The classes that class `key` is a kind of although nothing says so directly: it follows from the rules. Only the nearest,
+ * each with the steps of why: [{key, why: [text]}]. known(iri): whether it is a class to name. */
+export function followed(g, key, { name, known }) {
+  const r = g.memo("reasoner", () => new Reasoner(g, { name }));
+  if (r.never(key)) return []; // it would be a kind of everything; validate says so
+  const k = classIndex(g);
+  const said = new Set(k.up(key));
+  const found = [...r.superclasses(key)].filter((v) => !said.has(v) && known(v)).sort(compareStrings);
+  const covered = (v) => found.some((x) => x !== v && r.isA(x, v) && (!r.isA(v, x) || x < v));
+  return found.filter((v) => !covered(v)).map((v) => ({ key: v, why: r.why(key, v).map((s) => s.text) }));
 }

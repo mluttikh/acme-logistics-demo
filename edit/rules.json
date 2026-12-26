@@ -101,6 +101,12 @@
     "fix": "Correct the file the message names; see Create many terms from a pattern.",
     "where": "python"
   },
+  "guide-answers": {
+    "severity": "error",
+    "what": "A file in `guide/` doesn't hold answers to the guide's questions that termloom can read. The guide would ask them again.",
+    "fix": "Correct what the message names, or delete the answer and give it again on the module's page in the editor.",
+    "where": "python"
+  },
   "view-target": {
     "severity": "warning",
     "what": "A saved picture or map shows an entity or module that is no longer in the project (renamed or deleted).",
@@ -305,6 +311,12 @@
     "fix": "Remove the characteristic or link that is wrong.",
     "where": "engine"
   },
+  "property-steps": {
+    "severity": "warning",
+    "what": "A rule counts the values of a property that follows from several steps, or the property is functional, inverse functional, asymmetric or irreflexive. A property follows from several steps if it has a chain or is transitive, and so do its inverse and its broader properties. OWL doesn't allow the two together, and a reasoner such as HermiT then stops.",
+    "fix": "Use *at least one* instead of a number, or remove the characteristic or the chain.",
+    "where": "engine"
+  },
   "range-kind": {
     "severity": "error",
     "what": "An object property has a datatype as its range, or a datatype property a class.",
@@ -343,8 +355,8 @@
   },
   "unknown-external": {
     "severity": "warning",
-    "what": "A class or property refers to a class or property of an external ontology (`external` in `ontology.yaml`) that it doesn't have, often a typo.",
-    "fix": "Check the name, for example in the editor, which offers the external ontology's classes.",
+    "what": "A class or property refers to a class or property of an external ontology (`external` in `ontology.yaml`) that it doesn't have, or a term is linked to a term or code of it that it doesn't have. Often it is a typo.",
+    "fix": "Check the name or code, for example in the editor, which offers what the external ontology has. Is it new there? Then run `termloom external add` again.",
     "where": "engine"
   },
   "class-namespace": {
@@ -595,25 +607,31 @@
   },
   "single-narrower": {
     "severity": "info",
-    "what": "From the *taxonomy* stage: a term has exactly one narrower term.",
+    "what": "A term has exactly one narrower term.",
     "fix": "Check whether the two really differ, or whether other kinds are missing.",
+    "where": "engine"
+  },
+  "aim-behind": {
+    "severity": "info",
+    "what": "A module has `aim: vocabulary` (shared words) in `ontology.yaml`, but it has classes.",
+    "fix": "Set `aim: ontology`, or leave the aim out: then termloom works it out. The guide goes on with classes and questions.",
     "where": "engine"
   },
   "many-top-terms": {
     "severity": "info",
-    "what": "From the *taxonomy* stage: a module has more than 12 top terms.",
+    "what": "A module whose terms have broader terms has more than 12 top terms.",
     "fix": "Group them under a few broader terms, so the tree is easier to use.",
     "where": "engine"
   },
   "missing-translation": {
-    "severity": "warning",
-    "what": "From the *thesaurus* stage: a term has no name, or no definition, in one of the project's languages.",
+    "severity": "warning or info",
+    "what": "A term has no name, or no definition, in one of the project's languages: a warning for an approved term, a note (info) for others.",
     "fix": "Add the translation, in the editor or the term's file.",
     "where": "engine"
   },
   "property-domain-range": {
     "severity": "warning",
-    "what": "From the *ontology* stage: a property has no domain (`rdfs:domain`: the class that has it) or no range (`rdfs:range`: what it links to, or the kind of value).",
+    "what": "A property has no domain (`rdfs:domain`: the class that has it) or no range (`rdfs:range`: what it links to, or the kind of value).",
     "fix": "Add both; they are what make the property usable in data.",
     "where": "engine"
   },

@@ -41,7 +41,9 @@
  "subclasses": [
   "https://example.org/acme/def/ontology/RoadShipment"
  ],
+ "follows": [],
  "disjoint": [],
+ "inheritedDisjoint": [],
  "disjointSiblings": [],
  "rules": [
   [

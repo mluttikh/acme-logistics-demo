@@ -9,19 +9,20 @@
 // `entity(V, O, key, {lang})` collects what the page shows, as plain data; `pageHtml(data, ctx)` makes the
 // HTML. Both are pure: no document, no fetch, so they run in the browser, in V8 and in Node.js alike.
 
-import { mentionsIn, linkMentions } from "./mentions.js?v=131b55f900";
-import { contrastIndex, notConfusedWith, whereWords } from "./contrasts.js?v=131b55f900";
-import { NS, compareStrings } from "./turtle.js?v=131b55f900";
-import { handle as expertHandle, stewardHref } from "./experts.js?v=131b55f900";
-import { LINK_KINDS } from "./model.js?v=131b55f900";
-import { CHARACTERISTICS, KIND_NAMES, classIndex, definedKinds } from "./ontology.js?v=131b55f900";
-import { TITLES } from "./fields.js?v=131b55f900";
-import { pathsTo } from "./tree.js?v=131b55f900";
-import { codesOf } from "./codes.js?v=131b55f900";
-import { iconSvg } from "./icons.js?v=131b55f900";
-import { countWords, relationship, relationshipShort, relationshipText } from "./relationships.js?v=131b55f900";
-import { wordPage } from "./words.js?v=131b55f900";
-import { groupIndex, groupsOf as groupsHolding, membersInOrder } from "./groups.js?v=131b55f900";
+import { mentionsIn, linkMentions } from "./mentions.js?v=4f20e65ae8";
+import { contrastIndex, notConfusedWith, whereWords } from "./contrasts.js?v=4f20e65ae8";
+import { NS, compareStrings } from "./turtle.js?v=4f20e65ae8";
+import { handle as expertHandle, stewardHref } from "./experts.js?v=4f20e65ae8";
+import { LINK_KINDS } from "./model.js?v=4f20e65ae8";
+import { followed } from "./el.js?v=4f20e65ae8";
+import { CHARACTERISTICS, KIND_NAMES, classIndex, definedKinds } from "./ontology.js?v=4f20e65ae8";
+import { TITLES } from "./fields.js?v=4f20e65ae8";
+import { pathsTo } from "./tree.js?v=4f20e65ae8";
+import { codesOf } from "./codes.js?v=4f20e65ae8";
+import { iconSvg } from "./icons.js?v=4f20e65ae8";
+import { countWords, relationship, relationshipShort, relationshipText } from "./relationships.js?v=4f20e65ae8";
+import { wordPage } from "./words.js?v=4f20e65ae8";
+import { groupIndex, groupsOf as groupsHolding, membersInOrder } from "./groups.js?v=4f20e65ae8";
 
 const RDF_TYPE = NS.rdf + "type";
 const SKOS = (x) => NS.skos + x;
@@ -180,7 +181,10 @@ export function entity(V, O, key, { lang = V.s.defaultLanguage, provenance = nul
     // The codes of the narrower terms: the term's code list, as data tools make it.
     const coded = d.narrower.filter((k) => V.terms.get(k)?.codes.length);
     d.narrowerCodes = Object.fromEntries(coded.map((k) => [k, V.terms.get(k).codes]));
-    d.mappings = Object.keys(LINK_KINDS).flatMap((p) => g.objects(s, p).filter(named).map((o) => ({ kind: LINK_KINDS[p], url: o.v })));
+    d.mappings = Object.keys(LINK_KINDS).flatMap((p) => g.objects(s, p).filter(named).map((o) => {
+      const e = O.external?.get(o.v); // of a vocabulary kept in external/: its name, and its code in a code list
+      return { kind: LINK_KINDS[p], url: o.v, ...(e ? { name: e.label, code: e.code, from: O.externalTitle(o.v), definition: e.definition } : {}) };
+    }));
     d.classes = order(g.subjects(CONCEPT_LINK, s).filter((x) => named(x) && O.items.get(x.v)?.kind === "class").map((x) => x.v));
     // Not to be confused with: the terms its scope note and usage rules set it apart from, and those whose
     // texts set themselves apart from it (contrasts.js); "Mentioned in": other terms' texts that name it.
@@ -208,7 +212,7 @@ export function entity(V, O, key, { lang = V.s.defaultLanguage, provenance = nul
     else Object.assign(d, propertyFacts(V, O, key, order));
   }
   d.usedBy = usedBy(V, O, key, kind, order);
-  d.summary = summary(d);
+  d.summary = summary(d, (v) => nameOf(V, O, v));
   d.examples = { texts: d.examples, items: kind === "class" ? d.members.slice(0, 8) : NONE };
   d.nonExamples = kind === "class" ? d.disjointSiblings : NONE;
   return d;
@@ -225,7 +229,9 @@ const shortUrl = (u) => u.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")
 
 /** A link to an address the vocabulary gives: a web page or an e-mail address. Any other is only text, as a
  * javascript: address would run on the page. */
-const webLink = (url, text) => (/^(?:https?|mailto):/i.test(url) ? `<a href="${esc(url)}" rel="noopener">${esc(text)}</a>` : esc(text));
+const webLink = (url, text, title = "") => (/^(?:https?|mailto):/i.test(url) ? `<a href="${esc(url)}" rel="noopener"${title ? ` title="${esc(title)}"` : ""}>${esc(text)}</a>` : esc(text));
+/** A link to another vocabulary: its name there, its code and whose it is, or the bare address when we don't know it. */
+const mapped = (m) => (m.name ? `${webLink(m.url, m.name, m.definition)} <span class="muted">${esc([m.code, m.from].filter(Boolean).join(" · "))}</span>` : webLink(m.url, shortUrl(m.url)));
 
 /** Of {name: {lang: [texts]}}, those where a language has more than one text. */
 function several(maps) {
@@ -283,7 +289,9 @@ function classFacts(V, O, key, order) {
     paths: paths(V, O, key, parents),
     superclasses: order(uniq([...supers.filter(named), ...definedKinds(g, key).map(node)], (o) => o.v).map((o) => o.v)),
     subclasses: order(O.subclassesOf(key)),
+    follows: followed(g, key, { name: (v) => nameOf(V, O, v), known: (v) => O.items.get(v)?.kind === "class" }),
     disjoint: order([...disjoint]),
+    inheritedDisjoint: inheritedDisjoint(k, key, ancestors, disjoint, (v) => O.items.has(v), order),
     disjointSiblings: order([...disjoint].filter((x) => siblings.has(x))),
     rules: rulesOf(key),
     inheritedRules: ancestors.map((a) => ({ from: a, rules: rulesOf(a) })).filter((x) => x.rules.length),
@@ -295,6 +303,17 @@ function classFacts(V, O, key, order) {
     inheritedProperties: ancestors.map((a) => ({ from: a, properties: propsOf(a) })).filter((x) => x.properties.length),
     members: order(membersIndex(O, k).get(key) || NONE),
   };
+}
+
+/** What a class never is because a broader class never is: [{from, disjoint}], each class once. */
+function inheritedDisjoint(k, key, ancestors, own, known, order) {
+  const seen = new Set(own), out = [];
+  for (const from of ancestors) {
+    const more = [...(k.disjoint.get(from) || [])].filter((v) => v !== key && known(v) && !seen.has(v));
+    for (const v of more) seen.add(v);
+    if (more.length) out.push({ from, disjoint: order(more) });
+  }
+  return out;
 }
 
 function propertyFacts(V, O, key, order) {
@@ -472,7 +491,7 @@ function words(O, x, g) {
  * The summary in plain words, by aspect: what it is, what it must have, what it can't be. Each sentence is a
  * list of texts and {key} references: [{aspect, parts}].
  */
-function summary(d) {
+function summary(d, name) {
   const out = [];
   const say = (aspect, ...parts) => out.push({ aspect, parts: parts.flat(Infinity).filter((p) => p !== "" && p !== null) });
   const and = (keys, max = 6) => {
@@ -482,6 +501,8 @@ function summary(d) {
     return parts;
   };
   const self = { key: d.key };
+  /** "a " or "an ", as the name after it needs. */
+  const a = (key) => (/^[aeiou]/i.test(name(key)) ? "an " : "a ");
   // A term's broader, narrower and related terms: said in words for the JSON and llms-full.txt, and
   // marked `listed`, as the page shows them once, in its lists under Connections.
   const listed = (...args) => { say(...args); out[out.length - 1].listed = true; };
@@ -497,17 +518,18 @@ function summary(d) {
     else say("has", self, " is a group without members yet.");
     if (d.memberOf.length) listed("is", "It is part of the group", d.memberOf.length === 1 ? " " : "s ", and(d.memberOf), ".");
   } else if (d.kind === "class") {
-    if (d.superclasses.length) say("is", "Every ", self, " is a ", and(d.superclasses), ".");
+    if (d.superclasses.length) say("is", "Every ", self, " is ", a(d.superclasses[0]), and(d.superclasses), ".");
     else say("is", self, " is a top class: it is not a kind of another class.");
-    for (const e of d.equivalent) say("is", "Anything that is ", e, " is a ", self, ", and the other way round.");
+    for (const f of d.follows) say("is", "It follows from the rules that every ", self, " is ", a(f.key), { key: f.key }, ".");
+    for (const e of d.equivalent) say("is", "Anything that is ", e, " is ", a(d.key), self, ", and the other way round.");
     for (const r of d.rules) say("has", "Every ", self, " ", r, ".");
     for (const { from, rules } of d.inheritedRules) for (const r of rules) say("has", "Every ", self, " ", r, " (as every ", { key: from }, ").");
     for (const div of d.divisions) say("is", "Every ", self, " is exactly one of ", and(div, 12), ".");
     for (const k of d.keys) say("has", "No two have the same ", and(k), ".");
-    if (d.disjoint.length) say("not", "A ", self, " is never also a ", and(d.disjoint).map((p) => (p === " and " ? " or " : p)), ".");
+    if (d.disjoint.length) say("not", a(d.key).replace("a", "A"), self, " is never also ", a(d.disjoint[0]), and(d.disjoint).map((p) => (p === " and " ? " or " : p)), ".");
     if (d.subclasses.length) say("has", `It has ${d.subclasses.length} narrower class${d.subclasses.length === 1 ? "" : "es"}: `, and(d.subclasses), ".");
   } else if (d.kind === "individual") {
-    if (d.types.length) say("is", self, " is a ", and(d.types), ".");
+    if (d.types.length) say("is", self, " is ", a(d.types[0]), and(d.types), ".");
     if (d.sameAs.length) say("is", "It is the same as ", and(d.sameAs), ".");
     if (d.differentFrom.length) say("not", "It is not ", and(d.differentFrom).map((p) => (p === " and " ? " or " : p)), ".");
   } else {
@@ -581,7 +603,7 @@ export const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ESC[c]);
  *   home         {href, label}: the first crumb (the website's home page), or null
  *   moduleHref(m) the address of a module's page, or null
  *   history      [{date, message, author, url?}] newest first, or null to leave the section out; historyMore: a link to all
- *   slots        HTML to add: top (under the name), afterDefinition, connections (the Lens figure: lens.js lensFigure), aside
+ *   slots        HTML to add: top (under the name), afterDefinition, connections (the Lens figure: lenspage.js), aside
  *   source       the item's file, as text; file: its path; repo: {view, history, edit} links
  *   languageNames {lang: name}; languages: the project's languages, in order
  */
@@ -780,13 +802,16 @@ export function pageHtml(d, ctx) {
   const languages = (ctx.languages || V.s.languages || []).filter((l) => d.labels[l] || d.definitions[l]);
   if (languages.length > 1) {
     const syn = (l) => (d.synonyms[l] || []).join(", ");
+    // How to use it, in the languages that the page doesn't show above.
+    const use = (l) => [["Scope", scopeLang, d.allScopes?.[l] || (d.scope[l] ? [d.scope[l]] : [])], ["Usage rules", rulesLang, d.usage[l] || []], ["Examples", exLang, d.examples.texts[l] || []]]
+      .filter(([, shown, xs]) => l !== shown && xs.length).map(([what, , xs]) => `<p><span class="label" lang="${esc(lang)}">${what}</span> ${xs.map(esc).join("<br>")}</p>`).join("");
     out.push(fold("Other languages", languages.filter((l) => l !== lang).map(langName).join(", "),
       `<table class="langs"><thead><tr><th>Language</th><th>Name</th>${d.kind === "term" ? "<th>Other names</th>" : ""}<th>Definition</th></tr></thead><tbody>`
-      + languages.map((l) => `<tr><td>${esc(langName(l))}</td><td lang="${esc(l)}">${esc(d.labels[l] || "")}</td>${d.kind === "term" ? `<td lang="${esc(l)}">${esc(syn(l))}</td>` : ""}<td lang="${esc(l)}">${(d.allDefinitions?.[l] || [d.definitions[l] || ""]).map(esc).join("<br>")}</td></tr>`).join("")
+      + languages.map((l) => `<tr><td>${esc(langName(l))}</td><td lang="${esc(l)}">${esc(d.labels[l] || "")}</td>${d.kind === "term" ? `<td lang="${esc(l)}">${esc(syn(l))}</td>` : ""}<td lang="${esc(l)}">${(d.allDefinitions?.[l] || [d.definitions[l] || ""]).map(esc).join("<br>")}${use(l)}</td></tr>`).join("")
       + "</tbody></table>", languages.length <= 3));
   }
   if (d.mappings && d.mappings.length) {
-    out.push(fold("Links to other vocabularies", `${d.mappings.length}`, `<ul class="plain">${d.mappings.map((m) => `<li><span class="label">${esc(m.kind)}</span> ${webLink(m.url, shortUrl(m.url))}</li>`).join("")}</ul>`, d.mappings.length <= 3, "Links to other vocabularies"));
+    out.push(fold("Links to other vocabularies", `${d.mappings.length}`, `<ul class="plain">${d.mappings.map((m) => `<li><span class="label">${esc(m.kind)}</span> ${mapped(m)}</li>`).join("")}</ul>`, d.mappings.length <= 3, "Links to other vocabularies"));
   }
   const textsOf = (m) => pick(m)[0] || [];
   const textsIn = (m) => { const [xs, l] = pick(m); return (xs || []).map((x) => `<li${l && l !== lang ? ` lang="${esc(l)}"` : ""}>${esc(x)}</li>`).join(""); };
@@ -895,9 +920,17 @@ function codesHtml(codes, systemName) {
   return codes.map((c) => `<code class="code">${esc(c.code)}</code>${c.system ? ` <span class="muted">in ${esc(systemName(c.system))}</span>` : ""}`).join("; ");
 }
 
+/** What a class also is because of the rules, with the steps folded. */
+function followsHtml(d, link) {
+  if (!d.follows.length) return "";
+  return '<p class="muted small">It follows from the rules that it is also:</p>'
+    + `<ul class="refs">${d.follows.map((f) => `<li>${link(f.key)}<details class="small"><summary>Why</summary><ul>${f.why.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></details></li>`).join("")}</ul>`;
+}
+
 function classHtml(d, out, { link, links, list, parts, name, label, explain }) {
-  out.push(`<h2>Place in the ontology</h2><div class="grid3"><div><h3>Is a kind of${explain("Subclass of")}</h3>${list(d.superclasses, "A top class")}</div>`
-    + `<div><h3>Kinds of ${esc(name(d.key))}</h3>${list(d.subclasses)}</div><div><h3>Never also${explain("Disjoint with")}</h3>${list(d.disjoint)}</div></div>`);
+  out.push(`<h2>Place in the ontology</h2><div class="grid3"><div><h3>Is a kind of${explain("Subclass of")}</h3>${list(d.superclasses, "A top class")}${followsHtml(d, link)}</div>`
+    + `<div><h3>Kinds of ${esc(name(d.key))}</h3>${list(d.subclasses)}</div><div><h3>Never also${explain("Disjoint with")}</h3>${d.disjoint.length || !d.inheritedDisjoint.length ? list(d.disjoint) : ""}`
+    + d.inheritedDisjoint.map((x) => `<p class="muted small">As every ${link(x.from)}:</p>${list(x.disjoint)}`).join("") + "</div></div>");
   for (const div of d.divisions) out.push(`<p>${label("Divided into", links(div))} <span class="muted small">(every ${esc(name(d.key))} is exactly one of these)</span></p>`);
   for (const k of d.keys) out.push(`<p>${label("Identified by", links(k), "Keys")} <span class="muted small">(no two have the same)</span></p>`);
   if (d.rules.length || d.equivalent.length || d.inheritedRules.length) {
