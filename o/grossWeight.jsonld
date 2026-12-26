@@ -5,6 +5,7 @@
   "adms": "http://www.w3.org/ns/adms#",
   "admsstatus": "http://purl.org/adms/status/",
   "owl": "http://www.w3.org/2002/07/owl#",
+  "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
   "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
   "skos": "http://www.w3.org/2004/02/skos/core#",
   "xsd": "http://www.w3.org/2001/XMLSchema#"
@@ -18,20 +19,45 @@
     "@language": "en"
    },
    "skos:definition": {
-    "@value": "The weight of the unit including packaging, in kilograms.",
+    "@value": "The weight of a shipping unit or a shipment, including packaging, in kilograms.",
     "@language": "en"
    },
    "adms:status": {
     "@id": "admsstatus:Completed"
    },
    "rdfs:domain": {
-    "@id": "acmeo:ShippingUnit"
+    "@id": "_:b0"
    },
    "rdfs:isDefinedBy": {
     "@id": "acme:shipping"
    },
    "rdfs:range": {
     "@id": "xsd:decimal"
+   }
+  },
+  {
+   "@id": "_:b0",
+   "@type": "owl:Class",
+   "owl:unionOf": {
+    "@id": "_:b1"
+   }
+  },
+  {
+   "@id": "_:b1",
+   "rdf:first": {
+    "@id": "acmeo:ShippingUnit"
+   },
+   "rdf:rest": {
+    "@id": "_:b2"
+   }
+  },
+  {
+   "@id": "_:b2",
+   "rdf:first": {
+    "@id": "acmeo:Shipment"
+   },
+   "rdf:rest": {
+    "@id": "rdf:nil"
    }
   }
  ]

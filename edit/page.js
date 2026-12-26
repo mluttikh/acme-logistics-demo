@@ -9,19 +9,19 @@
 // `entity(V, O, key, {lang})` collects what the page shows, as plain data; `pageHtml(data, ctx)` makes the
 // HTML. Both are pure: no document, no fetch, so they run in the browser, in V8 and in Node.js alike.
 
-import { mentionsIn, linkMentions } from "./mentions.js?v=3196578db4";
-import { contrastIndex, notConfusedWith, whereWords } from "./contrasts.js?v=3196578db4";
-import { NS, compareStrings } from "./turtle.js?v=3196578db4";
-import { handle as expertHandle, stewardHref } from "./experts.js?v=3196578db4";
-import { LINK_KINDS } from "./model.js?v=3196578db4";
-import { CHARACTERISTICS, KIND_NAMES, classIndex, definedKinds } from "./ontology.js?v=3196578db4";
-import { TITLES } from "./fields.js?v=3196578db4";
-import { pathsTo } from "./tree.js?v=3196578db4";
-import { codesOf } from "./codes.js?v=3196578db4";
-import { iconSvg } from "./icons.js?v=3196578db4";
-import { countWords, relationship, relationshipShort, relationshipText } from "./relationships.js?v=3196578db4";
-import { wordPage } from "./words.js?v=3196578db4";
-import { groupIndex, groupsOf as groupsHolding, membersInOrder } from "./groups.js?v=3196578db4";
+import { mentionsIn, linkMentions } from "./mentions.js?v=131b55f900";
+import { contrastIndex, notConfusedWith, whereWords } from "./contrasts.js?v=131b55f900";
+import { NS, compareStrings } from "./turtle.js?v=131b55f900";
+import { handle as expertHandle, stewardHref } from "./experts.js?v=131b55f900";
+import { LINK_KINDS } from "./model.js?v=131b55f900";
+import { CHARACTERISTICS, KIND_NAMES, classIndex, definedKinds } from "./ontology.js?v=131b55f900";
+import { TITLES } from "./fields.js?v=131b55f900";
+import { pathsTo } from "./tree.js?v=131b55f900";
+import { codesOf } from "./codes.js?v=131b55f900";
+import { iconSvg } from "./icons.js?v=131b55f900";
+import { countWords, relationship, relationshipShort, relationshipText } from "./relationships.js?v=131b55f900";
+import { wordPage } from "./words.js?v=131b55f900";
+import { groupIndex, groupsOf as groupsHolding, membersInOrder } from "./groups.js?v=131b55f900";
 
 const RDF_TYPE = NS.rdf + "type";
 const SKOS = (x) => NS.skos + x;

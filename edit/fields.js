@@ -17,7 +17,7 @@
 //   at           its data-field on the form, when that isn't `form`
 //   sheet        its column in a spreadsheet: help text, the stage that offers it ("": only when a term has one),
 //                other names of the column, whether other languages have one, and the kind of cell
-import { NS } from "./turtle.js?v=3196578db4";
+import { NS } from "./turtle.js?v=131b55f900";
 
 export const FIELDS = [
   {"id": "id", "one": "identifier", "many": "identifiers", "sheet": {"column": "id", "help": "Identifier, part of the term's web address. Leave it empty for a new term.", "stage": "vocabulary", "aliases": ["identifier"]}},
