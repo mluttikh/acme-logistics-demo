@@ -42,4 +42,4 @@ narrower: plan those loads by pallet, not by floor area.
 ## Not every pallet is a Euro pallet
 
 A block pallet of 1200 by 1000 mm is also a [[pallet]], but not a Euro pallet: it doesn't fit the same
-trailer plan. When an order says only "pallet", ask which kind.
+trailer plan. When an order says only "pallet", ask which kind. An empty block pallet can't be swapped for a [[euro-pallet|Euro pallet]] either.
