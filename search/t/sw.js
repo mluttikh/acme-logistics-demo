@@ -1,1 +1,1 @@
-TermloomShard("t/sw",{"swap":[2]});
+TermloomShard("t/sw",{"swap":[2],"swapped":[3]});
