@@ -12,7 +12,7 @@
 //
 // The same rules as termloom's Python code (src/termloom/model/codes.py). Pure: no document, no fetch.
 
-import { NS, lit, compareStrings } from "./turtle.js?v=ee42179532";
+import { NS, lit, compareStrings } from "./turtle.js?v=f07fd0cc66";
 
 export const NOTATION = NS.skos + "notation";
 const RDF_TYPE = NS.rdf + "type";

@@ -1,13 +1,13 @@
 // The sources of a term in its form: one row each, a text, a web address or one of the project's sources (@name, place), which can
 // be found by typing a part of its title, or made on the spot.
 
-import { load } from "./loading.js?v=ee42179532";
-import { markDirty } from "./formview.js?v=ee42179532";
-import { hashOfSource } from "./nav.js?v=ee42179532";
-import { findSources } from "./sourceedit.js?v=ee42179532";
-import { citationText, sourceAt, sourceIri, sourceName, typedSource } from "./sourcefiles.js?v=ee42179532";
-import { canWrite, S } from "./state.js?v=ee42179532";
-import { failed, h, markActive } from "./ui.js?v=ee42179532";
+import { load } from "./loading.js?v=f07fd0cc66";
+import { markDirty } from "./formview.js?v=f07fd0cc66";
+import { hashOfSource } from "./nav.js?v=f07fd0cc66";
+import { findSources } from "./sourceedit.js?v=f07fd0cc66";
+import { citationText, sourceAt, sourceIri, sourceName, typedSource } from "./sourcefiles.js?v=f07fd0cc66";
+import { canWrite, S } from "./state.js?v=f07fd0cc66";
+import { failed, h, markActive } from "./ui.js?v=f07fd0cc66";
 
 /** An unchanged one stays as the file has it; a changed one is a link when it is a web address or one of the project's sources. */
 export function sourceList(form, ro, key = "sources") {

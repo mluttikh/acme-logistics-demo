@@ -1,20 +1,20 @@
 // The command palette (find or do), the keyboard shortcuts and the tips that teach them.
 
-import { articleHits } from "./articleparts.js?v=ee42179532";
-import { askDelete, askDeprecate, askMerge, askMoveBranch, askRename, askReplace } from "./bulkview.js?v=ee42179532";
-import { currentRows } from "./checking.js?v=ee42179532";
-import { filterRows, queryOrder, readView } from "./facets.js?v=ee42179532";
-import { rank, reason } from "./find.js?v=ee42179532";
-import { openTab } from "./inspectorview.js?v=ee42179532";
-import { addTerm, facetHash, go, inForm, itemHref, pageHash, readingKey, showChanges, termUrl, newModule } from "./nav.js?v=ee42179532";
-import { closeButton, dialog } from "./parts.js?v=ee42179532";
-import { compact, essentials, recentlyOpened, recentName, setDensity, setView, whatsHidden } from "./prefs.js?v=ee42179532";
-import { saveOpen } from "./saving.js?v=ee42179532";
-import { downloadSheet } from "./sheetview.js?v=ee42179532";
-import { openSidebar } from "./sidebar.js?v=ee42179532";
+import { articleHits } from "./articleparts.js?v=f07fd0cc66";
+import { askDelete, askDeprecate, askMerge, askMoveBranch, askRename, askReplace } from "./bulkview.js?v=f07fd0cc66";
+import { currentRows } from "./checking.js?v=f07fd0cc66";
+import { filterRows, queryOrder, readView } from "./facets.js?v=f07fd0cc66";
+import { rank, reason } from "./find.js?v=f07fd0cc66";
+import { openTab } from "./inspectorview.js?v=f07fd0cc66";
+import { addTerm, facetHash, go, inForm, itemHref, pageHash, readingKey, showChanges, termUrl, newModule } from "./nav.js?v=f07fd0cc66";
+import { closeButton, dialog } from "./parts.js?v=f07fd0cc66";
+import { compact, essentials, recentlyOpened, recentName, setDensity, setView, whatsHidden } from "./prefs.js?v=f07fd0cc66";
+import { saveOpen } from "./saving.js?v=f07fd0cc66";
+import { downloadSheet } from "./sheetview.js?v=f07fd0cc66";
+import { openSidebar } from "./sidebar.js?v=f07fd0cc66";
 import { aimOf, B, canAddModule, canWrite, editor, hasOntology, module, moduleTitle, O, patterns, S, side, V, views,
-  what } from "./state.js?v=ee42179532";
-import { $, h, MAC, markActive, MOD } from "./ui.js?v=ee42179532";
+  what } from "./state.js?v=f07fd0cc66";
+import { $, h, MAC, markActive, MOD } from "./ui.js?v=f07fd0cc66";
 
 // -- command palette and keyboard shortcuts --------------------------------------------------------------
 

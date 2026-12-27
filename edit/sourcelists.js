@@ -5,8 +5,8 @@
 //   toCsl(records)     [a CSL item for each]
 //   toBibtex(records)  [{key, text}]: an entry for each
 //   lists(records)     {csl, bibtex}, for the website (site_files.py)
-import { citationText, KINDS, one, replacementFor, sourceGenre, sourceName, sourceUrl } from "./sourcefiles.js?v=ee42179532";
-import { injection } from "./usage.js?v=ee42179532";
+import { citationText, KINDS, one, replacementFor, sourceGenre, sourceName, sourceUrl } from "./sourcefiles.js?v=f07fd0cc66";
+import { injection } from "./usage.js?v=f07fd0cc66";
 
 /** The types of CSL: of a kind, and of its genres that have another one.
  * @type {Record<string, [string, Record<string, string>?]>} */

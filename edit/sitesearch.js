@@ -17,7 +17,7 @@
 // The last three only on a site with articles, and `texts` in the manifest: {split, pages}, as names and defs.
 // A key is the first two letters of a word; one with too many entries is split into keys one letter longer
 // (its own words stay under it), and one that can't be split is written in pages, best first.
-import { Query, normalize, words } from "./find.js?v=ee42179532";
+import { Query, normalize, words } from "./find.js?v=f07fd0cc66";
 
 export const CHUNK = 32; // entries per e/ file: a page of results loads a few small files
 const MAX_NAMES = 800; // candidates per n/ file before it is split

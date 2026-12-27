@@ -1,28 +1,28 @@
 // Read mode: a term, class or individual as on the website (page.js), with a pencil on the parts that can be edited in
 // place.
 
-import { articleSection, fillArticleSection, writeAction } from "./articleparts.js?v=ee42179532";
-import { ConflictError } from "./backends.js?v=ee42179532";
-import { termActions } from "./bulkview.js?v=ee42179532";
-import { reportChecks } from "./checking.js?v=ee42179532";
-import { chips } from "./chips.js?v=ee42179532";
-import { usedBy, usesOf } from "./datause.js?v=ee42179532";
-import { pictureSaving } from "./facetsview.js?v=ee42179532";
-import { TITLES } from "./fields.js?v=ee42179532";
-import { dataPlaces, markDirty, oldNameBox, savedForm } from "./formview.js?v=ee42179532";
-import { askDeleteGroup } from "./groupview.js?v=ee42179532";
-import { renderInspector } from "./inspectorview.js?v=ee42179532";
-import { BAND } from "./lens.js?v=ee42179532";
-import { lensView } from "./lensview.js?v=ee42179532";
-import { Vocabulary } from "./model.js?v=ee42179532";
-import { go, inForm, pageCtx, pageHash, renderTree, setReading, termUrl } from "./nav.js?v=ee42179532";
-import { entity, pageHtml } from "./page.js?v=ee42179532";
-import { copyLink, moreMenu } from "./parts.js?v=ee42179532";
-import { picturesOnRequest, remember, slowWay } from "./prefs.js?v=ee42179532";
-import { changesNow, refreshChanges, savedAt, savedNote, saveFirst, saveStatus } from "./saving.js?v=ee42179532";
-import { B, canWrite, changed, dataUse, editor, isDirty, O, provenance, S, setState, V } from "./state.js?v=ee42179532";
-import { $, clone, failed, h, icon, notice, toast, wireCopy } from "./ui.js?v=ee42179532";
-import { exampleList, usageRules } from "./widgets.js?v=ee42179532";
+import { articleSection, fillArticleSection, writeAction } from "./articleparts.js?v=f07fd0cc66";
+import { ConflictError } from "./backends.js?v=f07fd0cc66";
+import { termActions } from "./bulkview.js?v=f07fd0cc66";
+import { reportChecks } from "./checking.js?v=f07fd0cc66";
+import { chips } from "./chips.js?v=f07fd0cc66";
+import { usedBy, usesOf } from "./datause.js?v=f07fd0cc66";
+import { pictureSaving } from "./facetsview.js?v=f07fd0cc66";
+import { TITLES } from "./fields.js?v=f07fd0cc66";
+import { dataPlaces, markDirty, oldNameBox, savedForm } from "./formview.js?v=f07fd0cc66";
+import { askDeleteGroup } from "./groupview.js?v=f07fd0cc66";
+import { renderInspector } from "./inspectorview.js?v=f07fd0cc66";
+import { BAND } from "./lens.js?v=f07fd0cc66";
+import { lensView } from "./lensview.js?v=f07fd0cc66";
+import { Vocabulary } from "./model.js?v=f07fd0cc66";
+import { go, inForm, pageCtx, pageHash, renderTree, setReading, termUrl } from "./nav.js?v=f07fd0cc66";
+import { entity, pageHtml } from "./page.js?v=f07fd0cc66";
+import { copyLink, moreMenu } from "./parts.js?v=f07fd0cc66";
+import { picturesOnRequest, remember, slowWay } from "./prefs.js?v=f07fd0cc66";
+import { changesNow, refreshChanges, savedAt, savedNote, saveFirst, saveStatus } from "./saving.js?v=f07fd0cc66";
+import { B, canWrite, changed, dataUse, editor, isDirty, O, provenance, S, setState, V } from "./state.js?v=f07fd0cc66";
+import { $, clone, failed, h, icon, notice, toast, wireCopy } from "./ui.js?v=f07fd0cc66";
+import { exampleList, usageRules } from "./widgets.js?v=f07fd0cc66";
 
 /** Read mode: the entity page (page.js), as the website shows it, built from the files as they are now,
  * with this editor's own additions: Edit, the open feedback and the history of the file. */

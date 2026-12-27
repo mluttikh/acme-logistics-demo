@@ -1,25 +1,25 @@
 // The website's entity pages, made with the editor's own page (page.js) when the site is built: termloom
 // build calls load() once with the project, then render() for the pages, a few hundred at a time (engine.py).
 
-import { neighbours as agentNeighbours, search as agentSearch } from "./agent.js?v=ee42179532";
-import { articlesFor, curieOf, indexFrom, moduleOfArticle, readFrontMatter, versionsOf } from "./articleindex.js?v=ee42179532";
-import { articleText, indexArticles, renderArticle, renderNote } from "./articles.js?v=ee42179532";
-import { beforeModel, changesBetween } from "./compare.js?v=ee42179532";
-import { similarNames } from "./duplicates.js?v=ee42179532";
-import { rank } from "./find.js?v=ee42179532";
-import { BAND, edgesOf, lensLayout, lensMermaid, lensModel, lensSvgFile } from "./lens.js?v=ee42179532";
-import { lensFigure } from "./lenspage.js?v=ee42179532";
-import { fillLive } from "./live.js?v=ee42179532";
-import { mapData, mapTree } from "./map.js?v=ee42179532";
-import { Vocabulary } from "./model.js?v=ee42179532";
-import { networkData, networkGraph, networkLayout } from "./network.js?v=ee42179532";
-import { Ontology } from "./ontology.js?v=ee42179532";
-import { entity, entityJson, entityText, nameOf, pageHtml } from "./page.js?v=ee42179532";
-import { KINDS, sourceByKey, sourceGenre, sourceName } from "./sourcefiles.js?v=ee42179532";
-import { searchSources, shareSources, sourceForAgent as agentSource } from "./sourceagent.js?v=ee42179532";
-import { sourcesOf } from "./sources.js?v=ee42179532";
-import { toJsonLd } from "./turtle.js?v=ee42179532";
-import { injection, withhold } from "./usage.js?v=ee42179532";
+import { neighbours as agentNeighbours, search as agentSearch } from "./agent.js?v=f07fd0cc66";
+import { articlesFor, curieOf, indexFrom, moduleOfArticle, readFrontMatter, versionsOf } from "./articleindex.js?v=f07fd0cc66";
+import { articleText, indexArticles, renderArticle, renderNote } from "./articles.js?v=f07fd0cc66";
+import { beforeModel, changesBetween } from "./compare.js?v=f07fd0cc66";
+import { similarNames } from "./duplicates.js?v=f07fd0cc66";
+import { rank } from "./find.js?v=f07fd0cc66";
+import { BAND, edgesOf, lensLayout, lensMermaid, lensModel, lensSvgFile } from "./lens.js?v=f07fd0cc66";
+import { lensFigure } from "./lenspage.js?v=f07fd0cc66";
+import { fillLive } from "./live.js?v=f07fd0cc66";
+import { mapData, mapTree } from "./map.js?v=f07fd0cc66";
+import { Vocabulary } from "./model.js?v=f07fd0cc66";
+import { networkData, networkGraph, networkLayout } from "./network.js?v=f07fd0cc66";
+import { Ontology } from "./ontology.js?v=f07fd0cc66";
+import { entity, entityJson, entityText, nameOf, pageHtml } from "./page.js?v=f07fd0cc66";
+import { KINDS, sourceByKey, sourceGenre, sourceName } from "./sourcefiles.js?v=f07fd0cc66";
+import { searchSources, shareSources, sourceForAgent as agentSource } from "./sourceagent.js?v=f07fd0cc66";
+import { sourcesOf } from "./sources.js?v=f07fd0cc66";
+import { toJsonLd } from "./turtle.js?v=f07fd0cc66";
+import { injection, withhold } from "./usage.js?v=f07fd0cc66";
 
 let V = null, O = null, urls = {}, site = "", diff = null, provenance = [], chats = [];
 // The articles (articles.js): {index, texts: {path: text}, url: {id: "a/x.html"}, assets: {path: "a/x.png"},

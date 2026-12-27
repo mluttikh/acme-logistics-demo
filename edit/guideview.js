@@ -2,14 +2,14 @@
 // things is answered here: a yes makes the subclass, or opens the form of a relation or class with what is known filled in; a no
 // goes into guide/<module>.json (guideanswers.js), and isn't asked again.
 
-import { blobSha, ConflictError } from "./backends.js?v=ee42179532";
-import { reportChecks } from "./checking.js?v=ee42179532";
-import { an } from "./fields.js?v=ee42179532";
-import { guidePath, isGuidePath, QUESTIONS, SENTENCES, withNo, withoutNo } from "./guideanswers.js?v=ee42179532";
-import { renderTree } from "./nav.js?v=ee42179532";
-import { refreshChanges } from "./saving.js?v=ee42179532";
-import { B, canWrite, guideFiles, O, S, setGuideFile, V } from "./state.js?v=ee42179532";
-import { failed, h, notice, toast } from "./ui.js?v=ee42179532";
+import { blobSha, ConflictError } from "./backends.js?v=f07fd0cc66";
+import { reportChecks } from "./checking.js?v=f07fd0cc66";
+import { an } from "./fields.js?v=f07fd0cc66";
+import { guidePath, isGuidePath, QUESTIONS, SENTENCES, withNo, withoutNo } from "./guideanswers.js?v=f07fd0cc66";
+import { renderTree } from "./nav.js?v=f07fd0cc66";
+import { refreshChanges } from "./saving.js?v=f07fd0cc66";
+import { B, canWrite, guideFiles, O, S, setGuideFile, V } from "./state.js?v=f07fd0cc66";
+import { failed, h, notice, toast } from "./ui.js?v=f07fd0cc66";
 
 const SHOWN = 8; // how many names of a task show at once; the rest unfold
 const MARKS = { ready: "✓", begun: "◐", none: "○" };

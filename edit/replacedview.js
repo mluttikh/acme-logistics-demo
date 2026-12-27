@@ -2,18 +2,18 @@
 // from the Inbox.) The answers are kept in the files: the term or article names the new source, or the old source's file
 // says that it is kept on purpose (kept_for).
 
-import { articleHash, byId, moduleOf as moduleOfArticle, overlayArticle, textOf, X } from "./articleparts.js?v=ee42179532";
-import { blobSha, ConflictError } from "./backends.js?v=ee42179532";
-import { hashOfSource, pageHash, renderTree, route } from "./nav.js?v=ee42179532";
-import { helpLink, plural, renderMessage } from "./parts.js?v=ee42179532";
-import { refreshChanges } from "./saving.js?v=ee42179532";
-import { readSource, writeSource } from "./sourceedit.js?v=ee42179532";
-import { one, sourceByKey, sourceIri, sourceName, shortName } from "./sourcefiles.js?v=ee42179532";
-import { paragraphsWith, placesIn, renewed, renewedArticle, replacedItems, replacedSources } from "./sourcereplaced.js?v=ee42179532";
-import { setSource } from "./sourceview.js?v=ee42179532";
-import { B, canWrite, moduleTitle, O, S, V } from "./state.js?v=ee42179532";
-import { $, failed, h, notice, toast } from "./ui.js?v=ee42179532";
-import { refreshInbox } from "./workspaceview.js?v=ee42179532";
+import { articleHash, byId, moduleOf as moduleOfArticle, overlayArticle, textOf, X } from "./articleparts.js?v=f07fd0cc66";
+import { blobSha, ConflictError } from "./backends.js?v=f07fd0cc66";
+import { hashOfSource, pageHash, renderTree, route } from "./nav.js?v=f07fd0cc66";
+import { helpLink, plural, renderMessage } from "./parts.js?v=f07fd0cc66";
+import { refreshChanges } from "./saving.js?v=f07fd0cc66";
+import { readSource, writeSource } from "./sourceedit.js?v=f07fd0cc66";
+import { one, sourceByKey, sourceIri, sourceName, shortName } from "./sourcefiles.js?v=f07fd0cc66";
+import { paragraphsWith, placesIn, renewed, renewedArticle, replacedItems, replacedSources } from "./sourcereplaced.js?v=f07fd0cc66";
+import { setSource } from "./sourceview.js?v=f07fd0cc66";
+import { B, canWrite, moduleTitle, O, S, V } from "./state.js?v=f07fd0cc66";
+import { $, failed, h, notice, toast } from "./ui.js?v=f07fd0cc66";
+import { refreshInbox } from "./workspaceview.js?v=f07fd0cc66";
 
 const found = () => replacedSources(V, O, X.on ? X.index : null);
 const moduleOf = (u) => (u.kind === "module" ? u.id : u.kind === "article" ? moduleOfArticle(byId(u.id)) || "" : (V.terms.get(u.key) || V.groups.get(u.key) || O.items.get(u.key))?.module || "");

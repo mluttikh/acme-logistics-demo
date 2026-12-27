@@ -7,23 +7,23 @@
 //   loadRest(names)   load these too, one after another, while nothing else happens
 
 const PARTS = {
-  article: () => import("./articleview.js?v=ee42179532"),
-  articles: () => import("./articles.js?v=ee42179532"), // Markdown and formulas
-  board: () => import("./boardview.js?v=ee42179532"),
-  mapping: () => import("./mappingview.js?v=ee42179532"),
-  module: () => import("./moduleview.js?v=ee42179532"), // a module's page, and making a new one
-  ontology: () => import("./ontologyview.js?v=ee42179532"),
-  quickadd: () => import("./quickaddview.js?v=ee42179532"), // opened by nav.js addTerm
-  replaced: () => import("./replacedview.js?v=ee42179532"), // what still rests on a source that was replaced
-  review: () => import("./reviewroomview.js?v=ee42179532"),
-  rules: () => import("./termrulesview.js?v=ee42179532"),
-  settings: () => import("./settingsview.js?v=ee42179532"),
-  sheet: () => import("./sheet.js?v=ee42179532"),
-  source: () => import("./sourceview.js?v=ee42179532"), // the project's sources: the list, and the form of one
-  suggestion: () => import("./suggestionview.js?v=ee42179532"), // a reader's suggestion, to accept or decline
-  table: () => import("./tableview.js?v=ee42179532"),
-  term: () => import("./termview.js?v=ee42179532"),
-  workbook: () => import("./workbook.js?v=ee42179532"),
+  article: () => import("./articleview.js?v=f07fd0cc66"),
+  articles: () => import("./articles.js?v=f07fd0cc66"), // Markdown and formulas
+  board: () => import("./boardview.js?v=f07fd0cc66"),
+  mapping: () => import("./mappingview.js?v=f07fd0cc66"),
+  module: () => import("./moduleview.js?v=f07fd0cc66"), // a module's page, and making a new one
+  ontology: () => import("./ontologyview.js?v=f07fd0cc66"),
+  quickadd: () => import("./quickaddview.js?v=f07fd0cc66"), // opened by nav.js addTerm
+  replaced: () => import("./replacedview.js?v=f07fd0cc66"), // what still rests on a source that was replaced
+  review: () => import("./reviewroomview.js?v=f07fd0cc66"),
+  rules: () => import("./termrulesview.js?v=f07fd0cc66"),
+  settings: () => import("./settingsview.js?v=f07fd0cc66"),
+  sheet: () => import("./sheet.js?v=f07fd0cc66"),
+  source: () => import("./sourceview.js?v=f07fd0cc66"), // the project's sources: the list, and the form of one
+  suggestion: () => import("./suggestionview.js?v=f07fd0cc66"), // a reader's suggestion, to accept or decline
+  table: () => import("./tableview.js?v=f07fd0cc66"),
+  term: () => import("./termview.js?v=f07fd0cc66"),
+  workbook: () => import("./workbook.js?v=f07fd0cc66"),
 };
 /** @typedef {typeof PARTS} Parts */
 

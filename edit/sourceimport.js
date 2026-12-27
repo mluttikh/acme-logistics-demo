@@ -4,15 +4,15 @@
 //
 //   readList(text)                        {format, items: [{id, data, about, guess, left: [what was left out]}], problems}
 //   plan({text, sourceFiles, pick})       what it would make: {sources, there, skipped, left, changes, created, problems}
-import { address, names, readBibtex, words } from "./bibtex.js?v=ee42179532";
-import { INSIDE } from "./sourcechecks.js?v=ee42179532";
-import { guessKind } from "./sourcecollect.js?v=ee42179532";
-import { GUESSED, KEY, newKey, writeSource } from "./sourceedit.js?v=ee42179532";
-import { KINDS, LANGUAGES, one, sourceName } from "./sourcefiles.js?v=ee42179532";
-import { OWN, TYPES } from "./sourcelists.js?v=ee42179532";
-import { CSL, dateOf, isbnRight, organisation, plain } from "./sourcelookup.js?v=ee42179532";
-import { sameAddress } from "./sources.js?v=ee42179532";
-import { injection } from "./usage.js?v=ee42179532";
+import { address, names, readBibtex, words } from "./bibtex.js?v=f07fd0cc66";
+import { INSIDE } from "./sourcechecks.js?v=f07fd0cc66";
+import { guessKind } from "./sourcecollect.js?v=f07fd0cc66";
+import { GUESSED, KEY, newKey, writeSource } from "./sourceedit.js?v=f07fd0cc66";
+import { KINDS, LANGUAGES, one, sourceName } from "./sourcefiles.js?v=f07fd0cc66";
+import { OWN, TYPES } from "./sourcelists.js?v=f07fd0cc66";
+import { CSL, dateOf, isbnRight, organisation, plain } from "./sourcelookup.js?v=f07fd0cc66";
+import { sameAddress } from "./sources.js?v=f07fd0cc66";
+import { injection } from "./usage.js?v=f07fd0cc66";
 
 const two = (n) => String(n).padStart(2, "0");
 const tidy = (data) => Object.fromEntries(Object.entries(data).filter(([, v]) => v && v.length));

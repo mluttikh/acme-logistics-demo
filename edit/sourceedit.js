@@ -7,8 +7,8 @@
 //   findSources(files, text)        the sources that somebody means who types this
 //   newKey(source, taken)           a name for its file, from its number, title or address
 //   FITS[type]                      the fields that a form shows first for a kind; the others can be added
-import { readFrontMatter } from "./articleindex.js?v=ee42179532";
-import { one, SOURCE_FIELDS, sourceName } from "./sourcefiles.js?v=ee42179532";
+import { readFrontMatter } from "./articleindex.js?v=f07fd0cc66";
+import { one, SOURCE_FIELDS, sourceName } from "./sourcefiles.js?v=f07fd0cc66";
 
 export const KEY = /^[A-Za-z0-9][A-Za-z0-9_-]*$/;
 /** What termloom writes behind a field that it guessed (sourcecollect.js), until somebody saves the form. */

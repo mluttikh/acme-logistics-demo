@@ -20,7 +20,7 @@
 //   namesToDefine(index)                   names articles use that aren't in the vocabulary (unresolved [[links]],
 //                                          **bold** names in more than one article), for the steward's to-do list
 
-import { NS } from "./turtle.js?v=ee42179532";
+import { NS } from "./turtle.js?v=f07fd0cc66";
 
 /** Front-matter keys termloom knows, in the order it writes them; any other key is kept as it was. */
 export const KEYS = ["title", "about", "lang", "translates", "summary", "checked", "checked_by", "aliases", "unlinked", "credit"];

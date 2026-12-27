@@ -1,29 +1,29 @@
 // The form of a term: its fields, what is hidden while empty, and saving.
 
-import { sourceList } from "./sourcelist.js?v=ee42179532";
-import { aiBox, lookupBox } from "./aidraftview.js?v=ee42179532";
-import { blobSha, ConflictError } from "./backends.js?v=ee42179532";
-import { termActions } from "./bulkview.js?v=ee42179532";
-import { reportChecks } from "./checking.js?v=ee42179532";
-import { chipList, chips } from "./chips.js?v=ee42179532";
-import { handle as expertHandle, iriOf as expertIri, MAX_EXPERTS } from "./experts.js?v=ee42179532";
-import { TITLES } from "./fields.js?v=ee42179532";
-import { addHelp } from "./formhelp.js?v=ee42179532";
+import { sourceList } from "./sourcelist.js?v=f07fd0cc66";
+import { aiBox, lookupBox } from "./aidraftview.js?v=f07fd0cc66";
+import { blobSha, ConflictError } from "./backends.js?v=f07fd0cc66";
+import { termActions } from "./bulkview.js?v=f07fd0cc66";
+import { reportChecks } from "./checking.js?v=f07fd0cc66";
+import { chipList, chips } from "./chips.js?v=f07fd0cc66";
+import { handle as expertHandle, iriOf as expertIri, MAX_EXPERTS } from "./experts.js?v=f07fd0cc66";
+import { TITLES } from "./fields.js?v=f07fd0cc66";
+import { addHelp } from "./formhelp.js?v=f07fd0cc66";
 import { articlesAfterSave, assistBox, discard, effectsBox, liveSummary, markDirty, oldNameBox, savedForm, trackVisits, updateFormState,
-  usedBySection } from "./formview.js?v=ee42179532";
-import { renderInspector, termHead } from "./inspectorview.js?v=ee42179532";
-import { LINK_KINDS, slugify, TEXT_FIELDS, Vocabulary } from "./model.js?v=ee42179532";
-import { addTerm, go, itemHref, pageCtx, pageHash, renderTree, termUrl } from "./nav.js?v=ee42179532";
-import { entity, moreHtml } from "./page.js?v=ee42179532";
-import { breadcrumbs, foldSections, moreMenu, plural, renderMessage } from "./parts.js?v=ee42179532";
-import { essentials, ESSENTIALS_HIDES, remember, setView, slowWay, whatsHidden } from "./prefs.js?v=ee42179532";
-import { answerChange, answersNote, requestNamed } from "./requestsview.js?v=ee42179532";
-import { nothingToSave, refreshChanges, saveButtons, savedAt, savedNote, saveStatus, saveThen } from "./saving.js?v=ee42179532";
+  usedBySection } from "./formview.js?v=f07fd0cc66";
+import { renderInspector, termHead } from "./inspectorview.js?v=f07fd0cc66";
+import { LINK_KINDS, slugify, TEXT_FIELDS, Vocabulary } from "./model.js?v=f07fd0cc66";
+import { addTerm, go, itemHref, pageCtx, pageHash, renderTree, termUrl } from "./nav.js?v=f07fd0cc66";
+import { entity, moreHtml } from "./page.js?v=f07fd0cc66";
+import { breadcrumbs, foldSections, moreMenu, plural, renderMessage } from "./parts.js?v=f07fd0cc66";
+import { essentials, ESSENTIALS_HIDES, remember, setView, slowWay, whatsHidden } from "./prefs.js?v=f07fd0cc66";
+import { answerChange, answersNote, requestNamed } from "./requestsview.js?v=f07fd0cc66";
+import { nothingToSave, refreshChanges, saveButtons, savedAt, savedNote, saveStatus, saveThen } from "./saving.js?v=f07fd0cc66";
 import { B, canWrite, editor, hasOntology, justAdded, langName, moduleOf, moduleTitle, O, pendingAction, S,
-  setAnswers, setState, V } from "./state.js?v=ee42179532";
-import { $, clone, failed, h, notice, plainError, toast } from "./ui.js?v=ee42179532";
+  setAnswers, setState, V } from "./state.js?v=f07fd0cc66";
+import { $, clone, failed, h, notice, plainError, toast } from "./ui.js?v=f07fd0cc66";
 import { exampleList, extraTexts, keptSection, matchingNotes, notesSection, otherNotes, picker, SOURCES,
-  usageRules } from "./widgets.js?v=ee42179532";
+  usageRules } from "./widgets.js?v=f07fd0cc66";
 
 // -- the term form ----------------------------------------------------------------------------------
 

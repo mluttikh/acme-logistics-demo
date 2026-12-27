@@ -1,7 +1,7 @@
 // What is wrong with the project's source files (sources/<key>.md, sourcefiles.js): for `termloom validate`. Apart, as the editor
 // doesn't need it at the start.
-import { KINDS, SOURCE_FIELDS, one } from "./sourcefiles.js?v=ee42179532";
-import { injection } from "./usage.js?v=ee42179532";
+import { KINDS, SOURCE_FIELDS, one } from "./sourcefiles.js?v=f07fd0cc66";
+import { injection } from "./usage.js?v=f07fd0cc66";
 
 const KEY = /^[A-Za-z0-9][A-Za-z0-9_-]*$/;
 const ACCESS = ["public", "internal", "restricted"];

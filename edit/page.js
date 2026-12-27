@@ -9,21 +9,21 @@
 // `entity(V, O, key, {lang})` collects what the page shows, as plain data; `pageHtml(data, ctx)` makes the
 // HTML. Both are pure: no document, no fetch, so they run in the browser, in V8 and in Node.js alike.
 
-import { mentionsIn, linkMentions } from "./mentions.js?v=ee42179532";
-import { contrastIndex, notConfusedWith, whereWords } from "./contrasts.js?v=ee42179532";
-import { NS, compareStrings } from "./turtle.js?v=ee42179532";
-import { handle as expertHandle, stewardHref } from "./experts.js?v=ee42179532";
-import { LINK_KINDS } from "./model.js?v=ee42179532";
-import { citationText, replacementFor, shortName, sourceAt, sourceRead, sourceWords, dateWords } from "./sourcefiles.js?v=ee42179532";
-import { followed } from "./el.js?v=ee42179532";
-import { CHARACTERISTICS, KIND_NAMES, classIndex, definedKinds } from "./ontology.js?v=ee42179532";
-import { TITLES } from "./fields.js?v=ee42179532";
-import { pathsTo } from "./tree.js?v=ee42179532";
-import { codesOf } from "./codes.js?v=ee42179532";
-import { iconSvg } from "./icons.js?v=ee42179532";
-import { countWords, relationship, relationshipShort, relationshipText } from "./relationships.js?v=ee42179532";
-import { wordPage } from "./words.js?v=ee42179532";
-import { groupIndex, groupsOf as groupsHolding, membersInOrder } from "./groups.js?v=ee42179532";
+import { mentionsIn, linkMentions } from "./mentions.js?v=f07fd0cc66";
+import { contrastIndex, notConfusedWith, whereWords } from "./contrasts.js?v=f07fd0cc66";
+import { NS, compareStrings } from "./turtle.js?v=f07fd0cc66";
+import { handle as expertHandle, stewardHref } from "./experts.js?v=f07fd0cc66";
+import { LINK_KINDS } from "./model.js?v=f07fd0cc66";
+import { citationText, replacementFor, shortName, sourceAt, sourceRead, sourceWords, dateWords } from "./sourcefiles.js?v=f07fd0cc66";
+import { followed } from "./el.js?v=f07fd0cc66";
+import { CHARACTERISTICS, KIND_NAMES, classIndex, definedKinds } from "./ontology.js?v=f07fd0cc66";
+import { TITLES } from "./fields.js?v=f07fd0cc66";
+import { pathsTo } from "./tree.js?v=f07fd0cc66";
+import { codesOf } from "./codes.js?v=f07fd0cc66";
+import { iconSvg } from "./icons.js?v=f07fd0cc66";
+import { countWords, relationship, relationshipShort, relationshipText } from "./relationships.js?v=f07fd0cc66";
+import { wordPage } from "./words.js?v=f07fd0cc66";
+import { groupIndex, groupsOf as groupsHolding, membersInOrder } from "./groups.js?v=f07fd0cc66";
 
 const RDF_TYPE = NS.rdf + "type";
 const SKOS = (x) => NS.skos + x;

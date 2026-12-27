@@ -1,17 +1,17 @@
 // Your changes: what they are, undoing one, and submitting them for review.
 
-import { answersText, isAnswersPath, readAnswers, sourceOf } from "./answers.js?v=ee42179532";
-import { describePath, isArticleFile, loadStale, overlayArticle, undoGroup } from "./articleparts.js?v=ee42179532";
-import { readView } from "./facets.js?v=ee42179532";
-import { changedFields } from "./inspectorview.js?v=ee42179532";
-import { Vocabulary } from "./model.js?v=ee42179532";
-import { load as loadPart } from "./loading.js?v=ee42179532";
-import { go, hashOfSource, itemHref, route } from "./nav.js?v=ee42179532";
-import { isSourcePath, one, sourceByKey } from "./sourcefiles.js?v=ee42179532";
-import { changesNow, officially, refreshChanges, saveStatus } from "./saving.js?v=ee42179532";
-import { isGuidePath, moduleOfGuide } from "./guideanswers.js?v=ee42179532";
-import { B, canWrite, changed, feedback, isDirty, isViewPath, moduleTitle, O, S, setAnswers, setGuideFile, splitSave, V, views } from "./state.js?v=ee42179532";
-import { $, failed, h, toast } from "./ui.js?v=ee42179532";
+import { answersText, isAnswersPath, readAnswers, sourceOf } from "./answers.js?v=f07fd0cc66";
+import { describePath, isArticleFile, loadStale, overlayArticle, undoGroup } from "./articleparts.js?v=f07fd0cc66";
+import { readView } from "./facets.js?v=f07fd0cc66";
+import { changedFields } from "./inspectorview.js?v=f07fd0cc66";
+import { Vocabulary } from "./model.js?v=f07fd0cc66";
+import { load as loadPart } from "./loading.js?v=f07fd0cc66";
+import { go, hashOfSource, itemHref, route } from "./nav.js?v=f07fd0cc66";
+import { isSourcePath, one, sourceByKey } from "./sourcefiles.js?v=f07fd0cc66";
+import { changesNow, officially, refreshChanges, saveStatus } from "./saving.js?v=f07fd0cc66";
+import { isGuidePath, moduleOfGuide } from "./guideanswers.js?v=f07fd0cc66";
+import { B, canWrite, changed, feedback, isDirty, isViewPath, moduleTitle, O, S, setAnswers, setGuideFile, splitSave, V, views } from "./state.js?v=f07fd0cc66";
+import { $, failed, h, toast } from "./ui.js?v=f07fd0cc66";
 
 const keyOf = (path) => path.slice("sources/".length, -3);
 const sourceTitle = (path) => { const r = sourceByKey(S, keyOf(path)); return r ? one(r.data.title) || r.key : keyOf(path); };

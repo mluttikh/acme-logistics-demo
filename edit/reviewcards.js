@@ -11,10 +11,10 @@
 // Each card says which answer agrees with the vocabulary (`expect`): an answer that agrees counts as
 // "Looks good", one that doesn't as "Needs a change" (reviews.py).
 
-import { NS, compareStrings } from "./turtle.js?v=ee42179532";
-import { classIndex } from "./ontology.js?v=ee42179532";
-import { Reasoner } from "./el.js?v=ee42179532";
-import { an } from "./fields.js?v=ee42179532";
+import { NS, compareStrings } from "./turtle.js?v=f07fd0cc66";
+import { classIndex } from "./ontology.js?v=f07fd0cc66";
+import { Reasoner } from "./el.js?v=f07fd0cc66";
+import { an } from "./fields.js?v=f07fd0cc66";
 
 const MAX = 3; // cards of one kind, per class
 // "an" before a vowel sound: "an Asset", "a Euro pallet", "a Unit", "an Hour"

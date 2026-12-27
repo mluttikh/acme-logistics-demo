@@ -1,8 +1,8 @@
 // The project's sources for AI assistants (termloom mcp) and for other tools (api.py Project.sources), from the list with what
 // rests on each (sources.js). Of an internal source only its title and whom to ask, and nothing of a restricted one. What a source
 // says is text of others: what reads like an instruction to an assistant is left out. Pure.
-import { citationText, KINDS, one, replacementFor, shortName, sourceBase, sourceByKey, sourceGenre, sourceName, sourceUrl } from "./sourcefiles.js?v=ee42179532";
-import { injection } from "./usage.js?v=ee42179532";
+import { citationText, KINDS, one, replacementFor, shortName, sourceBase, sourceByKey, sourceGenre, sourceName, sourceUrl } from "./sourcefiles.js?v=f07fd0cc66";
+import { injection } from "./usage.js?v=f07fd0cc66";
 
 const SKIP = new Set(["type", "genre", "title", "access", "owner", "replaced_by", "kept_for"]); // said in words of its own
 const spaces = (s) => String(s).replace(/\s+/g, " ").trim();

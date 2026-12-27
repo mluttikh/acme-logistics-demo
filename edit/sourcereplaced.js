@@ -6,12 +6,12 @@
 //   replacedItems(list, {me, modules}) the Inbox's items (inbox.js), one for each source, for those who look after some of it
 //   renewed(V, key, from, to, places)  the changed files when an entity names `to` instead of `from`: [{path, text}]
 //   renewedArticle(text, from, to, places)  the same of an article's text
-import { myModules } from "./inbox.js?v=ee42179532";
-import { DEFINITION_TEXTS } from "./page.js?v=ee42179532";
-import { Draft } from "./edits.js?v=ee42179532";
-import { articleFileName, nameForSource, one, readRefs, replacementFor, sourceAt, sourceBase, sourceByKey, sourceIri, sourceUrl } from "./sourcefiles.js?v=ee42179532";
-import { sameAddress, sourcesOf } from "./sources.js?v=ee42179532";
-import { NS, iri } from "./turtle.js?v=ee42179532";
+import { myModules } from "./inbox.js?v=f07fd0cc66";
+import { DEFINITION_TEXTS } from "./page.js?v=f07fd0cc66";
+import { Draft } from "./edits.js?v=f07fd0cc66";
+import { articleFileName, nameForSource, one, readRefs, replacementFor, sourceAt, sourceBase, sourceByKey, sourceIri, sourceUrl } from "./sourcefiles.js?v=f07fd0cc66";
+import { sameAddress, sourcesOf } from "./sources.js?v=f07fd0cc66";
+import { NS, iri } from "./turtle.js?v=f07fd0cc66";
 
 const RELATIONS = [NS.dcterms + "source", NS.cmnsav + "directSource"];
 const spaces = (s) => s.replace(/\s+/g, " ").trim();
