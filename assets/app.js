@@ -73,12 +73,13 @@
   const GROUPS = { term: "Terms", group: "Groups of terms", ontology: "In the ontology", data: "In the data", article: "Articles" };
   const STATUS = (s) => s.charAt(0).toUpperCase() + s.slice(1);
   function hitHtml(e) {
-    const via = e.via === "in the definition" ? "in the definition" : e.searchOnly ? "found by \u201c" + escapeHtml(e.via) + "\u201d" : e.via ? "also called " + escapeHtml(e.via) : "";
+    const via = e.via === "in the definition" ? (e.group === "article" ? "in the summary" : e.via) : e.snippet ? e.via : e.searchOnly || (e.via && e.group === "article") ? "found by \u201c" + escapeHtml(e.via) + "\u201d" : e.via ? "also called " + escapeHtml(e.via) : "";
     const where = (e.group || "term") === "term" && e.module ? [e.module, e.where].filter(Boolean).join(" \u203a ") : e.what;
     const href = (/^https?:\/\//.test(e.url) ? "" : root) + escapeHtml(e.url); // a table may have its page on another website
-    return '<li role="option"><a tabindex="-1" href="' + href + '"><span class="r-name">' + escapeHtml(e.name) + "</span>" +
+    return '<li role="option"><a tabindex="-1" href="' + href + '"><span class="r-name">' + escapeHtml(e.name) + (e.section ? " \u203a " + escapeHtml(e.section) : "") + "</span>" +
       (e.status && e.status !== "approved" ? ' <span class="badge s-' + escapeHtml(e.status) + '">' + escapeHtml(STATUS(e.status)) + "</span>" : "") +
       '<span class="r-meta">' + escapeHtml(where || "") + (via ? '<span class="r-via"> · ' + via + "</span>" : "") + "</span>" +
+      (e.snippet ? '<span class="r-def r-found">' + e.snippet.map(([t, found]) => found ? "<mark>" + escapeHtml(t) + "</mark>" : escapeHtml(t)).join("") + "</span>" : "") +
       (e.definition ? '<span class="r-def">' + escapeHtml(e.definition) + "</span>" : "") + "</a></li>";
   }
   // The filters: a module and a status, offered when the hits have more than one of either.
@@ -130,13 +131,18 @@
     if (found.error) {
       list.innerHTML = '<li class="muted" role="presentation" style="padding:8px 10px">Search isn\'t available here. The module pages list every term.</li>';
     } else if (!found.hits.length) {
-      // Nothing found: the next step, not a dead end. Propose it as a new term (the GitHub form, with the
-      // name filled in), or browse.
+      // Nothing found: the next step, not a dead end. Propose it as a new term, ask a question (the GitHub
+      // forms, with the words filled in), or browse.
+      const ask = input.dataset.ask
+        ? '<li role="option"><a tabindex="-1" href="' + escapeHtml(input.dataset.ask + "&title=" + encodeURIComponent("[question] " + q.trim()) +
+          "&concept=" + encodeURIComponent("Searched for: " + q.trim()) + "&verdict=" + encodeURIComponent("I have a question")) +
+          '" target="_blank" rel="noopener">Ask a question about “' + escapeHtml(q.trim()) + '”<span class="r-meta">opens a short form on GitHub</span></a></li>'
+        : "";
       const propose = input.dataset.propose
         ? '<li role="option"><a tabindex="-1" href="' + escapeHtml(input.dataset.propose + "&title=" + encodeURIComponent("[new term] " + q.trim()) + "&label=" + encodeURIComponent(q.trim())) +
           '" target="_blank" rel="noopener">Propose “' + escapeHtml(q.trim()) + '” as a new term<span class="r-meta">opens a short form on GitHub</span></a></li>'
         : "";
-      list.innerHTML = '<li class="muted" role="presentation" style="padding:8px 10px">No term matches “' + escapeHtml(q.trim()) + '”.</li>' + propose +
+      list.innerHTML = '<li class="muted" role="presentation" style="padding:8px 10px">Nothing matches “' + escapeHtml(q.trim()) + '”.</li>' + propose + ask +
         '<li role="option"><a tabindex="-1" href="' + root + 'index.html#modules">Browse the modules<span class="r-meta">every term, module by module</span></a></li>';
     } else {
       const a = facet(byModule, shown.map((e) => e.module), "All modules", (v) => v);
@@ -271,14 +277,17 @@
       if (location.hash.startsWith("#feedback")) history.replaceState(null, "", location.pathname + location.search);
     }
 
-    document.querySelectorAll("[data-fb-open]").forEach((b) => b.addEventListener("click", () => open(b.dataset.fbOpen)));
+    document.querySelectorAll("[data-fb-open]").forEach((b) => b.addEventListener("click", (ev) => {
+      ev.preventDefault(); // on an article's page it is a link to GitHub's form, for when there is no JavaScript
+      open(b.dataset.fbOpen);
+    }));
     dialog.querySelectorAll("[data-fb-close]").forEach((b) => b.addEventListener("click", close));
     dialog.addEventListener("click", (ev) => { if (ev.target === dialog) close(); });
 
     fbForm.addEventListener("submit", async (ev) => {
       ev.preventDefault();
       fbForm.querySelectorAll("[aria-invalid]").forEach((el) => el.removeAttribute("aria-invalid"));
-      const missing = Array.from(fbForm.querySelectorAll("fieldset:not([disabled]) [required]")).filter((el) => !el.value.trim());
+      const missing = Array.from(fbForm.querySelectorAll("fieldset:not([disabled]) [required], label > [name=name][required]")).filter((el) => !el.value.trim());
       if (missing.length) {
         missing.forEach((el) => el.setAttribute("aria-invalid", "true"));
         status.className = "fb-status error";
@@ -289,6 +298,9 @@
       const data = new FormData(fbForm);
       const fields = {};
       fbForm.querySelectorAll("fieldset:not([disabled]) [name]").forEach((el) => { fields[el.name] = el.value; });
+      // with the reason, so that every version of the bot passes it on
+      if (fields.known && fields.known.trim()) fields.why = [fields.why.trim(), "How do you know this? " + fields.known.trim()].filter(Boolean).join("\n\n");
+      delete fields.known;
       const d = fbForm.dataset;
       const payload = {
         kind, fields, term: d.term, label: d.label, current: d.current, page: d.page, version: d.version,
@@ -303,6 +315,7 @@
         const result = await r.json().catch(() => ({}));
         if (!r.ok || !result.ok) throw new Error(result.error || "Your feedback could not be sent.");
         fbForm.reset();
+        dialog.dispatchEvent(new Event("termloom-sent"));
         status.textContent = "";
         fbForm.hidden = true;
         done.hidden = false;
@@ -321,10 +334,84 @@
       }
     });
 
+    // "Yes" on a card of check-articles.html: the same form, with the answer in it; the reader adds their name.
+    document.querySelectorAll("[data-check-yes][data-term]").forEach((b) => b.addEventListener("click", (ev) => {
+      ev.preventDefault();
+      const f = fbForm.elements, words = f.proposed.closest("label");
+      open("change");
+      heading.textContent = "“" + b.dataset.title + "” still holds";
+      for (const k of ["term", "label", "current", "page"]) fbForm.dataset[k] = b.dataset[k];
+      f.field.value = "An article still holds";
+      f.proposed.value = b.dataset.proposed;
+      words.hidden = true;
+      f.known.closest("label").hidden = true;
+      f.why.closest("label").firstChild.data = "A remark ";
+      f.why.previousElementSibling.textContent = "Optional.";
+      f.name.required = true;
+      f.name.previousElementSibling.textContent = "The article will say that you checked it.";
+      f.name.focus();
+      const sent = () => window.termloomChecked(b, "Sent. Thank you!");
+      dialog.addEventListener("termloom-sent", sent, { once: true });
+      dialog.addEventListener("close", () => dialog.removeEventListener("termloom-sent", sent), { once: true });
+    }));
+
     // Links like page.html#feedback-change open the form directly.
     const m = location.hash.match(/^#feedback-(comment|change|new)$/);
     if (m) open(m[1]);
   }
+})();
+
+// ---- does this article still hold (check-articles.html): a card that is answered folds, and the next one comes ----
+(function () {
+  const cards = Array.from(document.querySelectorAll(".ck-card"));
+  if (!cards.length) return;
+  const KEY = "termloom-checked";
+  let answered = [];
+  try { answered = JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { /* no storage: asked again next time */ }
+  const fold = (card, text) => {
+    card.classList.add("ck-done");
+    const again = document.createElement("button");
+    again.type = "button"; again.className = "btn small"; again.textContent = "Show again";
+    again.addEventListener("click", () => { card.classList.remove("ck-done"); card.querySelector(".ck-said").textContent = ""; });
+    card.querySelector(".ck-said").replaceChildren(text + " ", again);
+  };
+  const next = (card, text) => {
+    fold(card, text);
+    const to = cards.slice(cards.indexOf(card) + 1).find((x) => !x.classList.contains("ck-done"));
+    (to || card).scrollIntoView({ block: "start" });
+  };
+  window.termloomChecked = (b, text) => {
+    const card = b.closest(".ck-card");
+    answered = [...answered.filter((x) => x !== card.dataset.check), card.dataset.check].slice(-200);
+    try { localStorage.setItem(KEY, JSON.stringify(answered)); } catch (e) { /* as above */ }
+    next(card, text);
+  };
+  for (const card of cards) {
+    if (answered.includes(card.dataset.check)) fold(card, "You answered this one.");
+    card.querySelector("[data-check-skip]").addEventListener("click", () => next(card, "Skipped."));
+    const yes = card.querySelector("[data-check-yes]:not([data-term])"); // GitHub's form, in a new tab
+    if (yes) yes.addEventListener("click", () => window.termloomChecked(yes, "Send the form on GitHub, and your answer is in."));
+  }
+})();
+
+// ---- "Improve this article": assets/improve.js, loaded at the first click. When it can't start, the link's own address ----
+(function () {
+  const button = document.querySelector("[data-improve]");
+  if (!button) return;
+  let loading = null;
+  button.addEventListener("click", (ev) => {
+    if (ev.metaKey || ev.ctrlKey || ev.shiftKey) return;
+    ev.preventDefault();
+    loading ||= new Promise((resolve, reject) => {
+      const s = document.createElement("script");
+      s.src = button.dataset.improve;
+      s.onload = resolve;
+      s.onerror = reject;
+      document.head.append(s);
+    });
+    loading.then(() => window.termloomImprove(button)).catch(() => { location.href = button.href; });
+  });
+  if (location.hash === "#improve") button.click(); // "No, correct it" on a card of check-articles.html
 })();
 
 // ---- the menu: one line, the rest under More ------------------------------------------------

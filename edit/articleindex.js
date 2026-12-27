@@ -9,15 +9,22 @@
 //   articleId(path, folder), slugOf(id)    an article's id (its path in the folder, without .md) and its address' slug
 //   nameKeys(V, O)                         {lower-case name: key} of the names that name one thing now
 //   resolveLink(V, O, index, target)       what a wikilink's target names: {kind, key|id|path, heading} or {problem}
-//   articlesFor(index, key)                {main, about, mentions}: the articles a term's page lists (ids)
+//                                          (kind "table": a table or column of the data, [[data:train-stop]])
+//   moduleArticlesFirst(V, list)           the list with the articles about a whole module first
+//   splitLink(inner)                       {target, text} of what is between [[ and ]]
+//   articlesFor(index, key, term)          {main, about, mentions}: the articles a term's page lists (ids); term: the
+//                                          one a class or individual models, whose articles its page lists too
+//   versionsOf(index, id)                  the article and its translations, the original first
 //   indexFrom(list, opts)                  an index from a list made elsewhere (the website editor's snapshot)
 //   moduleOfArticle(V, O, a), pageOf(path, folder)  the module it is listed under; its address on the website
 //   namesToDefine(index)                   names articles use that aren't in the vocabulary (unresolved [[links]],
 //                                          **bold** names in more than one article), for the steward's to-do list
 
+import { NS } from "./turtle.js?v=ee42179532";
+
 /** Front-matter keys termloom knows, in the order it writes them; any other key is kept as it was. */
-export const KEYS = ["title", "about", "lang", "summary", "checked", "aliases", "credit"];
-const LISTS = new Set(["about", "aliases"]);
+export const KEYS = ["title", "about", "lang", "translates", "summary", "checked", "checked_by", "aliases", "unlinked", "credit"];
+const LISTS = new Set(["about", "aliases", "unlinked"]);
 export const PICTURES = [".png", ".jpg", ".jpeg", ".gif", ".webp", ".svg"];
 export const PICTURE_WARN = 1024 * 1024; // bytes: a picture over 1 MB makes pages slow
 export const PICTURE_LIMIT = 5 * 1024 * 1024; // bytes: the editor doesn't add a bigger one (articles.py)
@@ -211,11 +218,35 @@ export function names(V, O) {
   return memo;
 }
 
+/** The one thing that `name` names, by a name or synonym in any language, or "". A term and what models it (a class,
+ * property or individual that says so) often have one name: then it is the term. */
+export function nameKey(V, O, name) {
+  const keys = names(V, O).byName.get(String(name || "").trim().toLowerCase());
+  if (!keys) return "";
+  if (keys.size === 1) return [...keys][0];
+  const terms = [...keys].filter((k) => V.terms.has(k));
+  return terms.length === 1 && [...keys].every((k) => k === terms[0] || (O.items.get(k) || {}).term === terms[0]) ? terms[0] : "";
+}
+
+/** What an id, prefix:id, IRI or name names: {kind, key} or null. A bare word that is both a term's name and the id of
+ * the class that models it ("Station") is the term, as it is in lower case. */
+export function namedEntity(V, O, text) {
+  const e = entityKey(V, O, text), key = nameKey(V, O, text);
+  if (e && !(key && !String(text).includes(":") && V.terms.has(key) && (O.items.get(e.key) || {}).term === key)) return e;
+  return key ? { kind: kindOf(V, O, key), key } : null;
+}
+
+/** What is between [[ and ]]: {target, text}. In a table the line is often written as \|, as Obsidian does. */
+export function splitLink(inner) {
+  const m = /^(.*?)\\?\|(.*)$/s.exec(inner);
+  return m ? { target: m[1].trim(), text: m[2].trim() } : { target: inner.trim(), text: "" };
+}
+
 /** {lower-case name: key} of every name or synonym that names one thing: what the editor knew when it opened, to
  * suggest the new name of a link that a rename in this session broke. */
 export function nameKeys(V, O) {
   const out = {};
-  for (const [k, keys] of names(V, O).byName) if (keys.size === 1) out[k] = [...keys][0];
+  for (const k of names(V, O).byName.keys()) { const key = nameKey(V, O, k); if (key) out[k] = key; }
   return out;
 }
 
@@ -242,6 +273,25 @@ export function entityKey(V, O, text) {
     if (item) return hit(item);
   }
   return null;
+}
+
+const MEANING = [["name", [NS.skos + "prefLabel", NS.rdfs + "label"]], ["definition", [NS.skos + "definition"]],
+  ["usage rule", [NS.cmnsav + "usageNote"]], ["scope note", [NS.skos + "scopeNote"]], ["broader", [NS.skos + "broader", NS.rdfs + "subClassOf", NS.rdfs + "subPropertyOf"]],
+  ["domain", [NS.rdfs + "domain"]], ["range", [NS.rdfs + "range"]]];
+const THINGS = new Set(["broader", "domain", "range"]);
+
+/** Which parts of an entity's meaning differ between two graphs, in words: what makes the articles about it "may be out
+ * of date" (model/articles.py out_of_date). Its name counts in the main language only; "facts" are its relations of the
+ * project's own (in `ns`), "status" is being retired. */
+export function meaningChanges(before, after, key, lang, ns = "") {
+  const s = { t: "iri", v: key };
+  const texts = (g, field, preds) => preds.flatMap((p) => g.objects(s, p)).filter((o) => (THINGS.has(field) ? o.t === "iri" : o.t === "lit"))
+    .filter((o) => field !== "name" || !o.lang || o.lang === lang).map((o) => `${o.lang || ""} ${o.v}`).sort().join("\n");
+  const facts = (g) => g.about(s).filter((t) => t[1].v.startsWith(ns)).map((t) => `${t[1].v} ${t[2].v}`).sort().join("\n");
+  const retired = (g) => g.objects(s, NS.adms + "status").some((o) => /\/(Deprecated|Withdrawn)$/.test(o.v))
+    || g.objects(s, NS.owl + "deprecated").some((o) => o.v === "true");
+  return [...MEANING.filter(([field, preds]) => texts(before, field, preds) !== texts(after, field, preds)).map(([field]) => field),
+    ...(ns && facts(before) !== facts(after) ? ["facts"] : []), ...(retired(before) !== retired(after) ? ["status"] : [])];
 }
 
 /** The index's lookups of articles, made once per index. */
@@ -278,18 +328,18 @@ export function articleKey(index, text) {
 }
 
 /** What the target of a wikilink names, in this order: a term, class, property, individual or module by id, CURIE or
- * IRI; a name or synonym that names one thing; an article by its path, file name, title or alias; else a problem.
+ * IRI; a name or synonym that names one thing, or a term and what models it (the term); an article by its path, file name, title or alias; else a problem.
  * The part after # is a heading. Returns {kind, key | id, heading} or {problem}. */
 export function resolveLink(V, O, index, target) {
   const raw = String(target || "");
   const hash = raw.indexOf("#");
   const t = (hash < 0 ? raw : raw.slice(0, hash)).trim(), heading = hash < 0 ? "" : raw.slice(hash + 1).trim();
   if (!t) return heading ? { kind: "heading", heading } : { problem: "is empty" };
-  const e = entityKey(V, O, t);
+  const e = namedEntity(V, O, t);
   if (e) return { ...e, heading };
+  if (DATA_LINK.test(t)) return tableOf(index, t.replace(DATA_LINK, "").trim());
   const named = names(V, O).byName.get(t.toLowerCase());
   const article = articleKey(index, t);
-  if (named && named.size === 1) { const key = [...named][0]; return { kind: kindOf(V, O, key), key, heading }; }
   if (article && !article.problem) return { ...article, heading };
   if (named && named.size > 1) {
     const which = [...named].map((k) => `${V.terms.has(k) ? V.label(k) : O.name(k)} (${curieOf(V, k)})`).sort();
@@ -297,6 +347,53 @@ export function resolveLink(V, O, index, target) {
   }
   if (article) return article;
   return { problem: NO_MATCH };
+}
+
+const DATA_LINK = /^data:/i;
+
+/** The table or column that [[data:…]] names: a table by its name (with or without its schema) or its title, in any
+ * spelling ("fct_train_stop", "train-stop", "Train stop"), then .column; source/ before it says which data source.
+ * In one source an exact name goes before a title. Between sources nothing does: a source that is added later must not
+ * change what an article shows, so a name that fits tables of two sources is a problem.
+ * {kind: "table", source, table, column, name, title, href, card} or {problem}. index.tables: data.py for_articles.
+ * @returns {any} */
+function tableOf(index, text) {
+  const all = index.tables || [];
+  if (!all.length) return { problem: "names a table, but the project has no data source to look in" };
+  const slash = text.indexOf("/");
+  const source = slash > 0 ? all.find((s) => s.source === text.slice(0, slash).trim()) : null;
+  if (slash > 0 && !source) return { problem: `names a data source that the project doesn't have (it has ${all.map((s) => s.source).join(", ")})` };
+  const rest = source ? text.slice(slash + 1).trim() : text;
+  const from = source ? [source] : all;
+  const find = (name) => {
+    const want = slugPart(name);
+    if (!want) return [];
+    return from.flatMap((s) => {
+      const hits = s.tables.filter((t) => [t.name, t.name.split(".").pop(), t.title].some((x) => slugPart(x || "") === want));
+      const exact = hits.filter((t) => t.name === name);
+      return (exact.length === 1 ? exact : hits).map((t) => ({ s, t }));
+    });
+  };
+  let hits = find(rest), column = "";
+  const dot = rest.lastIndexOf(".");
+  if (!hits.length && dot > 0) { hits = find(rest.slice(0, dot)); column = rest.slice(dot + 1).trim(); }
+  if (!hits.length) {
+    const closed = from.filter((s) => s.hidden).map((s) => s.source);
+    return { problem: `names no table of the data${closed.length ? ` that the website shows (it doesn't show the tables of ${closed.join(", ")})` : ""}` };
+  }
+  if (hits.length > 1) return { problem: `names ${hits.length} tables: write ${hits.map((x) => `[[data:${x.s.source}/${x.t.name}]]`).join(" or ")}` };
+  const { s, t } = hits[0];
+  const found = { kind: "table", source: s.source, table: t.name, column: "", name: t.name, title: t.title || t.name, href: t.href, card: t.card || "" };
+  if (!column) return found;
+  const c = t.columns.find((x) => x.name.toLowerCase() === column.toLowerCase());
+  if (!c) return { problem: `names no column of the table ${t.name}: it has no ${column}` };
+  return { ...found, column: c.name, name: `${t.name}.${c.name}`, title: c.title || c.name, href: c.href || t.href };
+}
+
+/** The articles with those about a whole module first: the ones to read first. The rest stays in its order. */
+export function moduleArticlesFirst(V, list) {
+  const whole = new Set((V.s.modules || []).map((m) => V.s.baseIri + m.id));
+  return [...list.filter((a) => whole.has(a.main)), ...list.filter((a) => !whole.has(a.main))];
 }
 
 export const NO_MATCH = "matches no term, class, article or name";
@@ -341,8 +438,8 @@ export function shownName(V, O, key, target) {
 }
 
 /** An index from articles read elsewhere (the website's build, for its editor): {folder, assets, articles}. */
-export function indexFrom(list, { folder = "articles", assets = {}, former = {} } = {}) {
-  return { folder: folderOf(folder), assets, former, articles: (list || []).map((a) => ({ problems: [], ...a })).sort((x, y) => cmp(x.path, y.path)) };
+export function indexFrom(list, { folder = "articles", assets = {}, former = {}, tables = [], lang = "" } = {}) {
+  return { folder: folderOf(folder), assets, former, tables, lang, articles: (list || []).map((a) => ({ problems: [], ...a })).sort((x, y) => cmp(x.path, y.path)) };
 }
 
 /** The module an article is listed under: its main subject's, else its first folder when that is a module's id. */
@@ -364,11 +461,34 @@ export function pageOf(path, folder) {
   return at < 0 ? `a/${rel}` : `a/${slugOf(rel.slice(0, at))}/${rel.slice(at + 1)}`;
 }
 
+/** The article and its translations (`translates` in the front matter), the original first: one text in more languages. */
+export function versionsOf(index, id) {
+  const a = index.articles.find((x) => x.id === id);
+  const first = (a && a.translationOf) || id;
+  return index.articles.filter((x) => x.id === first || x.translationOf === first)
+    .sort((x, y) => Number(x.id !== first) - Number(y.id !== first) || cmp(x.lang, y.lang));
+}
+
 /** The articles a term's page lists: its main article (the first, by path, that has it first in "about"), the other
- * articles about it, and those that only link to it or mention it. {main: id|"", about: [id], mentions: [id]}. */
-export function articlesFor(index, key) {
-  const main = index.articles.find((a) => a.main === key);
-  const about = index.articles.filter((a) => a !== main && a.about.includes(key)).map((a) => a.id);
-  const mentions = index.articles.filter((a) => a !== main && !a.about.includes(key) && (a.links.includes(key) || a.mentions.includes(key))).map((a) => a.id);
-  return { main: main ? main.id : "", about, mentions };
+ * articles about it, and those that only link to it or mention it. {main: id|"", about: [id], mentions: [id]}.
+ * Of an article with translations only one is listed: the one in the vocabulary's language (index.lang), else the
+ * original. `term`: the term that a class, property or individual models; the articles about that term are listed too. */
+export function articlesFor(index, key, term = "") {
+  const taken = new Set();
+  const rank = (a) => (a.lang === index.lang ? 0 : a.translationOf ? 2 : 1);
+  const pick = (list) => {
+    const by = new Map(); // original's id -> the version to list
+    for (const a of list) {
+      const of = a.translationOf || a.id, was = by.get(of);
+      if (!taken.has(of) && (!was || rank(a) < rank(was))) by.set(of, a);
+    }
+    for (const of of by.keys()) taken.add(of);
+    return [...by.values()];
+  };
+  const all = pick(index.articles.filter((a) => a.about.includes(key)));
+  const main = all.find((a) => a.main === key);
+  const ofTerm = term ? pick(index.articles.filter((a) => a.about.includes(term))) : [];
+  const about = [...all.filter((a) => a !== main), ...ofTerm.filter((a) => a.main === term), ...ofTerm.filter((a) => a.main !== term)];
+  const mentions = pick(index.articles.filter((a) => a.links.includes(key) || a.mentions.includes(key)));
+  return { main: main ? main.id : "", about: about.map((a) => a.id), mentions: mentions.map((a) => a.id) };
 }

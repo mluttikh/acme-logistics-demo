@@ -8,6 +8,7 @@
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
@@ -197,8 +198,8 @@ acme:euro-pallet
         "EUR pallet"@en ;
     skos:definition "A pallet of 1200 by 800 millimetres that conforms to the EPAL standard."@en,
         "Een pallet van 1200 bij 800 millimeter volgens de EPAL-norm."@nl ;
-    dcterms:source <https://www.epal-pallets.org/>,
-        "EN 13698-1:2003" ;
+    dcterms:source <https://example.org/acme/def/sources/en-13698-1>,
+        <https://www.epal-pallets.org/> ;
     skos:broader acme:pallet ;
     skos:inScheme acme:shipping ;
     adms:status admsstatus:Completed ;
@@ -757,6 +758,43 @@ acme:shipping-unit
     skos:topConceptOf acme:shipping ;
     skos:inScheme acme:shipping ;
     adms:status admsstatus:Completed .
+
+<https://example.org/acme/def/sources/en-13698-1>
+    a dcterms:BibliographicResource ;
+    dcterms:title "Pallet production specification - Part 1: Construction specification for 800 mm x 1200 mm flat wooden pallets" ;
+    dcterms:bibliographicCitation "EN 13698-1:2003: Pallet production specification - Part 1: Construction specification for 800 mm x 1200 mm flat wooden pallets, CEN, 2003" ;
+    dcterms:date "2003" ;
+    dcterms:identifier "EN 13698-1:2003" ;
+    dcterms:publisher "CEN" ;
+    dcterms:type "standard" .
+
+<https://example.org/acme/def/sources/epal>
+    a dcterms:BibliographicResource ;
+    dcterms:title "European Pallet Association (EPAL)" ;
+    dcterms:bibliographicCitation "European Pallet Association (EPAL), read 27 December 2026" ;
+    dcterms:type "web page" ;
+    schema:url <https://www.epal-pallets.org/> .
+
+<https://example.org/acme/def/sources/iso-6346>
+    a dcterms:BibliographicResource ;
+    dcterms:title "Freight containers - Coding, identification and marking" ;
+    dcterms:bibliographicCitation "ISO 6346:2022: Freight containers - Coding, identification and marking, ISO, 2022" ;
+    dcterms:date "2022" ;
+    dcterms:identifier "ISO 6346:2022" ;
+    dcterms:publisher "ISO" ;
+    dcterms:type "standard" .
+
+<https://example.org/acme/def/sources/night-shift-venlo>
+    a dcterms:BibliographicResource ;
+    dcterms:title "How the night shift puts goods away" ;
+    dcterms:bibliographicCitation "How the night shift puts goods away, interview, internal, ask the warehouse team" ;
+    dcterms:type "interview" .
+
+<https://example.org/acme/def/sources/sop-dock>
+    a dcterms:BibliographicResource ;
+    dcterms:title "Dock check-in" ;
+    dcterms:bibliographicCitation "Dock check-in, procedure, internal, ask the warehouse team" ;
+    dcterms:type "procedure" .
 
 acme:stock-keeping-unit
     a skos:Concept ;

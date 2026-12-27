@@ -1,6 +1,6 @@
 // Small helpers for building the editor's screens: elements, messages and copies of plain data.
 
-import { iconSvg } from "./icons.js?v=4f20e65ae8";
+import { iconSvg } from "./icons.js?v=ee42179532";
 
 /** A form value as JSON, without empty texts and lists: an emptied field is no change. */
 export const sameJson = (x) => JSON.stringify(x, (k, v) => {

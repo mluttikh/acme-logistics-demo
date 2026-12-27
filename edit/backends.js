@@ -1,10 +1,11 @@
-import { isAnswersPath, readAnswers, sourceOf } from "./answers.js?v=4f20e65ae8";
-import { isGuidePath, moduleOfGuide, readNos } from "./guideanswers.js?v=4f20e65ae8";
-import { blobSha, check, ConflictError, Repository } from "./github.js?v=4f20e65ae8";
-import { waitingItems } from "./waiting.js?v=4f20e65ae8";
+import { isAnswersPath, readAnswers, sourceOf } from "./answers.js?v=ee42179532";
+import { isGuidePath, moduleOfGuide, readNos } from "./guideanswers.js?v=ee42179532";
+import { blobSha, check, ConflictError, Repository } from "./github.js?v=ee42179532";
+import { isSourcePath } from "./sourcefiles.js?v=ee42179532";
+import { waitingItems } from "./waiting.js?v=ee42179532";
 
 // What every editor on GitHub needs is in github.js; the screens find it here, beside the backends.
-export { blobSha, checkToken, ConflictError, neededPermission, refusal, tokenUrl } from "./github.js?v=4f20e65ae8";
+export { blobSha, checkToken, ConflictError, neededPermission, refusal, tokenUrl } from "./github.js?v=ee42179532";
 
 // Where the editor reads and writes files. Both backends offer the same calls:
 //   start()                 -> { user, canWrite, note }
@@ -14,7 +15,8 @@ export { blobSha, checkToken, ConflictError, neededPermission, refusal, tokenUrl
 //                              changes: [{ path, text (null: delete), sha (what the file must be now) }]; a picture
 //                              of an article has `base64` instead of `text`
 //   original(path)          -> { text } (a picture: { base64 }) or null: the file in the official version
-//   stale()                 -> {stale: {article id: why it may be out of date}, former: {old name: {key, until}}}
+//   me()                    -> who works here, for "I checked this": "@ann", or a name
+//   stale()                 -> {stale: {article id: why it may be out of date}, staleChanges: {article id: [{name, field, was, now}]}, former: {old name: {key, until}}}
 //                              (from Git), or null when the snapshot has them
 //   changes()               -> [{ path, status }]           files changed in this editing session
 //   overlay()               -> { path: text | null }       current versions of the changed files
@@ -75,12 +77,29 @@ export function feedbackTarget(body) {
   return iri ? iri[1] : "";
 }
 
+/** The name of the article a feedback issue is about, "" when it is about something else. */
+const articleOf = (body) => (/^###\s+Term\s*\n+Article: ([^\n]*?) \(/m.exec((body || "").replace(/\r/g, "")) || [])[1] || "";
+
+/** Whether an issue is a suggestion that can be accepted (services/suggestions.py), and whether it was. */
+export const isSuggestion = (kind) => kind === "change" || kind === "new-term";
+const ACCEPTED = "accepted";
+
+/** A suggestion as its page shows it (suggestionview.js), from GitHub's issue, its comments and the pull requests made from
+ * it. */
+export function suggestionItem(issue, comments, pulls) {
+  return { ...feedbackItem(issue), labels: (issue.labels || []).map((l) => (typeof l === "string" ? l : l.name)), body: issue.body || "",
+    open: issue.state === "open", author: issue.user?.login || "",
+    said: comments.map((c) => ({ author: c.user?.login || "", body: c.body || "", created: c.created_at })),
+    proposal: pulls.length ? { number: pulls[0].number, url: pulls[0].html_url } : null };
+}
+
 /** A feedback issue as the editor lists it. */
 export function feedbackItem(issue) {
   const names = (issue.labels || []).map((l) => (typeof l === "string" ? l : l.name));
   const kind = ["review", "change", "new-term", "comment"].find((k) => names.includes(k)) || "comment";
   return { number: issue.number, title: issue.title, url: issue.html_url, kind, iri: feedbackTarget(issue.body),
-    created: issue.created_at, updated: issue.updated_at || issue.created_at, comments: issue.comments || 0, ai: names.includes("ai-suggestion") };
+    created: issue.created_at, updated: issue.updated_at || issue.created_at, comments: issue.comments || 0, ai: names.includes("ai-suggestion"),
+    article: articleOf(issue.body), accepted: names.includes(ACCEPTED) };
 }
 
 // -- local files, through `termloom edit` -------------------------------------------------------
@@ -106,6 +125,11 @@ export class LocalBackend {
     return this.call("POST", "module", m);
   }
 
+  /** What a web page says about itself (web_page.py), to fill in a source; a browser may not read it. */
+  async readPage(url) {
+    return this.call("POST", "page", { url });
+  }
+
   /** The editors of data that run on this computer now (beside.py). */
   async beside() {
     return this.call("GET", "beside");
@@ -122,6 +146,10 @@ export class LocalBackend {
 
   rawUrl(path) {
     return "api/raw?path=" + encodeURIComponent(path);
+  }
+
+  async me() {
+    return (await this.call("GET", "me")).name;
   }
 
   async stale() {
@@ -164,6 +192,22 @@ export class LocalBackend {
     return r.available ? r.issues.map(feedbackItem) : null;
   }
 
+  /** One suggestion, as it is on GitHub now. */
+  async suggestion(number) {
+    const r = await this.call("GET", `suggestion?number=${number}`);
+    return suggestionItem(r.issue, r.comments, r.pulls);
+  }
+
+  /** Accept one ({ body: the issue's text with other words }, if those changed), or decline it ({ reason }). `seen` is the
+   * issue's text as the person saw it. */
+  async acceptSuggestion(number, { seen, body = null }) {
+    await this.call("POST", "suggestion", { number, seen, accept: true, body });
+  }
+
+  async declineSuggestion(number, { seen, reason }) {
+    await this.call("POST", "suggestion", { number, seen, accept: false, reason });
+  }
+
   async waiting() {
     const r = await this.call("GET", "waiting");
     return r.available ? r.items : null;
@@ -180,6 +224,13 @@ export class GitHubBackend extends Repository {
     } });
     this.s = settings;
     this.kind = "github";
+    this._public = null; // isPublic, asked once
+  }
+
+  /** Whether everybody can read the files; null when GitHub doesn't say. */
+  async isPublic() {
+    this._public ??= this.api("GET", "").then((r) => (typeof r.private === "boolean" ? !r.private : null), () => null);
+    return this._public;
   }
 
   async readAt(path, ref) {
@@ -201,13 +252,17 @@ export class GitHubBackend extends Repository {
     return file ? (file.base64 !== undefined ? { base64: file.base64 } : { text: file.text }) : null;
   }
 
+  async me() {
+    return this.login ? `@${this.login}` : "";
+  }
+
   async stale() {
     return null; // the website's snapshot has it, from the build
   }
 
   /** The vocabulary's files, views, answers (also the guide's) and articles changed on the branch (not other files a person changed by hand). */
   async changes() {
-    return (await this.compare()).filter((f) => f.path.endsWith(".ttl") || VIEW.test(f.path) || isAnswersPath(f.path) || isGuidePath(f.path) || articleFile(this.s, f.path));
+    return (await this.compare()).filter((f) => f.path.endsWith(".ttl") || VIEW.test(f.path) || isAnswersPath(f.path) || isGuidePath(f.path) || isSourcePath(f.path) || articleFile(this.s, f.path));
   }
 
   /** The changed files' texts; a picture is "" (it is there; its bytes are read when it is shown). */
@@ -250,6 +305,37 @@ export class GitHubBackend extends Repository {
       if (r.length < 100) break;
     }
     return (this._issues = out);
+  }
+
+  /** One suggestion, as it is now. */
+  async suggestion(number) {
+    const head = `${this.gh.repo.split("/")[0]}:suggestion/issue-${number}`;
+    return suggestionItem(...await Promise.all([this.api("GET", `issues/${number}`), this.every(`issues/${number}/comments`),
+      this.api("GET", `pulls?state=open&head=${encodeURIComponent(head)}`)]));
+  }
+
+  /** Only what the person saw is decided on. */
+  async asSeen(number, seen) {
+    const issue = await this.api("GET", `issues/${number}`);
+    if (issue.state === "open" && (issue.body || "") === seen) return;
+    throw new ConflictError("The suggestion changed while you looked at it. It has been loaded again; please look once more.");
+  }
+
+  /** Accept one: with `body`, first the issue's text with other words; then the label from which the workflow
+   * accept-suggestion.yml makes a pull request. */
+  async acceptSuggestion(number, { seen, body = null }) {
+    await this.asSeen(number, seen);
+    if (body !== null && body !== seen) await this.api("PATCH", `issues/${number}`, { body });
+    await this.api("POST", `issues/${number}/labels`, { labels: [ACCEPTED] });
+    this._issues = null;
+  }
+
+  /** Decline one: the reason as a comment, for whoever suggested it, and the issue is closed. */
+  async declineSuggestion(number, { seen, reason }) {
+    await this.asSeen(number, seen);
+    await this.api("POST", `issues/${number}/comments`, { body: `**Not taken over.** ${reason}` });
+    await this.api("PATCH", `issues/${number}`, { state: "closed", state_reason: "not_planned" });
+    this._issues = null;
   }
 
   async waiting(modules) {
@@ -322,7 +408,7 @@ export class GitHubBackend extends Repository {
     return Promise.all(pulls.slice(0, 60).map(async (p) => ({
       number: p.number, title: p.title, url: p.html_url, author: (p.user && p.user.login) || "", created: p.created_at, draft: !!p.draft,
       files: (await this.every(`pulls/${p.number}/files`)).map((f) => this.fromRepoPath(f.filename))
-        .filter((f) => f && (f.endsWith(".ttl") || isAnswersPath(f) || isGuidePath(f) || (articleFile(this.s, f) && !isPicture(f)))),
+        .filter((f) => f && (f.endsWith(".ttl") || isAnswersPath(f) || isGuidePath(f) || isSourcePath(f) || (articleFile(this.s, f) && !isPicture(f)))),
     })));
   }
 
@@ -332,7 +418,7 @@ export class GitHubBackend extends Repository {
     const p = await this.api("GET", `pulls/${number}`);
     const cmp = await this.api("GET", `compare/${encodeURIComponent(p.base.sha)}...${encodeURIComponent(p.head.sha)}`);
     const start = (cmp.merge_base_commit && cmp.merge_base_commit.sha) || p.base.sha;
-    const before = {}, after = {}, articles = [], pictures = [], answers = [], guides = [], others = [];
+    const before = {}, after = {}, articles = [], pictures = [], answers = [], guides = [], sources = [], others = [];
     const files = await this.every(`pulls/${number}/files`);
     for (const f of files) {
       const path = this.fromRepoPath(f.filename);
@@ -346,6 +432,12 @@ export class GitHubBackend extends Repository {
       if (path && isGuidePath(path)) { // the guide's questions answered with a no, before and after
         const text = async (ref) => readNos(((await this.readAt(path, ref)) || {}).text);
         guides.push({ module: moduleOfGuide(path), before: f.status === "added" ? {} : await text(start), after: f.status === "removed" ? {} : await text(p.head.sha) });
+        continue;
+      }
+      if (path && isSourcePath(path)) {
+        const text = async (ref) => ((await this.readAt(path, ref)) || {}).text ?? null;
+        sources.push({ path, before: f.status === "added" || was !== path ? null : await text(start), after: f.status === "removed" ? null : await text(p.head.sha) });
+        if (was && was !== path && isSourcePath(was)) sources.push({ path: was, before: ((await this.readAt(was, start)) || {}).text ?? null, after: null });
         continue;
       }
       if (![path, was].some((x) => x && (x.endsWith(".ttl") || articleFile(this.s, x)))) others.push(f.filename);
@@ -370,7 +462,7 @@ export class GitHubBackend extends Repository {
       open: p.state === "open", merged: !!p.merged, draft: !!p.draft, mine: login(p.user) === this.login,
       conflicted: p.mergeable === false || p.mergeable_state === "dirty", // GitHub works it out a moment after a change: null until then
       head: { ref: p.head.ref, sha: p.head.sha }, sameRepo: !!(p.head.repo && p.head.repo.full_name === this.gh.repo),
-      before, after, articles, pictures, answers, guides, others, missing: Math.max(0, (p.changed_files || 0) - files.length),
+      before, after, articles, pictures, answers, guides, sources, others, missing: Math.max(0, (p.changed_files || 0) - files.length),
       comments: comments.map((c) => ({ id: c.id, author: login(c.user), body: c.body || "", created: c.created_at, url: c.html_url })),
       reviews: reviews.map((r) => ({ author: login(r.user), state: r.state, body: r.body || "", created: r.submitted_at })),
     };

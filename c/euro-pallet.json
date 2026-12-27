@@ -38,8 +38,12 @@
  "history": {},
  "sources": [
   {
-   "text": "EN 13698-1:2003",
-   "lang": ""
+   "url": "https://example.org/acme/def/sources/en-13698-1",
+   "title": "EN 13698-1:2003",
+   "line": "EN 13698-1:2003: Pallet production specification - Part 1: Construction specification for 800 mm x 1200 mm flat wooden pallets, CEN, 2003",
+   "place": "",
+   "read": "",
+   "words": "@en-13698-1"
   },
   {
    "url": "https://www.epal-pallets.org/"

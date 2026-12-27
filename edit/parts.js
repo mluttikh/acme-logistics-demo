@@ -1,9 +1,9 @@
 // Small parts that several screens use: the dialog, menus, the help links and sections of a form.
 
-import { PAGE_KINDS } from "./page.js?v=4f20e65ae8";
-import { pathsTo } from "./tree.js?v=4f20e65ae8";
-import { $, h, toast } from "./ui.js?v=4f20e65ae8";
-import { DOCS } from "./words.js?v=4f20e65ae8";
+import { PAGE_KINDS } from "./page.js?v=ee42179532";
+import { pathsTo } from "./tree.js?v=ee42179532";
+import { $, h, toast } from "./ui.js?v=ee42179532";
+import { DOCS } from "./words.js?v=ee42179532";
 
 export { DOCS };
 
@@ -64,6 +64,9 @@ export const HELP = {
   Individuals: "guides/engineers/ontology/#add-individuals",
   "Checks on data (SHACL)": "guides/engineers/shacl/",
   Workspace: "guides/editor/workspace/",
+  Sources: "guides/stewards/sources/#in-the-editor",
+  Replaced: "guides/stewards/sources/#a-newer-one",
+  "A suggestion": "guides/stewards/suggestions/",
   "Rules for terms": "guides/stewards/rules-for-terms/",
   "On your computer": "guides/editor/save-and-submit/#on-your-computer", // the top bar's "How to publish"
 };

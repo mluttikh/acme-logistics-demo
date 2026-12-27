@@ -1,0 +1,17 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/"
+  },
+  "@graph": [
+    {
+      "@id": "https://example.org/acme/def/sources/en-13698-1",
+      "@type": "dcterms:BibliographicResource",
+      "dcterms:bibliographicCitation": "EN 13698-1:2003: Pallet production specification - Part 1: Construction specification for 800 mm x 1200 mm flat wooden pallets, CEN, 2003",
+      "dcterms:date": "2003",
+      "dcterms:identifier": "EN 13698-1:2003",
+      "dcterms:publisher": "CEN",
+      "dcterms:title": "Pallet production specification - Part 1: Construction specification for 800 mm x 1200 mm flat wooden pallets",
+      "dcterms:type": "standard"
+    }
+  ]
+}

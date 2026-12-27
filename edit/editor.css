@@ -491,7 +491,28 @@ p.ed-overlap { font-size: var(--text-base); margin: 4px 0 8px; }
 .ed-usage-meta { display: flex; gap: 10px; align-items: center; justify-content: flex-end; font-size: var(--text-sm); }
 .ed-other-facts { margin-top: 14px; }
 .ed-other-facts h3 { font-size: var(--text-base); margin: 0; }
-.ed-source-row { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: center; margin-bottom: 6px; }
+.ed-source-row { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: start; margin-bottom: 6px; }
+.ed-source-box { position: relative; min-width: 0; }
+.ed-source-box .ed-suggest { top: 38px; }
+.ed-source-said { margin: 2px 0 4px; overflow-wrap: anywhere; }
+.ed-source-list { list-style: none; margin: 12px 0; padding: 0; }
+.ed-source { padding: 8px 0; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
+.ed-source-url { display: block; }
+.ed-source-uses { margin: 0; padding-left: 1.2em; }
+.ed-source-uses li { margin: 2px 0; }
+.ed-source-more .ed-btn { margin-right: 6px; }
+.ed-source-access { border: 0; padding: 0; min-width: 0; }
+.ed-source-access legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.ed-source-access .ed-hint { margin-left: 1.6em; }
+.ed-lookup { display: grid; grid-template-columns: 1fr auto; gap: 4px 8px; align-items: end; margin-bottom: 16px; }
+.ed-lookup label { display: grid; gap: 2px; min-width: 0; }
+.ed-lookup label > span:first-child { font-weight: 600; }
+.ed-lookup-said { grid-column: 1 / -1; overflow-wrap: anywhere; }
+.ed-lookup-said ul { margin: 4px 0 0; padding-left: 1.2em; }
+.ed-replaced h2 small { font-weight: 400; }
+.ed-replaced blockquote { margin: 0 0 10px; padding-left: 12px; border-left: 3px solid var(--line); overflow-wrap: anywhere; }
+.ed-replaced-actions { position: static; background: none; padding-bottom: 0; }
+.ed-source-line { margin: 0; overflow-wrap: anywhere; }
 .ed-usage-count { color: var(--muted); font-variant-numeric: tabular-nums; }
 .ed-usage-count.long { color: var(--warn); }
 .ed-usage-count.over { color: var(--bad); font-weight: 600; }
@@ -579,12 +600,18 @@ html { scroll-padding-top: 64px; scroll-padding-bottom: 72px; }
 .ed-art-more { margin-top: 12px; }
 .ed-art-more > summary { cursor: pointer; color: var(--muted); font-size: var(--text-base); }
 .ed-art-more[open] > summary { margin-bottom: 10px; }
+.ed-art-check { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 6px 0 12px; }
 .ed-art-stale { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 8px 12px; border-radius: var(--radius-md); margin: 0 0 14px; max-width: 860px; }
 .ed-art-bar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 0 0 8px; }
 .ed-art-toolbar { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; flex: 1 1 auto; }
 .ed-tool-bold { font-weight: 700; }
 .ed-tool-italic { font-style: italic; }
 .ed-tool-gap { width: 8px; }
+.ed-live-found { list-style: none; margin: 8px 0; padding: 0; max-height: 300px; overflow: auto; }
+.ed-live-found li { margin: 0; padding: 0; }
+#ed-dialog .ed-live-found { padding: 0; }
+.ed-live-found .ed-btn { width: 100%; text-align: left; border-color: transparent; }
+.ed-live-found small { color: var(--muted); }
 .ed-art-modes { flex: none; }
 .ed-art-modes button[aria-pressed="true"] { background: var(--accent-soft); color: var(--ink); font-weight: 600; }
 .ed-art-editor { position: relative; }
@@ -806,8 +833,11 @@ h2 > .ed-pencil { margin-left: 8px; vertical-align: middle; }
 .ed-review-queue-head { margin: 0; }
 @media (max-width: 900px) { .ed-review-split { grid-template-columns: minmax(0, 1fr); } .ed-review-queue { position: static; max-height: none; } }
 .ed-review-state { padding: 10px 12px; border-left: 3px solid var(--good); background: var(--good-soft); border-radius: var(--radius-sm); }
+.ed-review-state.warn { border-left-color: var(--warn); background: var(--warn-soft); }
 .ed-review-state.bad { border-left-color: var(--bad); background: var(--bad-soft); }
 .ed-review-short { padding: 10px 12px; background: var(--soft); border-radius: var(--radius-sm); }
+.ed-art-changes { max-width: 860px; margin: 0 0 14px; font-size: var(--text-sm); }
+.ed-art-changes p { margin: 4px 0 10px; }
 .ed-diff del { color: var(--bad); background: var(--bad-soft); text-decoration: line-through; }
 .ed-diff ins { color: var(--good); background: var(--good-soft); text-decoration: underline; }
 .ed-viewed { margin-left: auto; font-size: var(--text-sm); font-weight: 400; display: inline-flex; align-items: center; gap: 4px; }
@@ -873,3 +903,18 @@ h2 > .ed-pencil { margin-left: 8px; vertical-align: middle; }
 .ed-member-actions .ed-btn.link { padding: 2px 6px; }
 .ed-group-form .ed-check { display: block; margin: 0 0 4px; font-weight: 600; }
 .ed-group-form .ed-check .ed-hint { margin: 2px 0 0 1.6em; }
+
+/* A reader's suggestion (suggestionview.js): the text as it is beside the text as suggested. */
+.ed-sug-sides { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 12px; margin: 10px 0 14px; }
+.ed-sug-side { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-md); padding: 8px 12px 10px; min-width: 0; }
+.ed-sug-side h3 { margin: 0 0 4px; font-size: var(--text-sm); color: var(--muted); font-weight: 600; }
+.ed-sug-side p { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.ed-sug-words { display: grid; gap: 10px; margin: 12px 0; }
+.ed-sug-words[hidden] { display: none; }
+.ed-sug-words label { display: grid; gap: 4px; font-weight: 500; }
+.ed-review .ed-sug-words :is(textarea, input), .ed-review .ed-sug-decline textarea { font: inherit; font-weight: 400; width: 100%; padding: 5px 8px; border: 1px solid var(--line); border-radius: var(--radius-md); box-sizing: border-box; background: var(--card); color: var(--ink); }
+.ed-sug-buttons { margin-bottom: 14px; }
+.ed-sug-new { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 16px; margin: 8px 0; }
+.ed-sug-new dt { color: var(--muted); }
+.ed-sug-new dd { margin: 0; overflow-wrap: anywhere; }
+.ed-sug-why { margin: 0 0 12px; padding-left: 12px; border-left: 3px solid var(--line); white-space: pre-wrap; overflow-wrap: anywhere; }

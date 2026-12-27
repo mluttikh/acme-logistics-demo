@@ -1,14 +1,15 @@
 // What Python asks about a project (engine.py ask), in V8: the project's files are loaded once, and kept for the calls that
 // follow. Suggestions (suggestions.py) and spreadsheets (spreadsheet.py) are planned here, by the editor's own code, and
 // what changed since another version (diff.py) and how many each side of a relationship has (digest.py) is said here.
-import { describeChanges } from "./changes.js?v=4f20e65ae8";
-import { EditError, findTerm, planSuggestion } from "./edits.js?v=4f20e65ae8";
-import { Vocabulary } from "./model.js?v=4f20e65ae8";
-import { Ontology } from "./ontology.js?v=4f20e65ae8";
-import { relationshipFacts } from "./page.js?v=4f20e65ae8";
-import { parse } from "./turtle.js?v=4f20e65ae8";
-import { makeEdits } from "./scriptedits.js?v=4f20e65ae8";
-import { columnHelp as helpFor, exportSheet, planImport, sentence } from "./sheet.js?v=4f20e65ae8";
+import { describeChanges } from "./changes.js?v=ee42179532";
+import { EditError, findTerm, planSuggestion } from "./edits.js?v=ee42179532";
+import { Vocabulary } from "./model.js?v=ee42179532";
+import { Ontology } from "./ontology.js?v=ee42179532";
+import { relationshipFacts } from "./page.js?v=ee42179532";
+import { parse } from "./turtle.js?v=ee42179532";
+import { makeEdits } from "./scriptedits.js?v=ee42179532";
+import { markChecked, replacePart, replaceWords } from "./suggestion.js?v=ee42179532";
+import { columnHelp as helpFor, exportSheet, planImport, sentence } from "./sheet.js?v=ee42179532";
 
 let V = null;
 
@@ -31,6 +32,12 @@ const answer = (make) => (input) => {
 };
 /** What an accepted suggestion does, or { problem, editable }. */
 export const suggestionPlan = answer((s) => planSuggestion(V, s));
+/** An article with one part of its text replaced: { text }, or { problem, editable }. */
+export const articlePart = answer(({ text, before, after }) => ({ text: replacePart(text, before, after) }));
+/** An article with some of its words replaced: { text }, or { problem, editable }. */
+export const articleWords = answer(({ text, changes }) => ({ text: replaceWords(text, changes) }));
+/** An article with who checked it and when: { text }, or { problem, editable }. */
+export const articleChecked = answer(({ text, by, when }) => ({ text: markChecked(text, by, when) }));
 /** The term someone means, or { problem, editable }. */
 export const termMeant = answer((text) => ({ iri: findTerm(V, text) }));
 

@@ -1,0 +1,9 @@
+{
+ "iri": "https://example.org/acme/def/sources/iso-6346",
+ "key": "iso-6346",
+ "type": "standard",
+ "title": "Freight containers - Coding, identification and marking",
+ "number": "ISO 6346:2022",
+ "publisher": "ISO",
+ "date": "2022"
+}

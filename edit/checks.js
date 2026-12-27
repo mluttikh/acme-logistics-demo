@@ -4,23 +4,24 @@
 // The rules are described in rules.json. Rules that need other tools stay in Python: SHACL shapes
 // (pyshacl), competency questions (SPARQL), review campaigns and the layout of the files on disk.
 
-import { NS, iri, parse, compareStrings } from "./turtle.js?v=4f20e65ae8";
-import { Graph } from "./store.js?v=4f20e65ae8";
-import { an, FIELDS, propertyOf, withArticle, fieldNamed } from "./fields.js?v=4f20e65ae8";
-import { classIndex, severalClasses, unsatisfiable, valueProblem } from "./ontology.js?v=4f20e65ae8";
-import { runTests, OUTCOMES } from "./testcards.js?v=4f20e65ae8";
-import { followed, Reasoner } from "./el.js?v=4f20e65ae8";
-import { reviewCards } from "./reviewcards.js?v=4f20e65ae8";
-import { NOTATION, codesOf, codeSystems, systemOf } from "./codes.js?v=4f20e65ae8";
-import { ALLOWED, aiReadiness } from "./aiready.js?v=4f20e65ae8";
-import { LIMITS, length, injection } from "./usage.js?v=4f20e65ae8";
-import { graphIndex, notConfusedWith, oneSided, whereWords } from "./contrasts.js?v=4f20e65ae8";
-import { contentWords, normalised, writingProblems } from "./writing.js?v=4f20e65ae8";
-import { MAX_EXPERTS, handle as expertHandle } from "./experts.js?v=4f20e65ae8";
-import { conceptShapes, termRules } from "./termrules.js?v=4f20e65ae8";
-import { joinChecks } from "./relationships.js?v=4f20e65ae8";
-import { groupIndex, groupLoops } from "./groups.js?v=4f20e65ae8";
-import { guide } from "./guide.js?v=4f20e65ae8";
+import { NS, iri, parse, compareStrings } from "./turtle.js?v=ee42179532";
+import { Graph } from "./store.js?v=ee42179532";
+import { an, FIELDS, SOURCE_FIELDS, propertyOf, withArticle, fieldNamed } from "./fields.js?v=ee42179532";
+import { classIndex, severalClasses, unsatisfiable, valueProblem } from "./ontology.js?v=ee42179532";
+import { runTests, OUTCOMES } from "./testcards.js?v=ee42179532";
+import { followed, Reasoner } from "./el.js?v=ee42179532";
+import { reviewCards } from "./reviewcards.js?v=ee42179532";
+import { NOTATION, codesOf, codeSystems, systemOf } from "./codes.js?v=ee42179532";
+import { ALLOWED, aiReadiness } from "./aiready.js?v=ee42179532";
+import { LIMITS, length, injection } from "./usage.js?v=ee42179532";
+import { graphIndex, notConfusedWith, oneSided, whereWords } from "./contrasts.js?v=ee42179532";
+import { contentWords, normalised, writingProblems } from "./writing.js?v=ee42179532";
+import { MAX_EXPERTS, handle as expertHandle } from "./experts.js?v=ee42179532";
+import { nameForSource, replacementFor, shortName, sourceAt } from "./sourcefiles.js?v=ee42179532";
+import { conceptShapes, termRules } from "./termrules.js?v=ee42179532";
+import { joinChecks } from "./relationships.js?v=ee42179532";
+import { groupIndex, groupLoops } from "./groups.js?v=ee42179532";
+import { guide } from "./guide.js?v=ee42179532";
 
 const RDF_TYPE = NS.rdf + "type";
 const SKOS = (n) => NS.skos + n;
@@ -222,6 +223,7 @@ export function checkProject({ settings, files, external = {}, paths = [], prefi
   writingChecks(P, add);
   acrossTermChecks(P, add);
   expertChecks(P, add);
+  sourceChecks(P, add);
   caseChecks(P, issues, paths);
   // The data's foreign keys against the relationships they are bound to (relationships.js): data is the pinned
   // binding manifests as data.py for_editor gives them.
@@ -338,7 +340,7 @@ function skosChecks(P, add) {
 }
 
 // Texts that must say something: a term's names and notes (qSKOS "empty labels", "unprintable characters").
-const TERM_TEXTS = FIELDS.filter((f) => f.text && !["source", "comment"].includes(f.id)).map((f) => [propertyOf(f), f]);
+const TERM_TEXTS = FIELDS.filter((f) => f.text && ![...SOURCE_FIELDS, "comment"].includes(f.id)).map((f) => [propertyOf(f), f]);
 const NAMES = new Set([SKOS("prefLabel"), SKOS("altLabel"), SKOS("hiddenLabel")]);
 const MATCHES = { exactMatch: "an exact match", closeMatch: "a close match", broadMatch: "a broader match", narrowMatch: "a narrower match", relatedMatch: "a related match" };
 // eslint-disable-next-line no-control-regex
@@ -1237,6 +1239,20 @@ function acrossTermChecks(P, add) {
 }
 
 // -- "Not to be confused with" (contrasts.js): from both sides, and where two terms share a name ---------------
+
+/** The project's own sources (sources/<key>.md) that a term, class or property names: those that aren't there, and those that were replaced. */
+function sourceChecks(P, add) {
+  const all = [NS.cmnsav + "directSource", NS.dcterms + "source"].flatMap((p) => [...P.data.withPredicate(p)].map(([s, , o]) => ({ s, at: isIri(s) && isIri(o) && sourceAt(P.s, o.v) })).filter((x) => x.at));
+  const names = new Set(all.map(({ s, at }) => `${s.v} ${at.key}`)), said = new Set();
+  for (const { s, at } of all) {
+    const next = at.record && replacementFor(P.s, at.record, nameForSource(P.s, s.v));
+    if (next && !names.has(`${s.v} ${next.key}`) && !said.has(`${s.v} ${at.key}`)) {
+      said.add(`${s.v} ${at.key}`);
+      add(WARNING, "source-replaced", s, `rests on ${shortName(at.record)}, and ${shortName(next)} came in its place. Does it still hold?`);
+    }
+    if (!at.record) add(WARNING, "source-unknown", s, `names the source @${at.key}, and there is no sources/${at.key}.md.`);
+  }
+}
 
 /** Experts (dcat:contactPoint, experts.js): a few people who know the term best, as GitHub users or teams. */
 function expertChecks(P, add) {

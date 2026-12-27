@@ -149,6 +149,9 @@ html.js .no-js { display: none !important; }
 .results .badge { font-size: var(--text-xs); vertical-align: 1px; }
 .results .r-meta { display: block; font-size: var(--text-sm); color: var(--muted); }
 .results .r-def { display: block; font-size: var(--text-sm); color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.results .r-found { white-space: normal; }
+.results mark { background: var(--accent-soft); color: var(--ink); font-weight: 600; }
+.results a:is(:hover, .active) mark { background: none; text-decoration: underline; }
 .results .r-note { padding: 8px 10px; font-size: var(--text-sm); }
 .crumbs { font-size: var(--text-base); color: var(--muted); }
 .foot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; color: var(--muted); font-size: var(--text-sm); padding-bottom: 40px; }
@@ -611,6 +614,8 @@ details.onto-more > summary h2 { display: inline; margin: 0; }
 
 /* articles (article.html, and the article section of a term page: page.js articlesHtml) */
 .notice.warn { background: var(--warn-soft); color: var(--warn); }
+.article-changes summary { cursor: pointer; }
+.article-changes p { margin: .4em 0; }
 .chip.stale { padding: 0 8px; font-size: var(--text-sm); background: var(--warn-soft); color: var(--warn); }
 .chip.retired { text-decoration: line-through; }
 .article-page { max-width: 760px; }
@@ -618,7 +623,18 @@ details.onto-more > summary h2 { display: inline; margin: 0; }
 .about-chips .label { margin-right: 2px; }
 .article-body { line-height: 1.6; overflow-wrap: break-word; }
 .article-body img { max-width: 100%; height: auto; }
-.article-body table { border-collapse: collapse; margin: 1em 0; display: block; overflow-x: auto; }
+.article-body figure { margin: 1em 0; }
+.article-body figure img { display: block; }
+.article-body figcaption { margin-top: 6px; font-size: var(--text-sm); color: var(--muted); }
+/* Wider than the screen, as on a phone: a table scrolls, and a shadow at an edge says that there is more
+   that way. The first two layers, in the page's colour, move with the text and cover the shadow at the end. */
+.article-body { --under: var(--bg); --edge-shadow: color-mix(in srgb, var(--muted) 40%, transparent); }
+.ed-article-preview.article-body { --under: var(--card); }
+.article-body table { border-collapse: collapse; margin: 1em 0; display: block; overflow-x: auto; background:
+  linear-gradient(to right, var(--under) 40%, transparent) left / 36px 100% no-repeat local,
+  linear-gradient(to left, var(--under) 40%, transparent) right / 36px 100% no-repeat local,
+  linear-gradient(to right, var(--edge-shadow), transparent) left / 14px 100% no-repeat scroll,
+  linear-gradient(to left, var(--edge-shadow), transparent) right / 14px 100% no-repeat scroll; }
 .article-body th, .article-body td { border: 1px solid var(--line); padding: 4px 10px; text-align: left; }
 .article-body blockquote { margin: 1em 0; padding: 4px 14px; border-left: 3px solid var(--line); color: var(--muted); }
 .article-body .callout { color: var(--ink); background: var(--accent-soft); border-left-color: var(--accent); border-radius: 0 var(--radius-md) var(--radius-md) 0; }
@@ -633,13 +649,46 @@ details.onto-more > summary h2 { display: inline; margin: 0; }
 .article-body a.retired { text-decoration: line-through; }
 .article-body .broken-link { text-decoration: underline dotted var(--bad); }
 .article-body .missing-picture { color: var(--muted); font-style: italic; }
+.ck-card h3 { margin: 14px 0 4px; font-size: var(--text-md); }
+.ck-card :is(del, ins) { text-decoration: none; }
+.ck-change p { margin: 4px 0; }
+.ck-says { border-left: 3px solid var(--line); padding-left: 14px; overflow-x: auto; }
+.ck-card .rv-q { margin: 14px 0 0; font-weight: 600; }
+.ck-card .rv-q a { font-weight: 400; margin-left: 6px; }
+.ck-card .rv-buttons .btn { font-size: var(--text-base); }
+.ck-card.ck-done > :not(h2, .ck-said) { display: none; }
+@media (max-width: 600px) { .ck-card .rv-buttons .btn { flex: 1 1 100%; text-align: center; min-height: 44px; } .ck-card .ck-said .btn { min-height: 0; } }
+.article-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 12px 0 16px; }
+.article-actions p { flex-basis: 100%; margin: 0; }
+.improve-bar { position: sticky; top: 70px; z-index: 6; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; padding: 8px 14px; margin: 0 0 12px; background: var(--accent-soft); border: 1px solid var(--accent); border-radius: var(--radius-md); }
+.improve-bar p { margin: 0 auto 0 0; }
+.improve-bar .btn { flex: none; width: auto; }
+.fb-form label[hidden] { display: none; }
+.improve-whole { margin: 10px 0 0; }
+.improving [data-part] { cursor: pointer; border-radius: var(--radius-sm); outline: 1px dashed var(--control-line); outline-offset: 4px; }
+.improving [data-part]:hover, .improve-part:focus-visible + [data-part] { outline: 2px solid var(--accent); background: var(--accent-soft); }
+.improve-part { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.improve-preview { max-height: 34vh; overflow: auto; padding: 4px 14px; margin: 6px 0 12px; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--bg); }
+.article-body .live { margin: 1em 0; }
+.article-body .live-definition { padding: 10px 14px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-md); }
+.article-body .live-definition p { margin: 0 0 4px; }
+.article-body .live-name { font-weight: 600; }
+.article-body .live table { margin: 0; }
+.article-body .live td:first-child { min-width: 9em; }
+.article-body .live-missing { color: var(--muted); font-style: italic; }
 .article-body .footnotes { font-size: var(--text-base); color: var(--muted); }
 .toc { border: 1px solid var(--line); border-radius: var(--radius-md); padding: 8px 14px; margin: 1em 0; font-size: var(--text-base); }
 .toc-head { margin: 0 0 4px; font-weight: 600; }
 .toc ol { margin: 0; padding-left: 1.2em; }
 .toc .toc-3 { margin-left: 1em; list-style: circle; }
+.read-first { max-width: 760px; padding-left: 14px; border-left: 3px solid var(--accent); }
 ul.article-list { padding-left: 1.2em; }
 ul.article-list li { margin-bottom: 0.5em; }
+ul.source-list { list-style: none; padding: 0; }
+ul.source-list > li { padding: 16px 0; border-top: 1px solid var(--line); }
+.source-list h2 { margin: 0 0 6px; font-size: var(--text-lg); overflow-wrap: anywhere; }
+.source-list h2 .small { font-weight: 400; }
+.source-list p { margin: 4px 0; }
 .entity .part-articles { border-top: 1px solid var(--line); padding-top: 14px; }
 .entity .part-articles .part-head + * { margin-top: 1.4em; }
 .entity details.article-more > summary { cursor: pointer; color: var(--accent); margin: 0.6em 0; }

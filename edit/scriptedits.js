@@ -1,15 +1,15 @@
 // Edits from a program (Python's termloom.load(...).apply): the named edits of edits.js, written by someone else. So their
 // form is checked first, with a message that says what is wrong; a term, group or code system may be called by its name; and
 // either all of them are made, or none. Pure, without the DOM; Python runs it in V8 (forpython.js).
-import { parseCodes, systemResolver } from "./codes.js?v=4f20e65ae8";
-import { EditError, Edits, findTerm } from "./edits.js?v=4f20e65ae8";
-import { FIELDS } from "./fields.js?v=4f20e65ae8";
-import { iriOf as expertIri } from "./experts.js?v=4f20e65ae8";
-import { slugify } from "./model.js?v=4f20e65ae8";
+import { parseCodes, systemResolver } from "./codes.js?v=ee42179532";
+import { EditError, Edits, findTerm } from "./edits.js?v=ee42179532";
+import { FIELDS, SOURCE_FIELDS } from "./fields.js?v=ee42179532";
+import { iriOf as expertIri } from "./experts.js?v=ee42179532";
+import { slugify } from "./model.js?v=ee42179532";
 
 const perLanguage = FIELDS.filter((f) => f.perLanguage && f.form && f.id !== "name").map((f) => f.id);
 const lists = FIELDS.filter((f) => f.text && f.list && f.form).map((f) => f.id);
-const NO_LANGUAGE = ["source", "expert", "link", "code", "related", "replacement"];
+const NO_LANGUAGE = [...SOURCE_FIELDS, "expert", "link", "code", "related", "replacement"];
 
 /** What each edit may have, and its fields. A key with "!" must be there. */
 const EDITS = {

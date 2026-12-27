@@ -1,15 +1,16 @@
 // The panel beside a term, class or individual: its checks, open feedback, proposals and history; and what a form
 // says about its changes (the version pill, Show changes).
 
-import { projectChecks } from "./checking.js?v=4f20e65ae8";
-import { changed as changedWords, FIELDS } from "./fields.js?v=4f20e65ae8";
-import { pageCtx, pageHash, readLink } from "./nav.js?v=4f20e65ae8";
-import { entity, historyHtml, pageHtml, sourceHtml, statusBadge } from "./page.js?v=4f20e65ae8";
-import { kindLine, whyLink } from "./parts.js?v=4f20e65ae8";
-import { essentials } from "./prefs.js?v=4f20e65ae8";
-import { changesNow, officially, versionState } from "./saving.js?v=4f20e65ae8";
-import { B, changed, editor, feedback, moduleOf, moduleTitle, O, S, V } from "./state.js?v=4f20e65ae8";
-import { $, day, h, plainError, sameJson, wireCopy } from "./ui.js?v=4f20e65ae8";
+import { projectChecks } from "./checking.js?v=ee42179532";
+import { changed as changedWords, FIELDS, SOURCE_FIELDS } from "./fields.js?v=ee42179532";
+import { pageCtx, pageHash, readLink } from "./nav.js?v=ee42179532";
+import { entity, historyHtml, pageHtml, sourceHtml, statusBadge } from "./page.js?v=ee42179532";
+import { kindLine, whyLink } from "./parts.js?v=ee42179532";
+import { essentials } from "./prefs.js?v=ee42179532";
+import { changesNow, officially, versionState } from "./saving.js?v=ee42179532";
+import { isSuggestion } from "./backends.js?v=ee42179532";
+import { B, changed, editor, feedback, moduleOf, moduleTitle, O, S, V } from "./state.js?v=ee42179532";
+import { $, day, h, plainError, sameJson, wireCopy } from "./ui.js?v=ee42179532";
 
 // -- history ------------------------------------------------------------------------------------------
 
@@ -226,7 +227,7 @@ export function termHead(form, name, moduleTitle, view) {
 export const CHANGES_KEY = "termloom.editor.showChanges";
 export const showingChanges = () => { try { return localStorage.getItem(CHANGES_KEY) === "on"; } catch { return false; } };
 /** The form's fields that Show changes compares; the texts, but for a source, are by language. */
-const CHANGE_FIELDS = FIELDS.filter((f) => f.form && f.id !== "group").map((f) => ({ key: f.form, at: f.at || f.form, byLang: !!f.text && f.id !== "source" }));
+const CHANGE_FIELDS = FIELDS.filter((f) => f.form && f.id !== "group").map((f) => ({ key: f.form, at: f.at || f.form, byLang: !!f.text && !SOURCE_FIELDS.includes(f.id) }));
 
 /** The published version of the open term, as a form: from the official file when the term's file is among
  * your changes (null when the term is new in them), else the form as it was opened. */
@@ -322,9 +323,9 @@ function feedbackList(list) {
   return [
     h("ul", {}, list.map((f) => h("li", {},
       h("span", { class: "ed-tag" }, FEEDBACK_KINDS[f.kind] || "Feedback"), f.ai ? [" ", h("span", { class: "ed-tag ai", title: "Drafted by AI; not checked by a person yet" }, "AI")] : null, " ",
-      h("a", { href: f.url, target: "_blank", rel: "noopener" }, f.title.replace(/^\[[^\]]*\]\s*/, "")),
+      h("a", isSuggestion(f.kind) ? { href: `#suggestion=${f.number}` } : { href: f.url, target: "_blank", rel: "noopener" }, f.title.replace(/^\[[^\]]*\]\s*/, "")),
       h("span", { class: "muted small" }, ` · ${day(f.created)}${f.comments ? ` · ${f.comments} ${f.comments === 1 ? "reply" : "replies"}` : ""}`)))),
-    h("p", { class: "small muted" }, "Change the form to act on it, then answer on GitHub. Submitted changes that mention “Closes #n” close it when they are accepted.")];
+    h("p", { class: "small muted" }, "Open a suggestion to accept or decline it. For anything else, change the form and answer on GitHub. Submitted changes that mention “Closes #n” close it when they are accepted.")];
 }
 
 /** What changed on the form of a class, property or individual, in words: fields.js, and the parts that aren't one property. */

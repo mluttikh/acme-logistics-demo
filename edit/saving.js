@@ -1,30 +1,37 @@
 // Saving, and what you changed: the save state of the open form, your changes compared with the official version, and
 // saving many files at once.
 
-import { blobSha, ConflictError } from "./backends.js?v=4f20e65ae8";
-import { reportChecks, statusChecks } from "./checking.js?v=4f20e65ae8";
-import { beforeModel, changesBetween } from "./compare.js?v=4f20e65ae8";
-import { renderTree, route, showChanges } from "./nav.js?v=4f20e65ae8";
-import { DOCS, HELP } from "./parts.js?v=4f20e65ae8";
-import { B, changed, editor, guideFiles, isDirty, O, S, setGuideFile, setState, splitSave, V, views, what } from "./state.js?v=4f20e65ae8";
-import { isGuidePath } from "./guideanswers.js?v=4f20e65ae8";
-import { $, failed, h, notice, toast } from "./ui.js?v=4f20e65ae8";
+import { blobSha, ConflictError } from "./backends.js?v=ee42179532";
+import { reportChecks, statusChecks } from "./checking.js?v=ee42179532";
+import { beforeModel, changesBetween } from "./compare.js?v=ee42179532";
+import { renderTree, route, showChanges } from "./nav.js?v=ee42179532";
+import { DOCS, HELP } from "./parts.js?v=ee42179532";
+import { B, changed, editor, guideFiles, isDirty, O, S, setGuideFile, setState, splitSave, V, views, what } from "./state.js?v=ee42179532";
+import { isGuidePath } from "./guideanswers.js?v=ee42179532";
+import { $, failed, h, notice, toast } from "./ui.js?v=ee42179532";
 
-/** Diff mode: the project as it officially is (your changed files as the backend has them officially) and
- * what your changes do to each entity: {before, changes}, or null without changes. The official files are
- * fetched once, until the set of changed files changes. */
+const changedPaths = () => (B ? [...changed.keys()].filter((p) => p.endsWith(".ttl")).sort() : []);
 let beforeCache = null;
-export async function changesNow() {
-  const paths = B ? [...changed.keys()].filter((p) => p.endsWith(".ttl")).sort() : [];
-  if (!paths.length) return null;
+/** The project as it officially is, your changed files as the backend has them officially: {V, O}. The official files
+ * are fetched once, until the set of changed files changes. */
+export async function officialVersion() {
+  const paths = changedPaths();
+  if (!paths.length) return { V, O };
   const key = JSON.stringify(paths);
   if (!beforeCache || beforeCache.key !== key) {
     const texts = {};
     await Promise.all(paths.map(async (p) => { const o = await B.original(p); texts[p] = o ? o.text : null; }));
     beforeCache = { key, was: beforeModel(V, O, texts) };
   }
-  const changes = changesBetween(beforeCache.was, { V, O }, paths);
-  return changes.size ? { before: beforeCache.was, changes } : null;
+  return beforeCache.was;
+}
+
+/** Diff mode: the official version and what your changes do to each entity: {before, changes}, or null without changes. */
+export async function changesNow() {
+  const paths = changedPaths();
+  if (!paths.length) return null;
+  const before = await officialVersion(), changes = changesBetween(before, { V, O }, paths);
+  return changes.size ? { before, changes } : null;
 }
 
 /** The official version changesNow compared with last: {V, O}, or null. */

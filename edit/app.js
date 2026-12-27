@@ -5,35 +5,36 @@
 // This file starts the editor, signs in, and draws the screen for an address (drawPage). Nothing imports it: it is the
 // page's script, and importing it would start a second editor.
 
-import { isAnswersPath } from "./answers.js?v=4f20e65ae8";
-import { isGuidePath } from "./guideanswers.js?v=4f20e65ae8";
-import { articlesOn, isArticleFile, loadStale, overlayArticle, setupArticles } from "./articleparts.js?v=4f20e65ae8";
-import { checkToken, GitHubBackend, LocalBackend, refusal, tokenUrl } from "./backends.js?v=4f20e65ae8";
-import { showChanges } from "./changesview.js?v=4f20e65ae8";
-import { statusChecks } from "./checking.js?v=4f20e65ae8";
-import { readView } from "./facets.js?v=4f20e65ae8";
-import { renderFacets } from "./facetsview.js?v=4f20e65ae8";
-import { renderGroupForm } from "./groupview.js?v=4f20e65ae8";
-import { changedFields, renderInspector } from "./inspectorview.js?v=4f20e65ae8";
-import { load, loaded, loadRest } from "./loading.js?v=4f20e65ae8";
-import { Vocabulary } from "./model.js?v=4f20e65ae8";
-import { addTerm, go, mayChange, pageHash, renderTree, route, setDrawing } from "./nav.js?v=4f20e65ae8";
-import { Ontology } from "./ontology.js?v=4f20e65ae8";
-import { renderPage } from "./pageview.js?v=4f20e65ae8";
-import { openPalette, shortcut } from "./paletteview.js?v=4f20e65ae8";
-import { closeButton, dialog, renderMessage, sectionIndex } from "./parts.js?v=4f20e65ae8";
-import { readPattern } from "./patterns.js?v=4f20e65ae8";
-import { renderPattern } from "./patternsview.js?v=4f20e65ae8";
-import { applyDensity, slowWay } from "./prefs.js?v=4f20e65ae8";
-import { editorSubject, refreshChanges, renderState, saveOpen, saveStatus } from "./saving.js?v=4f20e65ae8";
-import { Shapes } from "./shapes.js?v=4f20e65ae8";
-import { setupSidebar } from "./sidebar.js?v=4f20e65ae8";
+import { isSourcePath } from "./sourcefiles.js?v=ee42179532";
+import { isAnswersPath } from "./answers.js?v=ee42179532";
+import { isGuidePath } from "./guideanswers.js?v=ee42179532";
+import { articlesOn, isArticleFile, loadStale, overlayArticle, setupArticles } from "./articleparts.js?v=ee42179532";
+import { checkToken, GitHubBackend, LocalBackend, refusal, tokenUrl } from "./backends.js?v=ee42179532";
+import { showChanges } from "./changesview.js?v=ee42179532";
+import { statusChecks } from "./checking.js?v=ee42179532";
+import { readView } from "./facets.js?v=ee42179532";
+import { renderFacets } from "./facetsview.js?v=ee42179532";
+import { renderGroupForm } from "./groupview.js?v=ee42179532";
+import { changedFields, renderInspector } from "./inspectorview.js?v=ee42179532";
+import { load, loaded, loadRest } from "./loading.js?v=ee42179532";
+import { Vocabulary } from "./model.js?v=ee42179532";
+import { addTerm, go, mayChange, pageHash, renderTree, route, setDrawing } from "./nav.js?v=ee42179532";
+import { Ontology } from "./ontology.js?v=ee42179532";
+import { renderPage } from "./pageview.js?v=ee42179532";
+import { openPalette, shortcut } from "./paletteview.js?v=ee42179532";
+import { closeButton, dialog, renderMessage, sectionIndex } from "./parts.js?v=ee42179532";
+import { readPattern } from "./patterns.js?v=ee42179532";
+import { renderPattern } from "./patternsview.js?v=ee42179532";
+import { applyDensity, slowWay } from "./prefs.js?v=ee42179532";
+import { editorSubject, refreshChanges, renderState, saveOpen, saveStatus } from "./saving.js?v=ee42179532";
+import { Shapes } from "./shapes.js?v=ee42179532";
+import { setupSidebar } from "./sidebar.js?v=ee42179532";
 import { B, canWrite, editor, feedback, groupSeed, isDirty, isViewPath, lastHash, module, moduleOf, moduleTitle, O, S,
-  setAnswers, setGuideFile, setState, side, V, views } from "./state.js?v=4f20e65ae8";
-import { moduleSwitcher } from "./switcher.js?v=4f20e65ae8";
-import { drawTree, fitSidebar, setModule, setSide, setSwitcher, showCurrent } from "./treeview.js?v=4f20e65ae8";
-import { $, day, failed, h, MOD, notice, placeIcons } from "./ui.js?v=4f20e65ae8";
-import { drawInbox, drawWaiting, refreshInbox, renderInbox } from "./workspaceview.js?v=4f20e65ae8";
+  setAnswers, setGuideFile, setState, side, V, views } from "./state.js?v=ee42179532";
+import { moduleSwitcher } from "./switcher.js?v=ee42179532";
+import { drawTree, fitSidebar, setModule, setSide, setSwitcher, showCurrent } from "./treeview.js?v=ee42179532";
+import { $, day, failed, h, MOD, notice, placeIcons } from "./ui.js?v=ee42179532";
+import { drawInbox, drawWaiting, refreshInbox, renderInbox } from "./workspaceview.js?v=ee42179532";
 
 const TOKEN_KEY = "termloom-editor-token";
 const BACK_KEY = "termloom-editor-back"; // the page to go back to, while somebody signs in at GitHub
@@ -124,7 +125,7 @@ async function main() {
 
   await connect();
   route();
-  loadRest(["module", "term", "quickadd", "ontology", "table", "review", "board", "settings", "mapping", "rules", "sheet", "workbook",
+  loadRest(["module", "term", "quickadd", "ontology", "table", "review", "suggestion", "source", "board", "settings", "mapping", "rules", "sheet", "workbook",
     ...(articlesOn() ? /** @type {["article"]} */ (["article"]) : [])]);
 }
 
@@ -161,6 +162,7 @@ async function connect() {
       if (isViewPath(path)) text === null ? views.delete(path) : views.set(path, text);
       else if (isAnswersPath(path)) setAnswers(path, text);
       else if (isGuidePath(path)) setGuideFile(path, text);
+      else if (isSourcePath(path)) (await load("source")).setSource(path, text);
       else if (isArticleFile(path)) await overlayArticle(path, text);
       else V.setFile(path, text);
     }
@@ -387,6 +389,14 @@ function drawPage() {
   }
   if (params.pattern !== undefined) return renderPattern(params.pattern, params.in || "");
   if (params.review !== undefined) return show("review", (x) => (params.review ? x.renderReviewRoom(Number(params.review)) : x.renderProposals()));
+  if (params.suggestion) return show("suggestion", (x) => x.renderSuggestion(Number(params.suggestion)));
+  if (params.sources !== undefined) return show("source", (x) => x.renderSources());
+  if (params.replaced) return show("replaced", (x) => x.renderReplaced(params.replaced));
+  if (params.source) return show("source", (x) => x.openSource(params.source));
+  if (params.newsource !== undefined) {
+    if (!canWrite) return renderMessage("New source", B ? "You can't change this vocabulary." : "Sign in to add a source.");
+    return show("source", (x) => x.openSource(null, params.newsource));
+  }
   if (params.signin !== undefined || hash === "signin") return renderSignIn();
   if (params.rules !== undefined) return show("rules", (x) => x.renderTermRules());
   if (params.settings !== undefined) return show("settings", (x) => x.renderSettings(params.settings));
@@ -448,14 +458,14 @@ function renderSignIn() {
     h("summary", {}, S.feedbackEndpoint ? "Or sign in with an access token" : "Sign in with an access token"),
     h("ol", { class: "ed-steps" },
       h("li", {}, h("strong", {}, "Open GitHub's form. "),
-        h("a", { href: tokenUrl(gh, S.title), target: "_blank", rel: "noopener" }, "Create a token on GitHub"),
+        h("a", { href: tokenUrl(gh, S.title, { issues: "write" }), target: "_blank", rel: "noopener" }, "Create a token on GitHub"),
         ". It opens with the name and permissions filled in. Under ", h("em", {}, "Repository access"), ", choose ",
         h("em", {}, "Only select repositories"), " and pick ", h("strong", {}, gh.repo), "."),
       h("li", {}, h("strong", {}, "Check what it allows, and create it. "), "It lets the editor:",
         h("ul", {},
           h("li", {}, h("em", {}, "Contents: read and write"), ": read the vocabulary and save your changes as a draft"),
           h("li", {}, h("em", {}, "Pull requests: read and write"), ": submit your draft for review"),
-          h("li", {}, h("em", {}, "Issues: read"), ": show the feedback people left")),
+          h("li", {}, h("em", {}, "Issues: read and write"), ": show the feedback people left, and accept or decline what they suggest")),
         "Nothing else, and only in this repository. It stops working after 90 days. Click ", h("em", {}, "Generate token"), " and copy it."),
       h("li", {}, h("label", { for: "ed-token" }, h("strong", {}, "Paste it here. ")), "It is kept only in this browser tab.",
         h("p", {}, tokenInput), signIn, result))));

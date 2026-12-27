@@ -1,23 +1,24 @@
 // The Review room: the open proposals, and one proposal's changes to accept or leave out one by one (its logic is in
 // reviewroom.js).
 
-import { articlesLeftOut, articlesReviewLines } from "./articleedit.js?v=4f20e65ae8";
-import { articleChanges } from "./articleview.js?v=4f20e65ae8";
-import { ConflictError } from "./backends.js?v=4f20e65ae8";
-import { proposalEffects } from "./consequences.js?v=4f20e65ae8";
-import { Vocabulary } from "./model.js?v=4f20e65ae8";
-import { pageCtx, pageHash, renderTree } from "./nav.js?v=4f20e65ae8";
-import { Ontology } from "./ontology.js?v=4f20e65ae8";
-import { noTo, QUESTIONS, sayNo } from "./guideanswers.js?v=4f20e65ae8";
-import { entity, pageHtml } from "./page.js?v=4f20e65ae8";
-import { busy, plural, renderMessage } from "./parts.js?v=4f20e65ae8";
-import { answeredIn, dataRequests } from "./requestsview.js?v=4f20e65ae8";
+import { sourcesChanged } from "./sourceview.js?v=ee42179532";
+import { articlesLeftOut, articlesReviewLines } from "./articleedit.js?v=ee42179532";
+import { articleChanges } from "./articleview.js?v=ee42179532";
+import { ConflictError } from "./backends.js?v=ee42179532";
+import { proposalEffects } from "./consequences.js?v=ee42179532";
+import { Vocabulary } from "./model.js?v=ee42179532";
+import { pageCtx, pageHash, renderTree } from "./nav.js?v=ee42179532";
+import { Ontology } from "./ontology.js?v=ee42179532";
+import { noTo, QUESTIONS, sayNo } from "./guideanswers.js?v=ee42179532";
+import { entity, pageHtml } from "./page.js?v=ee42179532";
+import { busy, plural, renderMessage } from "./parts.js?v=ee42179532";
+import { answeredIn, dataRequests } from "./requestsview.js?v=ee42179532";
 import { aboutComment, changesKey, leaveOut, overlaps, proposalChanges, proposalSummary, reviewBody, threads,
-  unreadable, wordDiff } from "./reviewroom.js?v=4f20e65ae8";
-import { B, canWrite, lastHash, O, S, snapshotFiles, testCards, V } from "./state.js?v=4f20e65ae8";
-import { parse } from "./turtle.js?v=4f20e65ae8";
-import { $, day, failed, h, plainError, toast } from "./ui.js?v=4f20e65ae8";
-import { inboxChanged } from "./workspaceview.js?v=4f20e65ae8";
+  unreadable, wordDiff } from "./reviewroom.js?v=ee42179532";
+import { B, canWrite, lastHash, O, S, snapshotFiles, testCards, V } from "./state.js?v=ee42179532";
+import { parse } from "./turtle.js?v=ee42179532";
+import { $, day, failed, h, plainError, toast } from "./ui.js?v=ee42179532";
+import { inboxChanged } from "./workspaceview.js?v=ee42179532";
 
 /** What a proposal says no to, or no longer says no to, in words. */
 function guideAnswered({ before, after }) {
@@ -255,6 +256,7 @@ export async function renderReviewRoom(n) {
       `${unread.join(", ")} can't be read: the checks on the pull request say why.`) : null,
     p.answers.length ? h("div", { class: "ed-review-state" }, h("strong", {}, "It answers what data asks for: "), h("ul", {}, answeredIn(p.answers).map((x) => h("li", {}, x)))) : null,
     p.guides.length ? h("div", { class: "ed-review-state" }, h("strong", {}, "It answers questions of the guide: "), h("ul", {}, p.guides.flatMap(guideAnswered).map((x) => h("li", {}, x)))) : null,
+    p.sources.length ? h("div", { class: "ed-review-state" }, h("strong", {}, "It changes sources: "), h("ul", {}, sourcesChanged(p.sources).map((x) => h("li", {}, x)))) : null,
     p.others.length ? h("p", { class: "ed-review-state" }, h("strong", {}, "It also changes files that aren't shown here: "),
       `${p.others.slice(0, 8).join(", ")}${p.others.length > 8 ? ` and ${p.others.length - 8} more` : ""}. `,
       h("a", { href: `${p.url}/files`, target: "_blank", rel: "noopener" }, "See them on GitHub")) : null].filter(Boolean);

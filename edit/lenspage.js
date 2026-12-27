@@ -1,6 +1,6 @@
 // The Connections picture on a page of the website: beside each other where it fits (lens.js), else in one column. Only
 // for the site build (sitepages.js): the editor has zoom instead (lensview.js) and doesn't load this.
-import { FLOOR, GROUP_NAMES, H, HIERARCHY, LABEL_CHAR, MARK, PAD, arrow, boxOf, diffKey, draftKey, drawBox, esc, inOrder, isDraft, labelLines, lensLayout, lensList, lensModel, lensSvg, wrap } from "./lens.js?v=4f20e65ae8";
+import { FLOOR, GROUP_NAMES, H, HIERARCHY, LABEL_CHAR, MARK, PAD, arrow, boxOf, diffKey, draftKey, drawBox, esc, inOrder, isDraft, labelLines, lensLayout, lensList, lensModel, lensSvg, wrap } from "./lens.js?v=ee42179532";
 
 const COLUMN = 330; // as wide as it gets: 290 at 11px, on the narrowest phones
 const TRUNK = 30, INDENT = 52; // where its line down is, and where the boxes on it start
@@ -109,7 +109,7 @@ export function lensColumn(model, { href = () => null, id = "lens-column" } = {}
  * skips) and the same in words, folded away (screen readers and keyboards use that; the page's own lists
  * say most of it too). "" when the entity has nothing to show.
  */
-export function lensFigure(V, O, key, { href = () => null, id = "lens", lang, open, hidden, fold, before = null, changes = null, context = false, band = null, seen = null } = {}) {
+export function lensFigure(V, O, key, { href = () => null, id = "lens", lang = V.s.defaultLanguage, open, hidden, fold, before = null, changes = null, context = false, band = null, seen = null } = {}) {
   const model = lensModel(V, O, key, { lang, open, hidden, fold, before, changes, context, band });
   if (model && seen) for (const n of model.nodes) if (n.kind !== "group") seen.add(n.key); // what the page shows (the site's deps)
   if (!model || model.nodes.length < 2) return "";

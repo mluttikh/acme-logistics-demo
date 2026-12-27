@@ -6,8 +6,8 @@
 // Pure: the checks (checks.js), the pages (page.js) and the editor read groups through these functions, from a
 // store (store.js) or anything with its lookups.
 
-import { NS, bnode, lit } from "./turtle.js?v=4f20e65ae8";
-import { Graph } from "./store.js?v=4f20e65ae8";
+import { NS, bnode, lit } from "./turtle.js?v=ee42179532";
+import { Graph } from "./store.js?v=ee42179532";
 
 export const GROUP = NS.skos + "Collection";
 export const ORDERED_GROUP = NS.skos + "OrderedCollection";

@@ -1,17 +1,17 @@
 // The parts forms are made of: chips, lists of texts, sources, notes, examples and the picker of terms or classes.
 
-import { oneSided, whereWords } from "./contrasts.js?v=4f20e65ae8";
-import { fieldNamed, TITLES } from "./fields.js?v=4f20e65ae8";
-import { markDirty } from "./formview.js?v=4f20e65ae8";
-import { peek } from "./inspectorview.js?v=4f20e65ae8";
-import { isWebAddress, LINK_KINDS, textsOf } from "./model.js?v=4f20e65ae8";
-import { addTerm, itemHref } from "./nav.js?v=4f20e65ae8";
-import { KIND_NAMES } from "./ontology.js?v=4f20e65ae8";
-import { termTexts } from "./page.js?v=4f20e65ae8";
-import { canWrite, editor, langName, moduleTitle, O, S, V } from "./state.js?v=4f20e65ae8";
-import { NS } from "./turtle.js?v=4f20e65ae8";
-import { h, markActive } from "./ui.js?v=4f20e65ae8";
-import { length, LIMITS } from "./usage.js?v=4f20e65ae8";
+import { oneSided, whereWords } from "./contrasts.js?v=ee42179532";
+import { fieldNamed, TITLES } from "./fields.js?v=ee42179532";
+import { markDirty } from "./formview.js?v=ee42179532";
+import { peek } from "./inspectorview.js?v=ee42179532";
+import { LINK_KINDS, textsOf } from "./model.js?v=ee42179532";
+import { addTerm, itemHref } from "./nav.js?v=ee42179532";
+import { KIND_NAMES } from "./ontology.js?v=ee42179532";
+import { termTexts } from "./page.js?v=ee42179532";
+import { canWrite, editor, langName, moduleTitle, O, S, V } from "./state.js?v=ee42179532";
+import { NS } from "./turtle.js?v=ee42179532";
+import { h, markActive } from "./ui.js?v=ee42179532";
+import { length, LIMITS } from "./usage.js?v=ee42179532";
 
 /** The usage rules of a term in one language: one text each, with its length, and patterns to start from. */
 const USAGE_PATTERNS = [
@@ -25,22 +25,6 @@ export function usageRules(form, lang, ro) {
 }
 
 /** Examples of the term in use, one text each (skos:example), in one language. */
-/** A term's sources: one row each, a text or a web address (saved as a link). An unchanged one stays as the file
- * has it; a changed one is a link when it is a web address. */
-export function sourceList(form, ro) {
-  const box = h("div", { class: "ed-sources" });
-  const draw = (focus = -1) => {
-    box.replaceChildren(...[...form.sources.map((src, i) => h("div", { class: "ed-source-row" },
-      h("input", { class: "ed-input", value: src.value, disabled: ro, name: "source", "aria-label": `Source ${i + 1}`, placeholder: "ISO 445:2013, or https://…",
-        oninput: (e) => { src.value = e.target.value; src.iri = isWebAddress(e.target.value); markDirty(); } }),
-      ro ? null : h("button", { class: "ed-btn link", type: "button", "aria-label": `Remove source ${i + 1}`, onclick: () => { form.sources.splice(i, 1); draw(); markDirty(); } }, "Remove"))),
-    ro ? null : h("button", { class: "ed-btn", type: "button", onclick: () => { form.sources.push({ value: "", iri: false, lang: "" }); draw(form.sources.length - 1); markDirty(); } }, "+ Add source")].filter(Boolean));
-    if (focus >= 0) box.querySelectorAll("input[name=source]")[focus]?.focus();
-  };
-  draw();
-  return box;
-}
-
 /** The notes of a form, by who reads them: [form key, heading, one of them, hint]. */
 const NOTE_KINDS = [
   ["historyNote", "What it used to mean or be called, and when that changed, such as \"Called skid until 2021.\" Shown on its page, under History."],
@@ -190,7 +174,7 @@ const KEPT_NAMES = {
   [NS.skos + "prefLabel"]: "Name", [NS.skos + "altLabel"]: "Other name", [NS.skos + "hiddenLabel"]: "Search-only name",
   [NS.skos + "definition"]: "Definition", [NS.skos + "scopeNote"]: "Scope note", [NS.skos + "example"]: "Example",
   [NS.skos + "note"]: "Note", [NS.skos + "historyNote"]: "History note", [NS.skos + "editorialNote"]: "Note for editors",
-  [NS.cmnsav + "usageNote"]: "Usage rule", [NS.dcterms + "source"]: "Source", [NS.dcat + "contactPoint"]: "Expert",
+  [NS.cmnsav + "usageNote"]: "Usage rule", [NS.dcterms + "source"]: "Source", [NS.cmnsav + "directSource"]: "Quoted from", [NS.dcat + "contactPoint"]: "Expert",
   [NS.skos + "broader"]: "Broader term", [NS.skos + "related"]: "Related term", [NS.skos + "topConceptOf"]: "Top term of",
   [NS.adms + "status"]: "Status", [NS.owl + "deprecated"]: "Deprecated", [NS.dcterms + "isReplacedBy"]: "Replaced by",
   [NS.skos + "notation"]: "Code", [NS.rdfs + "seeAlso"]: "See also",

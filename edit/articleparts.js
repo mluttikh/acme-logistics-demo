@@ -3,17 +3,17 @@
 // the articles' texts; on the website only their index, and a text is read when its article is opened (design D13).
 // articles.js, with Markdown and formulas, loads when a text is read or shown.
 
-import { articlesFor, indexFrom, moduleOfArticle, nameKeys, namesToDefine, pageOf } from "./articleindex.js?v=4f20e65ae8";
-import { articleFile, isPicture } from "./backends.js?v=4f20e65ae8";
-import { rank } from "./find.js?v=4f20e65ae8";
-import { load, loaded } from "./loading.js?v=4f20e65ae8";
-import { go, pageHash, renderTree } from "./nav.js?v=4f20e65ae8";
-import { articlesHtml } from "./page.js?v=4f20e65ae8";
-import { B, canWrite, changed, moduleTitle, O, S, V } from "./state.js?v=4f20e65ae8";
-import { darkTheme, h } from "./ui.js?v=4f20e65ae8";
+import { articlesFor, indexFrom, moduleArticlesFirst, moduleOfArticle, nameKeys, namesToDefine, pageOf, versionsOf } from "./articleindex.js?v=ee42179532";
+import { articleFile, isPicture } from "./backends.js?v=ee42179532";
+import { rank } from "./find.js?v=ee42179532";
+import { load, loaded } from "./loading.js?v=ee42179532";
+import { go, pageHash, renderTree } from "./nav.js?v=ee42179532";
+import { articlesHtml } from "./page.js?v=ee42179532";
+import { B, canWrite, changed, langName, moduleTitle, O, S, V } from "./state.js?v=ee42179532";
+import { darkTheme, h } from "./ui.js?v=ee42179532";
 
 
-export const X = { on: false, index: null, texts: new Map(), stale: {}, blobs: new Map(), loading: new Map(), former: {} };
+export const X = { on: false, index: null, texts: new Map(), stale: {}, staleChanges: {}, edited: {}, blobs: new Map(), loading: new Map(), former: {} };
 
 /** Called once, with the snapshot: the articles' index (and texts, on this computer). */
 export async function setupArticles(snapshot) {
@@ -26,15 +26,17 @@ export async function setupArticles(snapshot) {
   Object.assign(X.former, a.former || {});
   if (a.texts) {
     for (const [p, t] of Object.entries(a.texts)) X.texts.set(p, t);
-    await reindex(a.folder, a.assets || {});
-  } else X.index = indexFrom(a.index, { folder: a.folder, assets: a.assets || {}, former: X.former });
+    await reindex(a.folder, a.assets || {}, a.tables || []);
+  } else X.index = indexFrom(a.index, { folder: a.folder, assets: a.assets || {}, former: X.former, tables: a.tables || [], lang: S.defaultLanguage });
   X.stale = a.stale || {};
+  X.staleChanges = a.staleChanges || {};
+  X.edited = a.edited || {}; // {article id: when its text changed since it was checked}
 }
 
 /** The index made again from the texts (on this computer, where the editor has them all). */
-async function reindex(folder, assets) {
+async function reindex(folder, assets, tables) {
   const { indexArticles } = await load("articles");
-  X.index = indexArticles(V, O, Object.fromEntries([...X.texts].map(([p, t]) => [p, { text: t }])), { folder, assets, former: X.former });
+  X.index = indexArticles(V, O, Object.fromEntries([...X.texts].map(([p, t]) => [p, { text: t }])), { folder, assets, former: X.former, tables });
 }
 
 export const articlesOn = () => X.on;
@@ -58,12 +60,14 @@ export function loadStale() {
   X.staleRead = (async () => {
     if (!X.on || !B || !B.stale || !X.index.articles.length) return;
     try {
-      const found = await B.stale(); // {stale, former}, from Git
+      const found = await B.stale(); // {stale, staleChanges, former}, from Git
       if (!found) return;
       X.stale = found.stale || {};
+      X.staleChanges = found.staleChanges || {};
+      X.edited = found.edited || {};
       if (found.former && Object.keys(found.former).length) {
         Object.assign(X.former, found.former);
-        await reindex(X.index.folder, X.index.assets);
+        await reindex(X.index.folder, X.index.assets, X.index.tables);
       }
       renderTree();
     } catch (e) { /* no Git: no marks */ }
@@ -73,6 +77,9 @@ export function loadStale() {
 
 /** Once what may be out of date is known (the Workspace's To do waits for it). */
 export const staleKnown = () => X.staleRead || Promise.resolve();
+
+/** The titles of the articles that explain an entity (its translations too): those to check when its meaning changes. */
+export const explainedIn = (key) => (X.on && key ? sorted(X.index.articles.filter((a) => a.about.includes(key))).map((a) => a.title) : []);
 
 export const byId = (id) => X.index.articles.find((a) => a.id === id);
 
@@ -126,8 +133,12 @@ function assetHref(path, pending, redraw) {
   return BUILT + pageOf(path, X.index.folder).split("/").map(encodeURIComponent).join("/");
 }
 
+/** The page of a table of the data: on its own website, or on this vocabulary's when that has an address. */
+export const dataAddress = (href) => (/^https?:/.test(href) ? href : S.siteUrl ? `${S.siteUrl.replace(/\/$/, "")}/${href}` : null);
+
 export const linkCtx = (pending, redraw) => ({
   href: hashOf, articleHref: (id) => articleHash(id), assetHref: (p) => assetHref(p, pending, redraw) || null,
+  dataHref: dataAddress,
 });
 
 let katexCss = false;
@@ -168,7 +179,7 @@ export function articleRows(module, query) {
     const hits = searchArticles(q, 200);
     return hits.length ? hits.map((a) => ({ ...row(a), sub: moduleTitle(moduleOf(a)) })) : [{ note: "No articles found." }];
   }
-  const mine = sorted(X.index.articles.filter((a) => moduleOf(a) === module));
+  const mine = moduleArticlesFirst(V, sorted(X.index.articles.filter((a) => moduleOf(a) === module)));
   const general = sorted(X.index.articles.filter((a) => !moduleOf(a)));
   const rows = mine.length ? mine.map(row) : [{ note: "No articles yet.", action: canWrite ? { label: "Write the first", href: `#newarticle=${encodeURIComponent(module)}` } : null }];
   if (general.length) rows.push({ head: "Not in a module" }, ...general.map(row));
@@ -195,17 +206,17 @@ export function articleHits(q) {
   return searchArticles(q, 3).map((a) => ({ title: a.title, sub: `article${moduleOf(a) ? ` · ${moduleTitle(moduleOf(a))}` : ""}`, run: () => go(`article=${encodeURIComponent(a.id)}`) }));
 }
 
-// -- to do: articles that may be out of date, names that aren't terms ---------------------------------------------------
+// -- to do: articles to check again, names that aren't terms ---------------------------------------------------
 
 /** The Workspace's To do cards about articles (none when there is nothing to do). */
 export function articleTodo() {
   if (!X.on) return [];
-  const stale = X.index.articles.filter((a) => X.stale[a.id]).length;
+  const stale = X.index.articles.filter((a) => X.stale[a.id] || X.edited[a.id]).length;
   const names = namesToDefine(X.index).length;
   const card = (n, title, hint) => h("a", { class: "ed-queue", href: "#articletodo" },
     h("span", { class: "ed-queue-n" }, n.toLocaleString("en")), h("span", {}, h("strong", {}, title), h("small", { class: "muted" }, hint)));
   return [
-    stale ? card(stale, stale === 1 ? "Article may be out of date" : "Articles may be out of date", "A term they explain changed since they were checked.") : null,
+    stale ? card(stale, stale === 1 ? "Article to check again" : "Articles to check again", "A term they explain, or their own text, changed since somebody checked them.") : null,
     names ? card(names, names === 1 ? "Name in articles that isn't a term" : "Names in articles that aren't terms", "Used in articles, but not in the vocabulary: add them, or link the term meant.") : null,
   ].filter(Boolean);
 }
@@ -216,13 +227,14 @@ export function articleTodo() {
  * in place of its text), or null. `fill(articleEl)` then reads the main article's text and draws it fully, with Edit. */
 export function articleSection(key) {
   if (!X.on) return null;
-  const f = articlesFor(X.index, key);
+  const f = articlesFor(X.index, key, (O.items.get(key) || {}).term);
   if (!f.main && !f.about.length && !f.mentions.length) return null;
   const entry = (id) => { const a = byId(id); return { title: a.title, href: articleHash(id), summary: a.summary, stale: X.stale[id] || "" }; };
   const out = { main: null, about: f.about.map(entry), mentions: f.mentions.slice(0, 5).map((id) => ({ title: byId(id).title, href: articleHash(id) })), more: Math.max(0, f.mentions.length - 5) };
   if (f.main) {
     const a = byId(f.main);
-    out.main = { title: a.title, href: articleHash(a.id), lead: canDraw(a) ? "" : `<p>${escapeHtml(a.summary)}</p>`, rest: "", stale: X.stale[a.id] || "", lang: a.lang !== S.defaultLanguage ? a.lang : "" };
+    out.main = { title: a.title, href: articleHash(a.id), lead: canDraw(a) ? "" : `<p>${escapeHtml(a.summary)}</p>`, rest: "", stale: X.stale[a.id] || "", lang: a.lang !== S.defaultLanguage ? a.lang : "",
+      translations: versionsOf(X.index, a.id).filter((x) => x !== a).map((x) => ({ title: x.title, href: articleHash(x.id), lang: x.lang, language: langName(x.lang) })) };
     if (canDraw(a)) Object.assign(out.main, mainParts(a, key, X.texts.get(a.path)));
   }
   return out;

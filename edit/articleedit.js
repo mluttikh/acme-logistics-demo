@@ -5,17 +5,22 @@
 //   applyTool(text, start, end, tool)        {text, start, end}: the text with the tool applied to the selection
 //   linkQuery(text, caret)                   {from, query} while a [[ link is being typed before the caret, else null
 //   linkChoices(V, O, index, query, limit)   [{target, name, sub, kind}]: terms first, then classes and properties,
-//                                            then articles (design D8)
+//                                            then articles (design D8), then tables of the data (all of them after data:)
 //   completeLink(text, from, caret, choice)  {text, caret}: the typed [[… replaced with [[target|Name]]
+//   sourceQuery(text, caret), completeSource(text, from, caret, key)  the same for a source of the project: [@…
+//   insertSource(text, end, key, place)      {text, start, end}: with "[@key, place]" after the selection
+//   pictureMarkdown(alt, ref, caption)       ![alt](ref "caption"); showsPicture(text, ref): whether a text shows it
 //   pictureTarget(articlePath, name, taken)  {path, ref}: assets/<article>-<n>.<ext> next to the article
 //   composeArticle(fm, fields, body)         the file's text: the front matter (articles.js writeFrontMatter) and body
 //   articlePathFor(folder, module, title, taken)  the path of a new article
 //   newArticleText({title, about})           the first text of a new article
 //   textDiff(before, after)                  [{op: "=" | "-" | "+", text}]: by line, and by word inside changed lines
 //   relinkText(text, from, to)               the text with each [[from]] and [[from|text]] linking to `to` instead
+//   renameInDiagrams(text, from, to)         the text with a name in its diagrams changed
 //   articlesLeftOut(list, out, pictures)     {path: text | null}: a proposal without the article changes left out
 //   articlesReviewLines(list, out, reasons, {committed})  the review's lines about them
-import { curieOf, readFrontMatter, slugOf, writeFrontMatter } from "./articleindex.js?v=4f20e65ae8";
+import { readRefs } from "./sourcefiles.js?v=ee42179532";
+import { curieOf, readFrontMatter, slugOf, writeFrontMatter } from "./articleindex.js?v=ee42179532";
 
 const lineStart = (text, i) => text.lastIndexOf("\n", i - 1) + 1;
 const lineEnd = (text, i) => { const e = text.indexOf("\n", i); return e < 0 ? text.length : e; };
@@ -62,11 +67,13 @@ export const TOOLS = {
   link: { label: "Link", title: "Link to a web page" },
   list: { label: "List", title: "A list" },
   numbered: { label: "1. List", title: "A numbered list" },
+  source: { label: "Source", title: "Name a source, with the place in it: it becomes a footnote" },
   picture: { label: "Picture", title: "Add a picture (or paste or drop one in the text)" },
   formula: { label: "Formula", title: "A formula, in LaTeX: $E = mc^2$" },
   diagram: { label: "Diagram", title: "A diagram, drawn by Mermaid" },
   callout: { label: "Callout", title: "A note, tip or warning in a box" },
   table: { label: "Table", title: "A table" },
+  live: { label: "From the vocabulary", title: "Show a definition, a list, a table's columns or the Connections picture, always as it is now" },
 };
 
 /** The text after a toolbar button (or its shortcut): {text, start, end} with what to type next selected. */
@@ -95,7 +102,7 @@ export function applyTool(text, start, end, tool) {
     case "list": return prefixLines(text, start, end, () => "- ", /^[-*+]\s+/);
     case "numbered": return prefixLines(text, start, end, (n) => `${n + 1}. `, /^\d+[.)]\s+/);
     case "diagram": return block(text, start, end, "```mermaid\nflowchart LR\n  A[Start] --> B[End]\n```", "A[Start] --> B[End]");
-    case "callout": return block(text, start, end, `> [!note] Note\n> ${text.slice(start, end) || "What to remember."}`, text.slice(start, end) || "What to remember.");
+    case "callout": return block(text, start, end, `> [!note]\n> ${text.slice(start, end) || "What to remember."}`, text.slice(start, end) || "What to remember.");
     case "table": return block(text, start, end, "| Column | Column |\n| --- | --- |\n| Text | Text |", "Column");
     default: return { text, start, end };
   }
@@ -113,11 +120,39 @@ export function linkQuery(text, caret) {
   return { from, query };
 }
 
+// The source being typed: "[@" or "; @" before the caret on the same line, before its place. {from, query} or null.
+export function sourceQuery(text, caret) {
+  const line = text.slice(lineStart(text, caret), caret), m = /\[(?:\s*@[^[\]]*;)?\s*@([^[\],;]{0,60})$/.exec(line);
+  return m && !/`[^`]*$/.test(line.replace(/`[^`]*`/g, "")) ? { from: caret - m[1].length, query: m[1] } : null;
+}
+
+/** The typed name replaced with the chosen source, closed with a ]; the caret is where its place goes. */
+export function completeSource(text, from, caret, key) {
+  const after = text.slice(caret), open = /^[^[\n]*\]/.test(after);
+  return { text: text.slice(0, from) + key + (open ? "" : "]") + after, caret: from + key.length };
+}
+
+// A source named in the text, "[@sop-dock, step 3]", after what is selected, or within the brackets when the caret is in some; null when the place can't be written there.
+export function insertSource(text, end, key, place = "") {
+  const ref = `@${key}${place.trim() ? `, ${place.trim()}` : ""}`, read = readRefs(ref);
+  if (/[[\]\\\n]/.test(place) || read?.length !== 1 || read[0].place !== place.replace(/\s+/g, " ").trim()) return null;
+  const line = lineStart(text, end), open = text.slice(line, end).lastIndexOf("["), close = text.indexOf("]", end);
+  if (open >= 0 && close >= 0 && readRefs(text.slice(line + open + 1, close))) {
+    const at = close + 2 + ref.length;
+    return { text: `${text.slice(0, close)}; ${ref}${text.slice(close)}`, start: at + 1, end: at + 1 };
+  }
+  const out = `${end && !/\s/.test(text[end - 1]) ? " " : ""}[${ref}]`;
+  return { text: text.slice(0, end) + out + text.slice(end), start: end + out.length, end: end + out.length };
+}
+
 /** What [[ offers for `query`: terms, then classes and properties, then articles. Terms are linked by id, others
  * by their short form (prefix:Name), articles by their id (their path in the folder, which has a /). */
 export function linkChoices(V, O, index, query, limit = 8) {
   const q = query.trim();
   if (!q) return [];
+  const data = /^data:/i.test(q);
+  const tables = tableChoices(index, q.replace(/^data:/i, ""), data ? limit : 3);
+  if (data) return tables;
   const out = [];
   for (const x of V.find(q, limit)) {
     const t = V.terms.get(x.key);
@@ -131,14 +166,46 @@ export function linkChoices(V, O, index, query, limit = 8) {
   const words = q.toLowerCase().split(/\s+/);
   const articles = (index ? index.articles : []).filter((a) => words.every((w) => [a.title, ...a.aliases, a.id].join(" ").toLowerCase().includes(w)));
   for (const a of articles.slice(0, 3)) out.push({ target: a.id.includes("/") ? a.id : `${a.id}.md`, name: a.title, sub: "article", kind: "article", id: a.id });
-  return out.slice(0, limit + 3);
+  return [...out.slice(0, limit + 3), ...tables];
 }
 
-/** The typed "[[query" (and a "]]" right after the caret) replaced with the chosen link. */
+/** The data's tables whose name or title has the words of `query`: linked by name, with the source when two have it. */
+/** The data's tables for `query`, always with their source: a source that is added later then can't make the link unclear. */
+function tableChoices(index, query, limit) {
+  const words = query.toLowerCase().split(/[\s_/]+/).filter(Boolean);
+  const all = ((index && index.tables) || []).flatMap((s) => s.tables.map((t) => ({ s, t })));
+  return all.filter(({ s, t }) => words.every((w) => `${t.name} ${t.title} ${s.source} ${s.title || ""}`.toLowerCase().includes(w))).slice(0, limit).map(({ s, t }) => ({
+    target: `data:${s.source}/${t.name}`, name: t.title || t.name, sub: `table ${t.name} in ${s.title || s.source}`, kind: "table" }));
+}
+
+/** What the dialog for a live part (live.js) offers: [{target, name, sub}] for `part` (definition, list, columns, connections). */
+export function liveChoices(V, O, index, part, query, limit = 8) {
+  const q = query.trim();
+  if (part === "columns") return tableChoices(index, q.replace(/^data:/i, ""), limit);
+  const words = q.toLowerCase().split(/\s+/).filter(Boolean);
+  const groups = part === "definition" ? [] : [...V.groups.values()].map((g) => ({ target: curieOf(V, g.iri), name: Object.values(g.labels)[0] || g.id, sub: "group", key: g.iri }))
+    .filter((g) => words.every((w) => g.name.toLowerCase().includes(w)));
+  const has = (k) => (V.terms.has(k) ? V.childrenOf(k).length : O.subclassesOf(k).length) > 0;
+  const found = linkChoices(V, O, { ...index, articles: [], tables: [] }, q, part === "list" ? limit * 5 : limit).filter((x) => part !== "list" || has(x.key));
+  return [...found, ...groups].slice(0, limit);
+}
+
+/** A live part as Markdown: ![[target]] where that says it, else a block. */
+export const liveText = (part, target) => (part === "definition" || part === "columns" ? `![[${target}]]` : `\`\`\`termloom\n${part}: [[${target}]]\n\`\`\``);
+
+/** `body` put at the caret, as a block of its own: {text, start, end}, the caret after it. */
+export function insertBlock(text, start, end, body) {
+  const r = block(text, start, end, body, "");
+  const caret = Math.min(r.text.length, r.start + body.length + 2);
+  return { text: r.text, start: caret, end: caret };
+}
+
+/** The typed "[[query" (and a "]]" right after the caret) replaced with the chosen link, which shows the name as the
+ * list did. In a table the line in it is written \|, so that Obsidian and GitHub don't end the cell there. */
 export function completeLink(text, from, caret, choice) {
   const close = text.slice(caret, caret + 2) === "]]" ? 2 : 0;
-  const same = choice.name.toLowerCase() === choice.target.toLowerCase();
-  const link = same ? `[[${choice.target}]]` : `[[${choice.target}|${choice.name}]]`;
+  const bar = /^\s*\|/.test(text.slice(lineStart(text, from), from)) ? "\\|" : "|";
+  const link = choice.name === choice.target ? `[[${choice.target}]]` : `[[${choice.target}${bar}${choice.name}]]`;
   return { text: text.slice(0, from) + link + text.slice(caret + close), caret: from + link.length };
 }
 
@@ -149,6 +216,15 @@ export function pictureExtension(name, type = "") {
   const m = /\.(png|jpe?g|gif|webp|svg)$/i.exec(name || "");
   return m ? `.${m[1].toLowerCase()}` : EXTENSIONS[type] || "";
 }
+
+/** The Markdown of a picture, with a caption below it when it has one. */
+export function pictureMarkdown(alt, ref, caption = "") {
+  const text = caption.replace(/\s+/g, " ").trim().replace(/[\\"]/g, "\\$&");
+  return `![${alt.trim().replace(/[[\]]/g, "")}](${ref}${text ? ` "${text}"` : ""})`;
+}
+
+/** Whether the article's text shows the picture `ref`. */
+export const showsPicture = (text, ref) => text.includes(`(${ref})`) || text.includes(`(${ref} `);
 
 /** Where a picture for the article at `articlePath` goes: assets/<article>-<n>.<ext> in its folder; `ref` is how
  * the article links to it. `taken`: the paths in use. */
@@ -162,7 +238,7 @@ export function pictureTarget(articlePath, ext, taken) {
 }
 
 /** The file's text: the front matter `fm` (readFrontMatter's result) with the form's `fields` ({title, about, lang,
- * summary, aliases, credit, checked}; "" or [] takes a key away), then the body; \n line endings and a final newline. */
+ * translates, summary, aliases, unlinked, credit, checked, checked_by}; "" or [] takes a key away), then the body; \n line endings and a final newline. */
 export function composeArticle(fm, fields, body) {
   const data = { ...(fm.data || {}) };
   for (const [k, v] of Object.entries(fields)) data[k] = Array.isArray(v) ? v.filter(Boolean) : v;
@@ -178,8 +254,8 @@ export function fieldsOf(text) {
   const fm = readFrontMatter(text);
   const str = (v) => (v === null || v === undefined || Array.isArray(v) ? "" : String(v));
   const arr = (v) => (v === null || v === undefined ? [] : [].concat(v).map(String));
-  return { fm, body: fm.body, fields: { title: str(fm.data.title), about: arr(fm.data.about), lang: str(fm.data.lang), summary: str(fm.data.summary),
-    aliases: arr(fm.data.aliases), credit: str(fm.data.credit), checked: str(fm.data.checked) } };
+  return { fm, body: fm.body, fields: { title: str(fm.data.title), about: arr(fm.data.about), lang: str(fm.data.lang), translates: str(fm.data.translates), summary: str(fm.data.summary),
+    aliases: arr(fm.data.aliases), unlinked: arr(fm.data.unlinked), credit: str(fm.data.credit), checked: str(fm.data.checked), checked_by: str(fm.data.checked_by) } };
 }
 
 /** The path of a new article: <folder>/<module>/<slug of the title>.md, with -2, -3… when taken. */
@@ -230,12 +306,20 @@ function diffLists(a, b, max = 4e6) {
 
 /** What changed from `before` to `after` (texts; null for none): [{op, text}], by line, and inside a run of changed
  * lines by word, so that a changed word in a long paragraph shows as that word. */
-/** The text with each link to `from` ([[from]], [[from|its text]], not a picture's ![[…]]) linking to `to`: the
+/** The text with each link to `from` ([[from]], [[from|its text]], also when it is shown with ![[…]], but not a picture's) linking to `to`: the
  * fix of a link by a name a term no longer has (articles.js formerOf). */
 export function relinkText(text, from, to) {
   const want = from.trim().toLowerCase();
-  return String(text).replace(/(?<!!)\[\[([^\[\]\n|]+)(\|[^\[\]\n]*)?\]\]/g,
-    (all, target, shown) => (target.trim().toLowerCase() === want ? `[[${to}${shown || ""}]]` : all));
+  return String(text).replace(/(!?)\[\[([^\[\]\n|]+?)(\\?\|[^\[\]\n]*)?\]\]/g,
+    (all, bang, target, shown) => (target.trim().toLowerCase() === want && !(bang && /\.\w{2,5}$/.test(target.trim())) ? `${bang}[[${to}${shown || ""}]]` : all));
+}
+
+/** The text with an old name (`from`) in its Mermaid diagrams changed to `to`, where it is a whole label: the fix of
+ * article-old-name. */
+export function renameInDiagrams(text, from, to) {
+  const old = from.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const label = new RegExp(`(^|<br\\s*/?>|\\bas (?=\\S)|[[\\](){}|";:<>\\n]|[-=.] ?)(\\s*)${old}(?=\\s*(?:$|<|[\\](){}|";:\\n]|--|==|\\.-))`, "giu");
+  return String(text).replace(/(^|\n)(```+|~~~+)[ \t]*mermaid\b[^\n]*\n[\s\S]*?\n\2/gi, (fence) => fence.replace(label, (all, before, space) => before + space + to));
 }
 
 export function textDiff(before, after) {

@@ -1,20 +1,20 @@
 // The command palette (find or do), the keyboard shortcuts and the tips that teach them.
 
-import { articleHits } from "./articleparts.js?v=4f20e65ae8";
-import { askDelete, askDeprecate, askMerge, askMoveBranch, askRename, askReplace } from "./bulkview.js?v=4f20e65ae8";
-import { currentRows } from "./checking.js?v=4f20e65ae8";
-import { filterRows, queryOrder, readView } from "./facets.js?v=4f20e65ae8";
-import { rank, reason } from "./find.js?v=4f20e65ae8";
-import { openTab } from "./inspectorview.js?v=4f20e65ae8";
-import { addTerm, facetHash, go, inForm, itemHref, pageHash, readingKey, showChanges, termUrl, newModule } from "./nav.js?v=4f20e65ae8";
-import { closeButton, dialog } from "./parts.js?v=4f20e65ae8";
-import { compact, essentials, recentlyOpened, recentName, setDensity, setView, whatsHidden } from "./prefs.js?v=4f20e65ae8";
-import { saveOpen } from "./saving.js?v=4f20e65ae8";
-import { downloadSheet } from "./sheetview.js?v=4f20e65ae8";
-import { openSidebar } from "./sidebar.js?v=4f20e65ae8";
+import { articleHits } from "./articleparts.js?v=ee42179532";
+import { askDelete, askDeprecate, askMerge, askMoveBranch, askRename, askReplace } from "./bulkview.js?v=ee42179532";
+import { currentRows } from "./checking.js?v=ee42179532";
+import { filterRows, queryOrder, readView } from "./facets.js?v=ee42179532";
+import { rank, reason } from "./find.js?v=ee42179532";
+import { openTab } from "./inspectorview.js?v=ee42179532";
+import { addTerm, facetHash, go, inForm, itemHref, pageHash, readingKey, showChanges, termUrl, newModule } from "./nav.js?v=ee42179532";
+import { closeButton, dialog } from "./parts.js?v=ee42179532";
+import { compact, essentials, recentlyOpened, recentName, setDensity, setView, whatsHidden } from "./prefs.js?v=ee42179532";
+import { saveOpen } from "./saving.js?v=ee42179532";
+import { downloadSheet } from "./sheetview.js?v=ee42179532";
+import { openSidebar } from "./sidebar.js?v=ee42179532";
 import { aimOf, B, canAddModule, canWrite, editor, hasOntology, module, moduleTitle, O, patterns, S, side, V, views,
-  what } from "./state.js?v=4f20e65ae8";
-import { $, h, MAC, markActive, MOD } from "./ui.js?v=4f20e65ae8";
+  what } from "./state.js?v=ee42179532";
+import { $, h, MAC, markActive, MOD } from "./ui.js?v=ee42179532";
 
 // -- command palette and keyboard shortcuts --------------------------------------------------------------
 
@@ -105,6 +105,8 @@ function actions() {
   add("Filter the tree in the sidebar", () => openSidebar($("#ed-search")), "", true, { also: "narrow sidebar browse", rare: true });
   for (const m of S.modules) if (m.id !== module) add(`Go to module ${m.title}`, () => go(`module=${m.id}`), "", true, { rare: true });
   add("Keyboard shortcuts", showShortcuts, "?", true, { also: "keys hotkeys help" });
+  add("Sources: what definitions and articles rest on", () => go("sources"), "", true, { also: "references bibliography standards books citations literature" });
+  add("New source", () => go("newsource="), "", canWrite, { also: "add create reference book standard citation", rare: true });
   add("Settings", () => go("settings"), "", true, { also: "preferences options configuration ontology.yaml yaml density compact comfortable" });
   add(compact() ? "Comfortable rows" : "Compact rows: more terms on the screen", () => setDensity(!compact()), "", true, { also: "density dense spacing tight small", rare: true });
   add(essentials() ? "Full view: every field and action" : "Essentials view: fewer fields and actions", () => setView(!essentials()), "", true, { also: "simple simpler advanced expert basic view mode", rare: true });

@@ -43,9 +43,11 @@
    ],
    "dcterms:source": [
     {
-     "@id": "https://www.epal-pallets.org/"
+     "@id": "https://example.org/acme/def/sources/en-13698-1"
     },
-    "EN 13698-1:2003"
+    {
+     "@id": "https://www.epal-pallets.org/"
+    }
    ],
    "skos:broader": {
     "@id": "acme:pallet"
