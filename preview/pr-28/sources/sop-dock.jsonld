@@ -1,0 +1,14 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/"
+  },
+  "@graph": [
+    {
+      "@id": "https://example.org/acme/def/sources/sop-dock",
+      "@type": "dcterms:BibliographicResource",
+      "dcterms:bibliographicCitation": "Dock check-in, procedure, internal, ask the warehouse team",
+      "dcterms:title": "Dock check-in",
+      "dcterms:type": "procedure"
+    }
+  ]
+}

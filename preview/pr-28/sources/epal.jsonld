@@ -1,0 +1,18 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@graph": [
+    {
+      "@id": "https://example.org/acme/def/sources/epal",
+      "@type": "dcterms:BibliographicResource",
+      "dcterms:bibliographicCitation": "European Pallet Association (EPAL), read 27 December 2026",
+      "dcterms:title": "European Pallet Association (EPAL)",
+      "dcterms:type": "web page",
+      "schema:url": {
+        "@id": "https://www.epal-pallets.org/"
+      }
+    }
+  ]
+}
