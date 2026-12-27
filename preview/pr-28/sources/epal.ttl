@@ -1,9 +1,0 @@
-@prefix dcterms: <http://purl.org/dc/terms/> .
-@prefix schema: <https://schema.org/> .
-
-<https://example.org/acme/def/sources/epal>
-    a dcterms:BibliographicResource ;
-    dcterms:title "European Pallet Association (EPAL)" ;
-    dcterms:bibliographicCitation "European Pallet Association (EPAL), read 27 December 2026" ;
-    dcterms:type "web page" ;
-    schema:url <https://www.epal-pallets.org/> .
