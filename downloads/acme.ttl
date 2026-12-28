@@ -209,7 +209,8 @@ acme:euro-pallet
     skos:inScheme acme:shipping ;
     adms:status admsstatus:Completed ;
     skos:note "Licensed makers burn the EPAL mark into the corner blocks; a pallet of the same size without it is not a Euro pallet."@en ;
-    dc:source "EN 13698-1:2003: Pallet production specification - Part 1: Construction specification for 800 mm x 1200 mm flat wooden pallets, CEN, 2003" .
+    dc:source "EN 13698-1:2003: Pallet production specification - Part 1: Construction specification for 800 mm x 1200 mm flat wooden pallets, CEN, 2003",
+        "European Pallet Association (EPAL), read 27 December 2026" .
 
 acme:forty-foot-container
     a skos:Concept ;

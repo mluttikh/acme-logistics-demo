@@ -5,36 +5,36 @@
 // This file starts the editor, signs in, and draws the screen for an address (drawPage). Nothing imports it: it is the
 // page's script, and importing it would start a second editor.
 
-import { isSourcePath } from "./sourcefiles.js?v=743f851c5c";
-import { isAnswersPath } from "./answers.js?v=743f851c5c";
-import { isGuidePath } from "./guideanswers.js?v=743f851c5c";
-import { articlesOn, isArticleFile, loadStale, overlayArticle, setupArticles } from "./articleparts.js?v=743f851c5c";
-import { checkToken, GitHubBackend, LocalBackend, refusal, tokenUrl } from "./backends.js?v=743f851c5c";
-import { showChanges } from "./changesview.js?v=743f851c5c";
-import { statusChecks } from "./checking.js?v=743f851c5c";
-import { readView } from "./facets.js?v=743f851c5c";
-import { renderFacets } from "./facetsview.js?v=743f851c5c";
-import { renderGroupForm } from "./groupview.js?v=743f851c5c";
-import { changedFields, renderInspector } from "./inspectorview.js?v=743f851c5c";
-import { load, loaded, loadRest } from "./loading.js?v=743f851c5c";
-import { Vocabulary } from "./model.js?v=743f851c5c";
-import { addTerm, go, mayChange, pageHash, renderTree, route, setDrawing } from "./nav.js?v=743f851c5c";
-import { Ontology } from "./ontology.js?v=743f851c5c";
-import { renderPage } from "./pageview.js?v=743f851c5c";
-import { openPalette, shortcut } from "./paletteview.js?v=743f851c5c";
-import { closeButton, dialog, renderMessage, sectionIndex } from "./parts.js?v=743f851c5c";
-import { readPattern } from "./patterns.js?v=743f851c5c";
-import { renderPattern } from "./patternsview.js?v=743f851c5c";
-import { applyDensity, slowWay } from "./prefs.js?v=743f851c5c";
-import { editorSubject, refreshChanges, renderState, saveOpen, saveStatus } from "./saving.js?v=743f851c5c";
-import { Shapes } from "./shapes.js?v=743f851c5c";
-import { setupSidebar } from "./sidebar.js?v=743f851c5c";
+import { isSourcePath } from "./sourcefiles.js?v=b1e155af0d";
+import { isAnswersPath } from "./answers.js?v=b1e155af0d";
+import { isGuidePath } from "./guideanswers.js?v=b1e155af0d";
+import { articlesOn, isArticleFile, loadStale, overlayArticle, setupArticles } from "./articleparts.js?v=b1e155af0d";
+import { checkToken, GitHubBackend, LocalBackend, refusal, tokenUrl } from "./backends.js?v=b1e155af0d";
+import { showChanges } from "./changesview.js?v=b1e155af0d";
+import { statusChecks } from "./checking.js?v=b1e155af0d";
+import { readView } from "./facets.js?v=b1e155af0d";
+import { renderFacets } from "./facetsview.js?v=b1e155af0d";
+import { renderGroupForm } from "./groupview.js?v=b1e155af0d";
+import { changedFields, renderInspector } from "./inspectorview.js?v=b1e155af0d";
+import { load, loaded, loadRest } from "./loading.js?v=b1e155af0d";
+import { Vocabulary } from "./model.js?v=b1e155af0d";
+import { addTerm, go, mayChange, pageHash, renderTree, route, setDrawing } from "./nav.js?v=b1e155af0d";
+import { Ontology } from "./ontology.js?v=b1e155af0d";
+import { renderPage } from "./pageview.js?v=b1e155af0d";
+import { openPalette, shortcut } from "./paletteview.js?v=b1e155af0d";
+import { closeButton, dialog, renderMessage, sectionIndex } from "./parts.js?v=b1e155af0d";
+import { readPattern } from "./patterns.js?v=b1e155af0d";
+import { renderPattern } from "./patternsview.js?v=b1e155af0d";
+import { applyDensity, slowWay } from "./prefs.js?v=b1e155af0d";
+import { editorSubject, refreshChanges, renderState, saveOpen, saveStatus } from "./saving.js?v=b1e155af0d";
+import { Shapes } from "./shapes.js?v=b1e155af0d";
+import { setupSidebar } from "./sidebar.js?v=b1e155af0d";
 import { B, canWrite, editor, feedback, groupSeed, isDirty, isViewPath, lastHash, module, moduleOf, moduleTitle, O, S,
-  setAnswers, setGuideFile, setState, side, V, views } from "./state.js?v=743f851c5c";
-import { moduleSwitcher } from "./switcher.js?v=743f851c5c";
-import { drawTree, fitSidebar, setModule, setSide, setSwitcher, showCurrent } from "./treeview.js?v=743f851c5c";
-import { $, day, failed, h, MOD, notice, placeIcons } from "./ui.js?v=743f851c5c";
-import { drawInbox, drawWaiting, refreshInbox, renderInbox } from "./workspaceview.js?v=743f851c5c";
+  setAnswers, setGuideFile, setState, side, V, views } from "./state.js?v=b1e155af0d";
+import { moduleSwitcher } from "./switcher.js?v=b1e155af0d";
+import { drawTree, fitSidebar, setModule, setSide, setSwitcher, showCurrent } from "./treeview.js?v=b1e155af0d";
+import { $, day, failed, h, MOD, notice, placeIcons } from "./ui.js?v=b1e155af0d";
+import { drawInbox, drawWaiting, refreshInbox, renderInbox } from "./workspaceview.js?v=b1e155af0d";
 
 const TOKEN_KEY = "termloom-editor-token";
 const BACK_KEY = "termloom-editor-back"; // the page to go back to, while somebody signs in at GitHub

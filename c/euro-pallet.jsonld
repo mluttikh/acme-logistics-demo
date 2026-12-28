@@ -5,6 +5,7 @@
   "admsstatus": "http://purl.org/adms/status/",
   "dc": "http://purl.org/dc/elements/1.1/",
   "dcterms": "http://purl.org/dc/terms/",
+  "fabio": "http://purl.org/spar/fabio/",
   "foaf": "http://xmlns.com/foaf/0.1/",
   "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
   "schema": "https://schema.org/",
@@ -52,7 +53,10 @@
      "@id": "https://www.epal-pallets.org/"
     }
    ],
-   "dc:source": "EN 13698-1:2003: Pallet production specification - Part 1: Construction specification for 800 mm x 1200 mm flat wooden pallets, CEN, 2003",
+   "dc:source": [
+    "EN 13698-1:2003: Pallet production specification - Part 1: Construction specification for 800 mm x 1200 mm flat wooden pallets, CEN, 2003",
+    "European Pallet Association (EPAL), read 27 December 2026"
+   ],
    "skos:broader": {
     "@id": "acme:pallet"
    },
@@ -87,6 +91,27 @@
    "dcterms:date": "2003",
    "rdfs:comment": {
     "@value": "The size, the wood and the nails of a Euro pallet. The standard costs money, so ask the warehouse team for their copy.",
+    "@language": "en"
+   }
+  },
+  {
+   "@id": "https://www.epal-pallets.org/",
+   "@type": [
+    "dcterms:BibliographicResource",
+    "foaf:Document"
+   ],
+   "dcterms:bibliographicCitation": "European Pallet Association (EPAL), read 27 December 2026",
+   "dcterms:title": {
+    "@value": "European Pallet Association (EPAL)",
+    "@language": "en"
+   },
+   "dcterms:type": "web page",
+   "fabio:hasAccessDate": "2026-12-27",
+   "schema:url": {
+    "@id": "https://www.epal-pallets.org/"
+   },
+   "rdfs:comment": {
+    "@value": "Who may make and repair Euro pallets, and how to recognise one by its marks.",
     "@language": "en"
    }
   }

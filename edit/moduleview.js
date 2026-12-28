@@ -1,18 +1,18 @@
 // A module's page: what to do next, its guidance and groups, its aim, the row of views above it; and making a new module.
 
-import { blobSha, moduleRequest } from "./backends.js?v=743f851c5c";
-import { projectChecks, reportChecks } from "./checking.js?v=743f851c5c";
-import { slugify } from "./model.js?v=743f851c5c";
-import { moduleHead } from "./modulehead.js?v=743f851c5c";
-import { guideSection } from "./guideview.js?v=743f851c5c";
-import { facetHash, mayChange, renderTree } from "./nav.js?v=743f851c5c";
-import { busy, cantCheck } from "./parts.js?v=743f851c5c";
-import { patternSection } from "./patternsview.js?v=743f851c5c";
-import { refreshChanges, saveFirst } from "./saving.js?v=743f851c5c";
-import { sheetSection } from "./sheetview.js?v=743f851c5c";
-import { aimOf, B, canWrite, isDirty, lastHash, moduleOf, moduleTitle, O, S, setState, V } from "./state.js?v=743f851c5c";
-import { $, failed, h, plainError, toast } from "./ui.js?v=743f851c5c";
-import { injection, length, LIMITS } from "./usage.js?v=743f851c5c";
+import { blobSha, moduleRequest } from "./backends.js?v=b1e155af0d";
+import { projectChecks, reportChecks } from "./checking.js?v=b1e155af0d";
+import { slugify } from "./model.js?v=b1e155af0d";
+import { moduleHead } from "./modulehead.js?v=b1e155af0d";
+import { guideSection } from "./guideview.js?v=b1e155af0d";
+import { facetHash, mayChange, renderTree } from "./nav.js?v=b1e155af0d";
+import { busy, cantCheck } from "./parts.js?v=b1e155af0d";
+import { patternSection } from "./patternsview.js?v=b1e155af0d";
+import { refreshChanges, saveFirst } from "./saving.js?v=b1e155af0d";
+import { sheetSection } from "./sheetview.js?v=b1e155af0d";
+import { aimOf, B, canWrite, isDirty, lastHash, moduleOf, moduleTitle, O, S, setState, V } from "./state.js?v=b1e155af0d";
+import { $, failed, h, plainError, toast } from "./ui.js?v=b1e155af0d";
+import { injection, length, LIMITS } from "./usage.js?v=b1e155af0d";
 
 /** A module's readiness for data and AI: its score, and per check how many miss it, each a link to Find
  * and filter showing them. */

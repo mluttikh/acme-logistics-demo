@@ -4,11 +4,13 @@
 //
 //   outwardNames(settings)   [{key, iri: "" for a restricted source, words, next: the key of the one that came in its place, says}]
 //                            says: [[property, value]], a value being {iri}, {text, lang} or {has: [[property, value]]} for a part without a name
+//                            at: its addresses (addressKey in sources.js), for a term that names one of these and not the source
 //   SOURCE_PREFIXES          those of the properties
-import { citationText, KINDS, one, sourceBase, sourceGenre, sourceName, sourceUrl } from "./sourcefiles.js?v=743f851c5c";
-import { plainText } from "./sourcelists.js?v=743f851c5c";
-import { NS } from "./turtle.js?v=743f851c5c";
-import { injection } from "./usage.js?v=743f851c5c";
+import { citationText, KINDS, one, sourceBase, sourceGenre, sourceName, sourceUrl } from "./sourcefiles.js?v=b1e155af0d";
+import { plainText } from "./sourcelists.js?v=b1e155af0d";
+import { addressKey } from "./sources.js?v=b1e155af0d";
+import { NS } from "./turtle.js?v=b1e155af0d";
+import { injection } from "./usage.js?v=b1e155af0d";
 
 export const SOURCE_PREFIXES = { dc: "http://purl.org/dc/elements/1.1/", dcmitype: "http://purl.org/dc/dcmitype/", fabio: "http://purl.org/spar/fabio/", foaf: "http://xmlns.com/foaf/0.1/", vcard: "http://www.w3.org/2006/vcard/ns#" };
 /** For Python. */
@@ -81,9 +83,11 @@ function ownAddress(record) {
 export function outwardNames(settings) {
   const files = settings.sourceFiles || [], own = files.map(ownAddress), times = new Map();
   for (const x of own) times.set(x, (times.get(x) || 0) + 1);
+  const at = files.map((r) => (one(r.data.access) === "restricted" ? [] : [...new Set([webAddress(r.data.url), doiAddress(r.data)].filter(Boolean).map(addressKey))])), all = at.flat();
   return files.map((r, i) => {
-    if (one(r.data.access) === "restricted") return { key: r.key, iri: "", words: citationText(r, settings.defaultLanguage), next: "", says: [] };
+    if (one(r.data.access) === "restricted") return { key: r.key, iri: "", words: citationText(r, settings.defaultLanguage), next: "", says: [], at: [] };
     const name = own[i] && times.get(own[i]) === 1 && !own[i].startsWith(settings.baseIri) ? own[i] : sourceBase(settings) + r.key;
-    return { key: r.key, iri: name, words: citationText(r, settings.defaultLanguage), next: one(r.data.replaced_by), says: says(r, name, settings.defaultLanguage) };
+    return { key: r.key, iri: name, words: citationText(r, settings.defaultLanguage), next: one(r.data.replaced_by), says: says(r, name, settings.defaultLanguage),
+      at: at[i].filter((x) => all.filter((y) => y === x).length === 1) };
   });
 }

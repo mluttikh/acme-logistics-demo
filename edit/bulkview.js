@@ -1,20 +1,20 @@
 // The actions on a term, and changes to many terms at once, each planned first and shown before it is saved (bulk.js):
 // merge, deprecate, change the identifier, move a branch, replace words, add to a group; and deleting a term.
 
-import { ConflictError } from "./backends.js?v=743f851c5c";
-import { branchOf, deprecatePlan, mergePlan, moveBranchPlan, renamePlan, replacePlan } from "./bulk.js?v=743f851c5c";
-import { dataVerdict } from "./checking.js?v=743f851c5c";
-import { usedBy, usesOf } from "./datause.js?v=743f851c5c";
-import { FIELDS } from "./fields.js?v=743f851c5c";
-import { changeMembers } from "./groups.js?v=743f851c5c";
-import { go } from "./nav.js?v=743f851c5c";
-import { busy, closeButton, copyLink, dialog, listOf, plural } from "./parts.js?v=743f851c5c";
-import { essentials, fullOnly } from "./prefs.js?v=743f851c5c";
-import { commitAll, refreshChanges, saveFirst } from "./saving.js?v=743f851c5c";
-import { nosText, readNos } from "./guideanswers.js?v=743f851c5c";
-import { B, canWrite, dataUse, editor, guideFiles, moduleTitle, O, S, setState, snapshotFiles, V, views, what } from "./state.js?v=743f851c5c";
-import { $, failed, h, toast } from "./ui.js?v=743f851c5c";
-import { picker, SOURCES } from "./widgets.js?v=743f851c5c";
+import { ConflictError } from "./backends.js?v=b1e155af0d";
+import { branchOf, deprecatePlan, mergePlan, moveBranchPlan, renamePlan, replacePlan } from "./bulk.js?v=b1e155af0d";
+import { dataVerdict } from "./checking.js?v=b1e155af0d";
+import { usedBy, usesOf } from "./datause.js?v=b1e155af0d";
+import { FIELDS } from "./fields.js?v=b1e155af0d";
+import { changeMembers } from "./groups.js?v=b1e155af0d";
+import { go } from "./nav.js?v=b1e155af0d";
+import { busy, closeButton, copyLink, dialog, listOf, plural } from "./parts.js?v=b1e155af0d";
+import { essentials, fullOnly } from "./prefs.js?v=b1e155af0d";
+import { commitAll, refreshChanges, saveFirst } from "./saving.js?v=b1e155af0d";
+import { nosText, readNos } from "./guideanswers.js?v=b1e155af0d";
+import { B, canWrite, dataUse, editor, guideFiles, moduleTitle, O, S, setState, snapshotFiles, V, views, what } from "./state.js?v=b1e155af0d";
+import { $, failed, h, toast } from "./ui.js?v=b1e155af0d";
+import { picker, SOURCES } from "./widgets.js?v=b1e155af0d";
 
 /** Merge the open term into another: it is deprecated, and everything that pointed to it points to the other. */
 export function askMerge() {

@@ -5,8 +5,9 @@
 //   toCsl(records)     [a CSL item for each]
 //   toBibtex(records)  [{key, text}]: an entry for each
 //   lists(records)     {csl, bibtex}, for the website (site_files.py)
-import { citationText, KINDS, one, replacementFor, sourceAt, sourceGenre, sourceName, sourceUrl } from "./sourcefiles.js?v=743f851c5c";
-import { injection } from "./usage.js?v=743f851c5c";
+import { citationText, KINDS, one, replacementFor, sourceAt, sourceGenre, sourceName, sourceUrl } from "./sourcefiles.js?v=b1e155af0d";
+import { addressKey } from "./sources.js?v=b1e155af0d";
+import { injection } from "./usage.js?v=b1e155af0d";
 
 /** The types of CSL: of a kind, and of its genres that have another one.
  * @type {Record<string, [string, Record<string, string>?]>} */
@@ -110,10 +111,17 @@ export const lists = (records) => ({ csl: toCsl(records), bibtex: toBibtex(recor
 
 /** For Python: each source on one line. */
 export const citations = (files) => files.map((f) => citationText(f));
+/** The one source that has this web address, for a term that names the address and not the source. */
+function atAddress(settings, iri) {
+  if (!/^https?:/i.test(iri)) return null;
+  const key = addressKey(iri), found = (settings.sourceFiles || []).filter((r) => one(r.data.access) !== "restricted" && sourceUrl(r) && addressKey(sourceUrl(r)) === key);
+  return found.length === 1 ? { key: found[0].key, place: "", record: found[0] } : null;
+}
+
 /** For the digest: what an address says as a source, {text: one of the project's own in words, with the place in it, else the
  * address; url: where to read it, when that is known}. */
 export const cited = ({ settings, iris }) => iris.map((iri) => {
-  const at = sourceAt(settings, iri);
+  const at = sourceAt(settings, iri) || atAddress(settings, iri);
   if (!at) return { text: iri, ...(/^https?:/i.test(iri) ? { url: iri } : {}) };
   const { key, place, record: r } = at, url = r ? sourceUrl(r) : "";
   return { text: [r ? citationText(r, settings.defaultLanguage) : key, one(r?.data.access) === "restricted" ? "" : place].filter(Boolean).join(", "), ...(url ? { url } : {}) };

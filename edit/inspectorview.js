@@ -1,16 +1,16 @@
 // The panel beside a term, class or individual: its checks, open feedback, proposals and history; and what a form
 // says about its changes (the version pill, Show changes).
 
-import { projectChecks } from "./checking.js?v=743f851c5c";
-import { changed as changedWords, FIELDS, SOURCE_FIELDS } from "./fields.js?v=743f851c5c";
-import { pageCtx, pageHash, readLink } from "./nav.js?v=743f851c5c";
-import { entity, historyHtml, pageHtml, sourceHtml, statusBadge } from "./page.js?v=743f851c5c";
-import { kindLine, whyLink } from "./parts.js?v=743f851c5c";
-import { essentials } from "./prefs.js?v=743f851c5c";
-import { changesNow, officially, versionState } from "./saving.js?v=743f851c5c";
-import { isSuggestion } from "./backends.js?v=743f851c5c";
-import { B, changed, editor, feedback, moduleOf, moduleTitle, O, S, V } from "./state.js?v=743f851c5c";
-import { $, day, h, plainError, sameJson, wireCopy } from "./ui.js?v=743f851c5c";
+import { projectChecks } from "./checking.js?v=b1e155af0d";
+import { changed as changedWords, FIELDS, SOURCE_FIELDS } from "./fields.js?v=b1e155af0d";
+import { pageCtx, pageHash, readLink } from "./nav.js?v=b1e155af0d";
+import { entity, historyHtml, pageHtml, sourceHtml, statusBadge } from "./page.js?v=b1e155af0d";
+import { kindLine, whyLink } from "./parts.js?v=b1e155af0d";
+import { essentials } from "./prefs.js?v=b1e155af0d";
+import { changesNow, officially, versionState } from "./saving.js?v=b1e155af0d";
+import { isSuggestion } from "./backends.js?v=b1e155af0d";
+import { B, changed, editor, feedback, moduleOf, moduleTitle, O, S, V } from "./state.js?v=b1e155af0d";
+import { $, day, h, plainError, sameJson, wireCopy } from "./ui.js?v=b1e155af0d";
 
 // -- history ------------------------------------------------------------------------------------------
 

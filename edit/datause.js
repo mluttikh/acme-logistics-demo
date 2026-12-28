@@ -14,8 +14,8 @@
 //   requests(data, standing)             the terms data teams ask for (a manifest's `wanted`), with the answers
 //
 // Pure.
-import { answerTo, requestId } from "./answers.js?v=743f851c5c";
-import { NS } from "./turtle.js?v=743f851c5c";
+import { answerTo, requestId } from "./answers.js?v=b1e155af0d";
+import { NS } from "./turtle.js?v=b1e155af0d";
 
 const SHOWN = 5; // places a line names before it says how many more there are (data.py SHOWN)
 const RETIRED = new Set(["http://purl.org/adms/status/Deprecated", "http://purl.org/adms/status/Withdrawn"]);

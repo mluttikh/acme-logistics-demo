@@ -5,23 +5,23 @@
 // What other screens show of articles is in articleparts.js.
 
 import { applyTool, articlePathFor, completeLink, completeSource, composeArticle, fieldsOf, insertBlock, insertSource, linkChoices, linkQuery, liveChoices, liveText, newArticleText,
-  pictureExtension, pictureMarkdown, pictureTarget, relinkText, renameInDiagrams, showsPicture, sourceQuery, textDiff, TOOLS } from "./articleedit.js?v=743f851c5c";
-import { curieOf, indexFrom, moduleArticlesFirst, namesToDefine, pageOf, PICTURE_LIMIT, PICTURE_WARN, resolveLink } from "./articleindex.js?v=743f851c5c";
+  pictureExtension, pictureMarkdown, pictureTarget, relinkText, renameInDiagrams, showsPicture, sourceQuery, textDiff, TOOLS } from "./articleedit.js?v=b1e155af0d";
+import { curieOf, indexFrom, moduleArticlesFirst, namesToDefine, pageOf, PICTURE_LIMIT, PICTURE_WARN, resolveLink } from "./articleindex.js?v=b1e155af0d";
 import { articleHash, byId, drawDiagrams, hashOf, linkCtx, loadStale, moduleOf, needKatex, sorted, staleKnown, textOf,
-  X } from "./articleparts.js?v=743f851c5c";
-import { draftArticle, renderArticle, svgProblem, updateArticle } from "./articles.js?v=743f851c5c";
-import { blobSha, ConflictError } from "./backends.js?v=743f851c5c";
-import { caretPoint } from "./caret.js?v=743f851c5c";
-import { go, renderTree } from "./nav.js?v=743f851c5c";
-import { closeButton, dialog, moreMenu, whyLink } from "./parts.js?v=743f851c5c";
-import { wordDiff } from "./reviewroom.js?v=743f851c5c";
-import { load } from "./loading.js?v=743f851c5c";
-import { refreshChanges } from "./saving.js?v=743f851c5c";
-import { findSources } from "./sourceedit.js?v=743f851c5c";
-import { readRefs, sourceByKey, sourceName } from "./sourcefiles.js?v=743f851c5c";
-import { sourceEntry } from "./sourcelist.js?v=743f851c5c";
-import { B, canWrite, changed, langName, moduleTitle, O, S, setState, V } from "./state.js?v=743f851c5c";
-import { $, day, failed, h, MOD, notice, toast } from "./ui.js?v=743f851c5c";
+  X } from "./articleparts.js?v=b1e155af0d";
+import { draftArticle, renderArticle, svgProblem, updateArticle } from "./articles.js?v=b1e155af0d";
+import { blobSha, ConflictError } from "./backends.js?v=b1e155af0d";
+import { caretPoint } from "./caret.js?v=b1e155af0d";
+import { go, renderTree } from "./nav.js?v=b1e155af0d";
+import { closeButton, dialog, moreMenu, whyLink } from "./parts.js?v=b1e155af0d";
+import { wordDiff } from "./reviewroom.js?v=b1e155af0d";
+import { load } from "./loading.js?v=b1e155af0d";
+import { refreshChanges } from "./saving.js?v=b1e155af0d";
+import { findSources } from "./sourceedit.js?v=b1e155af0d";
+import { readRefs, sourceByKey, sourceName } from "./sourcefiles.js?v=b1e155af0d";
+import { sourceEntry } from "./sourcelist.js?v=b1e155af0d";
+import { B, canWrite, changed, langName, moduleTitle, O, S, setState, V } from "./state.js?v=b1e155af0d";
+import { $, day, failed, h, MOD, notice, toast } from "./ui.js?v=b1e155af0d";
 
 const VIEW_KEY = "termloom.editor.articleView";
 const GUIDE = "https://mluttikh.github.io/termloom/guides/stewards/articles/";

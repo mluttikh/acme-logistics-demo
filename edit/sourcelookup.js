@@ -5,9 +5,9 @@
 //   recognise(text)                  what somebody pasted: {doi} | {isbn} | {url} | {wrong: why}, or null for any other text
 //   lookUp(what, {fetchFn, readPage})  the fields that were found: {from, data}; an Error says why there are none
 //   fill(data, found, free)          {data, other: the fields that already said something else}
-import { INSIDE } from "./sourcechecks.js?v=743f851c5c";
-import { one, SOURCE_FIELDS } from "./sourcefiles.js?v=743f851c5c";
-import { injection } from "./usage.js?v=743f851c5c";
+import { INSIDE } from "./sourcechecks.js?v=b1e155af0d";
+import { one, SOURCE_FIELDS } from "./sourcefiles.js?v=b1e155af0d";
+import { injection } from "./usage.js?v=b1e155af0d";
 
 export const isbnRight = (s) => (s.length === 13 ? /^97[89]\d{10}$/.test(s) && [...s].reduce((n, c, i) => n + Number(c) * (i % 2 ? 3 : 1), 0) % 10 === 0
   : /^\d{9}[\dX]$/.test(s) && [...s].reduce((n, c, i) => n + (c === "X" ? 10 : Number(c)) * (10 - i), 0) % 11 === 0);

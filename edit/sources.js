@@ -4,9 +4,9 @@
 // names it by its address or number belongs to it.
 // Pure, without the DOM, like articles.js.
 
-import { DEFINITION_TEXTS, nameOf, shortUrl, sourcesIn } from "./page.js?v=743f851c5c";
-import { citation, sourceAt, sourceBase, sourceName, sourceRead, sourceUrl } from "./sourcefiles.js?v=743f851c5c";
-import { NS, compareStrings } from "./turtle.js?v=743f851c5c";
+import { DEFINITION_TEXTS, nameOf, shortUrl, sourcesIn } from "./page.js?v=b1e155af0d";
+import { citation, sourceAt, sourceBase, sourceName, sourceRead, sourceUrl } from "./sourcefiles.js?v=b1e155af0d";
+import { NS, compareStrings } from "./turtle.js?v=b1e155af0d";
 
 const SOURCE = NS.dcterms + "source", QUOTED = NS.cmnsav + "directSource";
 const WEB = /^https?:\/\/[^\s/]/i;
@@ -18,6 +18,9 @@ export function sameAddress(url) {
   const route = /^[!/]/.test(place) ? `#${place}` : ""; // a website that keeps its pages after the #
   return host.toLowerCase() + path.replace(/\/+$/, "") + route;
 }
+
+/** The same for each way to write an address. One with a place on the page says more than the source does, so it is only itself. */
+export const addressKey = (url) => (url.includes("#") ? url : sameAddress(url));
 
 const words = (text) => text.replace(/\s+/g, " ").trim();
 const sentence = (text) => text.charAt(0).toUpperCase() + text.slice(1);

@@ -13,8 +13,8 @@
 //
 // `about` has the identifiers (IRIs) that a question is about, each as a text of its own: a rename finds them. Pure.
 
-import { an } from "./fields.js?v=743f851c5c";
-import { compareStrings } from "./turtle.js?v=743f851c5c";
+import { an } from "./fields.js?v=b1e155af0d";
+import { compareStrings } from "./turtle.js?v=b1e155af0d";
 
 const FILE = /^guide\/([A-Za-z0-9][A-Za-z0-9_.-]*)\.json$/;
 /** The tasks whose questions can be answered with a no, and how many identifiers each question is about. */

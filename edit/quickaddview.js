@@ -1,20 +1,20 @@
 // "Add a term": a short panel beside the page.
 
-import { ConflictError } from "./backends.js?v=743f851c5c";
-import { chipList } from "./chips.js?v=743f851c5c";
-import { similarNames } from "./duplicates.js?v=743f851c5c";
-import { TITLES } from "./fields.js?v=743f851c5c";
-import { slugify } from "./model.js?v=743f851c5c";
-import { load } from "./loading.js?v=743f851c5c";
-import { go, mayChange, pageCtx, pageHash, renderTree } from "./nav.js?v=743f851c5c";
-import { entity, readyToTry, summaryHtml } from "./page.js?v=743f851c5c";
-import { addWords } from "./formhelp.js?v=743f851c5c";
-import { busy } from "./parts.js?v=743f851c5c";
-import { refreshChanges, savedAt } from "./saving.js?v=743f851c5c";
-import { B, canWrite, moduleTitle, O, S, setState, V } from "./state.js?v=743f851c5c";
-import { SOURCES_HINT, sourceList } from "./sourcelist.js?v=743f851c5c";
-import { h, plainError, toast } from "./ui.js?v=743f851c5c";
-import { picker } from "./widgets.js?v=743f851c5c";
+import { ConflictError } from "./backends.js?v=b1e155af0d";
+import { chipList } from "./chips.js?v=b1e155af0d";
+import { similarNames } from "./duplicates.js?v=b1e155af0d";
+import { TITLES } from "./fields.js?v=b1e155af0d";
+import { slugify } from "./model.js?v=b1e155af0d";
+import { load } from "./loading.js?v=b1e155af0d";
+import { go, mayChange, pageCtx, pageHash, renderTree } from "./nav.js?v=b1e155af0d";
+import { entity, readyToTry, summaryHtml } from "./page.js?v=b1e155af0d";
+import { addWords } from "./formhelp.js?v=b1e155af0d";
+import { busy } from "./parts.js?v=b1e155af0d";
+import { refreshChanges, savedAt } from "./saving.js?v=b1e155af0d";
+import { B, canWrite, moduleTitle, O, S, setState, V } from "./state.js?v=b1e155af0d";
+import { SOURCES_HINT, sourceList } from "./sourcelist.js?v=b1e155af0d";
+import { h, plainError, toast } from "./ui.js?v=b1e155af0d";
+import { picker } from "./widgets.js?v=b1e155af0d";
 
 /** "Add a term": a short panel beside the page with the fields most new terms need (name, definition,
  * source, broader, other names), the "In short" read-back and the near-duplicate guard. Add term saves it as it

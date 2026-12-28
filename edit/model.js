@@ -3,18 +3,18 @@
 // one term per file, only skos:broader stored, skos:topConceptOf when a term has no broader term,
 // status as an ADMS status, owl:deprecated true for deprecated terms.
 
-import { NS, iri, lit, parse, serialize, prefixesFor, termKey, compareStrings } from "./turtle.js?v=743f851c5c";
-import { Graph, Lookup } from "./store.js?v=743f851c5c";
-import { FIELDS, changed, withArticle } from "./fields.js?v=743f851c5c";
-import { rank } from "./find.js?v=743f851c5c";
-import { NOTATION, codesFrom, codeLiteral, codeSystems, systemOf, systemName } from "./codes.js?v=743f851c5c";
-import { LIMITS, length, injection } from "./usage.js?v=743f851c5c";
-import { writingProblems } from "./writing.js?v=743f851c5c";
-import { ALLOWED } from "./aiready.js?v=743f851c5c";
-import { MAX_EXPERTS, handle as expertHandle, iriOf as expertIri } from "./experts.js?v=743f851c5c";
-import { nameForSource, replacementFor, shortName, sourceAt, sourceIri, sourceWords } from "./sourcefiles.js?v=743f851c5c";
-import { termRules } from "./termrules.js?v=743f851c5c";
-import { GROUP, ORDERED_GROUP, MEMBER, MEMBER_LIST, describeGroup, applyGroup, setMember, replaceMember } from "./groups.js?v=743f851c5c";
+import { NS, iri, lit, parse, serialize, prefixesFor, termKey, compareStrings } from "./turtle.js?v=b1e155af0d";
+import { Graph, Lookup } from "./store.js?v=b1e155af0d";
+import { FIELDS, changed, withArticle } from "./fields.js?v=b1e155af0d";
+import { rank } from "./find.js?v=b1e155af0d";
+import { NOTATION, codesFrom, codeLiteral, codeSystems, systemOf, systemName } from "./codes.js?v=b1e155af0d";
+import { LIMITS, length, injection } from "./usage.js?v=b1e155af0d";
+import { writingProblems } from "./writing.js?v=b1e155af0d";
+import { ALLOWED } from "./aiready.js?v=b1e155af0d";
+import { MAX_EXPERTS, handle as expertHandle, iriOf as expertIri } from "./experts.js?v=b1e155af0d";
+import { nameForSource, replacementFor, shortName, sourceAt, sourceIri, sourceWords } from "./sourcefiles.js?v=b1e155af0d";
+import { termRules } from "./termrules.js?v=b1e155af0d";
+import { GROUP, ORDERED_GROUP, MEMBER, MEMBER_LIST, describeGroup, applyGroup, setMember, replaceMember } from "./groups.js?v=b1e155af0d";
 
 const SKOS = (n) => NS.skos + n;
 const RDF_TYPE = NS.rdf + "type";

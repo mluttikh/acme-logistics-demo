@@ -1,12 +1,12 @@
 // The checks (checks.js) on the project as it is now, run in a worker, and what they found.
 
-import { usedBy, usesOf } from "./datause.js?v=743f851c5c";
-import { facetRows as tableRows } from "./facets.js?v=743f851c5c";
-import { facetHash } from "./nav.js?v=743f851c5c";
-import { plural, whyLink } from "./parts.js?v=743f851c5c";
+import { usedBy, usesOf } from "./datause.js?v=b1e155af0d";
+import { facetRows as tableRows } from "./facets.js?v=b1e155af0d";
+import { facetHash } from "./nav.js?v=b1e155af0d";
+import { plural, whyLink } from "./parts.js?v=b1e155af0d";
 import { changed, checksRun, dataUse, externalTexts, feedback, guideFiles, module, moduleTitle, O, provenance, questionResults, S,
-  setState, testCards, V } from "./state.js?v=743f851c5c";
-import { $, h, notice } from "./ui.js?v=743f851c5c";
+  setState, testCards, V } from "./state.js?v=b1e155af0d";
+import { $, h, notice } from "./ui.js?v=b1e155af0d";
 
 /** The status bar's right end: how many terms, classes and properties of the module have problems, as a link to
  * them (the checks run in a worker, so this comes a moment later). */
@@ -51,7 +51,7 @@ export function projectChecks() {
   // that crashed is replaced, and a failure is tried once more before the page says so.
   const once = () => new Promise((resolve) => {
     try {
-      if (!checksWorker) checksWorker = new Worker("checks-worker.js?v=743f851c5c", { type: "module" });
+      if (!checksWorker) checksWorker = new Worker("checks-worker.js?v=b1e155af0d", { type: "module" });
       const worker = checksWorker;
       const id = `${Date.now()}-${Math.random()}`;
       const done = (result, why) => {
@@ -84,7 +84,7 @@ export function projectChecks() {
 }
 
 export async function loadRules() {
-  if (!rulesInfo) rulesInfo = await fetch("rules.json?v=743f851c5c").then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
+  if (!rulesInfo) rulesInfo = await fetch("rules.json?v=b1e155af0d").then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
   return rulesInfo;
 }
 

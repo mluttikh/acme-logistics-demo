@@ -7,24 +7,24 @@
 //   loadRest(names)   load these too, one after another, while nothing else happens
 
 const PARTS = {
-  article: () => import("./articleview.js?v=743f851c5c"),
-  articles: () => import("./articles.js?v=743f851c5c"), // Markdown and formulas
-  board: () => import("./boardview.js?v=743f851c5c"),
-  mapping: () => import("./mappingview.js?v=743f851c5c"),
-  module: () => import("./moduleview.js?v=743f851c5c"), // a module's page, and making a new one
-  ontology: () => import("./ontologyview.js?v=743f851c5c"),
-  part: () => import("./partview.js?v=743f851c5c"), // one part of a term's page, edited in place
-  quickadd: () => import("./quickaddview.js?v=743f851c5c"), // opened by nav.js addTerm
-  replaced: () => import("./replacedview.js?v=743f851c5c"), // what still rests on a source that was replaced
-  review: () => import("./reviewroomview.js?v=743f851c5c"),
-  rules: () => import("./termrulesview.js?v=743f851c5c"),
-  settings: () => import("./settingsview.js?v=743f851c5c"),
-  sheet: () => import("./sheet.js?v=743f851c5c"),
-  source: () => import("./sourceview.js?v=743f851c5c"), // the project's sources: the list, and the form of one
-  suggestion: () => import("./suggestionview.js?v=743f851c5c"), // a reader's suggestion, to accept or decline
-  table: () => import("./tableview.js?v=743f851c5c"),
-  term: () => import("./termview.js?v=743f851c5c"),
-  workbook: () => import("./workbook.js?v=743f851c5c"),
+  article: () => import("./articleview.js?v=b1e155af0d"),
+  articles: () => import("./articles.js?v=b1e155af0d"), // Markdown and formulas
+  board: () => import("./boardview.js?v=b1e155af0d"),
+  mapping: () => import("./mappingview.js?v=b1e155af0d"),
+  module: () => import("./moduleview.js?v=b1e155af0d"), // a module's page, and making a new one
+  ontology: () => import("./ontologyview.js?v=b1e155af0d"),
+  part: () => import("./partview.js?v=b1e155af0d"), // one part of a term's page, edited in place
+  quickadd: () => import("./quickaddview.js?v=b1e155af0d"), // opened by nav.js addTerm
+  replaced: () => import("./replacedview.js?v=b1e155af0d"), // what still rests on a source that was replaced
+  review: () => import("./reviewroomview.js?v=b1e155af0d"),
+  rules: () => import("./termrulesview.js?v=b1e155af0d"),
+  settings: () => import("./settingsview.js?v=b1e155af0d"),
+  sheet: () => import("./sheet.js?v=b1e155af0d"),
+  source: () => import("./sourceview.js?v=b1e155af0d"), // the project's sources: the list, and the form of one
+  suggestion: () => import("./suggestionview.js?v=b1e155af0d"), // a reader's suggestion, to accept or decline
+  table: () => import("./tableview.js?v=b1e155af0d"),
+  term: () => import("./termview.js?v=b1e155af0d"),
+  workbook: () => import("./workbook.js?v=b1e155af0d"),
 };
 /** @typedef {typeof PARTS} Parts */
 
