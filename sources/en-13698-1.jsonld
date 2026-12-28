@@ -1,17 +1,29 @@
 {
   "@context": {
-    "dcterms": "http://purl.org/dc/terms/"
+    "dcterms": "http://purl.org/dc/terms/",
+    "foaf": "http://xmlns.com/foaf/0.1/",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#"
   },
   "@graph": [
     {
       "@id": "https://example.org/acme/def/sources/en-13698-1",
-      "@type": "dcterms:BibliographicResource",
+      "@type": [
+        "dcterms:BibliographicResource",
+        "foaf:Document"
+      ],
       "dcterms:bibliographicCitation": "EN 13698-1:2003: Pallet production specification - Part 1: Construction specification for 800 mm x 1200 mm flat wooden pallets, CEN, 2003",
       "dcterms:date": "2003",
       "dcterms:identifier": "EN 13698-1:2003",
       "dcterms:publisher": "CEN",
-      "dcterms:title": "Pallet production specification - Part 1: Construction specification for 800 mm x 1200 mm flat wooden pallets",
-      "dcterms:type": "standard"
+      "dcterms:title": {
+        "@value": "Pallet production specification - Part 1: Construction specification for 800 mm x 1200 mm flat wooden pallets",
+        "@language": "en"
+      },
+      "dcterms:type": "standard",
+      "rdfs:comment": {
+        "@value": "The size, the wood and the nails of a Euro pallet. The standard costs money, so ask the warehouse team for their copy.",
+        "@language": "en"
+      }
     }
   ]
 }

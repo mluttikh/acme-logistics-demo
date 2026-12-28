@@ -1,15 +1,29 @@
 {
   "@context": {
     "dcterms": "http://purl.org/dc/terms/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "foaf": "http://xmlns.com/foaf/0.1/",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
     "schema": "https://schema.org/"
   },
   "@graph": [
     {
-      "@id": "https://example.org/acme/def/sources/epal",
-      "@type": "dcterms:BibliographicResource",
+      "@id": "https://www.epal-pallets.org/",
+      "@type": [
+        "dcterms:BibliographicResource",
+        "foaf:Document"
+      ],
       "dcterms:bibliographicCitation": "European Pallet Association (EPAL), read 27 December 2026",
-      "dcterms:title": "European Pallet Association (EPAL)",
+      "dcterms:title": {
+        "@value": "European Pallet Association (EPAL)",
+        "@language": "en"
+      },
       "dcterms:type": "web page",
+      "fabio:hasAccessDate": "2026-12-27",
+      "rdfs:comment": {
+        "@value": "Who may make and repair Euro pallets, and how to recognise one by its marks.",
+        "@language": "en"
+      },
       "schema:url": {
         "@id": "https://www.epal-pallets.org/"
       }

@@ -1,14 +1,14 @@
 // Saving, and what you changed: the save state of the open form, your changes compared with the official version, and
 // saving many files at once.
 
-import { blobSha, ConflictError } from "./backends.js?v=f07fd0cc66";
-import { reportChecks, statusChecks } from "./checking.js?v=f07fd0cc66";
-import { beforeModel, changesBetween } from "./compare.js?v=f07fd0cc66";
-import { renderTree, route, showChanges } from "./nav.js?v=f07fd0cc66";
-import { DOCS, HELP } from "./parts.js?v=f07fd0cc66";
-import { B, changed, editor, guideFiles, isDirty, O, S, setGuideFile, setState, splitSave, V, views, what } from "./state.js?v=f07fd0cc66";
-import { isGuidePath } from "./guideanswers.js?v=f07fd0cc66";
-import { $, failed, h, notice, toast } from "./ui.js?v=f07fd0cc66";
+import { blobSha, ConflictError } from "./backends.js?v=743f851c5c";
+import { reportChecks, statusChecks } from "./checking.js?v=743f851c5c";
+import { beforeModel, changesBetween } from "./compare.js?v=743f851c5c";
+import { renderTree, route, showChanges } from "./nav.js?v=743f851c5c";
+import { DOCS, HELP } from "./parts.js?v=743f851c5c";
+import { B, changed, editor, guideFiles, isDirty, O, S, setGuideFile, setState, splitSave, V, views, what } from "./state.js?v=743f851c5c";
+import { isGuidePath } from "./guideanswers.js?v=743f851c5c";
+import { $, failed, h, notice, toast } from "./ui.js?v=743f851c5c";
 
 const changedPaths = () => (B ? [...changed.keys()].filter((p) => p.endsWith(".ttl")).sort() : []);
 let beforeCache = null;

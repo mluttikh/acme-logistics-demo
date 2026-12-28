@@ -9,21 +9,21 @@
 // `entity(V, O, key, {lang})` collects what the page shows, as plain data; `pageHtml(data, ctx)` makes the
 // HTML. Both are pure: no document, no fetch, so they run in the browser, in V8 and in Node.js alike.
 
-import { mentionsIn, linkMentions } from "./mentions.js?v=f07fd0cc66";
-import { contrastIndex, notConfusedWith, whereWords } from "./contrasts.js?v=f07fd0cc66";
-import { NS, compareStrings } from "./turtle.js?v=f07fd0cc66";
-import { handle as expertHandle, stewardHref } from "./experts.js?v=f07fd0cc66";
-import { LINK_KINDS } from "./model.js?v=f07fd0cc66";
-import { citationText, replacementFor, shortName, sourceAt, sourceRead, sourceWords, dateWords } from "./sourcefiles.js?v=f07fd0cc66";
-import { followed } from "./el.js?v=f07fd0cc66";
-import { CHARACTERISTICS, KIND_NAMES, classIndex, definedKinds } from "./ontology.js?v=f07fd0cc66";
-import { TITLES } from "./fields.js?v=f07fd0cc66";
-import { pathsTo } from "./tree.js?v=f07fd0cc66";
-import { codesOf } from "./codes.js?v=f07fd0cc66";
-import { iconSvg } from "./icons.js?v=f07fd0cc66";
-import { countWords, relationship, relationshipShort, relationshipText } from "./relationships.js?v=f07fd0cc66";
-import { wordPage } from "./words.js?v=f07fd0cc66";
-import { groupIndex, groupsOf as groupsHolding, membersInOrder } from "./groups.js?v=f07fd0cc66";
+import { mentionsIn, linkMentions } from "./mentions.js?v=743f851c5c";
+import { contrastIndex, notConfusedWith, whereWords } from "./contrasts.js?v=743f851c5c";
+import { NS, compareStrings } from "./turtle.js?v=743f851c5c";
+import { handle as expertHandle, stewardHref } from "./experts.js?v=743f851c5c";
+import { LINK_KINDS } from "./model.js?v=743f851c5c";
+import { citationText, replacementFor, shortName, sourceAt, sourceRead, sourceWords, dateWords } from "./sourcefiles.js?v=743f851c5c";
+import { followed } from "./el.js?v=743f851c5c";
+import { CHARACTERISTICS, KIND_NAMES, classIndex, definedKinds } from "./ontology.js?v=743f851c5c";
+import { TITLES } from "./fields.js?v=743f851c5c";
+import { pathsTo } from "./tree.js?v=743f851c5c";
+import { codesOf } from "./codes.js?v=743f851c5c";
+import { iconSvg } from "./icons.js?v=743f851c5c";
+import { countWords, relationship, relationshipShort, relationshipText } from "./relationships.js?v=743f851c5c";
+import { wordPage } from "./words.js?v=743f851c5c";
+import { groupIndex, groupsOf as groupsHolding, membersInOrder } from "./groups.js?v=743f851c5c";
 
 const RDF_TYPE = NS.rdf + "type";
 const SKOS = (x) => NS.skos + x;
@@ -1080,7 +1080,7 @@ const sentence = (V, O, parts, lang) => parts.map((p) => (typeof p === "string" 
  * The page's data as JSON, for the site's API (<page>.json): what the page shows, with entities by their
  * IRI, the summary in words, and `page`, the page's address relative to the site.
  */
-export function entityJson(d, { V, O, page = "" }) {
+export function entityJson(d, { V, O, page = "", sourceName = null }) {
   const { key, summary, lang, narrowerCodes, ...rest } = d;
   const module = rest.module ? { id: rest.module.id, title: rest.module.title } : null;
   const names = (k) => nameOf(V, O, k, lang);
@@ -1094,10 +1094,25 @@ export function entityJson(d, { V, O, page = "" }) {
   if (rest.more) rest.more = rest.more.map((m) => ({ ...m, values: m.values.map((x) => (x.key ? { iri: x.key, name: names(x.key) } : x)) }));
   rest.experts = rest.experts.map((x) => x.handle);
   if (!rest.experts.length) delete rest.experts;
-  if (!rest.quotedFrom.length) delete rest.quotedFrom;
+  for (const k of ["sources", "quotedFrom"]) if (rest[k]) rest[k] = sourcesJson(V, rest[k], sourceName);
+  if (!rest.quotedFrom?.length) delete rest.quotedFrom;
   if (d.module && d.module.steward) rest.stewards = [d.module.steward];
   const where = [module ? module.title : "", ...(d.paths[0] || []).map(names)].filter(Boolean); // the website's hover cards
   return { iri: key, page, name: nameOf(V, O, key, lang), ...rest, module, where, summary: summary.map((s) => ({ aspect: s.aspect, text: sentence(V, O, s.parts, lang) })) };
+}
+
+/** A term's sources for others: of a restricted one only that it is one, so not its key or the place in it, which its address has.
+ * `sourceName(iri)`: how a file that leaves the project names one (sourceout.js); without it, as the project does. */
+function sourcesJson(V, sources, sourceName) {
+  const restricted = (x) => x.words && sourceAt(V.s, x.url)?.record?.data.access === "restricted";
+  const out = sources.filter((x) => !restricted(x)).map((x) => {
+    const name = x.words && sourceName ? sourceName(x.url) : "";
+    if (!name) return x;
+    const { words: _here, ...rest } = x;
+    return { ...rest, url: name };
+  });
+  const hidden = sources.find(restricted);
+  return hidden ? [...out, { title: hidden.title }] : out;
 }
 
 /**

@@ -5,36 +5,36 @@
 // This file starts the editor, signs in, and draws the screen for an address (drawPage). Nothing imports it: it is the
 // page's script, and importing it would start a second editor.
 
-import { isSourcePath } from "./sourcefiles.js?v=f07fd0cc66";
-import { isAnswersPath } from "./answers.js?v=f07fd0cc66";
-import { isGuidePath } from "./guideanswers.js?v=f07fd0cc66";
-import { articlesOn, isArticleFile, loadStale, overlayArticle, setupArticles } from "./articleparts.js?v=f07fd0cc66";
-import { checkToken, GitHubBackend, LocalBackend, refusal, tokenUrl } from "./backends.js?v=f07fd0cc66";
-import { showChanges } from "./changesview.js?v=f07fd0cc66";
-import { statusChecks } from "./checking.js?v=f07fd0cc66";
-import { readView } from "./facets.js?v=f07fd0cc66";
-import { renderFacets } from "./facetsview.js?v=f07fd0cc66";
-import { renderGroupForm } from "./groupview.js?v=f07fd0cc66";
-import { changedFields, renderInspector } from "./inspectorview.js?v=f07fd0cc66";
-import { load, loaded, loadRest } from "./loading.js?v=f07fd0cc66";
-import { Vocabulary } from "./model.js?v=f07fd0cc66";
-import { addTerm, go, mayChange, pageHash, renderTree, route, setDrawing } from "./nav.js?v=f07fd0cc66";
-import { Ontology } from "./ontology.js?v=f07fd0cc66";
-import { renderPage } from "./pageview.js?v=f07fd0cc66";
-import { openPalette, shortcut } from "./paletteview.js?v=f07fd0cc66";
-import { closeButton, dialog, renderMessage, sectionIndex } from "./parts.js?v=f07fd0cc66";
-import { readPattern } from "./patterns.js?v=f07fd0cc66";
-import { renderPattern } from "./patternsview.js?v=f07fd0cc66";
-import { applyDensity, slowWay } from "./prefs.js?v=f07fd0cc66";
-import { editorSubject, refreshChanges, renderState, saveOpen, saveStatus } from "./saving.js?v=f07fd0cc66";
-import { Shapes } from "./shapes.js?v=f07fd0cc66";
-import { setupSidebar } from "./sidebar.js?v=f07fd0cc66";
+import { isSourcePath } from "./sourcefiles.js?v=743f851c5c";
+import { isAnswersPath } from "./answers.js?v=743f851c5c";
+import { isGuidePath } from "./guideanswers.js?v=743f851c5c";
+import { articlesOn, isArticleFile, loadStale, overlayArticle, setupArticles } from "./articleparts.js?v=743f851c5c";
+import { checkToken, GitHubBackend, LocalBackend, refusal, tokenUrl } from "./backends.js?v=743f851c5c";
+import { showChanges } from "./changesview.js?v=743f851c5c";
+import { statusChecks } from "./checking.js?v=743f851c5c";
+import { readView } from "./facets.js?v=743f851c5c";
+import { renderFacets } from "./facetsview.js?v=743f851c5c";
+import { renderGroupForm } from "./groupview.js?v=743f851c5c";
+import { changedFields, renderInspector } from "./inspectorview.js?v=743f851c5c";
+import { load, loaded, loadRest } from "./loading.js?v=743f851c5c";
+import { Vocabulary } from "./model.js?v=743f851c5c";
+import { addTerm, go, mayChange, pageHash, renderTree, route, setDrawing } from "./nav.js?v=743f851c5c";
+import { Ontology } from "./ontology.js?v=743f851c5c";
+import { renderPage } from "./pageview.js?v=743f851c5c";
+import { openPalette, shortcut } from "./paletteview.js?v=743f851c5c";
+import { closeButton, dialog, renderMessage, sectionIndex } from "./parts.js?v=743f851c5c";
+import { readPattern } from "./patterns.js?v=743f851c5c";
+import { renderPattern } from "./patternsview.js?v=743f851c5c";
+import { applyDensity, slowWay } from "./prefs.js?v=743f851c5c";
+import { editorSubject, refreshChanges, renderState, saveOpen, saveStatus } from "./saving.js?v=743f851c5c";
+import { Shapes } from "./shapes.js?v=743f851c5c";
+import { setupSidebar } from "./sidebar.js?v=743f851c5c";
 import { B, canWrite, editor, feedback, groupSeed, isDirty, isViewPath, lastHash, module, moduleOf, moduleTitle, O, S,
-  setAnswers, setGuideFile, setState, side, V, views } from "./state.js?v=f07fd0cc66";
-import { moduleSwitcher } from "./switcher.js?v=f07fd0cc66";
-import { drawTree, fitSidebar, setModule, setSide, setSwitcher, showCurrent } from "./treeview.js?v=f07fd0cc66";
-import { $, day, failed, h, MOD, notice, placeIcons } from "./ui.js?v=f07fd0cc66";
-import { drawInbox, drawWaiting, refreshInbox, renderInbox } from "./workspaceview.js?v=f07fd0cc66";
+  setAnswers, setGuideFile, setState, side, V, views } from "./state.js?v=743f851c5c";
+import { moduleSwitcher } from "./switcher.js?v=743f851c5c";
+import { drawTree, fitSidebar, setModule, setSide, setSwitcher, showCurrent } from "./treeview.js?v=743f851c5c";
+import { $, day, failed, h, MOD, notice, placeIcons } from "./ui.js?v=743f851c5c";
+import { drawInbox, drawWaiting, refreshInbox, renderInbox } from "./workspaceview.js?v=743f851c5c";
 
 const TOKEN_KEY = "termloom-editor-token";
 const BACK_KEY = "termloom-editor-back"; // the page to go back to, while somebody signs in at GitHub
@@ -100,7 +100,7 @@ async function main() {
 
   const sel = $("#ed-module");
   sel.replaceChildren(...S.modules.map((m) => h("option", { value: m.id }, m.title)));
-  sel.addEventListener("change", () => go(`${side === "articles" ? "articles" : "module"}=${sel.value}`));
+  sel.addEventListener("change", () => go(`${side === "articles" || side === "sources" ? side : "module"}=${sel.value}`));
   const switcher = moduleSwitcher(sel, { describe: (id) => { const n = [...V.terms.values()].filter((t) => t.module === id).length; return `${n.toLocaleString("en")} term${n === 1 ? "" : "s"}`; } });
   $("#ed-browse-module").textContent = moduleTitle(module) || "Browse";
   setSwitcher(switcher);
@@ -116,6 +116,8 @@ async function main() {
   $("#ed-tab-terms").addEventListener("click", () => go(`module=${module}`));
   $("#ed-tab-onto").addEventListener("click", () => go(`onto=${module}`));
   $("#ed-tab-articles").addEventListener("click", () => go(`articles=${module}`));
+  $("#ed-tab-sources").addEventListener("click", () => go(`sources=${module}`));
+  $("#ed-new-source").addEventListener("click", () => mayChange() && go("newsource="));
   $("#ed-new-article").addEventListener("click", async () => { if (mayChange()) (await load("article")).newArticleDialog(module); });
   $("#ed-changes").addEventListener("click", () => showChanges());
   window.addEventListener("hashchange", route);
@@ -125,7 +127,7 @@ async function main() {
 
   await connect();
   route();
-  loadRest(["module", "term", "quickadd", "ontology", "table", "review", "suggestion", "source", "board", "settings", "mapping", "rules", "sheet", "workbook",
+  loadRest(["module", "term", "part", "quickadd", "ontology", "table", "review", "suggestion", "source", "board", "settings", "mapping", "rules", "sheet", "workbook",
     ...(articlesOn() ? /** @type {["article"]} */ (["article"]) : [])]);
 }
 
@@ -390,7 +392,8 @@ function drawPage() {
   if (params.pattern !== undefined) return renderPattern(params.pattern, params.in || "");
   if (params.review !== undefined) return show("review", (x) => (params.review ? x.renderReviewRoom(Number(params.review)) : x.renderProposals()));
   if (params.suggestion) return show("suggestion", (x) => x.renderSuggestion(Number(params.suggestion)));
-  if (params.sources !== undefined) return show("source", (x) => x.renderSources());
+  if (["sources", "source", "newsource", "replaced"].some((k) => params[k] !== undefined)) setSide("sources");
+  if (params.sources !== undefined) { if (params.sources) setModule(params.sources); return show("source", (x) => x.renderSources()); }
   if (params.replaced) return show("replaced", (x) => x.renderReplaced(params.replaced));
   if (params.source) return show("source", (x) => x.openSource(params.source));
   if (params.newsource !== undefined) {

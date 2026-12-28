@@ -5,8 +5,9 @@
 // Counting follows faceted search: the counts of a facet's values are those of the rows that pass every
 // other facet's filter, so choosing a second value of the same facet adds to what is shown.
 
-import { rank } from "./find.js?v=f07fd0cc66";
-import { AI_CHECKS } from "./aiready.js?v=f07fd0cc66";
+import { rank } from "./find.js?v=743f851c5c";
+import { AI_CHECKS } from "./aiready.js?v=743f851c5c";
+import { SOURCE_LISTS } from "./model.js?v=743f851c5c";
 
 /** The facets, in the order the table shows them. `values` lists the values in a fixed order, if any. */
 export const FACETS = [
@@ -16,6 +17,7 @@ export const FACETS = [
   { key: "severity", title: "Problems", values: ["error", "warning", "info", "none"] },
   { key: "rule", title: "Rule" },
   { key: "definition", title: "Definition", values: ["missing", "present"] },
+  { key: "source", title: "Source", values: ["missing", "present"] },
   { key: "ready", title: "Ready for AI", values: ["ready", ...AI_CHECKS.map((c) => c.key)] },
   { key: "place", title: "Place in the hierarchy", values: ["top", "under", "alone"] },
   { key: "language", title: "No name in" },
@@ -29,6 +31,7 @@ export const VALUE_NAMES = {
   kind: { term: "term", class: "class", object: "relationship", datatype: "value", annotation: "annotation", property: "property", individual: "individual" },
   severity: { error: "errors", warning: "warnings", info: "suggestions", none: "no problems" },
   definition: { missing: "missing", present: "present" },
+  source: { missing: "missing", present: "present" },
   place: { top: "at the top", under: "under another", alone: "on its own (no broader, no narrower)" },
   feedback: { open: "open feedback", none: "none" },
   changed: { changed: "changed", unchanged: "unchanged" },
@@ -48,6 +51,9 @@ export function facetRows(V, O, { issues = [], feedback = null, changed = new Se
   const problems = new Map();
   for (const i of issues) if (i.focus) (problems.get(i.focus) || problems.set(i.focus, []).get(i.focus)).push(i);
   const rows = [];
+  // Whether it says where it comes from; not asked of what is no longer used.
+  const sourced = (key, status) => (["deprecated", "withdrawn"].includes(status) ? null
+    : Object.values(SOURCE_LISTS).some((p) => O.g.objects({ t: "iri", v: key }, p).length) ? "present" : "missing");
   const add = (key, kind, path, module, labels, extra) => {
     const ps = problems.get(key) || NONE;
     const worst = ps.reduce((w, p) => (w === null || RANK[p.severity] < RANK[w] ? p.severity : w), null);
@@ -61,6 +67,7 @@ export function facetRows(V, O, { issues = [], feedback = null, changed = new Se
       changed: changed.has(path),
       // Ready for AI: the checks it misses, or ready; nothing for what isn't assessed (individuals, retired ones).
       ready: ai && key in ai.assessed ? ai.entities[key] || READY : NONE,
+      source: sourced(key, extra.status),
       ...extra,
     });
   };
@@ -221,13 +228,14 @@ export function viewPath(title, taken) {
  * The Workspace's queues: [{id, title, hint, filters, count}], each a filter of the Facet table. Problems
  * come grouped by rule (errors first). `rules` describes the rules (rules.json).
  */
-export function queues(rows, rules = {}, { languages = [] } = {}) {
+export function queues(rows, rules = {}, { languages = [], askSource = false } = {}) {
   const count = (filters) => rows.reduce((n, r) => n + (passes(r, filters) ? 1 : 0), 0);
   const q = (id, title, hint, filters) => ({ id, title, hint, filters, count: count(filters) });
   const out = [
     q("errors", "Errors to fix", "Problems that stop a change from being accepted.", { severity: ["error"] }),
     q("warnings", "Warnings", "Worth a look; they don't stop a change.", { severity: ["warning"] }),
     q("definitions", "No definition yet", "Terms, classes and properties without a definition in the main language.", { definition: ["missing"] }),
+    ...(askSource ? [q("sources", "No source yet", "Terms with a definition that doesn't say where it comes from.", { kind: ["term"], definition: ["present"], source: ["missing"] })] : []),
     q("alone", "Not linked to other terms", "Terms and classes with no broader and no narrower ones.", { place: ["alone"] }),
     q("drafts", "Drafts", "Not approved yet.", { status: ["draft"] }),
     q("ai", "Missing details for data and AI", "Terms, classes and properties that miss a check of readiness for data and AI.", { ready: AI_CHECKS.map((c) => c.key) }),

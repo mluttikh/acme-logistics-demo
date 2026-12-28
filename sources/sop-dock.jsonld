@@ -1,13 +1,42 @@
 {
   "@context": {
-    "dcterms": "http://purl.org/dc/terms/"
+    "dcat": "http://www.w3.org/ns/dcat#",
+    "dcterms": "http://purl.org/dc/terms/",
+    "foaf": "http://xmlns.com/foaf/0.1/",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "vcard": "http://www.w3.org/2006/vcard/ns#"
   },
   "@graph": [
     {
+      "@id": "_:s1e37a7f50f92",
+      "@type": "dcterms:RightsStatement",
+      "rdfs:label": {
+        "@value": "internal",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "_:scc2d94be86a9",
+      "vcard:fn": "the warehouse team"
+    },
+    {
       "@id": "https://example.org/acme/def/sources/sop-dock",
-      "@type": "dcterms:BibliographicResource",
-      "dcterms:bibliographicCitation": "Dock check-in, procedure, internal, ask the warehouse team",
-      "dcterms:title": "Dock check-in",
+      "@type": [
+        "dcterms:BibliographicResource",
+        "foaf:Document"
+      ],
+      "dcat:contactPoint": {
+        "@id": "_:scc2d94be86a9"
+      },
+      "dcterms:accessRights": {
+        "@id": "_:s1e37a7f50f92"
+      },
+      "dcterms:bibliographicCitation": "Dock check-in, SOP-22, procedure, internal, ask the warehouse team",
+      "dcterms:identifier": "SOP-22",
+      "dcterms:title": {
+        "@value": "Dock check-in",
+        "@language": "en"
+      },
       "dcterms:type": "procedure"
     }
   ]

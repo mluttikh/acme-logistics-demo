@@ -1,9 +1,9 @@
 // Small parts that several screens use: the dialog, menus, the help links and sections of a form.
 
-import { PAGE_KINDS } from "./page.js?v=f07fd0cc66";
-import { pathsTo } from "./tree.js?v=f07fd0cc66";
-import { $, h, toast } from "./ui.js?v=f07fd0cc66";
-import { DOCS } from "./words.js?v=f07fd0cc66";
+import { PAGE_KINDS } from "./page.js?v=743f851c5c";
+import { pathsTo } from "./tree.js?v=743f851c5c";
+import { $, h, toast } from "./ui.js?v=743f851c5c";
+import { DOCS } from "./words.js?v=743f851c5c";
 
 export { DOCS };
 
@@ -65,6 +65,7 @@ export const HELP = {
   "Checks on data (SHACL)": "guides/engineers/shacl/",
   Workspace: "guides/editor/workspace/",
   Sources: "guides/stewards/sources/#in-the-editor",
+  "Using a source": "guides/stewards/sources/#where-in-the-source",
   Replaced: "guides/stewards/sources/#a-newer-one",
   "A suggestion": "guides/stewards/suggestions/",
   "Rules for terms": "guides/stewards/rules-for-terms/",

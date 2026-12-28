@@ -1,11 +1,11 @@
 // Settings: this person's choices, then the project's (ontology.yaml).
 
-import { CHANGES_KEY, INSPECTOR_KEY, showingChanges } from "./inspectorview.js?v=f07fd0cc66";
-import { closeButton, dialog, DOCS } from "./parts.js?v=f07fd0cc66";
-import { compact, essentials, PICTURES_KEY, picturesOnRequest, setDensity, setView, TIPS_KEY } from "./prefs.js?v=f07fd0cc66";
-import { SAVE_KEY, submitAfter } from "./saving.js?v=f07fd0cc66";
-import { B, S } from "./state.js?v=f07fd0cc66";
-import { $, h, icon, toast } from "./ui.js?v=f07fd0cc66";
+import { CHANGES_KEY, INSPECTOR_KEY, showingChanges } from "./inspectorview.js?v=743f851c5c";
+import { closeButton, dialog, DOCS } from "./parts.js?v=743f851c5c";
+import { compact, essentials, PICTURES_KEY, picturesOnRequest, setDensity, setView, TIPS_KEY } from "./prefs.js?v=743f851c5c";
+import { SAVE_KEY, submitAfter } from "./saving.js?v=743f851c5c";
+import { B, S } from "./state.js?v=743f851c5c";
+import { $, h, icon, toast } from "./ui.js?v=743f851c5c";
 
 // -- Settings: this person's choices, then the project's (ontology.yaml) --------------------------------
 
@@ -19,7 +19,7 @@ function settingWords(text) {
 /** The project's settings in groups, by the first part of their names. */
 const SETTING_GROUPS = [["", "General"], ["modules", "Modules"], ["github", "GitHub"], ["site", "Website"], ["articles", "Articles"],
   ["ontology", "Ontology"], ["individuals", "Ontology"], ["feedback", "Feedback"], ["review", "Reviews"], ["external", "Other vocabularies"],
-  ["data", "Data sources"], ["lookups", "Look up"], ["ai", "AI drafts"], ["readiness", "Readiness for data and AI"]];
+  ["data", "Data sources"], ["editor", "Editor"], ["lookups", "Look up"], ["ai", "AI drafts"], ["readiness", "Readiness for data and AI"]];
 function settingGroup(key) {
   const head = key.includes(".") ? key.split(".")[0].replace("[]", "") : "";
   return (SETTING_GROUPS.find(([k]) => k === head) || [head, "Other"])[1];

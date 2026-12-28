@@ -1,7 +1,7 @@
 // What is wrong with the project's source files (sources/<key>.md, sourcefiles.js): for `termloom validate`. Apart, as the editor
 // doesn't need it at the start.
-import { KINDS, SOURCE_FIELDS, one } from "./sourcefiles.js?v=f07fd0cc66";
-import { injection } from "./usage.js?v=f07fd0cc66";
+import { citationText, INTERNAL, KINDS, SOURCE_FIELDS, one } from "./sourcefiles.js?v=743f851c5c";
+import { injection } from "./usage.js?v=743f851c5c";
 
 const KEY = /^[A-Za-z0-9][A-Za-z0-9_-]*$/;
 const ACCESS = ["public", "internal", "restricted"];
@@ -41,6 +41,13 @@ export function sourceProblems({ files, publicRepository = null, others = [] }) 
       const told = HIDDEN.filter((k) => one(d[k]));
       if (told.length) say("source-access", `it is internal, but everybody can read its ${told.join(" and ")} in this file: the repository is public. The website doesn't show ${told.length > 1 ? "them" : "it"}; take ${told.length > 1 ? "them" : "it"} out here too, and say in "owner" whom to ask.`);
     }
+  }
+  const told = new Map(); // in files that leave, a term has each source in words: they tell two sources apart
+  for (const f of files) {
+    if (f.error || !one(f.data.title) || !["", "public", "internal"].includes(one(f.data.access))) continue;
+    const words = citationText({ ...f, data: one(f.data.access) === "internal" ? Object.fromEntries(INTERNAL.map((k) => [k, f.data[k]])) : f.data });
+    if (told.has(words)) out.push({ severity: "warning", rule: "source-file", message: `Source "${f.key}": readers see the same words for it as for "${told.get(words)}" (${words}), so nobody can tell which of the two is meant. Add what differs, such as the date, the version or the number.`, file: f.path });
+    else told.set(words, f.key);
   }
   for (const f of files) {
     const next = f.error ? "" : one(f.data.replaced_by);

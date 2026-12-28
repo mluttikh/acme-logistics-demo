@@ -3,18 +3,18 @@
 // (accept-suggestion.yml); the page waits for it and leads to its review. What the page shows is made by the same code
 // as that pull request (edits.js, suggestion.js).
 
-import { articleHash } from "./articleparts.js?v=f07fd0cc66";
-import { articleId } from "./articleindex.js?v=f07fd0cc66";
-import { isSuggestion } from "./backends.js?v=f07fd0cc66";
-import { EditError, planSuggestion } from "./edits.js?v=f07fd0cc66";
-import { pageHash, renderTree } from "./nav.js?v=f07fd0cc66";
-import { busy, helpLink, plural, renderMessage } from "./parts.js?v=f07fd0cc66";
-import { proposalChanges, wordDiff } from "./reviewroom.js?v=f07fd0cc66";
-import { officialVersion } from "./saving.js?v=f07fd0cc66";
-import { B, canWrite, changed, feedbackAll, lastHash, moduleTitle, O, S } from "./state.js?v=f07fd0cc66";
-import { markChecked, readSuggestion, replacePart, withWords } from "./suggestion.js?v=f07fd0cc66";
-import { $, day, failed, h, toast } from "./ui.js?v=f07fd0cc66";
-import { suggestionDecided } from "./workspaceview.js?v=f07fd0cc66";
+import { articleHash } from "./articleparts.js?v=743f851c5c";
+import { articleId } from "./articleindex.js?v=743f851c5c";
+import { isSuggestion } from "./backends.js?v=743f851c5c";
+import { EditError, planSuggestion } from "./edits.js?v=743f851c5c";
+import { pageHash, renderTree } from "./nav.js?v=743f851c5c";
+import { busy, helpLink, plural, renderMessage } from "./parts.js?v=743f851c5c";
+import { proposalChanges, wordDiff } from "./reviewroom.js?v=743f851c5c";
+import { officialVersion } from "./saving.js?v=743f851c5c";
+import { B, canWrite, changed, feedbackAll, lastHash, moduleTitle, O, S } from "./state.js?v=743f851c5c";
+import { markChecked, readSuggestion, replacePart, withWords } from "./suggestion.js?v=743f851c5c";
+import { $, day, failed, h, toast } from "./ui.js?v=743f851c5c";
+import { suggestionDecided } from "./workspaceview.js?v=743f851c5c";
 
 const TITLES = { change: "Suggested change", "new-term": "New term" };
 const plainTitle = (t) => t.replace(/^\[[^\]]*\]\s*/, "");

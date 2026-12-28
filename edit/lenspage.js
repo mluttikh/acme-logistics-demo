@@ -1,6 +1,6 @@
 // The Connections picture on a page of the website: beside each other where it fits (lens.js), else in one column. Only
 // for the site build (sitepages.js): the editor has zoom instead (lensview.js) and doesn't load this.
-import { FLOOR, GROUP_NAMES, H, HIERARCHY, LABEL_CHAR, MARK, PAD, arrow, boxOf, diffKey, draftKey, drawBox, esc, inOrder, isDraft, labelLines, lensLayout, lensList, lensModel, lensSvg, wrap } from "./lens.js?v=f07fd0cc66";
+import { FLOOR, GROUP_NAMES, H, HIERARCHY, LABEL_CHAR, MARK, PAD, arrow, boxOf, diffKey, draftKey, drawBox, esc, inOrder, isDraft, labelLines, lensLayout, lensList, lensModel, lensSvg, wrap } from "./lens.js?v=743f851c5c";
 
 const COLUMN = 330; // as wide as it gets: 290 at 11px, on the narrowest phones
 const TRUNK = 30, INDENT = 52; // where its line down is, and where the boxes on it start

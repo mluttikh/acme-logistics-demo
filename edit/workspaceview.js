@@ -1,18 +1,18 @@
 // The Workspace: the Inbox (inbox.js) in fixed sections, what else waits for a decision, the checks' findings as
 // Suggestions, and Your work beside them.
 
-import { articleTodo, staleKnown } from "./articleparts.js?v=f07fd0cc66";
-import { currentRows, loadRules, projectChecks } from "./checking.js?v=f07fd0cc66";
-import { queues } from "./facets.js?v=f07fd0cc66";
-import { drawSavedViews } from "./facetsview.js?v=f07fd0cc66";
-import { isSuggestion } from "./backends.js?v=f07fd0cc66";
-import { asksCount, inboxItems, notInInbox, stillOpen } from "./inbox.js?v=f07fd0cc66";
-import { load } from "./loading.js?v=f07fd0cc66";
-import { facetHash, pageHash, renderTree, newModule } from "./nav.js?v=f07fd0cc66";
-import { cantCheck, helpLink, whyLink } from "./parts.js?v=f07fd0cc66";
-import { recentlyOpened, recentName, viewSwitch } from "./prefs.js?v=f07fd0cc66";
-import { aimOf, B, canAddModule, checksRun, feedback, feedbackAll, lastHash, moduleTitle, O, S, setState, V, what } from "./state.js?v=f07fd0cc66";
-import { $, day, h, toast } from "./ui.js?v=f07fd0cc66";
+import { articleTodo, staleKnown } from "./articleparts.js?v=743f851c5c";
+import { currentRows, loadRules, projectChecks } from "./checking.js?v=743f851c5c";
+import { queues } from "./facets.js?v=743f851c5c";
+import { drawSavedViews } from "./facetsview.js?v=743f851c5c";
+import { isSuggestion } from "./backends.js?v=743f851c5c";
+import { asksCount, inboxItems, notInInbox, stillOpen } from "./inbox.js?v=743f851c5c";
+import { load } from "./loading.js?v=743f851c5c";
+import { facetHash, pageHash, renderTree, newModule } from "./nav.js?v=743f851c5c";
+import { cantCheck, helpLink, whyLink } from "./parts.js?v=743f851c5c";
+import { recentlyOpened, recentName, viewSwitch } from "./prefs.js?v=743f851c5c";
+import { aimOf, B, canAddModule, checksRun, feedback, feedbackAll, lastHash, moduleTitle, O, S, setState, V, what } from "./state.js?v=743f851c5c";
+import { $, day, h, toast } from "./ui.js?v=743f851c5c";
 
 /** On the Workspace: the terms and classes opened last, if any. */
 function recentSection() {
@@ -31,7 +31,7 @@ function drawTodo(todo, byRule, saved, at) {
     if (lastHash !== at || !todo.isConnected) return;
     if (checksRun) checksRun.done = issues;
     const rows = currentRows(issues);
-    const { queues: qs, rules: rq } = queues(rows, rules, { languages: S.languages });
+    const { queues: qs, rules: rq } = queues(rows, rules, { languages: S.languages, askSource: S.askSource });
     const card = (q) => h("a", { class: ["ed-queue", q.count ? "" : "empty", q.severity || ""].join(" ").trim(), href: "#" + facetHash({ title: q.title, filters: q.filters }) },
       h("span", { class: "ed-queue-n" }, q.count.toLocaleString("en")), h("span", {}, h("strong", {}, q.title), h("small", { class: "muted" }, q.hint)));
     todo.removeAttribute("aria-busy");

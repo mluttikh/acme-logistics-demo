@@ -27,16 +27,16 @@
 
 import { articleId, articleKey, cmp, curieOf, decode, dirOf, folderOf, isArticlePath, joinPath, KEYS,
   kindOf, lookups, LOOKUPS, namedEntity, nameKey, nameOf, names, NO_MATCH, PICTURE_WARN, PICTURES, readFrontMatter,
-  resolveLink, shownName, slugOf, slugPart, splitLink, stem } from "./articleindex.js?v=f07fd0cc66";
-import { katex } from "./katex.js?v=f07fd0cc66";
-import { embedded, fillLive, liveHtml, livePart, partsOf } from "./live.js?v=f07fd0cc66";
-import { markdownit } from "./markdownit.js?v=f07fd0cc66";
-import { mdfootnote } from "./mdfootnote.js?v=f07fd0cc66";
-import { mentionsIn } from "./mentions.js?v=f07fd0cc66";
-import { Vocabulary } from "./model.js?v=f07fd0cc66";
-import { Ontology } from "./ontology.js?v=f07fd0cc66";
-import { citation, citationText, readRefs, replacementFor, shortName, sourceBase, sourceByKey, sourceRead } from "./sourcefiles.js?v=f07fd0cc66";
-import { injection } from "./usage.js?v=f07fd0cc66";
+  resolveLink, shownName, slugOf, slugPart, splitLink, stem } from "./articleindex.js?v=743f851c5c";
+import { katex } from "./katex.js?v=743f851c5c";
+import { embedded, fillLive, liveHtml, livePart, partsOf } from "./live.js?v=743f851c5c";
+import { markdownit } from "./markdownit.js?v=743f851c5c";
+import { mdfootnote } from "./mdfootnote.js?v=743f851c5c";
+import { mentionsIn } from "./mentions.js?v=743f851c5c";
+import { Vocabulary } from "./model.js?v=743f851c5c";
+import { Ontology } from "./ontology.js?v=743f851c5c";
+import { citation, citationText, readRefs, replacementFor, shortName, sourceBase, sourceByKey, sourceRead } from "./sourcefiles.js?v=743f851c5c";
+import { injection } from "./usage.js?v=743f851c5c";
 
 const ERROR = "error", WARNING = "warning", INFO = "info";
 const ORDER = { error: 0, warning: 1, info: 2 };

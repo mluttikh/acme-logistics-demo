@@ -1,28 +1,23 @@
 // Read mode: a term, class or individual as on the website (page.js), with a pencil on the parts that can be edited in
 // place.
 
-import { articleSection, fillArticleSection, writeAction } from "./articleparts.js?v=f07fd0cc66";
-import { ConflictError } from "./backends.js?v=f07fd0cc66";
-import { termActions } from "./bulkview.js?v=f07fd0cc66";
-import { reportChecks } from "./checking.js?v=f07fd0cc66";
-import { chips } from "./chips.js?v=f07fd0cc66";
-import { usedBy, usesOf } from "./datause.js?v=f07fd0cc66";
-import { pictureSaving } from "./facetsview.js?v=f07fd0cc66";
-import { TITLES } from "./fields.js?v=f07fd0cc66";
-import { dataPlaces, markDirty, oldNameBox, savedForm } from "./formview.js?v=f07fd0cc66";
-import { askDeleteGroup } from "./groupview.js?v=f07fd0cc66";
-import { renderInspector } from "./inspectorview.js?v=f07fd0cc66";
-import { BAND } from "./lens.js?v=f07fd0cc66";
-import { lensView } from "./lensview.js?v=f07fd0cc66";
-import { Vocabulary } from "./model.js?v=f07fd0cc66";
-import { go, inForm, pageCtx, pageHash, renderTree, setReading, termUrl } from "./nav.js?v=f07fd0cc66";
-import { entity, pageHtml } from "./page.js?v=f07fd0cc66";
-import { copyLink, moreMenu } from "./parts.js?v=f07fd0cc66";
-import { picturesOnRequest, remember, slowWay } from "./prefs.js?v=f07fd0cc66";
-import { changesNow, refreshChanges, savedAt, savedNote, saveFirst, saveStatus } from "./saving.js?v=f07fd0cc66";
-import { B, canWrite, changed, dataUse, editor, isDirty, O, provenance, S, setState, V } from "./state.js?v=f07fd0cc66";
-import { $, clone, failed, h, icon, notice, toast, wireCopy } from "./ui.js?v=f07fd0cc66";
-import { exampleList, usageRules } from "./widgets.js?v=f07fd0cc66";
+import { articleSection, fillArticleSection, writeAction } from "./articleparts.js?v=743f851c5c";
+import { termActions } from "./bulkview.js?v=743f851c5c";
+import { usedBy, usesOf } from "./datause.js?v=743f851c5c";
+import { pictureSaving } from "./facetsview.js?v=743f851c5c";
+import { dataPlaces } from "./formview.js?v=743f851c5c";
+import { askDeleteGroup } from "./groupview.js?v=743f851c5c";
+import { renderInspector } from "./inspectorview.js?v=743f851c5c";
+import { BAND } from "./lens.js?v=743f851c5c";
+import { lensView } from "./lensview.js?v=743f851c5c";
+import { load } from "./loading.js?v=743f851c5c";
+import { go, inForm, pageCtx, pageHash, renderTree, setReading, termUrl } from "./nav.js?v=743f851c5c";
+import { entity, pageHtml } from "./page.js?v=743f851c5c";
+import { copyLink, moreMenu } from "./parts.js?v=743f851c5c";
+import { picturesOnRequest, remember, slowWay } from "./prefs.js?v=743f851c5c";
+import { changesNow } from "./saving.js?v=743f851c5c";
+import { B, canWrite, changed, dataUse, O, provenance, S, setState, V } from "./state.js?v=743f851c5c";
+import { $, failed, h, icon, toast, wireCopy } from "./ui.js?v=743f851c5c";
 
 /** Read mode: the entity page (page.js), as the website shows it, built from the files as they are now,
  * with this editor's own additions: Edit, the open feedback and the history of the file. */
@@ -65,106 +60,33 @@ export function renderPage(v) {
   if (crumbs) { bar.prepend(crumbs); bar.classList.add("ed-page-head"); } // where you are, then the actions
   $("#ed-content").replaceChildren(bar, article);
   renderInspector(v, d.path);
-  if (kind === "term" && editable && B) sectionPencils(article, v);
+  if (kind === "term" && editable && B) {
+    sectionPencils(article, v);
+    if (!d.sources.length && !d.quotedFrom?.length && !d.deprecated) askSource(article, v);
+  }
 }
 
-// -- editing one part of a term from Read mode --------------------------------------------
+// -- editing one part of a term from Read mode (partview.js) ------------------------------
 
-/** The parts of a term's page that a pencil edits in place: where it is on the page, its name, and its fields. */
-const PAGE_PARTS = [
-  { at: ".card-top", name: "the name and definition", fields: (form, lang) => [
-    inlineText(form, "labels", lang, TITLES.name), oldNameBox(), inlineText(form, "definitions", lang, TITLES.definition, { long: true }),
-    h("div", { class: "ed-field" }, h("span", {}, TITLES.otherName), chips(form, lang, false))] },
-  { at: "section.usage", name: "how to use it", fields: (form, lang) => [
-    inlineText(form, "scopeNotes", lang, TITLES.scopeNote, { long: true, rows: 2 }),
-    h("div", { class: "ed-field" }, h("span", {}, TITLES.usageRule), usageRules(form, lang, false))] },
-  { at: "section.examples", name: "the examples", fields: (form, lang) => [
-    h("div", { class: "ed-field" }, h("span", {}, TITLES.example), exampleList(form, lang, false))] },
-];
+/** The parts of a term's page that a pencil edits in place: where it is on the page, and its name. */
+const PAGE_PARTS = [[".card-top", "the name and definition"], ["section.usage", "how to use it"], ["section.examples", "the examples"]];
+const edit = (v, name, el) => load("part").then((x) => x.editPart(v, name, el), (e) => failed("Could not open the fields", e));
 
-function inlineText(form, key, lang, label, { long = false, rows = 3 } = {}) {
-  const props = { class: "ed-input", value: form[key][lang] || "", name: `${key}-${lang}`, oninput: (e) => { form[key][lang] = e.target.value; markDirty(); } };
-  return h("label", { class: "ed-field" }, h("span", {}, label), long ? h("textarea", { ...props, rows }, form[key][lang] || "") : h("input", props));
+/** On a term without a source, for who can change it: that there is none, and the way to add one here. */
+function askSource(article, v) {
+  const line = h("div", { class: "ed-no-source small" }, h("span", { class: "muted" }, "Source: none yet · "),
+    h("button", { type: "button", class: "ed-btn link small", onclick: () => edit(v, "the sources", line) }, "Add a source"));
+  article.querySelector(".card-lead > .definition")?.after(line);
 }
 
 /** A pencil on each part of the page that can be edited in place. */
 function sectionPencils(article, v) {
-  for (const part of PAGE_PARTS) {
-    const el = article.querySelector(part.at);
+  for (const [at, name] of PAGE_PARTS) {
+    const el = article.querySelector(at);
     if (!el) continue;
     const head = el.querySelector(":scope > h2");
-    const pencil = h("button", { type: "button", class: "ed-btn small ed-pencil", "aria-label": `Edit ${part.name}`, title: `Edit ${part.name} here`,
-      onclick: () => editPart(v, part, el) }, icon("pencil"), "Edit");
+    const pencil = h("button", { type: "button", class: "ed-btn small ed-pencil", "aria-label": `Edit ${name}`, title: `Edit ${name} here`,
+      onclick: () => edit(v, name, el) }, icon("pencil"), "Edit");
     if (head) head.append(pencil); else el.prepend(pencil);
-  }
-}
-
-/** One part of the page as a small form in its place, with Save and Cancel beside it: a quick change without
- * opening the whole form. Saved, the page shows it again, where you were. */
-async function editPart(v, part, el) {
-  if (isDirty()) return saveFirst();
-  const t = V.terms.get(v);
-  let file;
-  try {
-    const live = await B.read(t.path);
-    if (live && live.text !== V.files.get(t.path)?.text) V.setFile(t.path, live.text);
-    const parsed = V.files.get(t.path);
-    file = { path: t.path, sha: live ? live.sha : null, text: parsed.text, prefixes: parsed.prefixes, triples: parsed.triples, error: parsed.error };
-  } catch (e) {
-    return failed("Could not load the term", e);
-  }
-  if (file.error) return toast(`This term's file can't be changed here: ${file.error}`);
-  const lang = S.defaultLanguage;
-  const form = V.toForm(v, file.triples, t.module);
-  const saveBtn = h("button", { type: "button", class: "ed-btn primary" }, "Save");
-  const problems = h("ul", { class: "ed-problems", "aria-live": "polite" });
-  const back = () => { setState({ editor: null }); renderPage(v); };
-  setState({ editor: { form, original: clone(form), file, id: t.id, dirty: false, readOnly: false, inline: true, saveBtn,
-    save: () => saveInline(problems, back) } });
-  saveBtn.addEventListener("click", () => editor.save());
-  const box = h("form", { class: "ed-part-edit", "aria-label": `Edit ${part.name}`, onsubmit: (e) => { e.preventDefault(); editor.save(); },
-    onkeydown: (e) => { if (e.key === "Escape" && !e.defaultPrevented && !e.target.closest(".ed-suggest")) { e.preventDefault(); cancel(); } } },
-    h("p", { class: "ed-part-edit-head" }, `Editing ${part.name}`), ...part.fields(form, lang), problems,
-    h("div", { class: "ed-part-edit-actions" }, saveBtn, h("button", { type: "button", class: "ed-btn", onclick: () => cancel() }, "Cancel"),
-      h("a", { href: `#${pageHash(v)}&edit`, class: "small" }, "All fields")));
-  const cancel = () => { if (editor) editor.dirty = false; back(); };
-  const keep = el.querySelector(":scope > .crumbs, :scope > .kind");
-  el.replaceChildren(...(keep ? [keep] : []), box);
-  box.querySelector("input, textarea")?.focus();
-}
-
-/** Saves the part edited in place (editPart): the checks first, then only the term's file. */
-async function saveInline(problemsEl, back) {
-  if (!editor || !editor.inline || editor.saving) return;
-  const form = savedForm();
-  if (!editor.dirty) { toast("Nothing to save: nothing was changed."); return back(); }
-  const errors = V.check(form, editor.id).filter((p) => p.level === "error");
-  problemsEl.replaceChildren(...errors.map((p) => h("li", { class: "error" }, p.message)));
-  if (errors.length) return;
-  const name = form.labels[S.defaultLanguage] || editor.id;
-  const changes = V.fileChanges(V.terms.get(form.iri), editor.file, { ...form });
-  if (changes.length === 1 && changes[0].text === editor.file.text) { editor.dirty = false; toast("Nothing to save: nothing was changed."); return back(); }
-  const what = Vocabulary.describe(editor.original, form);
-  editor.saving = true;
-  editor.saveBtn.disabled = true;
-  saveStatus("Saving…");
-  const y = scrollY;
-  try {
-    await B.commit(changes, `Change ${what || "details"} of "${name}"`, []);
-    for (const c of changes) V.setFile(c.path, c.text);
-    editor.dirty = false;
-    await refreshChanges();
-    savedAt.set(form.iri, new Date());
-    saveStatus(savedNote(form.iri));
-    toast(`Saved "${name}".`);
-    reportChecks(changes.map((c) => c.path));
-    back();
-    scrollTo(0, y);
-  } catch (e) {
-    editor.saving = false;
-    editor.saveBtn.disabled = false;
-    saveStatus("");
-    if (e instanceof ConflictError) { notice(e.message, true); editor.dirty = false; return back(); }
-    failed("Could not save", e);
   }
 }

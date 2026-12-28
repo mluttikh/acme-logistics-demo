@@ -12,7 +12,7 @@
 //   readRefs(text)             the sources between [ and ] in an article: [{key, place}], or null when it is something else
 //
 // A place in a source (a page, a clause, a minute) is the part of its IRI after the #: <…/sources/en-13698-1#clause%204.2>.
-import { injection } from "./usage.js?v=f07fd0cc66";
+import { injection } from "./usage.js?v=743f851c5c";
 
 const kind = (name, behaviour, ...genres) => ({ name, behaviour, genres });
 /** How a source ages (`behaviour`): an "edition" gets a successor (replaced_by); a "living" one changes in place, so the day it
@@ -40,6 +40,9 @@ export const KINDS = {
 /** The fields of a source, each a text or a list of texts. */
 export const SOURCE_FIELDS = ["type", "genre", "title", "number", "version", "language", "authors", "editors", "publisher", "date", "url", "doi", "isbn", "issn",
   "in", "volume", "issue", "pages", "place", "archived", "accessed", "access", "owner", "replaced_by", "kept_for", "quote"];
+
+/** What others see of an internal source, as INTERNAL in source_files.py. */
+export const INTERNAL = ["type", "genre", "title", "number", "language", "access", "owner", "replaced_by", "kept_for"];
 
 const list = (v) => [].concat(v ?? []).map((x) => String(x).trim()).filter(Boolean);
 export const one = (v) => list(v).join(", ");
@@ -108,7 +111,8 @@ export function citation(record, lang = "") {
     date ? (date.endsWith("/") ? `${dateWords(date.slice(0, -1), lang)} and later` : date.split("/").map((x) => dateWords(x, lang)).join(" to ")) : one(d.accessed) && `read ${dateWords(one(d.accessed), lang)}`,
     ["other", "meeting", "talk"].includes(type) && one(d.place),
     foreign && `in ${foreign}`,
-    access === "internal" && `internal${one(d.owner) ? `, ask ${one(d.owner)}` : ""}`,
+    access === "internal" && "internal",
+    one(d.owner) && (access === "internal" || !sourceUrl(record)) && `ask ${one(d.owner)}`, // nobody can look it up
   ].filter(Boolean).join(", ");
   return injection(`${who}\n${after}`) ? { before: "", title: name, after: "" } : { before: who, title: name, after };
 }

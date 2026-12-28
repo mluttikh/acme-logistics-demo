@@ -1,13 +1,37 @@
 {
   "@context": {
-    "dcterms": "http://purl.org/dc/terms/"
+    "dcat": "http://www.w3.org/ns/dcat#",
+    "dcterms": "http://purl.org/dc/terms/",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "vcard": "http://www.w3.org/2006/vcard/ns#"
   },
   "@graph": [
     {
+      "@id": "_:s74ae1bbe48b0",
+      "@type": "dcterms:RightsStatement",
+      "rdfs:label": {
+        "@value": "internal",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "_:s8c668bb3611d",
+      "vcard:fn": "the warehouse team"
+    },
+    {
       "@id": "https://example.org/acme/def/sources/night-shift-venlo",
       "@type": "dcterms:BibliographicResource",
+      "dcat:contactPoint": {
+        "@id": "_:s8c668bb3611d"
+      },
+      "dcterms:accessRights": {
+        "@id": "_:s74ae1bbe48b0"
+      },
       "dcterms:bibliographicCitation": "How the night shift puts goods away, interview, internal, ask the warehouse team",
-      "dcterms:title": "How the night shift puts goods away",
+      "dcterms:title": {
+        "@value": "How the night shift puts goods away",
+        "@language": "en"
+      },
       "dcterms:type": "interview"
     }
   ]

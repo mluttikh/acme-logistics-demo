@@ -5,22 +5,23 @@
 // What other screens show of articles is in articleparts.js.
 
 import { applyTool, articlePathFor, completeLink, completeSource, composeArticle, fieldsOf, insertBlock, insertSource, linkChoices, linkQuery, liveChoices, liveText, newArticleText,
-  pictureExtension, pictureMarkdown, pictureTarget, relinkText, renameInDiagrams, showsPicture, sourceQuery, textDiff, TOOLS } from "./articleedit.js?v=f07fd0cc66";
-import { curieOf, indexFrom, moduleArticlesFirst, namesToDefine, pageOf, PICTURE_LIMIT, PICTURE_WARN, resolveLink } from "./articleindex.js?v=f07fd0cc66";
+  pictureExtension, pictureMarkdown, pictureTarget, relinkText, renameInDiagrams, showsPicture, sourceQuery, textDiff, TOOLS } from "./articleedit.js?v=743f851c5c";
+import { curieOf, indexFrom, moduleArticlesFirst, namesToDefine, pageOf, PICTURE_LIMIT, PICTURE_WARN, resolveLink } from "./articleindex.js?v=743f851c5c";
 import { articleHash, byId, drawDiagrams, hashOf, linkCtx, loadStale, moduleOf, needKatex, sorted, staleKnown, textOf,
-  X } from "./articleparts.js?v=f07fd0cc66";
-import { draftArticle, renderArticle, svgProblem, updateArticle } from "./articles.js?v=f07fd0cc66";
-import { blobSha, ConflictError } from "./backends.js?v=f07fd0cc66";
-import { caretPoint } from "./caret.js?v=f07fd0cc66";
-import { go, renderTree } from "./nav.js?v=f07fd0cc66";
-import { closeButton, dialog, moreMenu, whyLink } from "./parts.js?v=f07fd0cc66";
-import { wordDiff } from "./reviewroom.js?v=f07fd0cc66";
-import { load } from "./loading.js?v=f07fd0cc66";
-import { refreshChanges } from "./saving.js?v=f07fd0cc66";
-import { findSources } from "./sourceedit.js?v=f07fd0cc66";
-import { sourceName } from "./sourcefiles.js?v=f07fd0cc66";
-import { B, canWrite, changed, langName, moduleTitle, O, S, setState, V } from "./state.js?v=f07fd0cc66";
-import { $, day, failed, h, MOD, notice, toast } from "./ui.js?v=f07fd0cc66";
+  X } from "./articleparts.js?v=743f851c5c";
+import { draftArticle, renderArticle, svgProblem, updateArticle } from "./articles.js?v=743f851c5c";
+import { blobSha, ConflictError } from "./backends.js?v=743f851c5c";
+import { caretPoint } from "./caret.js?v=743f851c5c";
+import { go, renderTree } from "./nav.js?v=743f851c5c";
+import { closeButton, dialog, moreMenu, whyLink } from "./parts.js?v=743f851c5c";
+import { wordDiff } from "./reviewroom.js?v=743f851c5c";
+import { load } from "./loading.js?v=743f851c5c";
+import { refreshChanges } from "./saving.js?v=743f851c5c";
+import { findSources } from "./sourceedit.js?v=743f851c5c";
+import { readRefs, sourceByKey, sourceName } from "./sourcefiles.js?v=743f851c5c";
+import { sourceEntry } from "./sourcelist.js?v=743f851c5c";
+import { B, canWrite, changed, langName, moduleTitle, O, S, setState, V } from "./state.js?v=743f851c5c";
+import { $, day, failed, h, MOD, notice, toast } from "./ui.js?v=743f851c5c";
 
 const VIEW_KEY = "termloom.editor.articleView";
 const GUIDE = "https://mluttikh.github.io/termloom/guides/stewards/articles/";
@@ -388,34 +389,28 @@ function articleScreen({ path, text, isNew, module }) {
     word.focus();
   }
 
-  // A source of the project, with the place in it; one that isn't there yet can be made here.
-  function addSource() {
-    const end = area.selectionEnd, files = S.sourceFiles || [];
-    let place = "";
-    const insert = (key) => {
-      const r = insertSource(area.value, end, key, place);
-      if (!r) { wrong.textContent = "A place can't have [ or ] in it, or end with a comma."; wrong.hidden = false; return; }
+  // A source of the project, with the place in it (sourcelist.js, as on a term); one that isn't there yet can be made here.
+  // end: where it goes, kept while the panel for a new source is open.
+  function addSource(value = "", end = area.selectionEnd) {
+    const src = { value, iri: false, lang: "" };
+    const wrong = h("p", { class: "ed-field-msg error", role: "alert", hidden: true });
+    const say = (text) => { wrong.textContent = text; wrong.hidden = !text; };
+    const entry = sourceEntry(src, { open: true, onchange: () => say(""),
+      makeNew: (typed) => load("source").then((x) => x.quickSource(typed, (key) => addSource(`@${key}`, end)), (e) => failed("Could not open the panel", e)) });
+    const insert = () => {
+      const [ref] = readRefs(src.value) || [];
+      if (!ref || !sourceByKey(S, ref.key)) { say("Choose one of your sources, or make a new one."); return entry.querySelector("input").focus(); }
+      const r = insertSource(area.value, end, ref.key, ref.place);
+      if (!r) return say("A place can't have [ or ] in it, or end with a comma.");
       $("#ed-dialog").close();
       replaceText(area, r.text, r.start, r.end);
       dirty();
     };
-    const wrong = h("p", { class: "ed-field-msg error", role: "alert", hidden: true });
-    const word = h("input", { class: "ed-input", type: "search", name: "source", autocomplete: "off", placeholder: "Type a part of its title or number", oninput: () => show() });
-    const where = h("input", { class: "ed-input", name: "place", autocomplete: "off", placeholder: "page 12, clause 3.1, step 3", oninput: () => { place = where.value.trim(); wrong.hidden = true; } });
-    const found = h("ul", { class: "ed-live-found" });
-    const show = () => {
-      const typed = word.value.trim();
-      found.replaceChildren(...findSources(files, typed, 20).map((r) => h("li", {}, h("button", { type: "button", class: "ed-btn", onclick: () => insert(r.key) }, sourceName(r), h("small", {}, ` @${r.key}`)))),
-        h("li", {}, h("button", { type: "button", class: "ed-btn ed-create", onclick: () => load("source").then((x) => x.quickSource(typed.replace(/^@/, ""), insert), (e) => failed("Could not open the panel", e)) }, typed ? `+ New source "${typed.replace(/^@/, "")}"` : "+ New source")));
-    };
-    dialog(h("form", { onsubmit: (e) => { e.preventDefault(); found.querySelector("button")?.click(); } },
-      h("h2", {}, "Name a source"),
+    dialog(h("form", { onsubmit: (e) => { e.preventDefault(); insert(); } },
+      h("h2", {}, "Add a source"),
       h("p", { class: "ed-hint" }, "It becomes a footnote with what readers need to find it."),
-      h("label", { class: "ed-field" }, h("span", {}, "Place in it"), h("span", { class: "ed-hint" }, "If you know it: a page, a clause, a minute."), where),
-      h("label", { class: "ed-field" }, h("span", {}, "Source"), word),
-      found, wrong, h("div", { class: "ed-actions" }, closeButton())));
-    show();
-    word.focus();
+      entry, wrong, h("div", { class: "ed-actions" }, h("button", { class: "ed-btn primary", type: "submit" }, "Add to the article"), closeButton())));
+    entry.querySelector("input").focus();
   }
 
   // Pictures: pasted, dropped or chosen; their text for people who can't see them is asked first.

@@ -1,29 +1,30 @@
 // The form of a term: its fields, what is hidden while empty, and saving.
 
-import { sourceList } from "./sourcelist.js?v=f07fd0cc66";
-import { aiBox, lookupBox } from "./aidraftview.js?v=f07fd0cc66";
-import { blobSha, ConflictError } from "./backends.js?v=f07fd0cc66";
-import { termActions } from "./bulkview.js?v=f07fd0cc66";
-import { reportChecks } from "./checking.js?v=f07fd0cc66";
-import { chipList, chips } from "./chips.js?v=f07fd0cc66";
-import { handle as expertHandle, iriOf as expertIri, MAX_EXPERTS } from "./experts.js?v=f07fd0cc66";
-import { TITLES } from "./fields.js?v=f07fd0cc66";
-import { addHelp } from "./formhelp.js?v=f07fd0cc66";
+import { SOURCES_HINT, sourceList } from "./sourcelist.js?v=743f851c5c";
+import { aiBox, lookupBox } from "./aidraftview.js?v=743f851c5c";
+import { blobSha, ConflictError } from "./backends.js?v=743f851c5c";
+import { termActions } from "./bulkview.js?v=743f851c5c";
+import { reportChecks } from "./checking.js?v=743f851c5c";
+import { chipList, chips } from "./chips.js?v=743f851c5c";
+import { handle as expertHandle, iriOf as expertIri, MAX_EXPERTS } from "./experts.js?v=743f851c5c";
+import { TITLES } from "./fields.js?v=743f851c5c";
+import { addHelp } from "./formhelp.js?v=743f851c5c";
 import { articlesAfterSave, assistBox, discard, effectsBox, liveSummary, markDirty, oldNameBox, savedForm, trackVisits, updateFormState,
-  usedBySection } from "./formview.js?v=f07fd0cc66";
-import { renderInspector, termHead } from "./inspectorview.js?v=f07fd0cc66";
-import { LINK_KINDS, slugify, TEXT_FIELDS, Vocabulary } from "./model.js?v=f07fd0cc66";
-import { addTerm, go, itemHref, pageCtx, pageHash, renderTree, termUrl } from "./nav.js?v=f07fd0cc66";
-import { entity, moreHtml } from "./page.js?v=f07fd0cc66";
-import { breadcrumbs, foldSections, moreMenu, plural, renderMessage } from "./parts.js?v=f07fd0cc66";
-import { essentials, ESSENTIALS_HIDES, remember, setView, slowWay, whatsHidden } from "./prefs.js?v=f07fd0cc66";
-import { answerChange, answersNote, requestNamed } from "./requestsview.js?v=f07fd0cc66";
-import { nothingToSave, refreshChanges, saveButtons, savedAt, savedNote, saveStatus, saveThen } from "./saving.js?v=f07fd0cc66";
+  usedBySection } from "./formview.js?v=743f851c5c";
+import { load } from "./loading.js?v=743f851c5c";
+import { renderInspector, termHead } from "./inspectorview.js?v=743f851c5c";
+import { LINK_KINDS, slugify, TEXT_FIELDS, Vocabulary } from "./model.js?v=743f851c5c";
+import { addTerm, go, itemHref, pageCtx, pageHash, renderTree, termUrl } from "./nav.js?v=743f851c5c";
+import { entity, moreHtml } from "./page.js?v=743f851c5c";
+import { breadcrumbs, foldSections, moreMenu, plural, renderMessage } from "./parts.js?v=743f851c5c";
+import { essentials, ESSENTIALS_HIDES, remember, setView, slowWay, whatsHidden } from "./prefs.js?v=743f851c5c";
+import { answerChange, answersNote, requestNamed } from "./requestsview.js?v=743f851c5c";
+import { nothingToSave, refreshChanges, saveButtons, savedAt, savedNote, saveStatus, saveThen } from "./saving.js?v=743f851c5c";
 import { B, canWrite, editor, hasOntology, justAdded, langName, moduleOf, moduleTitle, O, pendingAction, S,
-  setAnswers, setState, V } from "./state.js?v=f07fd0cc66";
-import { $, clone, failed, h, notice, plainError, toast } from "./ui.js?v=f07fd0cc66";
+  setAnswers, setState, V } from "./state.js?v=743f851c5c";
+import { $, clone, failed, h, notice, plainError, toast } from "./ui.js?v=743f851c5c";
 import { exampleList, extraTexts, keptSection, matchingNotes, notesSection, otherNotes, picker, SOURCES,
-  usageRules } from "./widgets.js?v=f07fd0cc66";
+  usageRules } from "./widgets.js?v=743f851c5c";
 
 // -- the term form ----------------------------------------------------------------------------------
 
@@ -183,9 +184,9 @@ export function renderForm() {
       ro ? null : assistBox(),
       ro ? null : aiBox(form, "definition"),
       ro ? null : lookupBox(form),
-      ro && !form.quotedFrom.length ? null : field([TITLES.quotedFrom], "Only when the definition has the words of a source. Choose the source, then type the place in it: @en-13698-1, clause 3.1.",
+      ro && !form.quotedFrom.length ? null : field([TITLES.quotedFrom], "Only when the definition has the words of a source. Choose the source, then say where in it.",
         sourceList(form, ro, "quotedFrom"), "quotedFrom"),
-      ro && !form.sources.length ? null : field([TITLES.source, need("sources")], "What the definition is based on: a standard, a contract, a web page. Type a part of its title to find it, or paste an address.",
+      ro && !form.sources.length ? null : field([TITLES.source, need("sources")], SOURCES_HINT,
         sourceList(form, ro), "sources"),
       field([TITLES.otherName, need("synonyms")], "Synonyms, abbreviations or spellings people also use. Press Enter after each.", chips(form, lang, ro), "synonyms"),
       ro ? null : aiBox(form, "synonyms"),
@@ -291,7 +292,6 @@ function essentialsForm(formEl, form, detailsBox) {
 const ADD_FIELDS = [
   { name: "Search-only names", section: "Name and definition", field: "searchNames", rule: "searchNames" },
   { name: "Quoted from", section: "Name and definition", field: "quotedFrom" },
-  { name: "Sources", section: "Name and definition", field: "sources", rule: "sources" },
   { name: "Scope", section: "How to use", field: "scope", whole: true }, { name: "Usage rules", section: "How to use", field: "usage", whole: true },
   { name: "Examples", section: "How to use", field: "examples", whole: true },
   { name: "History note", section: "Notes", field: "history", whole: true }, { name: "Note", section: "Notes", field: "notes", whole: true },
@@ -304,7 +304,8 @@ const ADD_FIELDS = [
 ];
 
 /** The form shows only what the term has: a field or section that is empty, and isn't
- * required, is hidden, and + Add field (with a search) brings back the one you need. */
+ * required, is hidden, and + Add field (with a search) brings back the one you need. Sources always show: a
+ * definition without one is what asks for one. */
 function addFieldMenu(formEl, form, lang, before) {
   const filled = (key) => Object.values(form[key] || {}).some((x) => (Array.isArray(x) ? x.some((y) => String(y).trim()) : String(x || "").trim()));
   const required = (...keys) => keys.some((k) => V.rules[k] && V.rules[k].min);
@@ -317,7 +318,7 @@ function addFieldMenu(formEl, form, lang, before) {
     "Links to other vocabularies": !form.links.length,
   };
   const emptyField = {
-    searchNames: !(form.searchNames[lang] || []).length, quotedFrom: !form.quotedFrom.length, sources: !form.sources.length,
+    searchNames: !(form.searchNames[lang] || []).length, quotedFrom: !form.quotedFrom.length,
     related: !form.related.length, experts: !(form.experts || []).length,
   };
   const sectionOf = (title) => [...formEl.querySelectorAll(":scope > .ed-section")].find((x) => x.querySelector(":scope > h2, :scope > summary > h2")?.textContent === title);
@@ -461,7 +462,7 @@ export async function save() {
   const message = isNew ? `Add term "${name}"`
     : moved ? `Move "${name}" to ${moduleTitle}${what ? ` and change ${what}` : ""}`
     : `Change ${what || "details"} of "${name}"`;
-  const toCheck = editor.toCheck;
+  const toCheck = editor.toCheck, was = isNew ? null : editor.original;
   editor.saving = true;
   editor.saveBtn.disabled = true;
   saveStatus("Saving…");
@@ -479,11 +480,13 @@ export async function save() {
     editor.saving = false;
     await refreshChanges();
     savedAt.set(iriValue, new Date());
-    toast(isNew ? `Added "${name}"${answered ? `, the answer to ${answered.place}` : ""}.` : moved ? `Moved "${name}" to ${moduleTitle}.` : `Saved "${name}".${articlesAfterSave(toCheck)}`);
+    const said = isNew ? `Added "${name}"${answered ? `, the answer to ${answered.place}` : ""}.` : moved ? `Moved "${name}" to ${moduleTitle}.` : `Saved "${name}".${articlesAfterSave(toCheck)}`;
+    toast(said);
     notice("");
     reportChecks(changes.map((c) => c.path));
     if (isNew || moved) go(`term=${encodeURIComponent(id)}`);
     else await openTerm(iriValue);
+    if (S.askSource) load("part").then((x) => x.askForSource(iriValue, form, was, said), () => {});
   } catch (e) {
     editor.saving = false;
     if (e instanceof ConflictError) {

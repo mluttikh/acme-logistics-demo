@@ -1,24 +1,24 @@
 // The Review room: the open proposals, and one proposal's changes to accept or leave out one by one (its logic is in
 // reviewroom.js).
 
-import { sourcesChanged } from "./sourceview.js?v=f07fd0cc66";
-import { articlesLeftOut, articlesReviewLines } from "./articleedit.js?v=f07fd0cc66";
-import { articleChanges } from "./articleview.js?v=f07fd0cc66";
-import { ConflictError } from "./backends.js?v=f07fd0cc66";
-import { proposalEffects } from "./consequences.js?v=f07fd0cc66";
-import { Vocabulary } from "./model.js?v=f07fd0cc66";
-import { pageCtx, pageHash, renderTree } from "./nav.js?v=f07fd0cc66";
-import { Ontology } from "./ontology.js?v=f07fd0cc66";
-import { noTo, QUESTIONS, sayNo } from "./guideanswers.js?v=f07fd0cc66";
-import { entity, pageHtml } from "./page.js?v=f07fd0cc66";
-import { busy, plural, renderMessage } from "./parts.js?v=f07fd0cc66";
-import { answeredIn, dataRequests } from "./requestsview.js?v=f07fd0cc66";
+import { sourcesChanged } from "./sourceview.js?v=743f851c5c";
+import { articlesLeftOut, articlesReviewLines } from "./articleedit.js?v=743f851c5c";
+import { articleChanges } from "./articleview.js?v=743f851c5c";
+import { ConflictError } from "./backends.js?v=743f851c5c";
+import { proposalEffects } from "./consequences.js?v=743f851c5c";
+import { Vocabulary } from "./model.js?v=743f851c5c";
+import { pageCtx, pageHash, renderTree } from "./nav.js?v=743f851c5c";
+import { Ontology } from "./ontology.js?v=743f851c5c";
+import { noTo, QUESTIONS, sayNo } from "./guideanswers.js?v=743f851c5c";
+import { entity, pageHtml } from "./page.js?v=743f851c5c";
+import { busy, plural, renderMessage } from "./parts.js?v=743f851c5c";
+import { answeredIn, dataRequests } from "./requestsview.js?v=743f851c5c";
 import { aboutComment, changesKey, leaveOut, overlaps, proposalChanges, proposalSummary, reviewBody, threads,
-  unreadable, wordDiff } from "./reviewroom.js?v=f07fd0cc66";
-import { B, canWrite, lastHash, O, S, snapshotFiles, testCards, V } from "./state.js?v=f07fd0cc66";
-import { parse } from "./turtle.js?v=f07fd0cc66";
-import { $, day, failed, h, plainError, toast } from "./ui.js?v=f07fd0cc66";
-import { inboxChanged } from "./workspaceview.js?v=f07fd0cc66";
+  unreadable, wordDiff } from "./reviewroom.js?v=743f851c5c";
+import { B, canWrite, lastHash, O, S, snapshotFiles, testCards, V } from "./state.js?v=743f851c5c";
+import { parse } from "./turtle.js?v=743f851c5c";
+import { $, day, failed, h, plainError, toast } from "./ui.js?v=743f851c5c";
+import { inboxChanged } from "./workspaceview.js?v=743f851c5c";
 
 /** What a proposal says no to, or no longer says no to, in words. */
 function guideAnswered({ before, after }) {

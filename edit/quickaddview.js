@@ -1,21 +1,23 @@
 // "Add a term": a short panel beside the page.
 
-import { ConflictError } from "./backends.js?v=f07fd0cc66";
-import { chipList } from "./chips.js?v=f07fd0cc66";
-import { similarNames } from "./duplicates.js?v=f07fd0cc66";
-import { TITLES } from "./fields.js?v=f07fd0cc66";
-import { slugify } from "./model.js?v=f07fd0cc66";
-import { go, mayChange, pageCtx, pageHash, renderTree } from "./nav.js?v=f07fd0cc66";
-import { entity, readyToTry, summaryHtml } from "./page.js?v=f07fd0cc66";
-import { addWords } from "./formhelp.js?v=f07fd0cc66";
-import { busy } from "./parts.js?v=f07fd0cc66";
-import { refreshChanges, savedAt } from "./saving.js?v=f07fd0cc66";
-import { B, canWrite, moduleTitle, O, S, setState, V } from "./state.js?v=f07fd0cc66";
-import { h, plainError, toast } from "./ui.js?v=f07fd0cc66";
-import { picker } from "./widgets.js?v=f07fd0cc66";
+import { ConflictError } from "./backends.js?v=743f851c5c";
+import { chipList } from "./chips.js?v=743f851c5c";
+import { similarNames } from "./duplicates.js?v=743f851c5c";
+import { TITLES } from "./fields.js?v=743f851c5c";
+import { slugify } from "./model.js?v=743f851c5c";
+import { load } from "./loading.js?v=743f851c5c";
+import { go, mayChange, pageCtx, pageHash, renderTree } from "./nav.js?v=743f851c5c";
+import { entity, readyToTry, summaryHtml } from "./page.js?v=743f851c5c";
+import { addWords } from "./formhelp.js?v=743f851c5c";
+import { busy } from "./parts.js?v=743f851c5c";
+import { refreshChanges, savedAt } from "./saving.js?v=743f851c5c";
+import { B, canWrite, moduleTitle, O, S, setState, V } from "./state.js?v=743f851c5c";
+import { SOURCES_HINT, sourceList } from "./sourcelist.js?v=743f851c5c";
+import { h, plainError, toast } from "./ui.js?v=743f851c5c";
+import { picker } from "./widgets.js?v=743f851c5c";
 
-/** "Add a term": a short panel beside the page with the four fields most new terms need (name, definition,
- * broader, other names), the "In short" read-back and the near-duplicate guard. Add term saves it as it
+/** "Add a term": a short panel beside the page with the fields most new terms need (name, definition,
+ * source, broader, other names), the "In short" read-back and the near-duplicate guard. Add term saves it as it
  * is; Add, then add details saves it and opens it. From a Broader or Related picker (onAdded) the new
  * term is linked there, without leaving the form.
  * @param {{module?: string, name?: string, broader?: string[], onAdded?: ((iri: string) => void) | null}} [options] */
@@ -80,7 +82,10 @@ export function quickAdd({ module: moduleId, name = "", broader = [], onAdded = 
       toast(`Added "${label}".`);
       if (openFull) { setState({ justAdded: iriValue }); go(`term=${encodeURIComponent(id)}&edit`); }
       else if (onAdded) onAdded(iriValue);
-      else renderTree();
+      else {
+        renderTree();
+        if (S.askSource) load("part").then((x) => x.askForSource(iriValue, form, null, `Added "${label}".`), () => {});
+      }
     } catch (e) {
       add.disabled = false; add.textContent = "Add term"; addOpen.disabled = false;
       notes.replaceChildren(h("li", { class: "error" }, plainError(e)));
@@ -91,6 +96,8 @@ export function quickAdd({ module: moduleId, name = "", broader = [], onAdded = 
     h("h2", { id: "ed-panel-title" }, `Add a term to ${moduleTitle(moduleId)}`),
     field(TITLES.name, "The preferred name, as people in the domain say it.", nameIn),
     field(TITLES.definition, "One or two sentences: what kind of thing it is, and what makes it different.", defIn),
+    h("div", { class: "ed-field", dataset: { field: "sources" } }, h("span", {}, TITLES.source), h("span", { class: "ed-hint" }, SOURCES_HINT),
+      sourceList(form, false, "sources", { onchange: update })), // no label: a click on its text would press a button
     h("div", { class: "ed-field", dataset: { field: "broader" } }, h("span", {}, "Broader term"),
       h("span", { class: "ed-hint" }, "The more general term it is a kind or part of. Leave empty for a top term."), broaderBox),
     field(TITLES.otherName, "Synonyms or abbreviations. Press Enter after each.", otherIn),

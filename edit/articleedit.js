@@ -19,8 +19,8 @@
 //   renameInDiagrams(text, from, to)         the text with a name in its diagrams changed
 //   articlesLeftOut(list, out, pictures)     {path: text | null}: a proposal without the article changes left out
 //   articlesReviewLines(list, out, reasons, {committed})  the review's lines about them
-import { readRefs } from "./sourcefiles.js?v=f07fd0cc66";
-import { curieOf, readFrontMatter, slugOf, writeFrontMatter } from "./articleindex.js?v=f07fd0cc66";
+import { readRefs } from "./sourcefiles.js?v=743f851c5c";
+import { curieOf, readFrontMatter, slugOf, writeFrontMatter } from "./articleindex.js?v=743f851c5c";
 
 const lineStart = (text, i) => text.lastIndexOf("\n", i - 1) + 1;
 const lineEnd = (text, i) => { const e = text.indexOf("\n", i); return e < 0 ? text.length : e; };
@@ -136,8 +136,8 @@ export function completeSource(text, from, caret, key) {
 export function insertSource(text, end, key, place = "") {
   const ref = `@${key}${place.trim() ? `, ${place.trim()}` : ""}`, read = readRefs(ref);
   if (/[[\]\\\n]/.test(place) || read?.length !== 1 || read[0].place !== place.replace(/\s+/g, " ").trim()) return null;
-  const line = lineStart(text, end), open = text.slice(line, end).lastIndexOf("["), close = text.indexOf("]", end);
-  if (open >= 0 && close >= 0 && readRefs(text.slice(line + open + 1, close))) {
+  const line = lineStart(text, end), before = text.slice(line, end), open = before.lastIndexOf("["), close = text.indexOf("]", end);
+  if (open > before.lastIndexOf("]") && close >= 0 && readRefs(text.slice(line + open + 1, close))) {
     const at = close + 2 + ref.length;
     return { text: `${text.slice(0, close)}; ${ref}${text.slice(close)}`, start: at + 1, end: at + 1 };
   }

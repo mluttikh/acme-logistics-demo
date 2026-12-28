@@ -1,7 +1,10 @@
 @prefix acme: <https://example.org/acme/def/> .
 @prefix adms: <http://www.w3.org/ns/adms#> .
 @prefix admsstatus: <http://purl.org/adms/status/> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 
 acme:euro-pallet
@@ -17,7 +20,19 @@ acme:euro-pallet
     skos:broader acme:pallet ;
     skos:inScheme acme:shipping ;
     adms:status admsstatus:Completed ;
-    skos:note "Licensed makers burn the EPAL mark into the corner blocks; a pallet of the same size without it is not a Euro pallet."@en .
+    skos:note "Licensed makers burn the EPAL mark into the corner blocks; a pallet of the same size without it is not a Euro pallet."@en ;
+    dc:source "EN 13698-1:2003: Pallet production specification - Part 1: Construction specification for 800 mm x 1200 mm flat wooden pallets, CEN, 2003" .
+
+<https://example.org/acme/def/sources/en-13698-1>
+    a dcterms:BibliographicResource,
+        foaf:Document ;
+    dcterms:title "Pallet production specification - Part 1: Construction specification for 800 mm x 1200 mm flat wooden pallets"@en ;
+    rdfs:comment "The size, the wood and the nails of a Euro pallet. The standard costs money, so ask the warehouse team for their copy."@en ;
+    dcterms:bibliographicCitation "EN 13698-1:2003: Pallet production specification - Part 1: Construction specification for 800 mm x 1200 mm flat wooden pallets, CEN, 2003" ;
+    dcterms:date "2003" ;
+    dcterms:identifier "EN 13698-1:2003" ;
+    dcterms:publisher "CEN" ;
+    dcterms:type "standard" .
 
 # Built: articles about it (not in the vocabulary's files)
 <https://example.org/acme/def/euro-pallet> <https://schema.org/subjectOf> <https://mluttikh.github.io/acme-logistics-demo/a/shipping/euro-pallet> .

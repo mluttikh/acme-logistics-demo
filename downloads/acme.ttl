@@ -4,12 +4,17 @@
 @prefix adms: <http://www.w3.org/ns/adms#> .
 @prefix admsstatus: <http://purl.org/adms/status/> .
 @prefix cmns-av: <https://www.omg.org/spec/Commons/AnnotationVocabulary/> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix fabio: <http://purl.org/spar/fabio/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix schema: <https://schema.org/> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix vcard: <http://www.w3.org/2006/vcard/ns#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 acme:ontology
@@ -203,7 +208,8 @@ acme:euro-pallet
     skos:broader acme:pallet ;
     skos:inScheme acme:shipping ;
     adms:status admsstatus:Completed ;
-    skos:note "Licensed makers burn the EPAL mark into the corner blocks; a pallet of the same size without it is not a Euro pallet."@en .
+    skos:note "Licensed makers burn the EPAL mark into the corner blocks; a pallet of the same size without it is not a Euro pallet."@en ;
+    dc:source "EN 13698-1:2003: Pallet production specification - Part 1: Construction specification for 800 mm x 1200 mm flat wooden pallets, CEN, 2003" .
 
 acme:forty-foot-container
     a skos:Concept ;
@@ -760,24 +766,20 @@ acme:shipping-unit
     adms:status admsstatus:Completed .
 
 <https://example.org/acme/def/sources/en-13698-1>
-    a dcterms:BibliographicResource ;
-    dcterms:title "Pallet production specification - Part 1: Construction specification for 800 mm x 1200 mm flat wooden pallets" ;
+    a dcterms:BibliographicResource,
+        foaf:Document ;
+    dcterms:title "Pallet production specification - Part 1: Construction specification for 800 mm x 1200 mm flat wooden pallets"@en ;
+    rdfs:comment "The size, the wood and the nails of a Euro pallet. The standard costs money, so ask the warehouse team for their copy."@en ;
     dcterms:bibliographicCitation "EN 13698-1:2003: Pallet production specification - Part 1: Construction specification for 800 mm x 1200 mm flat wooden pallets, CEN, 2003" ;
     dcterms:date "2003" ;
     dcterms:identifier "EN 13698-1:2003" ;
     dcterms:publisher "CEN" ;
     dcterms:type "standard" .
 
-<https://example.org/acme/def/sources/epal>
-    a dcterms:BibliographicResource ;
-    dcterms:title "European Pallet Association (EPAL)" ;
-    dcterms:bibliographicCitation "European Pallet Association (EPAL), read 27 December 2026" ;
-    dcterms:type "web page" ;
-    schema:url <https://www.epal-pallets.org/> .
-
 <https://example.org/acme/def/sources/iso-6346>
-    a dcterms:BibliographicResource ;
-    dcterms:title "Freight containers - Coding, identification and marking" ;
+    a dcterms:BibliographicResource,
+        foaf:Document ;
+    dcterms:title "Freight containers - Coding, identification and marking"@en ;
     dcterms:bibliographicCitation "ISO 6346:2022: Freight containers - Coding, identification and marking, ISO, 2022" ;
     dcterms:date "2022" ;
     dcterms:identifier "ISO 6346:2022" ;
@@ -786,14 +788,30 @@ acme:shipping-unit
 
 <https://example.org/acme/def/sources/night-shift-venlo>
     a dcterms:BibliographicResource ;
-    dcterms:title "How the night shift puts goods away" ;
+    dcterms:title "How the night shift puts goods away"@en ;
+    dcat:contactPoint [
+        vcard:fn "the warehouse team"
+    ] ;
+    dcterms:accessRights [
+        a dcterms:RightsStatement ;
+        rdfs:label "internal"@en
+    ] ;
     dcterms:bibliographicCitation "How the night shift puts goods away, interview, internal, ask the warehouse team" ;
     dcterms:type "interview" .
 
 <https://example.org/acme/def/sources/sop-dock>
-    a dcterms:BibliographicResource ;
-    dcterms:title "Dock check-in" ;
-    dcterms:bibliographicCitation "Dock check-in, procedure, internal, ask the warehouse team" ;
+    a dcterms:BibliographicResource,
+        foaf:Document ;
+    dcterms:title "Dock check-in"@en ;
+    dcat:contactPoint [
+        vcard:fn "the warehouse team"
+    ] ;
+    dcterms:accessRights [
+        a dcterms:RightsStatement ;
+        rdfs:label "internal"@en
+    ] ;
+    dcterms:bibliographicCitation "Dock check-in, SOP-22, procedure, internal, ask the warehouse team" ;
+    dcterms:identifier "SOP-22" ;
     dcterms:type "procedure" .
 
 acme:stock-keeping-unit
@@ -934,6 +952,16 @@ acmeid:sea
     skos:definition "Transport by ship."@en ;
     adms:status admsstatus:Completed ;
     rdfs:isDefinedBy acme:shipping .
+
+<https://www.epal-pallets.org/>
+    a dcterms:BibliographicResource,
+        foaf:Document ;
+    dcterms:title "European Pallet Association (EPAL)"@en ;
+    rdfs:comment "Who may make and repair Euro pallets, and how to recognise one by its marks."@en ;
+    dcterms:bibliographicCitation "European Pallet Association (EPAL), read 27 December 2026" ;
+    dcterms:type "web page" ;
+    fabio:hasAccessDate "2026-12-27" ;
+    schema:url <https://www.epal-pallets.org/> .
 
 cmns-av:usageNote
     a owl:AnnotationProperty ;

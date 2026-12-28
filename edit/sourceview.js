@@ -2,20 +2,20 @@
 // while a term is open. The lists and pages have what others may see of a source (S.sourceFiles, as shownSource gives it); the
 // form reads the file itself.
 
-import { articleHash, X } from "./articleparts.js?v=f07fd0cc66";
-import { ConflictError } from "./backends.js?v=f07fd0cc66";
-import { load } from "./loading.js?v=f07fd0cc66";
-import { go, hashOfSource, mayChange, pageHash, renderTree } from "./nav.js?v=f07fd0cc66";
-import { closeButton, dialog, helpLink, plural, renderMessage } from "./parts.js?v=f07fd0cc66";
-import { nothingToSave, refreshChanges, saveButtons, saveThen } from "./saving.js?v=f07fd0cc66";
-import { sourceProblems } from "./sourcechecks.js?v=f07fd0cc66";
-import { FITS, GUESSED, KEY, newKey, PEOPLE, readSource, shownSource, UNNAMED, writeSource } from "./sourceedit.js?v=f07fd0cc66";
-import { citation, KINDS, one, replacementFor, shortName, SOURCE_FIELDS, sourceByKey, sourceGenre, sourceRead } from "./sourcefiles.js?v=f07fd0cc66";
-import { fill, lookUp, recognise } from "./sourcelookup.js?v=f07fd0cc66";
-import { sourcesOf } from "./sources.js?v=f07fd0cc66";
-import { B, canWrite, O, S, setState, V } from "./state.js?v=f07fd0cc66";
-import { compareStrings } from "./turtle.js?v=f07fd0cc66";
-import { $, failed, h, toast } from "./ui.js?v=f07fd0cc66";
+import { articleHash, moduleOf, X } from "./articleparts.js?v=743f851c5c";
+import { ConflictError } from "./backends.js?v=743f851c5c";
+import { load } from "./loading.js?v=743f851c5c";
+import { go, hashOfSource, mayChange, pageHash, renderTree } from "./nav.js?v=743f851c5c";
+import { closeButton, dialog, helpLink, plural, renderMessage } from "./parts.js?v=743f851c5c";
+import { nothingToSave, refreshChanges, saveButtons, saveThen } from "./saving.js?v=743f851c5c";
+import { sourceProblems } from "./sourcechecks.js?v=743f851c5c";
+import { findSources, FITS, GUESSED, KEY, newKey, PEOPLE, readSource, shownSource, UNNAMED, writeSource } from "./sourceedit.js?v=743f851c5c";
+import { citation, citationText, KINDS, one, replacementFor, shortName, SOURCE_FIELDS, sourceByKey, sourceGenre, sourceName, sourceRead } from "./sourcefiles.js?v=743f851c5c";
+import { fill, lookUp, recognise } from "./sourcelookup.js?v=743f851c5c";
+import { sourcesFor, sourcesOf } from "./sources.js?v=743f851c5c";
+import { B, canWrite, changed, lastHash, moduleTitle, O, S, setState, V } from "./state.js?v=743f851c5c";
+import { compareStrings } from "./turtle.js?v=743f851c5c";
+import { $, failed, h, toast } from "./ui.js?v=743f851c5c";
 
 const FIELDS = {
   genre: ["Kind, in your own words", "Such as handbook or policy. Leave it empty when the kind above says enough."],
@@ -44,7 +44,7 @@ const FIELDS = {
 const LABELS = { type: "Kind", title: "Title" };
 const ACCESS = [
   ["public", "Everybody", "Readers of the website see everything you fill in here."],
-  ["internal", "Only people in our organisation", "Others see its kind, its title and whom to ask. They don't see the address or the rest."],
+  ["internal", "Only people in our organisation", "Others see its kind, its title, its number and whom to ask. They don't see the address or the rest."],
   ["restricted", "Only a few people", "Others see only “A restricted source”."],
 ];
 
@@ -73,6 +73,31 @@ const count = (s) => {
   return parts.length ? parts.join(" and ") : "nothing names it yet";
 };
 
+/** The sidebar's rows: the sources that the module's terms and articles name, then the others; or the search hits.
+ * @returns {any[]} */
+export function sourceRows(module, query) {
+  const files = S.sourceFiles || [], q = query.trim(), first = canWrite ? { label: "Add the first", href: "#newsource=" } : null;
+  const row = (r) => ({ kind: "source", v: `source:${r.key}`, key: r.key, title: sourceName(r), sub: sourceGenre(r), replaced: !!replacementFor(S, r), changed: changed.has(`sources/${r.key}.md`), depth: 0 });
+  if (q) {
+    const hits = findSources(files, q, 200);
+    return hits.length ? hits.map(row) : [{ note: "No sources found.", action: canWrite ? { label: `Add "${q}"`, href: `#newsource=${encodeURIComponent(q)}` } : null }];
+  }
+  const all = used(), loose = all.filter((s) => !s.key).length;
+  const { mine, others } = sourcesFor(module, files, all, (key, article) => (key ? (V.terms.get(key) || V.groups.get(key) || O.items.get(key))?.module
+    : moduleOf(X.index.articles.find((a) => a.id === article))));
+  return [...(!files.length ? [{ note: "No sources yet.", action: first }] : [{ head: `Used in ${moduleTitle(module)}` }, ...(mine.length ? mine.map(row) : [{ note: "None yet." }])]),
+    ...(others.length ? [{ head: "Other sources" }, ...others.map(row)] : []),
+    ...(loose ? [{ note: `${loose} without a file.`, action: { label: loose === 1 ? "Show it" : "Show them", href: `#sources=${encodeURIComponent(module)}` } }] : [])];
+}
+/** The row of the source that is open, as the sidebar marks it. */
+export const openSourceRow = () => { const m = /^(?:source|replaced)=([^&]+)/.exec(lastHash || ""); return m ? `source:${decodeURIComponent(m[1])}` : null; };
+export function drawSourceRow(r, current) {
+  const cls = [current ? "current" : "", r.changed ? "changed" : ""].join(" ").trim() || null;
+  return h("div", { class: "ed-row", role: "treeitem", "aria-level": "1", "aria-selected": String(current), style: "padding-left: 16px" },
+    h("a", { href: hashOfSource(r.key), class: cls, title: `${r.title} (${r.sub})` }, r.title),
+    r.replaced ? h("span", { class: "ed-stale", title: "A newer source came in its place" }, "replaced") : null);
+}
+
 /** Every source, the most used first, and those that terms and articles name without a file. */
 export function renderSources() {
   renderTree();
@@ -96,7 +121,7 @@ export function renderSources() {
     h("p", { class: "ed-sub" }, "What definitions and articles rest on: standards, books and web pages, but also procedures, meetings and what somebody knows."),
     canWrite ? h("p", {}, h("button", { class: "ed-btn primary", type: "button", onclick: () => go("newsource=") }, "+ New source")) : null,
     own.length + loose.length > 8 ? filter : null,
-    own.length ? box : h("p", { class: "muted" }, "No source has a file of its own yet."),
+    own.length ? box : h("p", { class: "muted" }, loose.length ? "No source has a file of its own yet." : "No sources yet. Start with the standard, contract or web page that most of your definitions come from."),
     loose.length ? [h("h2", {}, "Without a file"),
       h("p", { class: "ed-hint" }, "Terms or articles name these by their address or title. Give one a file when more than one uses it, or when readers should know more about it. What names it now then belongs to it."), looseBox] : null));
 }
@@ -288,7 +313,6 @@ function drawForm({ source, text, sha, isNew, readOnly }) {
   $("#ed-content").replaceChildren(h("form", { class: "ed-form ed-source-form", onsubmit: (e) => { e.preventDefault(); saveThen(save); } },
     h("p", { class: "kind" }, h("a", { href: "#sources" }, "Sources")),
     heading,
-    isNew ? null : h("p", { class: "ed-sub" }, "Name it in an article as ", h("code", {}, `[@${source.key}, page 2]`), ", and on a term as ", h("code", {}, `@${source.key}, page 2`), ", with the place that you mean."),
     hidden ? h("p", { class: "muted" }, "This is what everybody may see of it. Sign in to see the rest.") : null,
     h("section", { class: "ed-section" }, h("h2", {}, "What it is"), lookup,
       field("Kind", guess.type ? "termloom guessed this from the address. Is it right? Then save." : "The one that fits best.", kind, "type"),
@@ -300,6 +324,7 @@ function drawForm({ source, text, sha, isNew, readOnly }) {
       h("h3", {}, "What others see"), preview),
     h("section", { class: "ed-section" }, h("h2", {}, "About it"),
       field("What it is, or why it matters", "Only when the title doesn't say enough. Not required.", h("textarea", { class: "ed-input", rows: 3, name: "body", disabled: readOnly, oninput: (e) => { form.body = e.target.value.trim(); changed(); } }, form.body))),
+    isNew ? null : howToUse(shownSource(source)),
     isNew ? null : h("section", { class: "ed-section" }, h("h2", {}, "What rests on it"), list && replacementFor(S, sourceByKey(S, source.key)) ? h("p", {}, h("a", { href: `#replaced=${encodeURIComponent(source.key)}` }, "Look whether it still holds"), " now that there is a newer source.") : null, list || h("p", { class: "muted" }, "No term or article names it yet.")),
     problems,
     readOnly ? h("p", { class: "muted" }, B ? "You can't change this source here." : "Sign in to change it.")
@@ -308,6 +333,26 @@ function drawForm({ source, text, sha, isNew, readOnly }) {
         isNew ? null : h("button", { class: "ed-btn link danger", type: "button", onclick: () => askDelete(source, sha, uses) }, "Delete source…"))));
   showState();
   if (isNew) (one(data.title) ? kind : lookup?.querySelector("input") || titleBox).focus();
+}
+
+/** A place in a source of this kind, for an example. */
+const PLACES = { law: "article 5", standard: "clause 3.1", document: "section 2", webpage: "section Introduction", dataset: "column weight", software: "file README", system: "screen Orders", ticket: "comment 3", message: "second paragraph",
+  meeting: "point 4", media: "minute 4:30", talk: "slide 12", person: "question 2", other: "" };
+
+/** Where to click to name it, and one example: what you write and what a reader then sees. `record`: as others see it. */
+function howToUse(record) {
+  const type = one(record.data.type), place = PLACES[type] ?? "page 12", closed = one(record.data.access) === "restricted"; // of a restricted one nobody sees the place
+  const row = (name, ...what) => [h("dt", {}, name), h("dd", {}, ...what)];
+  return h("section", { class: "ed-section ed-source-use" }, h("h2", {}, "How to use it", helpLink("Using a source")),
+    h("p", {}, "Let a definition or an article say that it rests on this source:"),
+    h("ul", {},
+      h("li", {}, h("strong", {}, "On a term: "), "edit the term, and choose this source below the definition, at ", h("em", {}, "Source"), " or ", h("em", {}, "Quoted from"), "."),
+      h("li", {}, h("strong", {}, "In an article: "), "click ", h("em", {}, "Source"), " in the toolbar, and choose it there.")),
+    h("p", {}, "Both also ask where in the source a reader has to look. You may leave that empty."),
+    h("div", { class: "ed-source-example" },
+      h("p", {}, h("strong", {}, "Example. "), place ? ["Suppose you fill in ", h("em", {}, place), " as the place:"] : "In an article:"),
+      h("dl", {}, row("The text of the article gets", h("code", {}, `[@${record.key}${place && `, ${place}`}]`)),
+        row("A reader sees in the footnote", citationText(record) + (place && !closed ? `, ${place}` : "")))));
 }
 
 /** Delete a source, after asking. One that is named stays: the names would lead nowhere. */
