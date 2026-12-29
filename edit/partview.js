@@ -1,19 +1,19 @@
 // One part of a term's page, edited in place from Read mode (pageview.js): its fields, with Save and Cancel beside them.
 
-import { ConflictError } from "./backends.js?v=b1e155af0d";
-import { reportChecks } from "./checking.js?v=b1e155af0d";
-import { chips } from "./chips.js?v=b1e155af0d";
-import { TITLES } from "./fields.js?v=b1e155af0d";
-import { markDirty, oldNameBox, savedForm } from "./formview.js?v=b1e155af0d";
-import { Vocabulary } from "./model.js?v=b1e155af0d";
-import { inForm, pageHash } from "./nav.js?v=b1e155af0d";
-import { renderPage } from "./pageview.js?v=b1e155af0d";
-import { refreshChanges, savedAt, savedNote, saveFirst, saveStatus } from "./saving.js?v=b1e155af0d";
-import { asksForSource } from "./sourceedit.js?v=b1e155af0d";
-import { SOURCES_HINT, sourceList } from "./sourcelist.js?v=b1e155af0d";
-import { B, editor, isDirty, S, setState, V } from "./state.js?v=b1e155af0d";
-import { $, clone, failed, h, notice, toast } from "./ui.js?v=b1e155af0d";
-import { exampleList, usageRules } from "./widgets.js?v=b1e155af0d";
+import { ConflictError } from "./backends.js?v=4c94aac974";
+import { reportChecks } from "./checking.js?v=4c94aac974";
+import { chips } from "./chips.js?v=4c94aac974";
+import { TITLES } from "./fields.js?v=4c94aac974";
+import { markDirty, oldNameBox, savedForm } from "./formview.js?v=4c94aac974";
+import { Vocabulary } from "./model.js?v=4c94aac974";
+import { inForm, pageHash } from "./nav.js?v=4c94aac974";
+import { renderPage } from "./pageview.js?v=4c94aac974";
+import { refreshChanges, savedAt, savedNote, saveFirst, saveStatus } from "./saving.js?v=4c94aac974";
+import { asksForSource } from "./sourceedit.js?v=4c94aac974";
+import { SOURCES_HINT, sourceList } from "./sourcelist.js?v=4c94aac974";
+import { B, editor, isDirty, S, setState, V } from "./state.js?v=4c94aac974";
+import { $, clone, failed, h, notice, toast } from "./ui.js?v=4c94aac974";
+import { exampleList, usageRules } from "./widgets.js?v=4c94aac974";
 
 /** The fields of each part, by its name (PAGE_PARTS in pageview.js). */
 const FIELDS_OF = {

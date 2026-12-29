@@ -1,18 +1,18 @@
 // The Workspace: the Inbox (inbox.js) in fixed sections, what else waits for a decision, the checks' findings as
 // Suggestions, and Your work beside them.
 
-import { articleTodo, staleKnown } from "./articleparts.js?v=b1e155af0d";
-import { currentRows, loadRules, projectChecks } from "./checking.js?v=b1e155af0d";
-import { queues } from "./facets.js?v=b1e155af0d";
-import { drawSavedViews } from "./facetsview.js?v=b1e155af0d";
-import { isSuggestion } from "./backends.js?v=b1e155af0d";
-import { asksCount, inboxItems, notInInbox, stillOpen } from "./inbox.js?v=b1e155af0d";
-import { load } from "./loading.js?v=b1e155af0d";
-import { facetHash, pageHash, renderTree, newModule } from "./nav.js?v=b1e155af0d";
-import { cantCheck, helpLink, whyLink } from "./parts.js?v=b1e155af0d";
-import { recentlyOpened, recentName, viewSwitch } from "./prefs.js?v=b1e155af0d";
-import { aimOf, B, canAddModule, checksRun, feedback, feedbackAll, lastHash, moduleTitle, O, S, setState, V, what } from "./state.js?v=b1e155af0d";
-import { $, day, h, toast } from "./ui.js?v=b1e155af0d";
+import { articleTodo, staleKnown } from "./articleparts.js?v=4c94aac974";
+import { currentRows, loadRules, projectChecks } from "./checking.js?v=4c94aac974";
+import { queues } from "./facets.js?v=4c94aac974";
+import { drawSavedViews } from "./facetsview.js?v=4c94aac974";
+import { isSuggestion } from "./backends.js?v=4c94aac974";
+import { asksCount, inboxItems, notInInbox, stillOpen } from "./inbox.js?v=4c94aac974";
+import { load } from "./loading.js?v=4c94aac974";
+import { facetHash, pageHash, renderTree, newModule } from "./nav.js?v=4c94aac974";
+import { cantCheck, helpLink, whyLink } from "./parts.js?v=4c94aac974";
+import { recentlyOpened, recentName, viewSwitch } from "./prefs.js?v=4c94aac974";
+import { aimOf, B, canAddModule, checksRun, feedback, feedbackAll, lastHash, moduleTitle, O, S, setState, V, what } from "./state.js?v=4c94aac974";
+import { $, day, h, toast } from "./ui.js?v=4c94aac974";
 
 /** On the Workspace: the terms and classes opened last, if any. */
 function recentSection() {
@@ -36,7 +36,7 @@ function drawTodo(todo, byRule, saved, at) {
       h("span", { class: "ed-queue-n" }, q.count.toLocaleString("en")), h("span", {}, h("strong", {}, q.title), h("small", { class: "muted" }, q.hint)));
     todo.removeAttribute("aria-busy");
     todo.replaceChildren(...qs.filter((q) => q.count || ["errors", "definitions"].includes(q.id)).map(card), ...articleTodo(),
-      ...(issues === null ? [cantCheck("The problems", "termloom validate")] : []));
+      ...(issues === null ? [cantCheck("The problems", "termloom check")] : []));
     byRule.replaceChildren(rq.length ? h("details", { class: "ed-rules" }, h("summary", {}, `Problems, by kind (${rq.length})`),
       h("ul", {}, rq.map((q) => h("li", {}, h("a", { href: "#" + facetHash({ title: q.title, filters: q.filters }) }, q.title),
         h("small", { class: "muted" }, ` · ${q.count} · ${q.severity} · ${q.hint}`), whyLink(q.filters.rule?.[0]))))) : "");
@@ -194,7 +194,7 @@ export async function drawInbox(box, at) {
 
 /** "Also waiting for a decision": the open suggestions and pull requests that aren't in the Inbox, longest first,
  * with how many working days each has waited; those over review.waiting_days stand out (they are escalated:
- * termloom waiting). */
+ * termloom github waiting). */
 let waitingList = null; // the backend's answer, read once per session
 export function drawWaiting(box) {
   if (!B || !B.waiting) return;

@@ -1,7 +1,7 @@
 // Articles: Markdown pages about the vocabulary's terms (the articles/ folder; reports/Articles design.html), with
 // pictures, formulas, diagrams, callouts and footnotes. A Turtle file never changes because of an article: the front
 // matter says what an article is `about`, and [[wikilinks]] link terms in its text. Pure, without the DOM, like
-// checks.js: the editor's preview, `termloom validate`, the website and termloom mcp use these same functions, so
+// checks.js: the editor's preview, `termloom check`, the website and termloom ai serve use these same functions, so
 // they can't show different HTML or find different problems.
 // What needs no Markdown (front matter, names, links and addresses) is in articleindex.js: the editor loads that at the
 // start, and this file, with Markdown and formulas, when it shows an article (loading.js).
@@ -18,7 +18,7 @@
 //   draftArticle(V, O, index, path, text, assets)  {article, issues, index} of a text being written; changes nothing
 //   diagramNames(text), queryNames(text)   the names in a Mermaid diagram, and the columns and tables in a query, that
 //                                          may be old: only one that Git knows (opts.former) is reported
-//   checkProjectArticles(payload)          for `termloom validate` (articles.py): loads the project, then the above
+//   checkProjectArticles(payload)          for `termloom check` (articles.py): loads the project, then the above
 //
 // Safety: articles come from pull requests and are served from the same origin as the editor, which keeps a GitHub
 // token in sessionStorage. So the HTML is safe by construction: no raw HTML (markdown-it's html: false), links only
@@ -27,16 +27,16 @@
 
 import { articleId, articleKey, cmp, curieOf, decode, dirOf, folderOf, isArticlePath, joinPath, KEYS,
   kindOf, lookups, LOOKUPS, namedEntity, nameKey, nameOf, names, NO_MATCH, PICTURE_WARN, PICTURES, readFrontMatter,
-  resolveLink, shownName, slugOf, slugPart, splitLink, stem } from "./articleindex.js?v=b1e155af0d";
-import { katex } from "./katex.js?v=b1e155af0d";
-import { embedded, fillLive, liveHtml, livePart, partsOf } from "./live.js?v=b1e155af0d";
-import { markdownit } from "./markdownit.js?v=b1e155af0d";
-import { mdfootnote } from "./mdfootnote.js?v=b1e155af0d";
-import { mentionsIn } from "./mentions.js?v=b1e155af0d";
-import { Vocabulary } from "./model.js?v=b1e155af0d";
-import { Ontology } from "./ontology.js?v=b1e155af0d";
-import { citation, citationText, readRefs, replacementFor, shortName, sourceBase, sourceByKey, sourceRead } from "./sourcefiles.js?v=b1e155af0d";
-import { injection } from "./usage.js?v=b1e155af0d";
+  resolveLink, shownName, slugOf, slugPart, splitLink, stem } from "./articleindex.js?v=4c94aac974";
+import { katex } from "./katex.js?v=4c94aac974";
+import { embedded, fillLive, liveHtml, livePart, partsOf } from "./live.js?v=4c94aac974";
+import { markdownit } from "./markdownit.js?v=4c94aac974";
+import { mdfootnote } from "./mdfootnote.js?v=4c94aac974";
+import { mentionsIn } from "./mentions.js?v=4c94aac974";
+import { Vocabulary } from "./model.js?v=4c94aac974";
+import { Ontology } from "./ontology.js?v=4c94aac974";
+import { citation, citationText, readRefs, replacementFor, shortName, sourceBase, sourceByKey, sourceRead } from "./sourcefiles.js?v=4c94aac974";
+import { injection } from "./usage.js?v=4c94aac974";
 
 const ERROR = "error", WARNING = "warning", INFO = "info";
 const ORDER = { error: 0, warning: 1, info: 2 };
@@ -1039,9 +1039,9 @@ export function articleText(V, O, index, id, text, { links = false } = {}) {
   return { title: article.title, text: heading + textOut + "\n" };
 }
 
-// -- for termloom validate (engine.py) -----------------------------------------------------------------------------
+// -- for termloom check (engine.py) -----------------------------------------------------------------------------
 
-/** The articles' problems for `termloom validate`: the project loaded as the site loads it (settings, Turtle files,
+/** The articles' problems for `termloom check`: the project loaded as the site loads it (settings, Turtle files,
  * external ontologies), then indexArticles and checkArticles. articles: {path: {text, data?, yamlError?}}; assets:
  * {path: {size, text? (SVG)}}. Returns {issues, unreadable (Turtle files the parser can't read), articles (the index,
  * without problems)}. */

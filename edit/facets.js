@@ -5,9 +5,9 @@
 // Counting follows faceted search: the counts of a facet's values are those of the rows that pass every
 // other facet's filter, so choosing a second value of the same facet adds to what is shown.
 
-import { rank } from "./find.js?v=b1e155af0d";
-import { AI_CHECKS } from "./aiready.js?v=b1e155af0d";
-import { SOURCE_LISTS } from "./model.js?v=b1e155af0d";
+import { rank } from "./find.js?v=4c94aac974";
+import { AI_CHECKS } from "./aiready.js?v=4c94aac974";
+import { SOURCE_LISTS } from "./model.js?v=4c94aac974";
 
 /** The facets, in the order the table shows them. `values` lists the values in a fixed order, if any. */
 export const FACETS = [

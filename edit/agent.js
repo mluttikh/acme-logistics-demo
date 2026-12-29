@@ -1,4 +1,4 @@
-// What termloom's MCP server (termloom mcp) asks of the project, beside the website's own pages: finding
+// What termloom's MCP server (termloom ai serve) asks of the project, beside the website's own pages: finding
 // entities by what someone types, and what each one is connected to. The answers are about the same
 // entities, with the same names, as the website's pages and its <page>.json (sitepages.js, page.js).
 //
@@ -6,7 +6,7 @@
 //   neighbours(d)                                          [{relation, key}] of one entity page (page.js entity)
 //
 // Pure.
-import { rank, reason } from "./find.js?v=b1e155af0d";
+import { rank, reason } from "./find.js?v=4c94aac974";
 
 /** The kinds an agent asks for, and the kinds of entity each covers. */
 export const KINDS = {

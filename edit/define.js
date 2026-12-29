@@ -4,7 +4,8 @@
 // apart from the others of that kind, without using the name being defined.
 //
 // Pure functions over the model (no DOM): the editor shows what they find under the definition field.
-import { nameOf } from "./page.js?v=b1e155af0d";
+import { nameOf } from "./page.js?v=4c94aac974";
+import { isCircular } from "./writing.js?v=4c94aac974";
 
 /** Words a definition may start with before its genus, per language. */
 const ARTICLES = {
@@ -40,16 +41,26 @@ function opening(definition, lang) {
   return ts.slice(i, i + MAX_GENUS_WORDS);
 }
 
+const PHRASE_ENDS = new Set("that which who whom whose where when in on at of for from to by with without about between and or as is are was".split(" "));
+/** What an English definition says that it is, without the rest: "written instruction" of "A written instruction of a doctor". */
+export function headPhrase(definition, lang) {
+  if ((lang || "").split("-")[0] !== "en") return [];
+  const words = opening(definition.split(/[,;:.(]/)[0], lang), end = words.findIndex((w) => PHRASE_ENDS.has(w));
+  return end < 0 ? words : words.slice(0, end);
+}
+
 /** "an" before it? By its sound, roughly: an hour, an apple, but a unit, a one-way trip. */
 const an = (word) => /^(hour|honest|honou?r|heir)/i.test(word) || (/^[aeiou]/i.test(word) && !/^(uni|use|usu|uti|ure|uro|eu|one|once)/i.test(word));
 
 /** What a definition could start with: its nearest broader one, as "A shipping unit that ". */
 export function startFor(V, O, parent, lang) {
   if (!parent) return "";
-  let name = nameOf(V, O, parent, lang);
+  const other = O.external?.get(parent), l = (lang || "").split("-")[0];
+  if (other && l !== "en") return ""; // their names are English
+  let name = other?.begin ?? nameOf(V, O, parent, lang);
   if (!name) return "";
   if (/^\p{Lu}\p{Ll}/u.test(name)) name = name[0].toLowerCase() + name.slice(1); // "Shipping unit", not "GPS unit"
-  const l = (lang || "").split("-")[0];
+  if (other) name = name.replace(/\b\p{Lu}(?=\p{Ll})/gu, (c) => c.toLowerCase()); // "Material Artifact": others write every word so
   if (l === "en") return `${an(name) ? "An" : "A"} ${name} that `;
   if (l === "nl") return `Een ${name} die `;
   return "";
@@ -101,11 +112,10 @@ export function definitionHelp(V, O, { key = "", kind, lang = V.s.defaultLanguag
   const notes = [];
   const text = tokens(definition);
 
-  // Circular: the definition uses the name it defines.
-  const own = [label, ...synonyms].map((x) => tokens(x)).filter((ws) => ws.length);
-  const used = own.find((ws) => mentions(text, ws));
+  // Circular: the definition uses the name it defines. The same rule as the check circular-definition, for the synonyms too.
+  const used = [label, ...synonyms].find((x) => isCircular(x, definition));
   if (used) {
-    notes.push({ level: "warning", text: `It uses the name it defines ("${used.join(" ")}"). If it explains the name with itself, say it in other words.` });
+    notes.push({ level: "warning", text: `It uses the name it defines ("${used.toLowerCase()}"). If it explains the name with itself, say it in other words.` });
   }
 
   // What is below this one can't be what it is a kind of: "The company or the brand that ..." of Train operator.

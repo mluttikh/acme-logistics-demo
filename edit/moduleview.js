@@ -1,18 +1,18 @@
 // A module's page: what to do next, its guidance and groups, its aim, the row of views above it; and making a new module.
 
-import { blobSha, moduleRequest } from "./backends.js?v=b1e155af0d";
-import { projectChecks, reportChecks } from "./checking.js?v=b1e155af0d";
-import { slugify } from "./model.js?v=b1e155af0d";
-import { moduleHead } from "./modulehead.js?v=b1e155af0d";
-import { guideSection } from "./guideview.js?v=b1e155af0d";
-import { facetHash, mayChange, renderTree } from "./nav.js?v=b1e155af0d";
-import { busy, cantCheck } from "./parts.js?v=b1e155af0d";
-import { patternSection } from "./patternsview.js?v=b1e155af0d";
-import { refreshChanges, saveFirst } from "./saving.js?v=b1e155af0d";
-import { sheetSection } from "./sheetview.js?v=b1e155af0d";
-import { aimOf, B, canWrite, isDirty, lastHash, moduleOf, moduleTitle, O, S, setState, V } from "./state.js?v=b1e155af0d";
-import { $, failed, h, plainError, toast } from "./ui.js?v=b1e155af0d";
-import { injection, length, LIMITS } from "./usage.js?v=b1e155af0d";
+import { blobSha, moduleRequest } from "./backends.js?v=4c94aac974";
+import { projectChecks, reportChecks } from "./checking.js?v=4c94aac974";
+import { slugify } from "./model.js?v=4c94aac974";
+import { moduleHead } from "./modulehead.js?v=4c94aac974";
+import { guideSection } from "./guideview.js?v=4c94aac974";
+import { facetHash, mayChange, renderTree } from "./nav.js?v=4c94aac974";
+import { busy, cantCheck } from "./parts.js?v=4c94aac974";
+import { patternSection } from "./patternsview.js?v=4c94aac974";
+import { refreshChanges, saveFirst } from "./saving.js?v=4c94aac974";
+import { sheetSection } from "./sheetview.js?v=4c94aac974";
+import { aimOf, B, canWrite, isDirty, lastHash, moduleOf, moduleTitle, O, S, setState, V } from "./state.js?v=4c94aac974";
+import { $, failed, h, plainError, toast } from "./ui.js?v=4c94aac974";
+import { injection, length, LIMITS } from "./usage.js?v=4c94aac974";
 
 /** A module's readiness for data and AI: its score, and per check how many miss it, each a link to Find
  * and filter showing them. */
@@ -31,7 +31,7 @@ function aiReadinessSection(id, ai) {
       return h("li", { class: n ? "todo" : "ok" }, h("span", { class: "mark", "aria-hidden": "true" }, n ? "✗" : "✓"), c.text,
         n ? h("span", { class: "muted small" }, " · ", ...(c.module ? [m.items[c.key].join("; ")] : [link(c.key, n, c.gap), ` ${c.gap}`])) : null);
     })),
-    h("p", { class: "small muted" }, "The checks and the minimum score are set in ontology.yaml (readiness.ai). termloom readiness --ai shows the same."));
+    h("p", { class: "small muted" }, "The checks and the minimum score are set in ontology.yaml (readiness.ai). termloom guide --ai shows the same."));
 }
 
 /** A module's page: what to do next (the guide), its aim, its guidance and its groups. */
@@ -71,7 +71,7 @@ export function renderModule(id) {
   const hereAi = lastHash;
   projectChecks().then((result) => {
     if (lastHash !== hereAi || !aiBox.isConnected) return;
-    aiBox.replaceWith(result && result.ai ? aiReadinessSection(id, result.ai) : cantCheck("Readiness for data and AI", "termloom readiness --ai"));
+    aiBox.replaceWith(result && result.ai ? aiReadinessSection(id, result.ai) : cantCheck("Readiness for data and AI", "termloom guide --ai"));
   });
   parts.push(sheetSection(id), patternSection(id));
   parts.splice(2, 0, guidanceSection(id));
@@ -135,7 +135,7 @@ let questionsLoaded = false;
 /**
  * New module… (the last card under Modules in the Workspace, and the palette). A module is the project's
  * structure, which its maintainers look after (ontology.yaml): on this computer the editor makes it as
- * `termloom add-module` does (editing.py add_module); on the published editor, whose modules come from the
+ * `termloom add module` does (editing.py add_module); on the published editor, whose modules come from the
  * build, it opens a request to the maintainers as a GitHub issue, with the command to run (backends.js
  * moduleRequest).
  */
@@ -213,7 +213,7 @@ export function newModuleDialog() {
   const cancel = () => h("button", { class: "ed-btn link", type: "button", onclick: () => panel.close() }, "Cancel");
   const first = h("div", {},
     h("p", { class: "ed-hint" }, local
-      ? "A module is an area of the vocabulary, with its own folder and steward. It is added to ontology.yaml, as termloom add-module does."
+      ? "A module is an area of the vocabulary, with its own folder and steward. It is added to ontology.yaml, as termloom add module does."
       : "Modules are set up by the vocabulary's maintainers. Fill this in, and send it to them as a GitHub issue."),
     field("Name", "As people in the domain call this area.", nameIn),
     field("Identifier", "", idIn, address),

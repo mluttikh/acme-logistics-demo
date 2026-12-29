@@ -1,14 +1,14 @@
 // The class-expression builder: a rule or full definition in words or as text (expressions.js), and the checks on
 // data (shapes.js) and inherited rules beside it.
 
-import { ExpressionError, expressionWords, facetDatatype, onlyAlone } from "./expressions.js?v=b1e155af0d";
-import { markDirty } from "./formview.js?v=b1e155af0d";
-import { SEVERITIES } from "./shapes.js?v=b1e155af0d";
-import { editor, O, S, SHP } from "./state.js?v=b1e155af0d";
-import { NS } from "./turtle.js?v=b1e155af0d";
-import { h, markActive, toast } from "./ui.js?v=b1e155af0d";
-import { picker, SOURCES } from "./widgets.js?v=b1e155af0d";
-import { an } from "./fields.js?v=b1e155af0d";
+import { ExpressionError, expressionWords, facetDatatype, onlyAlone } from "./expressions.js?v=4c94aac974";
+import { markDirty } from "./formview.js?v=4c94aac974";
+import { SEVERITIES } from "./shapes.js?v=4c94aac974";
+import { editor, O, S, SHP } from "./state.js?v=4c94aac974";
+import { NS } from "./turtle.js?v=4c94aac974";
+import { h, markActive, toast } from "./ui.js?v=4c94aac974";
+import { picker, SOURCES } from "./widgets.js?v=4c94aac974";
+import { an } from "./fields.js?v=4c94aac974";
 
 const HOW = { some: "at least one", only: "only", exactly: "exactly", min: "at least", max: "at most" };
 

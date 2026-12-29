@@ -1,39 +1,57 @@
 // The ontology's screens: a module's classes and properties, their connections and map, and the form of a class,
 // property or individual.
 
-import { ConflictError } from "./backends.js?v=b1e155af0d";
-import { askRename } from "./bulkview.js?v=b1e155af0d";
-import { dataVerdict, reportChecks } from "./checking.js?v=b1e155af0d";
-import { chips } from "./chips.js?v=b1e155af0d";
-import { consequences } from "./consequences.js?v=b1e155af0d";
-import { facetDatatype } from "./expressions.js?v=b1e155af0d";
-import { checksSection, expressionBox, facetRows, inheritedRules, newRule } from "./expressionview.js?v=b1e155af0d";
-import { readView } from "./facets.js?v=b1e155af0d";
-import { pictureSaving, saveViewDialog } from "./facetsview.js?v=b1e155af0d";
-import { an, TITLES } from "./fields.js?v=b1e155af0d";
-import { addHelp } from "./formhelp.js?v=b1e155af0d";
+import { ConflictError } from "./backends.js?v=4c94aac974";
+import { askRename } from "./bulkview.js?v=4c94aac974";
+import { dataVerdict, reportChecks } from "./checking.js?v=4c94aac974";
+import { chips } from "./chips.js?v=4c94aac974";
+import { consequences } from "./consequences.js?v=4c94aac974";
+import { facetDatatype } from "./expressions.js?v=4c94aac974";
+import { checksSection, expressionBox, facetRows, inheritedRules, newRule } from "./expressionview.js?v=4c94aac974";
+import { readView } from "./facets.js?v=4c94aac974";
+import { pictureSaving, saveViewDialog } from "./facetsview.js?v=4c94aac974";
+import { an, TITLES } from "./fields.js?v=4c94aac974";
+import { addHelp } from "./formhelp.js?v=4c94aac974";
 import { articlesAfterSave, assistBox, discard, effectsBox, HOW_MANY, howManyField, liveSummary, markDirty, trackVisits, updateFormState,
-  usedBySection } from "./formview.js?v=b1e155af0d";
-import { changedFields, renderInspector, statusMark } from "./inspectorview.js?v=b1e155af0d";
-import { kindOf } from "./lens.js?v=b1e155af0d";
-import { lensView } from "./lensview.js?v=b1e155af0d";
-import { mapTree } from "./map.js?v=b1e155af0d";
-import { mapView } from "./mapview.js?v=b1e155af0d";
-import { slugify } from "./model.js?v=b1e155af0d";
-import { moduleHead } from "./modulehead.js?v=b1e155af0d";
-import { go, itemHref, pageCtx, pageHash, readLink, renderTree } from "./nav.js?v=b1e155af0d";
-import { CHARACTERISTICS, classId, classIndex, KIND_NAMES, propertyId } from "./ontology.js?v=b1e155af0d";
-import { PAGE_KINDS } from "./page.js?v=b1e155af0d";
-import { breadcrumbs, copyLink, foldSections, kindLine, moreMenu, plural, renderMessage } from "./parts.js?v=b1e155af0d";
-import { remember, slowWay } from "./prefs.js?v=b1e155af0d";
+  usedBySection } from "./formview.js?v=4c94aac974";
+import { changedFields, renderInspector, statusMark } from "./inspectorview.js?v=4c94aac974";
+import { kindOf } from "./lens.js?v=4c94aac974";
+import { lensView } from "./lensview.js?v=4c94aac974";
+import { mapTree } from "./map.js?v=4c94aac974";
+import { mapView } from "./mapview.js?v=4c94aac974";
+import { slugify } from "./model.js?v=4c94aac974";
+import { moduleHead } from "./modulehead.js?v=4c94aac974";
+import { go, itemHref, pageCtx, pageHash, readLink, renderTree } from "./nav.js?v=4c94aac974";
+import { CHARACTERISTICS, classId, classIndex, KIND_NAMES, propertyId } from "./ontology.js?v=4c94aac974";
+import { PAGE_KINDS } from "./page.js?v=4c94aac974";
+import { breadcrumbs, copyLink, foldSections, kindLine, moreMenu, plural, renderMessage } from "./parts.js?v=4c94aac974";
+import { placeHelp } from "./placeview.js?v=4c94aac974";
+import { remember, slowWay } from "./prefs.js?v=4c94aac974";
 import { changesNow, nothingToSave, refreshChanges, removedOf, saveButtons, savedAt, savedNote, saveFirst, saveStatus,
-  saveThen } from "./saving.js?v=b1e155af0d";
-import { sourceList } from "./sourcelist.js?v=b1e155af0d";
+  saveThen } from "./saving.js?v=4c94aac974";
+import { sourceList } from "./sourcelist.js?v=4c94aac974";
 import { B, canWrite, changed, editor, langName, moduleOf, moduleTitle, O, S, setState, SHP, snapshotFiles, V, views,
-  what } from "./state.js?v=b1e155af0d";
-import { NS } from "./turtle.js?v=b1e155af0d";
-import { $, clone, failed, h, notice, plainError, toast } from "./ui.js?v=b1e155af0d";
-import { picker, SOURCES } from "./widgets.js?v=b1e155af0d";
+  what } from "./state.js?v=4c94aac974";
+import { NS } from "./turtle.js?v=4c94aac974";
+import { $, clone, failed, h, notice, plainError, toast } from "./ui.js?v=4c94aac974";
+import { picker, SOURCES } from "./widgets.js?v=4c94aac974";
+
+const saying = (text, kind = "say") => h("li", { role: "presentation", class: `ed-suggest-${kind}` }, text);
+
+/** The class that a class is a kind of: as `class`, and with a foundation (termloom external foundation) where to start in it. */
+const SUPERCLASS = {
+  ...SOURCES.class,
+  starts: () => (O.starts || []).flatMap(([, list]) => list),
+  startRows: (option) => [saying("Type to search all classes, or start from one of these. Not sure? Leave it empty."),
+    ...O.starts.flatMap(([title, list]) => [saying(title, "group"), ...list.map(option)])],
+  nothing: (typed) => saying(`Nothing found for “${typed}”. Try a more general word, or leave it out: a class doesn't need a place.`),
+  // Under a chosen class of the foundation: its formal definition, and its way up.
+  explain: (i) => {
+    if (!O.starts?.length || O.items.has(i) || !O.external.has(i)) return null;
+    const { definition } = O.external.get(i), up = O.wayUp(i).map((k) => O.name(k));
+    return h("p", { class: "ed-hint ed-chosen" }, h("strong", {}, O.name(i)), definition ? `: ${definition}` : "", up.length ? h("span", {}, `A kind of ${up.join(" → ")}`) : null);
+  },
+};
 
 /** What a class's, property's or individual's folded sections hold (foldSections). */
 function itemSummaries(form, others) {
@@ -243,9 +261,16 @@ export function renderItemForm() {
       remove: () => { form.defined.splice(k, 1); drawDefined(); markDirty(); } })));
     drawDefined();
     const inherited = inheritedRules(form.iri);
+    const superclasses = picker(form, "superclasses", { ro, source: SUPERCLASS });
+    const place = ro ? null : placeHelp(form, (k) => {
+      if (!form.superclasses.includes(k)) form.superclasses.push(k);
+      superclasses.redraw();
+      markDirty();
+    });
     sections.push(h("section", { class: "ed-section" }, h("h2", {}, "Place among the classes"),
       moduleField,
-      field(TITLES.superclass, "Broader classes: every member of this class is also a member of these.", picker(form, "superclasses", { ro, source: SOURCES.class }), "superclasses"),
+      field(TITLES.superclass, "Broader classes: every member of this class is also a member of these.", superclasses, "superclasses"),
+      place,
       field(TITLES.equivalentClass, "Classes with exactly the same members, for example the same class in another ontology.", picker(form, "equivalent", { ro, source: SOURCES.class }), "equivalent"),
       field(TITLES.disjointClass, "Classes that can't share a member with this one: nothing is both.", picker(form, "disjoint", { ro, source: SOURCES.class }), "disjoint"),
       disjointGroups(form.iri),

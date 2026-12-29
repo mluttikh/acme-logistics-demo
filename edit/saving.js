@@ -1,14 +1,14 @@
 // Saving, and what you changed: the save state of the open form, your changes compared with the official version, and
 // saving many files at once.
 
-import { blobSha, ConflictError } from "./backends.js?v=b1e155af0d";
-import { reportChecks, statusChecks } from "./checking.js?v=b1e155af0d";
-import { beforeModel, changesBetween } from "./compare.js?v=b1e155af0d";
-import { renderTree, route, showChanges } from "./nav.js?v=b1e155af0d";
-import { DOCS, HELP } from "./parts.js?v=b1e155af0d";
-import { B, changed, editor, guideFiles, isDirty, O, S, setGuideFile, setState, splitSave, V, views, what } from "./state.js?v=b1e155af0d";
-import { isGuidePath } from "./guideanswers.js?v=b1e155af0d";
-import { $, failed, h, notice, toast } from "./ui.js?v=b1e155af0d";
+import { blobSha, ConflictError } from "./backends.js?v=4c94aac974";
+import { reportChecks, statusChecks } from "./checking.js?v=4c94aac974";
+import { beforeModel, changesBetween } from "./compare.js?v=4c94aac974";
+import { renderTree, route, showChanges } from "./nav.js?v=4c94aac974";
+import { DOCS, HELP } from "./parts.js?v=4c94aac974";
+import { B, changed, editor, guideFiles, isDirty, O, S, setGuideFile, setState, splitSave, V, views, what } from "./state.js?v=4c94aac974";
+import { isGuidePath } from "./guideanswers.js?v=4c94aac974";
+import { $, failed, h, notice, toast } from "./ui.js?v=4c94aac974";
 
 const changedPaths = () => (B ? [...changed.keys()].filter((p) => p.endsWith(".ttl")).sort() : []);
 let beforeCache = null;
@@ -67,11 +67,11 @@ export function versionState(form, path) {
   const local = B && B.kind === "local";
   if (now) {
     const what = now === "added" ? "New" : "Changed";
-    if (local) return [now === "added" ? "added" : "changed", `${what}, not committed`, "Saved in the project's files on this computer; commit and push them with Git to publish them."];
+    if (local) return [now === "added" ? "added" : "changed", `${what}, not committed`, "Saved in the project's files on this computer. Propose it with Changes."];
     if (B.pull) return ["proposal", `${what} · in review`, `Part of your proposal #${B.pull.number}, which waits for a maintainer. The website shows the published version until it is accepted.`];
     return [now === "added" ? "added" : "changed", `${what} in your changes`, "Saved in your changes, which nobody sees until you submit them. The website shows the published version."];
   }
-  return ["", local ? "As committed" : "Published", local ? "As in the project's last Git commit." : "As on the website."];
+  return ["", local ? "As committed" : "Published", local ? "As in the last version in Git." : "As on the website."];
 }
 
 /** Where your changes are, in words: the published version, a draft, or in review. No branch names. */
@@ -86,7 +86,7 @@ export function renderState() {
   let text, title;
   if (B.kind === "local") {
     text = n ? `Your files · ${n} not committed` : "Your files";
-    title = "Saved straight into the project's files on this computer. Commit and push them with Git to publish them.";
+    title = "Saved straight into the project's files on this computer. Propose them with Changes.";
   } else if (B.pull) {
     text = `In review · #${B.pull.number}`;
     title = "Your changes are waiting for a maintainer. New changes you save are added to them.";

@@ -10,8 +10,8 @@
 //   lensSvg(model, layout, options)  the picture, with every node a link to its page
 //   lensList(model, options)         the same as a list, for screen readers and keyboards
 // The figure on the website, also in one column for a phone: lenspage.js, which the editor doesn't load.
-import { NS } from "./turtle.js?v=b1e155af0d";
-import { nameOf } from "./page.js?v=b1e155af0d";
+import { NS } from "./turtle.js?v=4c94aac974";
+import { nameOf } from "./page.js?v=4c94aac974";
 
 const RDF_TYPE = NS.rdf + "type";
 const SKOS = (x) => NS.skos + x;

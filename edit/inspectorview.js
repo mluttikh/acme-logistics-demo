@@ -1,16 +1,16 @@
 // The panel beside a term, class or individual: its checks, open feedback, proposals and history; and what a form
 // says about its changes (the version pill, Show changes).
 
-import { projectChecks } from "./checking.js?v=b1e155af0d";
-import { changed as changedWords, FIELDS, SOURCE_FIELDS } from "./fields.js?v=b1e155af0d";
-import { pageCtx, pageHash, readLink } from "./nav.js?v=b1e155af0d";
-import { entity, historyHtml, pageHtml, sourceHtml, statusBadge } from "./page.js?v=b1e155af0d";
-import { kindLine, whyLink } from "./parts.js?v=b1e155af0d";
-import { essentials } from "./prefs.js?v=b1e155af0d";
-import { changesNow, officially, versionState } from "./saving.js?v=b1e155af0d";
-import { isSuggestion } from "./backends.js?v=b1e155af0d";
-import { B, changed, editor, feedback, moduleOf, moduleTitle, O, S, V } from "./state.js?v=b1e155af0d";
-import { $, day, h, plainError, sameJson, wireCopy } from "./ui.js?v=b1e155af0d";
+import { projectChecks } from "./checking.js?v=4c94aac974";
+import { changed as changedWords, FIELDS, SOURCE_FIELDS } from "./fields.js?v=4c94aac974";
+import { pageCtx, pageHash, readLink } from "./nav.js?v=4c94aac974";
+import { entity, historyHtml, pageHtml, sourceHtml, statusBadge } from "./page.js?v=4c94aac974";
+import { kindLine, whyLink } from "./parts.js?v=4c94aac974";
+import { essentials } from "./prefs.js?v=4c94aac974";
+import { changesNow, officially, versionState } from "./saving.js?v=4c94aac974";
+import { isSuggestion } from "./backends.js?v=4c94aac974";
+import { B, changed, editor, feedback, moduleOf, moduleTitle, O, S, V } from "./state.js?v=4c94aac974";
+import { $, day, h, plainError, sameJson, wireCopy } from "./ui.js?v=4c94aac974";
 
 // -- history ------------------------------------------------------------------------------------------
 
@@ -147,7 +147,7 @@ function inspectChecks(panel, v) {
     panel.replaceChildren(found.length
       ? h("ul", { class: "ed-insp-list" }, found.map((i) => h("li", {}, h("span", { class: `ed-sev ${i.severity}` }, SEVERITY_WORD[i.severity] || i.severity), " ", i.message, whyLink(i.rule))))
       : h("p", {}, "No problems found."),
-    h("p", { class: "muted small" }, "What termloom validate finds in the files as they are now, with your saved changes. A problem with a field you are filling in is said beside the field."));
+    h("p", { class: "muted small" }, "What termloom check finds in the files as they are now, with your saved changes. A problem with a field you are filling in is said beside the field."));
   });
 }
 

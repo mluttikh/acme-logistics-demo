@@ -2,20 +2,20 @@
 // while a term is open. The lists and pages have what others may see of a source (S.sourceFiles, as shownSource gives it); the
 // form reads the file itself.
 
-import { articleHash, moduleOf, X } from "./articleparts.js?v=b1e155af0d";
-import { ConflictError } from "./backends.js?v=b1e155af0d";
-import { load } from "./loading.js?v=b1e155af0d";
-import { go, hashOfSource, mayChange, pageHash, renderTree } from "./nav.js?v=b1e155af0d";
-import { closeButton, dialog, helpLink, plural, renderMessage } from "./parts.js?v=b1e155af0d";
-import { nothingToSave, refreshChanges, saveButtons, saveThen } from "./saving.js?v=b1e155af0d";
-import { sourceProblems } from "./sourcechecks.js?v=b1e155af0d";
-import { findSources, FITS, GUESSED, KEY, newKey, PEOPLE, readSource, shownSource, UNNAMED, writeSource } from "./sourceedit.js?v=b1e155af0d";
-import { citation, citationText, KINDS, one, replacementFor, shortName, SOURCE_FIELDS, sourceByKey, sourceGenre, sourceName, sourceRead } from "./sourcefiles.js?v=b1e155af0d";
-import { fill, lookUp, recognise } from "./sourcelookup.js?v=b1e155af0d";
-import { sourcesFor, sourcesOf } from "./sources.js?v=b1e155af0d";
-import { B, canWrite, changed, lastHash, moduleTitle, O, S, setState, V } from "./state.js?v=b1e155af0d";
-import { compareStrings } from "./turtle.js?v=b1e155af0d";
-import { $, failed, h, toast } from "./ui.js?v=b1e155af0d";
+import { articleHash, moduleOf, X } from "./articleparts.js?v=4c94aac974";
+import { ConflictError } from "./backends.js?v=4c94aac974";
+import { load } from "./loading.js?v=4c94aac974";
+import { go, hashOfSource, mayChange, pageHash, renderTree } from "./nav.js?v=4c94aac974";
+import { closeButton, dialog, helpLink, plural, renderMessage } from "./parts.js?v=4c94aac974";
+import { nothingToSave, refreshChanges, saveButtons, saveThen } from "./saving.js?v=4c94aac974";
+import { sourceProblems } from "./sourcechecks.js?v=4c94aac974";
+import { findSources, FITS, GUESSED, KEY, newKey, PEOPLE, readSource, shownSource, UNNAMED, writeSource } from "./sourceedit.js?v=4c94aac974";
+import { citation, citationText, KINDS, one, replacementFor, shortName, SOURCE_FIELDS, sourceByKey, sourceGenre, sourceName, sourceRead } from "./sourcefiles.js?v=4c94aac974";
+import { fill, lookUp, recognise } from "./sourcelookup.js?v=4c94aac974";
+import { sourcesFor, sourcesOf } from "./sources.js?v=4c94aac974";
+import { B, canWrite, changed, lastHash, moduleTitle, O, S, setState, V } from "./state.js?v=4c94aac974";
+import { compareStrings } from "./turtle.js?v=4c94aac974";
+import { $, failed, h, toast } from "./ui.js?v=4c94aac974";
 
 const FIELDS = {
   genre: ["Kind, in your own words", "Such as handbook or policy. Leave it empty when the kind above says enough."],
@@ -37,7 +37,7 @@ const FIELDS = {
   place: ["Place", "Where it was or is: a town, a building, a shared drive."],
   archived: ["Saved copy", "The address of a copy that stays the same, for a page that can change."],
   accessed: ["Day you read it", "Such as 2026-12-27. Good to know for a page that can change."],
-  quote: ["Quote", "The words that matter, exactly as they are there. The link opens the page at these words, and termloom sources --check looks whether they are still there."],
+  quote: ["Quote", "The words that matter, exactly as they are there. The link opens the page at these words, and termloom source check looks whether they are still there."],
   owner: ["Whom to ask", "Better a role or a team than a person, such as the warehouse team: it still answers when somebody leaves."],
   replaced_by: ["Replaced by", "The name of the source that came in its place."],
 };

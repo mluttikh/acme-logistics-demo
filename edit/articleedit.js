@@ -19,8 +19,8 @@
 //   renameInDiagrams(text, from, to)         the text with a name in its diagrams changed
 //   articlesLeftOut(list, out, pictures)     {path: text | null}: a proposal without the article changes left out
 //   articlesReviewLines(list, out, reasons, {committed})  the review's lines about them
-import { readRefs } from "./sourcefiles.js?v=b1e155af0d";
-import { curieOf, readFrontMatter, slugOf, writeFrontMatter } from "./articleindex.js?v=b1e155af0d";
+import { readRefs } from "./sourcefiles.js?v=4c94aac974";
+import { curieOf, readFrontMatter, slugOf, writeFrontMatter } from "./articleindex.js?v=4c94aac974";
 
 const lineStart = (text, i) => text.lastIndexOf("\n", i - 1) + 1;
 const lineEnd = (text, i) => { const e = text.indexOf("\n", i); return e < 0 ? text.length : e; };

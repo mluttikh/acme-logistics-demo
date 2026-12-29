@@ -13,8 +13,8 @@
 //   without narrower ones), Escape zooms out, Home goes back to the whole map. Every move is said in
 //   words (an aria-live region). The map is never the only way: the module pages list every term.
 // - Zooming is animated, unless the system asks for reduced motion.
-import { mapLayout, mapColours, MODES, KINDS, MULTI, NO_DEFINITION, NO_NAME } from "./map.js?v=b1e155af0d";
-import { zoomGestures } from "./gestures.js?v=b1e155af0d";
+import { mapLayout, mapColours, MODES, KINDS, MULTI, NO_DEFINITION, NO_NAME } from "./map.js?v=4c94aac974";
+import { zoomGestures } from "./gestures.js?v=4c94aac974";
 
 const ONE = { terms: "term", classes: "class" };
 const MAX_COLUMNS = 5; // depths shown side by side

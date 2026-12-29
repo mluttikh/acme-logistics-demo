@@ -3,10 +3,10 @@
 // text null to delete) for one commit, plus words for the person to check first. Nothing is saved here. What happens
 // to a term itself is a named edit (edits.js), made as its form does; what points to the term is updated here.
 
-import { NS, iri, lit, termKey } from "./turtle.js?v=b1e155af0d";
-import { closureOf } from "./model.js?v=b1e155af0d";
-import { Draft, Edits } from "./edits.js?v=b1e155af0d";
-import { replaceMember } from "./groups.js?v=b1e155af0d";
+import { NS, iri, lit, termKey } from "./turtle.js?v=4c94aac974";
+import { closureOf } from "./model.js?v=4c94aac974";
+import { Draft, Edits } from "./edits.js?v=4c94aac974";
+import { replaceMember } from "./groups.js?v=4c94aac974";
 
 const SKOS = (n) => NS.skos + n;
 const STATUS = NS.adms + "status";
@@ -297,6 +297,7 @@ export function renamePlan(V, O, from, newId, { today = "" } = {}) {
     const clash = [...V.termIds.get(id.toLowerCase())].map((v) => V.terms.get(v))[0];
     if (clash) problems.push(clash.id === id ? `There is already a term with the identifier "${id}".`
       : `There is already a term "${clash.id}" (${V.label(clash.iri)}). Identifiers that differ only in upper/lower case are not allowed.`);
+    if (V.s.modules.some((m) => m.id === id)) problems.push(`There is a module with the identifier "${id}": the term's web address would be the same.`);
   } else {
     const group = (i) => (i.kind === "individual") === (item.kind === "individual");
     const clash = [...O.itemIds.get(id.toLowerCase())].map((v) => O.items.get(v)).filter(group)[0];

@@ -1,15 +1,15 @@
 // What Python asks about a project (engine.py ask), in V8: the project's files are loaded once, and kept for the calls that
 // follow. Suggestions (suggestions.py) and spreadsheets (spreadsheet.py) are planned here, by the editor's own code, and
 // what changed since another version (diff.py) and how many each side of a relationship has (digest.py) is said here.
-import { describeChanges } from "./changes.js?v=b1e155af0d";
-import { EditError, findTerm, planSuggestion } from "./edits.js?v=b1e155af0d";
-import { Vocabulary } from "./model.js?v=b1e155af0d";
-import { Ontology } from "./ontology.js?v=b1e155af0d";
-import { relationshipFacts } from "./page.js?v=b1e155af0d";
-import { parse } from "./turtle.js?v=b1e155af0d";
-import { makeEdits } from "./scriptedits.js?v=b1e155af0d";
-import { markChecked, replacePart, replaceWords } from "./suggestion.js?v=b1e155af0d";
-import { columnHelp as helpFor, exportSheet, planImport, sentence } from "./sheet.js?v=b1e155af0d";
+import { describeChanges } from "./changes.js?v=4c94aac974";
+import { EditError, findTerm, planSuggestion } from "./edits.js?v=4c94aac974";
+import { slugify, Vocabulary } from "./model.js?v=4c94aac974";
+import { Ontology } from "./ontology.js?v=4c94aac974";
+import { relationshipFacts } from "./page.js?v=4c94aac974";
+import { parse } from "./turtle.js?v=4c94aac974";
+import { makeEdits } from "./scriptedits.js?v=4c94aac974";
+import { markChecked, replacePart, replaceWords } from "./suggestion.js?v=4c94aac974";
+import { columnHelp as helpFor, exportSheet, planImport, records, sentence } from "./sheet.js?v=4c94aac974";
 
 let V = null;
 
@@ -46,10 +46,13 @@ export const edit = answer((edits) => makeEdits(V, edits));
 
 /** The sheet of these modules (null: all). */
 export function sheetOf({ modules }) { return exportSheet(V, modules); }
-/** What importing a sheet changes. */
-export function importPlan({ table, module }) {
-  const plan = planImport(V, table, module);
-  return { ...plan, items: plan.items.map((x) => ({ ...x, sentence: sentence(x) })) };
+/** What importing a sheet changes. `newOnly`: without the rows of terms that are there; `skipped` is how many. */
+export function importPlan({ table, module, newOnly }) {
+  const ids = new Set(newOnly ? [...V.terms.values()].map((t) => t.id.toLowerCase()) : []);
+  const there = new Set(newOnly ? records(table).filter(([, r]) => ids.has((r.id || slugify(r.label || "")).toLowerCase())).map(([n]) => n - 1) : []);
+  if (there.size && there.size === records(table).length) return { changes: [], items: [], problems: [], notes: [], unchanged: 0, message: "", skipped: there.size };
+  const plan = planImport(V, table.map((row, i) => (there.has(i) ? [] : row)), module); // empty rows, so the row numbers stay right
+  return { ...plan, skipped: there.size, items: plan.items.map((x) => ({ ...x, sentence: sentence(x) })) };
 }
 /** The sheet that explains the columns; needs only the settings. */
 export function columnHelp(settings) { return helpFor(settings); }

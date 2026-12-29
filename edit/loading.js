@@ -7,24 +7,27 @@
 //   loadRest(names)   load these too, one after another, while nothing else happens
 
 const PARTS = {
-  article: () => import("./articleview.js?v=b1e155af0d"),
-  articles: () => import("./articles.js?v=b1e155af0d"), // Markdown and formulas
-  board: () => import("./boardview.js?v=b1e155af0d"),
-  mapping: () => import("./mappingview.js?v=b1e155af0d"),
-  module: () => import("./moduleview.js?v=b1e155af0d"), // a module's page, and making a new one
-  ontology: () => import("./ontologyview.js?v=b1e155af0d"),
-  part: () => import("./partview.js?v=b1e155af0d"), // one part of a term's page, edited in place
-  quickadd: () => import("./quickaddview.js?v=b1e155af0d"), // opened by nav.js addTerm
-  replaced: () => import("./replacedview.js?v=b1e155af0d"), // what still rests on a source that was replaced
-  review: () => import("./reviewroomview.js?v=b1e155af0d"),
-  rules: () => import("./termrulesview.js?v=b1e155af0d"),
-  settings: () => import("./settingsview.js?v=b1e155af0d"),
-  sheet: () => import("./sheet.js?v=b1e155af0d"),
-  source: () => import("./sourceview.js?v=b1e155af0d"), // the project's sources: the list, and the form of one
-  suggestion: () => import("./suggestionview.js?v=b1e155af0d"), // a reader's suggestion, to accept or decline
-  table: () => import("./tableview.js?v=b1e155af0d"),
-  term: () => import("./termview.js?v=b1e155af0d"),
-  workbook: () => import("./workbook.js?v=b1e155af0d"),
+  article: () => import("./articleview.js?v=4c94aac974"),
+  articles: () => import("./articles.js?v=4c94aac974"), // Markdown and formulas
+  board: () => import("./boardview.js?v=4c94aac974"),
+  changes: () => import("./changesview.js?v=4c94aac974"), // your changes, and submitting them
+  mapping: () => import("./mappingview.js?v=4c94aac974"),
+  module: () => import("./moduleview.js?v=4c94aac974"), // a module's page, and making a new one
+  ontology: () => import("./ontologyview.js?v=4c94aac974"),
+  part: () => import("./partview.js?v=4c94aac974"), // one part of a term's page, edited in place
+  pattern: () => import("./patternsview.js?v=4c94aac974"), // the form of a pattern: several terms and classes at once
+  quickadd: () => import("./quickaddview.js?v=4c94aac974"), // opened by nav.js addTerm
+  replaced: () => import("./replacedview.js?v=4c94aac974"), // what still rests on a source that was replaced
+  review: () => import("./reviewroomview.js?v=4c94aac974"),
+  rules: () => import("./termrulesview.js?v=4c94aac974"),
+  settings: () => import("./settingsview.js?v=4c94aac974"),
+  sheet: () => import("./sheet.js?v=4c94aac974"),
+  source: () => import("./sourceview.js?v=4c94aac974"), // the project's sources: the list, and the form of one
+  start: () => import("./startview.js?v=4c94aac974"), // a project without modules
+  suggestion: () => import("./suggestionview.js?v=4c94aac974"), // a reader's suggestion, to accept or decline
+  table: () => import("./tableview.js?v=4c94aac974"),
+  term: () => import("./termview.js?v=4c94aac974"),
+  workbook: () => import("./workbook.js?v=4c94aac974"),
 };
 /** @typedef {typeof PARTS} Parts */
 

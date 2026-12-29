@@ -1,17 +1,17 @@
 // An OWL EL reasoner, in the engine: what follows from the ontology, with the steps of why. It runs wherever
-// the engine runs (termloom validate, CI, the website build, the editor while you type), without Java.
+// the engine runs (termloom check, CI, the website build, the editor while you type), without Java.
 //
 // It saturates the classes with the completion rules of EL++ (Baader, Brandt and Lutz 2005; as ELK does):
 // kinds of, "and", "some", fixed values (hasValue, as a class of one individual), what properties are used
 // for and their values (domain and range), sub-properties, property chains and transitive properties, never
-// overlap, and the types and links of individuals. Everything else ("only", "or", "not", at most) is left
-// out, so what it finds is sound but not everything a full OWL reasoner (termloom reason: HermiT) finds.
+// overlap, the types and links of individuals, and "or" where it leads to a class (a full definition: whatever
+// is one of the parts). Everything else ("only", another "or", "not", at most) is left out, so what it finds is sound but not everything a full OWL reasoner (termloom check --only reasoner: HermiT) finds.
 //
 // Each derived fact remembers the rule and the statements it came from, so why(x, y) gives the statements
 // that make it so, in order, as sentences: the first derivation found, which is usually the shortest.
-import { classIndex } from "./ontology.js?v=b1e155af0d";
-import { NS, compareStrings } from "./turtle.js?v=b1e155af0d";
-import { an } from "./fields.js?v=b1e155af0d";
+import { classIndex } from "./ontology.js?v=4c94aac974";
+import { NS, compareStrings } from "./turtle.js?v=4c94aac974";
+import { an } from "./fields.js?v=4c94aac974";
 
 const OWL = (n) => NS.owl + n;
 const RDFS = (n) => NS.rdfs + n;
@@ -167,6 +167,13 @@ export class Reasoner {
         acc = c;
       }
       return acc;
+    }
+    if ((f = g.value(x, OWL("unionOf")))) { // each part leads to it; a part that is left out only makes it find less
+      const parts = g.list(f).map((y) => this.sub(y)).filter((p) => p !== null);
+      if (!parts.length) return null;
+      const c = this.fresh(`any ${parts.join(" ")}`);
+      if (!this.keys.has(`any-done ${c}`)) { this.keys.set(`any-done ${c}`, -1); for (const p of parts) this.addTold(p, c, null); }
+      return c;
     }
     if ((f = g.value(x, OWL("oneOf")))) { const items = g.list(f); return items.length === 1 && named(items[0]) ? this.nominal(items[0].v) : null; }
     const r = this.role(x);

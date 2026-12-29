@@ -3,18 +3,18 @@
 // one term per file, only skos:broader stored, skos:topConceptOf when a term has no broader term,
 // status as an ADMS status, owl:deprecated true for deprecated terms.
 
-import { NS, iri, lit, parse, serialize, prefixesFor, termKey, compareStrings } from "./turtle.js?v=b1e155af0d";
-import { Graph, Lookup } from "./store.js?v=b1e155af0d";
-import { FIELDS, changed, withArticle } from "./fields.js?v=b1e155af0d";
-import { rank } from "./find.js?v=b1e155af0d";
-import { NOTATION, codesFrom, codeLiteral, codeSystems, systemOf, systemName } from "./codes.js?v=b1e155af0d";
-import { LIMITS, length, injection } from "./usage.js?v=b1e155af0d";
-import { writingProblems } from "./writing.js?v=b1e155af0d";
-import { ALLOWED } from "./aiready.js?v=b1e155af0d";
-import { MAX_EXPERTS, handle as expertHandle, iriOf as expertIri } from "./experts.js?v=b1e155af0d";
-import { nameForSource, replacementFor, shortName, sourceAt, sourceIri, sourceWords } from "./sourcefiles.js?v=b1e155af0d";
-import { termRules } from "./termrules.js?v=b1e155af0d";
-import { GROUP, ORDERED_GROUP, MEMBER, MEMBER_LIST, describeGroup, applyGroup, setMember, replaceMember } from "./groups.js?v=b1e155af0d";
+import { NS, iri, lit, parse, serialize, prefixesFor, termKey, compareStrings } from "./turtle.js?v=4c94aac974";
+import { Graph, Lookup } from "./store.js?v=4c94aac974";
+import { FIELDS, changed, withArticle } from "./fields.js?v=4c94aac974";
+import { rank } from "./find.js?v=4c94aac974";
+import { NOTATION, codesFrom, codeLiteral, codeSystems, systemOf, systemName } from "./codes.js?v=4c94aac974";
+import { LIMITS, length, injection } from "./usage.js?v=4c94aac974";
+import { writingProblems } from "./writing.js?v=4c94aac974";
+import { ALLOWED } from "./aiready.js?v=4c94aac974";
+import { MAX_EXPERTS, handle as expertHandle, iriOf as expertIri } from "./experts.js?v=4c94aac974";
+import { nameForSource, replacementFor, shortName, sourceAt, sourceIri, sourceWords } from "./sourcefiles.js?v=4c94aac974";
+import { termRules } from "./termrules.js?v=4c94aac974";
+import { GROUP, ORDERED_GROUP, MEMBER, MEMBER_LIST, describeGroup, applyGroup, setMember, replaceMember } from "./groups.js?v=4c94aac974";
 
 const SKOS = (n) => NS.skos + n;
 const RDF_TYPE = NS.rdf + "type";
@@ -890,7 +890,7 @@ export class Vocabulary {
     return [{ path: file.path, text: rest.length ? this.write(rest, file.prefixes) : null, sha: file.sha }];
   }
 
-  /** Canonical Turtle for a file, as `termloom fmt` writes it. */
+  /** Canonical Turtle for a file, as `termloom check --fix` writes it. */
   write(triples, filePrefixes = {}) {
     return serialize(triples, prefixesFor(this.s.prefixes, filePrefixes), this.s.languages);
   }
@@ -930,7 +930,8 @@ export class Vocabulary {
         const taken = [...this.lowerPaths.get(this.pathFor(form.module, id).toLowerCase())][0];
         if (clash && clash.id === id) err("id", `There is already a term with the identifier "${id}".`);
         else if (clash) err("id", `There is already a term "${clash.id}" (${this.label(clash.iri)}). Identifiers that differ only in upper/lower case are not allowed: on Windows and macOS their files would be the same file.`);
-        else if (taken) err("id", `The file ${taken} already exists and holds other terms. Choose another identifier, or ask an engineer to run 'termloom tidy'.`);
+        else if (this.s.modules.some((m) => m.id === id)) err("id", `There is a module with the identifier "${id}": the term's web address would be the same. Choose another identifier.`);
+        else if (taken) err("id", `The file ${taken} already exists and holds other terms. Choose another identifier, or ask an engineer to run 'termloom check --only tidy --fix'.`);
       }
     }
     for (const [l, label] of Object.entries(form.labels)) {
@@ -1001,7 +1002,7 @@ export class Vocabulary {
   }
 
   /** The rules for terms that aren't about one language: required fields (a warning at most, so that a term can be
-   * saved before it is complete; \`termloom validate\` holds the line), and the most a field may have. */
+   * saved before it is complete; \`termloom check\` holds the line), and the most a field may have. */
   checkRules(form, problems) {
     const lang = this.s.defaultLanguage;
     for (const f of TERM_FIELDS) {
@@ -1021,7 +1022,7 @@ export class Vocabulary {
     }
   }
 
-  /** The form's scope note, usage rules and examples, as termloom validate checks them (checks.js textChecks):
+  /** The form's scope note, usage rules and examples, as termloom check checks them (checks.js textChecks):
    * nothing that reads like an instruction to an AI assistant, and short enough for an assistant to take in. */
   /** Words in capitals that aren't shouting (writing.js): codes, allowed abbreviations, words in names. */
   knownWords() {
@@ -1036,7 +1037,7 @@ export class Vocabulary {
     return (memo.words = out);
   }
 
-  /** How the form's texts are written (writing.js), as termloom validate says it. */
+  /** How the form's texts are written (writing.js), as termloom check says it. */
   checkWriting(form, err, warn, hint) {
     const known = this.knownWords();
     const mine = new Set([...Object.values(form.labels), ...Object.values(form.synonyms).flat()].flatMap((x) => x.match(/[A-Z][A-Z0-9'’]+/g) || []));

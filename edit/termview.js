@@ -1,30 +1,30 @@
 // The form of a term: its fields, what is hidden while empty, and saving.
 
-import { SOURCES_HINT, sourceList } from "./sourcelist.js?v=b1e155af0d";
-import { aiBox, lookupBox } from "./aidraftview.js?v=b1e155af0d";
-import { blobSha, ConflictError } from "./backends.js?v=b1e155af0d";
-import { termActions } from "./bulkview.js?v=b1e155af0d";
-import { reportChecks } from "./checking.js?v=b1e155af0d";
-import { chipList, chips } from "./chips.js?v=b1e155af0d";
-import { handle as expertHandle, iriOf as expertIri, MAX_EXPERTS } from "./experts.js?v=b1e155af0d";
-import { TITLES } from "./fields.js?v=b1e155af0d";
-import { addHelp } from "./formhelp.js?v=b1e155af0d";
+import { SOURCES_HINT, sourceList } from "./sourcelist.js?v=4c94aac974";
+import { aiBox, lookupBox } from "./aidraftview.js?v=4c94aac974";
+import { blobSha, ConflictError } from "./backends.js?v=4c94aac974";
+import { termActions } from "./bulkview.js?v=4c94aac974";
+import { reportChecks } from "./checking.js?v=4c94aac974";
+import { chipList, chips } from "./chips.js?v=4c94aac974";
+import { handle as expertHandle, iriOf as expertIri, MAX_EXPERTS } from "./experts.js?v=4c94aac974";
+import { TITLES } from "./fields.js?v=4c94aac974";
+import { addHelp } from "./formhelp.js?v=4c94aac974";
 import { articlesAfterSave, assistBox, discard, effectsBox, liveSummary, markDirty, oldNameBox, savedForm, trackVisits, updateFormState,
-  usedBySection } from "./formview.js?v=b1e155af0d";
-import { load } from "./loading.js?v=b1e155af0d";
-import { renderInspector, termHead } from "./inspectorview.js?v=b1e155af0d";
-import { LINK_KINDS, slugify, TEXT_FIELDS, Vocabulary } from "./model.js?v=b1e155af0d";
-import { addTerm, go, itemHref, pageCtx, pageHash, renderTree, termUrl } from "./nav.js?v=b1e155af0d";
-import { entity, moreHtml } from "./page.js?v=b1e155af0d";
-import { breadcrumbs, foldSections, moreMenu, plural, renderMessage } from "./parts.js?v=b1e155af0d";
-import { essentials, ESSENTIALS_HIDES, remember, setView, slowWay, whatsHidden } from "./prefs.js?v=b1e155af0d";
-import { answerChange, answersNote, requestNamed } from "./requestsview.js?v=b1e155af0d";
-import { nothingToSave, refreshChanges, saveButtons, savedAt, savedNote, saveStatus, saveThen } from "./saving.js?v=b1e155af0d";
+  usedBySection } from "./formview.js?v=4c94aac974";
+import { load } from "./loading.js?v=4c94aac974";
+import { renderInspector, termHead } from "./inspectorview.js?v=4c94aac974";
+import { LINK_KINDS, slugify, TEXT_FIELDS, Vocabulary } from "./model.js?v=4c94aac974";
+import { addTerm, go, itemHref, pageCtx, pageHash, renderTree, termUrl } from "./nav.js?v=4c94aac974";
+import { entity, moreHtml } from "./page.js?v=4c94aac974";
+import { breadcrumbs, foldSections, moreMenu, plural, renderMessage } from "./parts.js?v=4c94aac974";
+import { essentials, ESSENTIALS_HIDES, remember, setView, slowWay, whatsHidden } from "./prefs.js?v=4c94aac974";
+import { answerChange, answersNote, requestNamed } from "./requestsview.js?v=4c94aac974";
+import { nothingToSave, refreshChanges, saveButtons, savedAt, savedNote, saveStatus, saveThen } from "./saving.js?v=4c94aac974";
 import { B, canWrite, editor, hasOntology, justAdded, langName, moduleOf, moduleTitle, O, pendingAction, S,
-  setAnswers, setState, V } from "./state.js?v=b1e155af0d";
-import { $, clone, failed, h, notice, plainError, toast } from "./ui.js?v=b1e155af0d";
+  setAnswers, setState, V } from "./state.js?v=4c94aac974";
+import { $, clone, failed, h, notice, plainError, toast } from "./ui.js?v=4c94aac974";
 import { exampleList, extraTexts, keptSection, matchingNotes, notesSection, otherNotes, picker, SOURCES,
-  usageRules } from "./widgets.js?v=b1e155af0d";
+  usageRules } from "./widgets.js?v=4c94aac974";
 
 // -- the term form ----------------------------------------------------------------------------------
 
@@ -414,7 +414,7 @@ function termSummaries(form, lang, others) {
     Codes: () => (form.codes.length ? plural(form.codes.length, "code") : "none"),
     Groups: () => (form.groups.length ? form.groups.map((g) => V.groupName(g)).join(", ") : "none"),
     "In the ontology": () => { const c = O.classesOfTerm(form.iri); return c.length ? `modelled by ${c.map((k) => O.name(k)).join(", ")}` : "no class yet"; },
-    "Used by": () => "where it is used: check before changing what it means",
+    "Used by": () => "what depends on it",
     "Other languages": () => others.map((l) => (has(form.labels[l]) ? l : `${l} missing`)).join(" · "),
     "Links to other vocabularies": () => (form.links.length ? plural(form.links.length, "link") : "none"),
     "Other facts": () => plural(form.kept.length, "statement"),

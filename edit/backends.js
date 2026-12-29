@@ -1,11 +1,11 @@
-import { isAnswersPath, readAnswers, sourceOf } from "./answers.js?v=b1e155af0d";
-import { isGuidePath, moduleOfGuide, readNos } from "./guideanswers.js?v=b1e155af0d";
-import { blobSha, check, ConflictError, Repository } from "./github.js?v=b1e155af0d";
-import { isSourcePath } from "./sourcefiles.js?v=b1e155af0d";
-import { waitingItems } from "./waiting.js?v=b1e155af0d";
+import { isAnswersPath, readAnswers, sourceOf } from "./answers.js?v=4c94aac974";
+import { isGuidePath, moduleOfGuide, readNos } from "./guideanswers.js?v=4c94aac974";
+import { blobSha, check, ConflictError, Repository } from "./github.js?v=4c94aac974";
+import { isSourcePath } from "./sourcefiles.js?v=4c94aac974";
+import { waitingItems } from "./waiting.js?v=4c94aac974";
 
 // What every editor on GitHub needs is in github.js; the screens find it here, beside the backends.
-export { blobSha, checkToken, ConflictError, neededPermission, refusal, tokenUrl } from "./github.js?v=b1e155af0d";
+export { blobSha, checkToken, ConflictError, neededPermission, refusal, tokenUrl } from "./github.js?v=4c94aac974";
 
 // Where the editor reads and writes files. Both backends offer the same calls:
 //   start()                 -> { user, canWrite, note }
@@ -29,7 +29,7 @@ export { blobSha, checkToken, ConflictError, neededPermission, refusal, tokenUrl
 // to review, the modules they change, and for this person's own whether changes were asked for and the checks.
 // GitHub only: submit(title, body); after start(), `pull` (the open pull request) and `published` (a
 // pull request of this person's that was merged in the last two weeks).
-// Local only: rawUrl(path), the address of a picture of an article for the preview.
+// Local only: rawUrl(path), the address of a picture of an article for the preview; version() and propose(), for Propose.
 
 const PICTURE = /\.(png|jpe?g|gif|webp|svg)$/i;
 const VIEW = /^views\/[a-z0-9][a-z0-9-]*\.json$/;
@@ -42,10 +42,10 @@ export function articleFile(settings, path) {
 }
 export const isPicture = (path) => PICTURE.test(path);
 
-/** The command a maintainer runs to make a module (termloom add-module), with each text in double quotes. */
+/** The command a maintainer runs to make a module (termloom add module), with each text in double quotes. */
 export function addModuleCommand(m) {
   const q = (t) => `"${String(t).replace(/["\\$`]/g, "\\$&")}"`;
-  return [`termloom add-module ${m.id}`, m.title ? `--title ${q(m.title)}` : "", m.aim ? `--aim ${m.aim}` : "",
+  return [`termloom add module ${m.id}`, m.title ? `--title ${q(m.title)}` : "", m.aim ? `--aim ${m.aim}` : "",
     m.steward ? `--steward ${m.steward}` : "", m.description ? `--description ${q(m.description)}` : "",
     ...(m.questions || []).map((x) => `--question ${q(x)}`)].filter(Boolean).join(" ");
 }
@@ -64,7 +64,7 @@ export function moduleRequest(settings, m) {
     `- **First questions:** ${(m.questions || []).join(" · ") || "(not given)"}`,
     `- **Steward:** ${m.steward || "(not given)"}`, "",
     "To make it, a maintainer runs this in the project, and opens a pull request with the result:", "",
-    "```", addModuleCommand(m), "termloom codeowners", "```",
+    "```", addModuleCommand(m), "termloom github owners", "```",
   ].join("\n");
   const url = `${gh.webUrl.replace(/\/+$/, "")}/${gh.repo}/issues/new?${new URLSearchParams({ title, body })}`;
   return { title, body, url };
@@ -120,7 +120,7 @@ export class LocalBackend {
     return (await check(r, `${method} ${path}`)).json();
   }
 
-  /** A new module, as termloom add-module makes it (editing.py add_module). */
+  /** A new module, as termloom add module makes it (editing.py add_module). */
   async addModule(m) {
     return this.call("POST", "module", m);
   }
@@ -128,6 +128,15 @@ export class LocalBackend {
   /** What a web page says about itself (web_page.py), to fill in a source; a browser may not read it. */
   async readPage(url) {
     return this.call("POST", "page", { url });
+  }
+
+  /** What Propose would do now, and doing it: "propose", "save" (a version in Git) or "goon" (services/versions.py). */
+  async version() {
+    return this.call("GET", "version");
+  }
+
+  async propose(what) {
+    return this.call("POST", "version", what);
   }
 
   /** The editors of data that run on this computer now (beside.py). */

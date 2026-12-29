@@ -1,17 +1,17 @@
 // The spreadsheet round trip in the editor: export a module's terms to Excel or CSV, and import a changed
-// sheet back as one change. `termloom export-sheet` and `import-sheet` run this too (spreadsheet.py,
+// sheet back as one change. `termloom sheet export` and `sheet import` run this too (spreadsheet.py,
 // forpython.js); the files themselves are read and written by workbook.js here, and by spreadsheet.py there. One row
 // per term; importing changes only the cells that differ from the term as it is now, keeps everything the sheet
 // doesn't show, adds rows without an existing identifier as new terms, and never deletes. `_version` holds a checksum
 // of the exported row, so a term changed after the export isn't overwritten by an old row.
 
-import { NS, compareStrings } from "./turtle.js?v=b1e155af0d";
-import { LINK_KINDS, slugify } from "./model.js?v=b1e155af0d";
-import { FIELDS as ALL_FIELDS, changed, propertyOf } from "./fields.js?v=b1e155af0d";
-import { Edits } from "./edits.js?v=b1e155af0d";
-import { handle as expertHandle, iriOf as expertIri } from "./experts.js?v=b1e155af0d";
-import { sourceWords } from "./sourcefiles.js?v=b1e155af0d";
-import { NOTATION, codesFrom, codesCell, parseCodes, systemRefs, systemResolver } from "./codes.js?v=b1e155af0d";
+import { NS, compareStrings } from "./turtle.js?v=4c94aac974";
+import { LINK_KINDS, slugify } from "./model.js?v=4c94aac974";
+import { FIELDS as ALL_FIELDS, changed, propertyOf } from "./fields.js?v=4c94aac974";
+import { Edits } from "./edits.js?v=4c94aac974";
+import { handle as expertHandle, iriOf as expertIri } from "./experts.js?v=4c94aac974";
+import { sourceWords } from "./sourcefiles.js?v=4c94aac974";
+import { NOTATION, codesFrom, codesCell, parseCodes, systemRefs, systemResolver } from "./codes.js?v=4c94aac974";
 
 export const VERSION = "_version";
 const SEP = "; ";
@@ -61,7 +61,8 @@ export function fnv1a(text) {
 const items = (value) => (value || "").split(SPLIT).filter(Boolean);
 const USAGE_NOTE = NS.cmnsav + "usageNote";
 const OPTIONAL = ["codes", "usage_rules", "experts", "search_names", "note", "history_note", "editorial_note", "sources", "quoted_from", "groups", ...Object.keys(MATCH_PROPS)]; // columns left out of the checksum while empty (added after the first sheets)
-const OPTIONAL_TRANSLATED = ["scope_note"]; // the same, for the column in another language (scope_note@nl, since 0.6.0)
+const OPTIONAL_TRANSLATED = ["scope_note", "examples", "usage_rules"]; // the same, for the column in another language (scope_note@nl)
+const RARELY_TRANSLATED = ["examples", "usage_rules"]; // examples@nl is in the sheet only when a term has one
 /** A usage rule on one line of its cell, and the rules in a cell: one per line, in order, each once. */
 const oneLine = (text) => text.split(/\s+/).filter(Boolean).join(" ");
 const SOURCE_COLUMNS = { quoted_from: NS.cmnsav + "directSource", sources: NS.dcterms + "source" };
@@ -214,6 +215,7 @@ export class SheetTerms {
       out[`search_names@${l}`] = this.texts(c, SKOS("hiddenLabel"), l).join(SEP);
       out[`definition@${l}`] = this.several(c, SKOS("definition"), l);
       out[`scope_note@${l}`] = this.several(c, SKOS("scopeNote"), l);
+      for (const k of RARELY_TRANSLATED) out[`${k}@${l}`] = this.texts(c, LINE_PROPS[k], l).map(oneLine).join("\n");
     }
     return out;
   }
@@ -258,9 +260,9 @@ export function exportSheet(V, moduleIds = null) {
   const order = modules.flatMap((m) => terms.inOrder(m.id));
   const values = new Map(order.map((c) => [c, terms.values(c)]));
   const columns = allColumns(S).filter((col) => {
-    const base = col.split("@")[0];
+    const [base, l] = col.split("@");
     // Codes when the project has code systems, or a term has a code.
-    const offered = base === "codes" ? terms.systems.length > 0 : FIELDS[base][1];
+    const offered = base === "codes" ? terms.systems.length > 0 : FIELDS[base][1] && !(l && RARELY_TRANSLATED.includes(base));
     return offered || order.some((c) => values.get(c)[col]);
   });
   if (modules.length > 1) columns.splice(1, 0, "module");
@@ -281,30 +283,54 @@ export function columnHelp(S) {
     ["module", "The module of a new term (when the sheet has several modules)."],
     [VERSION, "Leave as it is. It tells the import whether a term changed after this sheet was made."],
     ["", ""],
-    ["How to use", "Change cells, add rows for new terms, then give the file back (or import it with 'termloom import-sheet' or the editor). Removing a row doesn't delete the term."],
+    ["How to use", "Change cells, add rows for new terms, then give the file back (or import it with 'termloom sheet import' or the editor). Removing a row doesn't delete the term."],
   ];
 }
 
 // -- import -----------------------------------------------------------------------------------------------
 
+/** A column's key, from its heading in a sheet. */
+function columnKey(heading) {
+  const k = (heading || "").trim().toLowerCase().replace(/ /g, "_");
+  const at = k.indexOf("@");
+  let base = at < 0 ? k : k.slice(0, at);
+  const lang = at < 0 ? "" : k.slice(at + 1);
+  base = ALIASES[base.replace(/_/g, "")] || ALIASES[base] || base;
+  return lang ? `${base}@${lang}` : base;
+}
+
+/** Whether these cells are a sheet's heading: one of them is the column with the names. */
+export const isHeading = (cells) => cells.some((c) => columnKey(c) === "label");
+
+/** Somebody's own list of words as a sheet to import. Its heading decides what the columns are. Without one that termloom
+ * knows, the names are in the first column and what they mean in the second; `skipFirst`: the first row isn't a word.
+ * `firstRow` is the number of the first word's row, for planImport. */
+export function listAsSheet(rows, skipFirst = false) {
+  if (rows.length && isHeading(rows[0])) return { table: rows, firstRow: 2 };
+  const words = rows.slice(skipFirst ? 1 : 0).map((r) => [r[0] || "", r[1] || ""]);
+  return { table: [["label", "definition"], ...words], firstRow: skipFirst ? 2 : 1 };
+}
+
 /** [row number, {column: value}] for every row with something in it; columns by their key. */
-export function records(table) {
+export function records(table, firstRow = 2) {
   if (!table.length) return [];
-  const header = table[0].map((h) => {
-    const k = (h || "").trim().toLowerCase().replace(/ /g, "_");
-    const at = k.indexOf("@");
-    let base = at < 0 ? k : k.slice(0, at);
-    const lang = at < 0 ? "" : k.slice(at + 1);
-    base = ALIASES[base.replace(/_/g, "")] || ALIASES[base] || base;
-    return lang ? `${base}@${lang}` : base;
-  });
+  const header = table[0].map(columnKey);
   const out = [];
   table.slice(1).forEach((row, i) => {
     const values = {};
     header.forEach((k, j) => { if (k) values[k] = (row[j] || "").replace(/\r\n/g, "\n").trim(); });
-    if (Object.entries(values).some(([k, v]) => k !== VERSION && v)) out.push([i + 2, values]);
+    if (Object.entries(values).some(([k, v]) => k !== VERSION && v)) out.push([i + firstRow, values]);
   });
   return out;
+}
+
+/** The identifiers that the rows of a list get, without looking at anything else. */
+export const listedIds = (table) => new Set(records(table).map(([, r]) => r.id || slugify(r.label || "")));
+
+/** Those of these headings that aren't a column of a sheet. */
+export function unknownColumns(headings, S) {
+  const known = new Set([...allColumns(S), "module", VERSION]);
+  return sorted(headings.map(columnKey).filter((x) => x && !known.has(x)));
 }
 
 const isUrl = (u) => /^https?:\/\/\S+$/.test(u);
@@ -349,18 +375,17 @@ function loops(broader) {
 /** What importing `table` changes: { changes: [{path, text}], items: [{label, id, isNew, fields}], problems, notes,
  * unchanged, message }. Nothing is saved; with problems, nothing should be. A cell that differs becomes a named edit
  * (edits.js), so the files are as the term's form would save them. */
-export function planImport(V, table, moduleId = "") {
+export function planImport(V, table, moduleId = "", firstRow = 2) {
   const S = V.s;
   const main = S.defaultLanguage;
   const terms = new SheetTerms(V);
   const plan = { changes: [], items: [], problems: [], notes: [], unchanged: 0, message: "" };
-  const rows = records(table);
+  const rows = records(table, firstRow);
   if (!rows.length) { plan.problems.push("The sheet has no rows with terms."); return finish(); }
   const columns = Object.keys(rows[0][1]);
-  if (!columns.includes("label") && !columns.includes("id")) { plan.problems.push("The sheet needs at least an 'id' or a 'label' column."); return finish(); }
+  if (!columns.includes("label") && !columns.includes("id")) { plan.problems.push(`The sheet needs at least an 'id' or a 'label' column. It starts with: ${table[0].filter(Boolean).slice(0, 6).join("; ")}`); return finish(); }
   const fields = allColumns(S);
-  const known = new Set([...fields, "module", VERSION]);
-  for (const c of sorted(columns.filter((x) => !known.has(x)))) plan.notes.push(`The column '${c}' isn't one termloom knows, so it was left out.`);
+  for (const c of unknownColumns(columns, S)) plan.notes.push(`The column '${c}' isn't one termloom knows, so it was left out.`);
   const byId = new Map([...V.terms.values()].map((t) => [terms.id(t.iri), t.iri]));
   const existing = (rid) => byId.get(rid) || (V.terms.has(rid) ? rid : null);
   const newRows = []; // they may refer to each other, so their names come first
@@ -493,9 +518,11 @@ export function planImport(V, table, moduleId = "") {
     if (!S.modules.some((m) => m.id === module)) { refuse(`unknown module '${module}'.`); continue; }
     if (edits.added.has(S.baseIri + rid)) { refuse(`another row also makes a term '${rid}'.`); continue; }
     const clash = ids.get(rid.toLowerCase());
+    if (clash === rid) { refuse(`there is already a term '${rid}'. To change it, give the sheet a column 'id' with its identifier.`); continue; }
     if (clash) { refuse(`there is already a term '${clash}'; identifiers that differ only in upper/lower case are not allowed.`); continue; }
     if (rid.startsWith("_")) { refuse(`the identifier '${rid}' starts with '_', which is reserved for module files such as _scheme.ttl. Choose another identifier.`); continue; }
     if (!/^[A-Za-z0-9][A-Za-z0-9_.-]*$/.test(rid)) { refuse(`the identifier '${rid}' may only contain letters, digits, dashes, dots and underscores, and must start with a letter or digit.`); continue; }
+    if (S.modules.some((m) => m.id === rid)) { refuse(`there is a module with the identifier '${rid}': the term's web address would be the same. Choose another identifier.`); continue; }
     const [taken] = V.lowerPaths.get(V.pathFor(module, rid).toLowerCase());
     if (taken) { refuse(`${taken} already exists and holds something else. Choose another identifier.`); continue; }
     const { term } = edits.apply({ edit: "addTerm", module, id: rid, name: label });

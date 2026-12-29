@@ -17,7 +17,7 @@
 // window.termloom.picker(input, options) does the same from a script; window.termloom.find(text, options)
 // gives the terms for a text.
 
-import { pickerIndex, pickerFind, pickerList, groupTerms, resolve, describe, nameIn } from "./picker.js?v=b1e155af0d";
+import { pickerIndex, pickerFind, pickerList, groupTerms, resolve, describe, nameIn } from "./picker.js?v=4c94aac974";
 
 const SCRIPT = document.currentScript && document.currentScript.src;
 const ROOT = SCRIPT ? new URL("../", SCRIPT).href : new URL("./", location.href).href;

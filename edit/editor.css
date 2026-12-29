@@ -21,6 +21,8 @@ input[data-lpignore] + div[data-lastpass-icon-root], textarea[data-lpignore] + d
 .ed-notice { padding: 10px 20px; background: var(--warn-soft); border-bottom: 1px solid color-mix(in srgb, var(--warn) 35%, var(--warn-soft)); font-size: var(--text-base); }
 .ed-notice.error { background: var(--bad-soft); border-color: color-mix(in srgb, var(--bad) 35%, var(--bad-soft)); color: var(--bad); }
 .ed-main { flex: 1; display: grid; grid-template-columns: 300px 1fr; min-height: 0; }
+.ed-no-modules .ed-main { grid-template-columns: 1fr; }
+.ed-no-modules .ed-side { display: none; }
 .ed-side { border-right: 1px solid var(--line); background: var(--bg); padding: 14px 14px 0; display: flex; flex-direction: column; gap: 10px; position: sticky; top: var(--top-h, 49px); height: var(--side-height, calc(100vh - 49px)); overflow: hidden; } /* app.js fitSidebar */
 #ed-search { display: block; width: 100%; margin-top: 4px; padding: 7px 9px; text-transform: none; letter-spacing: 0; }
 /* What you can add; each label stays on one line. */
@@ -69,12 +71,14 @@ input[data-lpignore] + div[data-lastpass-icon-root], textarea[data-lpignore] + d
 .ed-section > h2 { font-size: var(--text-md); margin: 0 0 12px; }
 /* A folded section (foldSections in app.js): one line that says what it holds; opens on click. */
 details.ed-fold { padding: 0; }
-details.ed-fold > summary { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; padding: 12px 20px; cursor: pointer; list-style: none; }
+details.ed-fold > summary { display: flex; align-items: baseline; gap: 10px; padding: 12px 20px; cursor: pointer; list-style: none; }
 details.ed-fold > summary::-webkit-details-marker { display: none; }
 details.ed-fold > summary::before { content: "▸"; color: var(--muted); width: 10px; }
 details.ed-fold[open] > summary::before { content: "▾"; }
 details.ed-fold > summary h2 { font-size: var(--text-md); margin: 0; }
-details.ed-fold > summary .ed-fold-sum { color: var(--muted); font-size: var(--text-base); }
+details.ed-fold > summary .ed-help { flex: none; }
+@media (max-width: 480px) { details.ed-fold > summary { flex-wrap: wrap; } }
+details.ed-fold > summary .ed-fold-sum { color: var(--muted); font-size: var(--text-base); flex: 1; min-width: 0; }
 details.ed-fold[open] > summary { padding-bottom: 6px; }
 details.ed-fold[open] > summary .ed-fold-sum { display: none; }
 details.ed-fold > :not(summary) { margin-left: 20px; margin-right: 20px; }
@@ -104,6 +108,29 @@ details.ed-fold[open] { padding-bottom: 16px; }
 .ed-suggest li { padding: 6px 8px; border-radius: var(--radius-md); cursor: pointer; }
 .ed-suggest li.active, .ed-suggest li:hover { background: var(--accent-soft); }
 .ed-suggest small { color: var(--muted); margin-left: 6px; }
+.ed-place-box { margin: -6px 0 14px; }
+.ed-place { scroll-margin: 60px 0 110px; margin-top: 8px; padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--bg); }
+.ed-place p { margin: 6px 0; }
+.ed-place-head { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+.ed-place-head strong:focus { outline: none; }
+.ed-place-ask { font-weight: 600; }
+.ed-place-sub { font-weight: 600; font-size: 0.9em; }
+.ed-place-trail { color: var(--muted); font-size: 0.9em; }
+.ed-place .ed-btn.link, .ed-place-box > .ed-btn.link { padding-left: 0; padding-right: 0; }
+.ed-place-answers { list-style: none; margin: 8px 0; padding: 0; display: grid; gap: 6px; }
+.ed-place-answer { width: 100%; text-align: left; padding: 8px 10px; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--card); color: var(--ink); font: inherit; cursor: pointer; }
+.ed-place-answer:hover { background: var(--accent-soft); }
+.ed-place-answer small { display: block; color: var(--muted); line-height: 1.4; }
+.ed-place-kinds { max-height: 320px; overflow-y: auto; }
+.ed-place-note { padding: 8px 10px; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--card); }
+.ed-place-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 10px; }
+.ed-chosen { flex-basis: 100%; margin: 2px 0; }
+.ed-chosen span { display: block; }
+.ed-suggest.ed-suggest-starts { max-height: min(440px, 60vh); }
+.ed-suggest small.ed-suggest-about { display: block; margin-left: 0; line-height: 1.4; }
+.ed-suggest li.ed-suggest-group { padding-top: 12px; font-weight: 600; font-size: 0.85em; color: var(--muted); }
+.ed-suggest li.ed-suggest-say { color: var(--muted); font-size: 0.85em; }
+.ed-suggest li.ed-suggest-group, .ed-suggest li.ed-suggest-say { cursor: default; background: none; }
 .ed-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .ed-lang { border-top: 1px solid var(--line); padding-top: 12px; margin-top: 12px; }
 .ed-lang:first-of-type { border-top: 0; padding-top: 0; margin-top: 0; }
@@ -138,6 +165,21 @@ details.ed-fold[open] { padding-bottom: 16px; }
 /* the save state is in the status bar: beside Save only for screen readers (it is read out there) */
 .ed-actions .ed-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .ed-welcome .cards { margin-top: 16px; }
+/* A project without modules (startview.js). */
+.ed-start { max-width: 860px; margin-inline: auto; }
+.ed-starts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
+.ed-starts a { display: flex; flex-direction: column; gap: 6px; height: 100%; box-sizing: border-box; padding: 16px 18px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); color: var(--muted); text-decoration: none; }
+.ed-starts a:hover { border-color: var(--accent); }
+.ed-starts strong { color: var(--accent); font-size: var(--text-md); }
+.ed-start-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 10px; margin: 0 0 10px; align-items: start; }
+.ed-start-head { font-size: var(--text-sm); font-weight: 600; color: var(--muted); margin: 0 0 6px; }
+.ed-start .ed-actions { position: static; background: none; }
+.ed-start-problem { color: var(--bad); }
+.ed-start-skip { display: block; margin: 0 0 10px; }
+.ed-start-seen { margin: 0 0 18px; }
+.ed-start-table { border-collapse: collapse; width: 100%; font-size: var(--text-base); }
+.ed-start-table :is(th, td) { text-align: left; vertical-align: top; padding: 6px 10px; border-bottom: 1px solid var(--line); }
+@media (max-width: 600px) { .ed-start-row { grid-template-columns: minmax(0, 1fr); } .ed-start-head { display: none; } }
 .ed-signin { max-width: 560px; }
 .ed-signin details { margin-top: 16px; }
 .ed-signin .ed-steps { padding-left: 1.4em; }
@@ -462,6 +504,8 @@ p.ed-overlap { font-size: var(--text-base); margin: 4px 0 8px; }
 :is(.ed-change, .ed-review-major) .badge { margin-left: 0; }
 .badge.major { background: var(--attention-soft); color: var(--attention-ink); }
 .ed-change-details { margin: 4px 0 0; padding-left: 18px; }
+.ed-change.whole { align-items: flex-start; }
+.ed-change.whole .ed-change-details li { margin-bottom: 6px; }
 .ed-change.left-out .ed-change-text { text-decoration: line-through; color: var(--muted); }
 .ed-sign { width: 1.2em; font-weight: 700; text-align: center; }
 .ed-change.add .ed-sign { color: var(--good); }
@@ -779,6 +823,7 @@ body.ed-has-inspector.ed-inspector-closed .ed-main { grid-template-columns: 300p
 .ed-ws-side > div > h2 { margin: 18px 0 6px; font-size: var(--text-md); }
 /* The term form's head: it stays in view under the top bar (termHead). */
 .ed-form-head { position: sticky; top: var(--top-h, 49px); z-index: 3; background: var(--bg); margin: -8px -4px 8px; padding: 8px 4px 10px; border-bottom: 1px solid var(--line); }
+.ed-crumbs:has(+ .ed-form-head) { margin-bottom: 12px; } /* the head's edge reaches 8px up, over what is above it */
 .ed-form-head .ed-kind { margin: 0; }
 .ed-form-title { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; }
 .ed-form-title h1 { margin: 2px 0; }
@@ -840,6 +885,8 @@ h2 > .ed-pencil { margin-left: 8px; vertical-align: middle; }
 .ed-change-what { flex-basis: 100%; margin-top: -4px; }
 .ed-change-link { margin-left: 8px; }
 .ed-not-published { padding: 10px 12px; border-left: 3px solid var(--accent); background: var(--soft); border-radius: var(--radius-sm); }
+.ed-command { display: block; padding: 8px 10px; background: var(--soft); border-radius: var(--radius-sm); overflow-wrap: anywhere; user-select: all; }
+.ed-problem { white-space: pre-line; overflow-wrap: anywhere; }
 /* The Review room (item 20): the queue beside the proposal, word marks, Viewed, the preview. */
 .ed-review-split { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 28px; align-items: start; }
 .ed-review-queue { position: sticky; top: calc(var(--top-h, 49px) + 12px); max-height: calc(100vh - var(--top-h, 49px) - var(--statusbar, 0px) - 24px); overflow: auto; font-size: var(--text-base); }

@@ -1,7 +1,7 @@
-// What is wrong with the project's source files (sources/<key>.md, sourcefiles.js): for `termloom validate`. Apart, as the editor
+// What is wrong with the project's source files (sources/<key>.md, sourcefiles.js): for `termloom check`. Apart, as the editor
 // doesn't need it at the start.
-import { citationText, INTERNAL, KINDS, SOURCE_FIELDS, one } from "./sourcefiles.js?v=b1e155af0d";
-import { injection } from "./usage.js?v=b1e155af0d";
+import { citationText, INTERNAL, KINDS, SOURCE_FIELDS, one } from "./sourcefiles.js?v=4c94aac974";
+import { injection } from "./usage.js?v=4c94aac974";
 
 const KEY = /^[A-Za-z0-9][A-Za-z0-9_-]*$/;
 const ACCESS = ["public", "internal", "restricted"];

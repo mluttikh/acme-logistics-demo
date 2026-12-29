@@ -5,9 +5,9 @@
 //   recognise(text)                  what somebody pasted: {doi} | {isbn} | {url} | {wrong: why}, or null for any other text
 //   lookUp(what, {fetchFn, readPage})  the fields that were found: {from, data}; an Error says why there are none
 //   fill(data, found, free)          {data, other: the fields that already said something else}
-import { INSIDE } from "./sourcechecks.js?v=b1e155af0d";
-import { one, SOURCE_FIELDS } from "./sourcefiles.js?v=b1e155af0d";
-import { injection } from "./usage.js?v=b1e155af0d";
+import { INSIDE } from "./sourcechecks.js?v=4c94aac974";
+import { one, SOURCE_FIELDS } from "./sourcefiles.js?v=4c94aac974";
+import { injection } from "./usage.js?v=4c94aac974";
 
 export const isbnRight = (s) => (s.length === 13 ? /^97[89]\d{10}$/.test(s) && [...s].reduce((n, c, i) => n + Number(c) * (i % 2 ? 3 : 1), 0) % 10 === 0
   : /^\d{9}[\dX]$/.test(s) && [...s].reduce((n, c, i) => n + (c === "X" ? 10 : Number(c)) * (10 - i), 0) % 11 === 0);
@@ -127,7 +127,7 @@ export function fromPage(page, url, today) {
     pages: [m("citation_firstpage"), m("citation_lastpage")].filter(Boolean).join("-"), accessed: type === "webpage" ? today : "" });
 }
 
-/** The page's own title, when the source has another one (termloom sources --check), or "". Without the website's name behind it, and
+/** The page's own title, when the source has another one (termloom source check), or "". Without the website's name behind it, and
  * not when it reads like an instruction to an assistant. */
 export function otherTitle({ page, data }) {
   const site = [one(data.publisher), plain(page.meta?.["og:site_name"]?.[0])].filter(Boolean).map((x) => x.toLowerCase());

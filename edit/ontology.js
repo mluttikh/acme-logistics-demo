@@ -3,12 +3,12 @@
 // Mirrors src/termloom/model/ontology.py (identifiers, datatypes in words, describe, values), consistency.py
 // (classes that can never have members) and validate.py (_individual_checks).
 
-import { NS, iri, lit, bnode, parse, termKey, compareStrings } from "./turtle.js?v=b1e155af0d";
-import { an, fieldOf, labelOf } from "./fields.js?v=b1e155af0d";
-import { checkSources, closureOf, readSource, SOURCE_LISTS, sourceObjects } from "./model.js?v=b1e155af0d";
-import { Graph, Lookup } from "./store.js?v=b1e155af0d";
-import { rank } from "./find.js?v=b1e155af0d";
-import { readExpression, writeExpression, expressionText, parseExpression, incomplete, restrictionsIn, partsOf, facetDatatype, ruleWords } from "./expressions.js?v=b1e155af0d";
+import { NS, iri, lit, bnode, parse, termKey, compareStrings } from "./turtle.js?v=4c94aac974";
+import { an, fieldOf, labelOf } from "./fields.js?v=4c94aac974";
+import { checkSources, closureOf, readSource, SOURCE_LISTS, sourceObjects } from "./model.js?v=4c94aac974";
+import { Graph, Lookup } from "./store.js?v=4c94aac974";
+import { normalize, rank, words as wordsOf } from "./find.js?v=4c94aac974";
+import { readExpression, writeExpression, expressionText, parseExpression, incomplete, restrictionsIn, partsOf, facetDatatype, ruleWords } from "./expressions.js?v=4c94aac974";
 
 const RDF_TYPE = NS.rdf + "type";
 const RDF_FIRST = NS.rdf + "first";
@@ -95,7 +95,7 @@ const LOGICAL = new Set([RDF_TYPE, RDFS("subClassOf"), OWL("equivalentClass"), O
   ...["minCardinality", "minQualifiedCardinality", "maxCardinality", "maxQualifiedCardinality", "cardinality", "qualifiedCardinality"].map(OWL)]);
 const tripleKey = (t) => termKey(t[0]) + " " + t[1].v + " " + termKey(t[2]);
 
-/** 'Pallet jack' -> 'PalletJack'; 'has weight' -> 'hasWeight' (as termloom add-class and add-property). */
+/** 'Pallet jack' -> 'PalletJack'; 'has weight' -> 'hasWeight' (as termloom add class and add-property). */
 function words(label) {
   return label.normalize("NFKD").replace(/[^\x00-\x7f]/g, "").split(/[^A-Za-z0-9]+/).filter(Boolean);
 }
@@ -149,12 +149,23 @@ export class Ontology {
   setExternal(data) {
     const items = data && data.items || [];
     this.external = new Map(items.map((x) => [x.i, {
-      iri: x.i, kind: x.k, label: x.l, code: x.c || "", definition: x.d || "", parents: x.p || [], domain: x.dm || [], range: x.r || [], source: x.s,
+      iri: x.i, kind: x.k, label: x.l, others: x.a || [], plain: data.plain?.[x.i] || "", begin: data.begin?.[x.i], everyday: data.words?.[x.i] || [], code: x.c || "", definition: x.d || "", parents: x.p || [], domain: x.dm || [], range: x.r || [], source: x.s,
     }]));
+    this.starts = data?.start || []; // with a foundation: where to start in it
+    this.questions = data?.questions || null; // "Where does it belong?" (place.js)
+    this.foundation = data?.foundation || {}; // its ontologies: {prefix: title and version}
     // What they say about their classes, for the checks while typing (classIndex).
     const classes = items.filter((x) => x.k === "class");
     this.outside = new Graph(classes.flatMap((x) => [...(x.p || []).map((p) => [iri(x.i), iri(RDFS("subClassOf")), iri(p)]),
       ...(x.x || []).map((c) => [iri(x.i), iri(OWL("disjointWith")), iri(c)])]));
+    // And their names and relations, for the test cards and the check of a broader property. Of a foundation only: elsewhere a
+    // domain may be schema.org's domainIncludes, which means "or".
+    for (const x of items.filter((x) => x.s in this.foundation && x.k !== "concept")) {
+      const add = (p, list) => { for (const v of list || []) this.outside.add([iri(x.i), iri(p), iri(v)]); };
+      add(RDF_TYPE, [OWL({ class: "Class", datatype: "DatatypeProperty", annotation: "AnnotationProperty" }[x.k] || "ObjectProperty")]);
+      for (const name of [x.l, ...(x.a || [])]) this.outside.add([iri(x.i), iri(RDFS("label")), { t: "lit", v: name, lang: "en" }]);
+      if (x.k !== "class") { add(RDFS("subPropertyOf"), x.p); add(RDFS("domain"), x.dm); add(RDFS("range"), x.r); add(OWL("inverseOf"), x.n); }
+    }
     if (this.g) { this.g.outside = this.outside; this.g.forget(); }
   }
 
@@ -162,6 +173,28 @@ export class Ontology {
   externalTitle(v) {
     const e = this.external && this.external.get(v);
     return e ? ((this.s.external || []).find((x) => x.prefix === e.source) || {}).title || e.source : "";
+  }
+
+  /** What a class of an external ontology is, in one line: the plain explanation, or else the start of its definition. */
+  externalMeaning(v) {
+    const e = this.external && this.external.get(v);
+    if (!e) return "";
+    const text = e.plain || e.definition.replace(/^\(Elucidation\)\s*/, "");
+    return text.length > 130 ? text.slice(0, 127).replace(/\s+\S*$/, "") + "…" : text;
+  }
+
+  inFoundation(v) { return (this.external?.get(v)?.source || "") in (this.foundation || {}); }
+
+  /** The classes above a class, the nearest first: the way up to the most general one. Of several broader classes, the first. */
+  wayUp(v) {
+    const out = [], seen = new Set([v]);
+    const known = (k) => this.items.get(k) || this.external?.get(k);
+    for (let x = known(v); x;) {
+      const up = x.parents.find((p) => !seen.has(p) && known(p));
+      if (up) { seen.add(up); out.push(up); }
+      x = up && known(up);
+    }
+    return out;
   }
 
   /** Rebuild the store and the index of classes, properties and individuals from every file. */
@@ -338,15 +371,20 @@ export class Ontology {
     function* own() {
       for (const i of self.items.values()) if (!kinds || kinds.includes(i.kind)) yield [i.iri, i, describe];
     }
+    // Everyday words as search-only names: "company" leads to Commercial Organization.
+    const describeOutside = (e) => {
+      const names = [e.label, ...e.others];
+      return [[...names, ...e.everyday], e.iri.split(/[/#]/).pop(), `${e.code} ${e.definition}`.trim(), names.length];
+    };
     function* outside() {
       for (const e of self.external.values()) {
         if (kinds ? !kinds.includes(e.kind) : e.kind === "concept") continue;
-        yield [e.iri, [e.label], e.iri.split(/[/#]/).pop(), e.code];
+        yield [e.iri, e, describeOutside];
       }
     }
     const hits = rank(query, own(), (v) => this.name(v), limit);
     if (external && this.external && hits.length < limit) {
-      for (const x of rank(query, outside(), (v) => this.name(v), limit - hits.length)) hits.push({ ...x, external: true });
+      for (const x of likely(query, rank(query, outside(), (v) => this.name(v), limit - hits.length), (v) => this.name(v))) hits.push({ ...x, external: true });
     }
     return hits;
   }
@@ -577,7 +615,7 @@ export class Ontology {
       characteristics: Object.fromEntries(Object.keys(CHARACTERISTICS).map((k) => [k, false])), rules: [], kept: [],
     };
     const t = term && this.V.terms.get(term);
-    if (t) { // a class or individual that is a term: its names and definitions, as termloom add-class --term
+    if (t) { // a class or individual that is a term: its names and definitions, as termloom add class --term
       form.term = t.iri;
       const tt = this.V.files.get(t.path).triples.filter(([s]) => s.v === t.iri);
       for (const [, p, o] of tt) {
@@ -791,6 +829,10 @@ export class Ontology {
       else if (limits.some((f) => !f.v || f.v.v === "")) err("range", "Give a value for each limit, or remove it.");
       else if (limits.length) { const bad = this.facetProblem(form.range, limits); if (bad) err("range", bad); }
       if (form.superproperties.includes(self)) err("superproperties", "A property can't be a subproperty of itself.");
+      else if (form.superproperties.length) {
+        const clash = broaderClash(this.afterSave(form, id, file).after, self, (v) => (v === self ? "this property" : this.name(v)), this.s.meanings);
+        if (clash) warn("superproperties", `It ${clash}`, "broader-property");
+      }
       const same = form.sameProperties || [], apart = form.disjointProperties || [];
       if (same.includes(self)) err("sameProperties", "A property is always equivalent to itself.");
       if (apart.includes(self)) err("disjointProperties", "A property can't be disjoint with itself.");
@@ -878,7 +920,7 @@ export class Ontology {
 
   /** The classes that can never have members now ([{cls, text}]), kept until the ontology changes. */
   neverMembers() {
-    return this.g.memo("neverMembers", (g) => unsatisfiable(g, this.classes().map((c) => c.iri), (v) => this.name(v)));
+    return this.g.memo("neverMembers", (g) => unsatisfiable(g, this.classes().map((c) => c.iri), (v) => this.name(v), this.s.meanings));
   }
 
   /** The ontology as it would be once `form` is saved: {self, after (a view of the store with the change),
@@ -911,11 +953,11 @@ export class Ontology {
     if (fresh) {
       const k = classIndex(after);
       if (k.up(self).slice(1).some((p) => before.has(p))) return []; // a class above it already can't: said there
-      const text = whyNever(after, k, self, name);
+      const text = whyNever(after, k, self, name, this.s.meanings);
       return text ? [say({ cls: self, text: "can never have members: " + text })] : [];
     }
     const own = [...new Set([...this.classes().map((c) => c.iri), ...(form.kind === "class" ? [self] : [])])];
-    return unsatisfiable(after, own, name).filter((p) => p.cls === self || before.get(p.cls) !== p.text).map(say);
+    return unsatisfiable(after, own, name, this.s.meanings).filter((p) => p.cls === self || before.get(p.cls) !== p.text).map(say);
   }
 
   // -- deleting -----------------------------------------------------------------------------------------
@@ -1059,6 +1101,43 @@ export function severalClasses(k, classes, name) {
   };
 }
 
+/**
+ * Whether property `p` can never be used because of what a broader property says: its domain (or range) and that of the broader one
+ * never overlap. In words, or "". A broader property of an ontology used read-only (`g.outside`) counts too, and so does what the
+ * inverse of a broader one says: its domain is the range of the other. `meaning`: what the most general classes mean, as in whyNever.
+ */
+export function broaderClash(g, p, name, meaning = {}) {
+  const graphs = g.outside ? [g, g.outside] : [g], k = classIndex(g);
+  const all = (v, q) => graphs.flatMap((x) => x.objects(iri(v), q)).filter(isNamed).map((o) => o.v);
+  const from = (v, q) => graphs.flatMap((x) => x.subjects(q, iri(v))).filter(isNamed).map((s) => s.v);
+  const said = (v) => name(v) + (meaning[v] ? ` (${meaning[v]})` : "");
+  const sides = [["domain", "links from"], ["range", "links to"]];
+  const mine = sides.map(([side]) => all(p, RDFS(side)));
+  if (!mine.some((list) => list.length)) return "";
+  const seen = new Set([p]), todo = [p];
+  while (todo.length) {
+    const at = todo.shift();
+    const inverses = [...all(at, OWL("inverseOf")), ...from(at, OWL("inverseOf"))];
+    for (const [i, [side, words]] of sides.entries()) {
+      const other = sides[1 - i][0];
+      const theirs = at === p ? [] : [...all(at, RDFS(side)), ...inverses.flatMap((v) => all(v, RDFS(other)))];
+      for (const a of mine[i]) {
+        for (const b of theirs) {
+          if (!k.neverOverlap(a, b)) continue;
+          const top = k.up(a).find((x) => k.up(b).some((y) => k.apart(x, y))), end = k.up(b).find((y) => k.apart(top, y));
+          const every = (c, v) => (c === v ? "" : `every ${name(c)} is a kind of ${said(v)}`);
+          const because = [every(a, top), every(b, end)].filter(Boolean).join(", ");
+          return `${words} ${an(name(a))}, but it is a kind of "${name(at)}", which only ${words} ${an(name(b))}. Nothing can be both${because ? `: ${because}` : ""}.`;
+        }
+      }
+    }
+    for (const up of [...all(at, RDFS("subPropertyOf")), ...(at === p ? [] : [...all(at, OWL("equivalentProperty")), ...from(at, OWL("equivalentProperty"))])]) {
+      if (!seen.has(up)) { seen.add(up); todo.push(up); }
+    }
+  }
+  return "";
+}
+
 /** Why literal `o` isn't a value of datatype `rng` ("" if it is), as value_problem in ontology.py. */
 export function valueProblem(o, rng, names = {}) {
   const word = (dt) => names[dt] || dt.split("#").pop();
@@ -1070,10 +1149,12 @@ export function valueProblem(o, rng, names = {}) {
 
 // -- why a class can never have members ------------------------------------------------------------------
 
-/** Each class's own rules (restrictions it is a subclass of), as {owner, prop, kind, n, filler}. */
+/** Each class's own rules (restrictions it is a subclass of, also as a part of its full definition), as {owner, prop, kind, n, filler}. */
 export function ownRules(g, owner) {
   const out = [];
-  for (const r of g.objects(iri(owner), RDFS("subClassOf"))) {
+  const defined = g.objects(iri(owner), OWL("equivalentClass")).filter((x) => x.t === "bnode")
+    .flatMap((x) => [x, ...g.objects(x, OWL("intersectionOf")).flatMap((head) => g.list(head))]);
+  for (const r of [...g.objects(iri(owner), RDFS("subClassOf")), ...defined]) {
     if (r.t !== "bnode") continue;
     const prop = g.value(r, OWL("onProperty"));
     if (!isNamed(prop)) continue;
@@ -1092,16 +1173,29 @@ export function ownRules(g, owner) {
   return out;
 }
 
+const ELSEWHERE = "see that class's problem.";
+
 /** Why class `c` can never have members, in words, or "" (as consistency._why). */
-function whyNever(g, k, c, name) {
+function whyNever(g, k, c, name, meaning = {}) {
   const { up, neverOverlap, apart } = k;
   const ups = up(c);
+  const said = (v) => name(v) + (meaning[v] ? ` (${meaning[v]})` : "");
+  /** Which of its own broader classes brings a class further up along: Lorry, for Vehicle. */
+  const own = [...(k.parents.get(c) || [])].sort(compareStrings);
+  const via = (v) => (own.includes(v) ? v : own.find((p) => up(p).includes(v)) || v);
+  const both = (a, b) => {
+    const x = via(a), y = via(b);
+    if (x === y || (x === a && y === b)) return `it is a kind of ${said(a)} and of ${said(b)}, which never overlap.`;
+    const every = (p, v) => `every ${name(p)} is a kind of ${said(v)}`;
+    return `it is a kind of ${name(x)} and of ${name(y)}, and nothing can be both: `
+      + (x === a ? `${every(y, b)}, which never overlaps with ${said(a)}.` : y === b ? `${every(x, a)}, which never overlaps with ${said(b)}.` : `${every(x, a)}, ${every(y, b)}, and those never overlap.`);
+  };
   for (let i = 0; i < ups.length; i++) {
     for (let j = i + 1; j < ups.length; j++) {
       const b = ups[j];
       if (apart(ups[i], b)) {
-        return ups[i] === c ? `it is a kind of ${name(b)}, and also declared never to overlap with it.`
-          : `it is a kind of ${name(ups[i])} and of ${name(b)}, which never overlap.`;
+        return ups[i] === c ? `it is a kind of ${said(b)}, and also declared never to overlap with it.`
+          : both(ups[i], b);
       }
     }
   }
@@ -1122,6 +1216,9 @@ function whyNever(g, k, c, name) {
     const mine = rules.filter((r) => r.prop === prop);
     const p = name(prop);
     const lowers = mine.filter((r) => r.kind === "min" || r.kind === "some");
+    // What it must have can't exist itself: that class has the problem, and comparing it with others says nothing ("Lot and Lot never overlap").
+    const broken = lowers.find((r) => r.filler && r.n > 0 && neverOverlap(r.filler, r.filler));
+    if (broken) return `it must have at least one ${name(broken.filler)} as ${p}${from(broken)}, and ${name(broken.filler)} can never have members; ${ELSEWHERE}`;
     for (const lo of lowers) {
       const of = lo.filler ? ` ${name(lo.filler)}` : "";
       if (oneValue.has(prop) && lo.n > 1) return `${p} must have at least ${lo.n}${of}${from(lo)}, but ${p} has only one value.`;
@@ -1152,13 +1249,23 @@ function whyNever(g, k, c, name) {
 
 /** Classes among `classes` that can never have members: [{cls, text}], sorted, without those that only
  * inherit the problem of a broader class (as consistency.find). */
-export function unsatisfiable(g, classes, name) {
+export function unsatisfiable(g, classes, name, meaning) {
   const k = classIndex(g);
   const found = new Map();
   for (const c of classes) {
-    const text = whyNever(g, k, c, name);
+    const text = whyNever(g, k, c, name, meaning);
     if (text) found.set(c, text);
   }
-  return [...found.keys()].sort(compareStrings).filter((c) => !k.up(c).slice(1).some((p) => found.has(p)))
+  // A broader class whose problem is only that it needs an impossible one doesn't hide the problem of that one below it.
+  const points = (c) => found.get(c).endsWith(ELSEWHERE);
+  return [...found.keys()].sort(compareStrings).filter((c) => !k.up(c).slice(1).some((p) => found.has(p) && (points(c) || !points(p))))
     .map((c) => ({ cls: c, text: "can never have members: " + found.get(c) }));
+}
+
+/** The hits in ontologies of others that are worth showing. They are large, so a guess is mostly wrong there: typos and
+ * definitions count only when no name fits, and a typo is hardly ever in the first letter ("delay" isn't "relay"). */
+function likely(query, hits, nameOf) {
+  if (hits.some((x) => x.tier < 4)) return hits.filter((x) => x.tier <= 4);
+  const first = wordsOf(normalize(query)).map((w) => w[0]);
+  return hits.filter((x) => x.tier !== 5 || first.every((c) => wordsOf(normalize(x.via || nameOf(x.key))).some((w) => w[0] === c)));
 }
