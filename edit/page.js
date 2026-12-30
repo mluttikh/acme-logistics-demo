@@ -9,24 +9,24 @@
 // `entity(V, O, key, {lang})` collects what the page shows, as plain data; `pageHtml(data, ctx)` makes the
 // HTML. Both are pure: no document, no fetch, so they run in the browser, in V8 and in Node.js alike.
 
-import { mentionsIn, linkMentions } from "./mentions.js?v=8e4613df18";
-import { contrastIndex, notConfusedWith, whereWords } from "./contrasts.js?v=8e4613df18";
-import { NS, compareStrings } from "./turtle.js?v=8e4613df18";
-import { handle as expertHandle, stewardHref } from "./experts.js?v=8e4613df18";
-import { LINK_KINDS } from "./model.js?v=8e4613df18";
-import { citationText, replacementFor, shortName, sourceAt, sourceRead, sourceWords, dateWords } from "./sourcefiles.js?v=8e4613df18";
-import { followed } from "./el.js?v=8e4613df18";
-import { classesOfValue, topOf, valueIndex } from "./values.js?v=8e4613df18";
-import { CHARACTERISTICS, KIND_NAMES, classIndex, definedKinds, isReplaced } from "./ontology.js?v=8e4613df18";
-import { TITLES } from "./fields.js?v=8e4613df18";
-import { pathsTo } from "./tree.js?v=8e4613df18";
-import { codesOf } from "./codes.js?v=8e4613df18";
-import { iconSvg } from "./icons.js?v=8e4613df18";
-import { countWords, relationship, relationshipShort, relationshipText } from "./relationships.js?v=8e4613df18";
-import { wordPage } from "./words.js?v=8e4613df18";
-import { ADAPTED } from "./follow.js?v=8e4613df18";
-import { VIEW_WORDS, formalNotation, otherSide, placement, sameDefinition, thingsOf, viewWord } from "./twoviews.js?v=8e4613df18";
-import { groupIndex, groupsOf as groupsHolding, membersInOrder } from "./groups.js?v=8e4613df18";
+import { mentionsIn, linkMentions } from "./mentions.js?v=97a96f13b1";
+import { contrastIndex, notConfusedWith, whereWords } from "./contrasts.js?v=97a96f13b1";
+import { NS, compareStrings } from "./turtle.js?v=97a96f13b1";
+import { handle as expertHandle, stewardHref } from "./experts.js?v=97a96f13b1";
+import { LINK_KINDS } from "./model.js?v=97a96f13b1";
+import { citationText, replacementFor, shortName, sourceAt, sourceRead, sourceWords, dateWords } from "./sourcefiles.js?v=97a96f13b1";
+import { followed } from "./el.js?v=97a96f13b1";
+import { classesOfValue, topOf, valueIndex } from "./values.js?v=97a96f13b1";
+import { CHARACTERISTICS, KIND_NAMES, classIndex, definedKinds, isReplaced } from "./ontology.js?v=97a96f13b1";
+import { TITLES } from "./fields.js?v=97a96f13b1";
+import { pathsTo } from "./tree.js?v=97a96f13b1";
+import { codesOf } from "./codes.js?v=97a96f13b1";
+import { iconSvg } from "./icons.js?v=97a96f13b1";
+import { countWords, relationship, relationshipShort, relationshipText } from "./relationships.js?v=97a96f13b1";
+import { wordPage } from "./words.js?v=97a96f13b1";
+import { ADAPTED } from "./follow.js?v=97a96f13b1";
+import { VIEW_WORDS, formalNotation, otherSide, placement, sameDefinition, thingsOf, viewWord } from "./twoviews.js?v=97a96f13b1";
+import { groupIndex, groupsOf as groupsHolding, membersInOrder } from "./groups.js?v=97a96f13b1";
 
 const RDF_TYPE = NS.rdf + "type";
 const SKOS = (x) => NS.skos + x;

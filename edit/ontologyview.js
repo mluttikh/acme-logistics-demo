@@ -1,49 +1,49 @@
 // The ontology's screens: a module's classes and properties, their connections and map, and the form of a class,
 // property or individual.
 
-import { classesOfValue, isUnder, termsUnder, under, valueIndex } from "./values.js?v=8e4613df18";
-import { differs } from "./follow.js?v=8e4613df18";
-import { ConflictError } from "./backends.js?v=8e4613df18";
-import { askRename } from "./bulkview.js?v=8e4613df18";
-import { dataVerdict } from "./checking.js?v=8e4613df18";
-import { chips } from "./chips.js?v=8e4613df18";
-import { consequences } from "./consequences.js?v=8e4613df18";
-import { facetDatatype } from "./expressions.js?v=8e4613df18";
-import { checksSection, expressionBox, facetRows, inheritedRules, newRule, unread } from "./expressionview.js?v=8e4613df18";
-import { readView } from "./facets.js?v=8e4613df18";
-import { pictureSaving, saveViewDialog } from "./facetsview.js?v=8e4613df18";
-import { an, TITLES } from "./fields.js?v=8e4613df18";
-import { addHelp } from "./formhelp.js?v=8e4613df18";
+import { classesOfValue, isUnder, termsUnder, under, valueIndex } from "./values.js?v=97a96f13b1";
+import { differs } from "./follow.js?v=97a96f13b1";
+import { ConflictError } from "./backends.js?v=97a96f13b1";
+import { askRename } from "./bulkview.js?v=97a96f13b1";
+import { dataVerdict } from "./checking.js?v=97a96f13b1";
+import { chips } from "./chips.js?v=97a96f13b1";
+import { consequences } from "./consequences.js?v=97a96f13b1";
+import { facetDatatype } from "./expressions.js?v=97a96f13b1";
+import { checksSection, expressionBox, facetRows, inheritedRules, newRule, unread } from "./expressionview.js?v=97a96f13b1";
+import { readView } from "./facets.js?v=97a96f13b1";
+import { pictureSaving, saveViewDialog } from "./facetsview.js?v=97a96f13b1";
+import { an, TITLES } from "./fields.js?v=97a96f13b1";
+import { addHelp } from "./formhelp.js?v=97a96f13b1";
 import { assistBox, discard, effectsBox, HOW_MANY, howManyField, itemChanges, liveSummary, markDirty, trackVisits, updateFormState,
-  usedBySection } from "./formview.js?v=8e4613df18";
-import { changedFields, renderInspector, statusMark } from "./inspectorview.js?v=8e4613df18";
-import { kindOf } from "./lens.js?v=8e4613df18";
-import { lensView } from "./lensview.js?v=8e4613df18";
-import { mapTree } from "./map.js?v=8e4613df18";
-import { mapView } from "./mapview.js?v=8e4613df18";
-import { slugify } from "./model.js?v=8e4613df18";
-import { moduleHead } from "./modulehead.js?v=8e4613df18";
-import { addTerm, go, itemHref, pageCtx, pageHash, readLink, renderTree } from "./nav.js?v=8e4613df18";
-import { CHARACTERISTICS, classId, classIndex, KIND_NAMES, propertyId } from "./ontology.js?v=8e4613df18";
-import { PAGE_KINDS } from "./page.js?v=8e4613df18";
-import { breadcrumbs, copyLink, foldSections, kindLine, moreMenu, plural, renderMessage } from "./parts.js?v=8e4613df18";
-import { termFor, topFor, twins } from "./onevalue.js?v=8e4613df18";
-import { askOneValue, thingQuestion } from "./onevalueview.js?v=8e4613df18";
-import { placeHelp } from "./placeview.js?v=8e4613df18";
-import { remember, slowWay } from "./prefs.js?v=8e4613df18";
-import { asText, atTheText, rulesSwitch, rulesTextField } from "./rulesview.js?v=8e4613df18";
+  usedBySection } from "./formview.js?v=97a96f13b1";
+import { changedFields, renderInspector, statusMark } from "./inspectorview.js?v=97a96f13b1";
+import { kindOf } from "./lens.js?v=97a96f13b1";
+import { lensView } from "./lensview.js?v=97a96f13b1";
+import { mapTree } from "./map.js?v=97a96f13b1";
+import { mapView } from "./mapview.js?v=97a96f13b1";
+import { slugify } from "./model.js?v=97a96f13b1";
+import { moduleHead } from "./modulehead.js?v=97a96f13b1";
+import { addTerm, go, itemHref, pageCtx, pageHash, readLink, renderTree } from "./nav.js?v=97a96f13b1";
+import { CHARACTERISTICS, classId, classIndex, KIND_NAMES, propertyId } from "./ontology.js?v=97a96f13b1";
+import { PAGE_KINDS } from "./page.js?v=97a96f13b1";
+import { breadcrumbs, copyLink, foldSections, kindLine, moreMenu, plural, renderMessage } from "./parts.js?v=97a96f13b1";
+import { termFor, topFor, twins } from "./onevalue.js?v=97a96f13b1";
+import { askOneValue, thingQuestion } from "./onevalueview.js?v=97a96f13b1";
+import { placeHelp } from "./placeview.js?v=97a96f13b1";
+import { remember, slowWay } from "./prefs.js?v=97a96f13b1";
+import { asText, atTheText, rulesSwitch, rulesTextField } from "./rulesview.js?v=97a96f13b1";
 import { changesNow, refreshChanges, removedOf, saveButtons, savedNote, saveFirst,
-  saveThen } from "./saving.js?v=8e4613df18";
-import { saveWord } from "./saveword.js?v=8e4613df18";
-import { formTabs, ident, viewWords } from "./secondview.js?v=8e4613df18";
-import { sourceList } from "./sourcelist.js?v=8e4613df18";
+  saveThen } from "./saving.js?v=97a96f13b1";
+import { saveWord } from "./saveword.js?v=97a96f13b1";
+import { formTabs, ident, viewWords } from "./secondview.js?v=97a96f13b1";
+import { sourceList } from "./sourcelist.js?v=97a96f13b1";
 import { B, canWrite, changed, editor, langName, moduleOf, moduleTitle, O, S, setState, SHP, snapshotFiles, V, views,
-  what } from "./state.js?v=8e4613df18";
-import { NS } from "./turtle.js?v=8e4613df18";
-import { classesAbove } from "./twoviews.js?v=8e4613df18";
-import { $, clone, failed, h, notice, plainError, toast } from "./ui.js?v=8e4613df18";
-import { picker, SOURCES } from "./widgets.js?v=8e4613df18";
-import { follow, takeBack, termTexts } from "./word.js?v=8e4613df18";
+  what } from "./state.js?v=97a96f13b1";
+import { NS } from "./turtle.js?v=97a96f13b1";
+import { classesAbove } from "./twoviews.js?v=97a96f13b1";
+import { $, clone, failed, h, notice, plainError, toast } from "./ui.js?v=97a96f13b1";
+import { picker, SOURCES } from "./widgets.js?v=97a96f13b1";
+import { follow, takeBack, termTexts } from "./word.js?v=97a96f13b1";
 
 const saying = (text, kind = "say") => h("li", { role: "presentation", class: `ed-suggest-${kind}` }, text);
 

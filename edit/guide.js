@@ -16,11 +16,11 @@
 // words that are here. scripts/replay_guide.py replays it on old versions of a vocabulary: run it after changing what the
 // guide suggests.
 
-import { NS, iri } from "./turtle.js?v=8e4613df18";
-import { nameIndex, longest, norm } from "./testcards.js?v=8e4613df18";
-import { Reasoner } from "./el.js?v=8e4613df18";
-import { an } from "./fields.js?v=8e4613df18";
-import { guidePath, noTo, readNos, sayNo, SENTENCES } from "./guideanswers.js?v=8e4613df18";
+import { NS, iri } from "./turtle.js?v=97a96f13b1";
+import { nameIndex, longest, norm } from "./testcards.js?v=97a96f13b1";
+import { Reasoner } from "./el.js?v=97a96f13b1";
+import { an } from "./fields.js?v=97a96f13b1";
+import { guidePath, noTo, readNos, sayNo, SENTENCES } from "./guideanswers.js?v=97a96f13b1";
 
 const SKOS = (n) => NS.skos + n;
 const RDFS = (n) => NS.rdfs + n;

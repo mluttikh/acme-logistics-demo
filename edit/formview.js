@@ -3,24 +3,24 @@
 // open form. What differs between a term and a class it brings itself: save(), draw() again, reopen() as it is saved,
 // and problems(), when they aren't the ones of a term.
 
-import { meaningChanges } from "./articleindex.js?v=8e4613df18";
-import { articlesOn, explainedIn, loadStale } from "./articleparts.js?v=8e4613df18";
-import { openBeside } from "./beside.js?v=8e4613df18";
-import { dataEffects, usedBy, usesOf } from "./datause.js?v=8e4613df18";
-import { definitionHelp } from "./define.js?v=8e4613df18";
-import { similarNames } from "./duplicates.js?v=8e4613df18";
-import { drawStatusMark, markChanges, panelBelow, previewTab, showFile, showingChanges, showPage } from "./inspectorview.js?v=8e4613df18";
-import { mentionsIn } from "./mentions.js?v=8e4613df18";
-import { go, pageCtx, pageHash } from "./nav.js?v=8e4613df18";
-import { CHARACTERISTICS } from "./ontology.js?v=8e4613df18";
-import { entity, pageHtml, readyToTry, summaryHtml, usedByHtml } from "./page.js?v=8e4613df18";
-import { plural, whyLink } from "./parts.js?v=8e4613df18";
-import { joinsOf, plural as pluralOf, relationship, relationshipText } from "./relationships.js?v=8e4613df18";
-import { editorSubject, savedNote, saveStatus, unsavedWords } from "./saving.js?v=8e4613df18";
-import { dataUse, editor, isDirty, moduleTitle, O, parked, provenance, S, setState, SHP, testCards, V } from "./state.js?v=8e4613df18";
-import { NS } from "./turtle.js?v=8e4613df18";
-import { $, h, sameJson, toast } from "./ui.js?v=8e4613df18";
-import { wordChanges } from "./word.js?v=8e4613df18";
+import { meaningChanges } from "./articleindex.js?v=97a96f13b1";
+import { articlesOn, explainedIn, loadStale } from "./articleparts.js?v=97a96f13b1";
+import { openBeside } from "./beside.js?v=97a96f13b1";
+import { dataEffects, usedBy, usesOf } from "./datause.js?v=97a96f13b1";
+import { definitionHelp } from "./define.js?v=97a96f13b1";
+import { similarNames } from "./duplicates.js?v=97a96f13b1";
+import { drawStatusMark, markChanges, panelBelow, previewTab, showFile, showingChanges, showPage } from "./inspectorview.js?v=97a96f13b1";
+import { mentionsIn } from "./mentions.js?v=97a96f13b1";
+import { go, pageCtx, pageHash } from "./nav.js?v=97a96f13b1";
+import { CHARACTERISTICS } from "./ontology.js?v=97a96f13b1";
+import { entity, pageHtml, readyToTry, summaryHtml, usedByHtml } from "./page.js?v=97a96f13b1";
+import { plural, whyLink } from "./parts.js?v=97a96f13b1";
+import { joinsOf, plural as pluralOf, relationship, relationshipText } from "./relationships.js?v=97a96f13b1";
+import { editorSubject, savedNote, saveStatus, unsavedWords } from "./saving.js?v=97a96f13b1";
+import { dataUse, editor, isDirty, moduleTitle, O, parked, provenance, S, setState, SHP, testCards, V } from "./state.js?v=97a96f13b1";
+import { NS } from "./turtle.js?v=97a96f13b1";
+import { $, h, sameJson, toast } from "./ui.js?v=97a96f13b1";
+import { wordChanges } from "./word.js?v=97a96f13b1";
 
 /** The key of what the open form is about (for a new one: the key it would get). */
 function formKey() {

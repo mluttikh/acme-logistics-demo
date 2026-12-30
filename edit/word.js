@@ -2,10 +2,10 @@
 // the word's other view is kept (`parked`, state.js) until it is saved or undone. What a term and a class do differently is on the form
 // itself (`editor`): kind, changes(), words(), problemsOf(), path(), key().
 
-import { followed } from "./follow.js?v=8e4613df18";
-import { classId } from "./ontology.js?v=8e4613df18";
-import { editor, O, parked, S, setState, V } from "./state.js?v=8e4613df18";
-import { NS } from "./turtle.js?v=8e4613df18";
+import { followed } from "./follow.js?v=97a96f13b1";
+import { classId } from "./ontology.js?v=97a96f13b1";
+import { editor, O, parked, S, setState, V } from "./state.js?v=97a96f13b1";
+import { NS } from "./turtle.js?v=97a96f13b1";
 
 const CONCEPT_LINK = NS.dcterms + "subject";
 

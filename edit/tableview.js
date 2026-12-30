@@ -1,14 +1,14 @@
 // The table: a module's terms in rows to edit, and the round trip through a spreadsheet (sheet.js).
 
-import { blobSha } from "./backends.js?v=8e4613df18";
-import { followTerms } from "./follow.js?v=8e4613df18";
-import { Vocabulary } from "./model.js?v=8e4613df18";
-import { moduleHead } from "./modulehead.js?v=8e4613df18";
-import { facetHash, renderTree } from "./nav.js?v=8e4613df18";
-import { NOTHING_TO_SAVE, refreshChanges } from "./saving.js?v=8e4613df18";
-import { sheetSection } from "./sheetview.js?v=8e4613df18";
-import { B, canWrite, S, setState, V } from "./state.js?v=8e4613df18";
-import { $, clone, h } from "./ui.js?v=8e4613df18";
+import { blobSha } from "./backends.js?v=97a96f13b1";
+import { followTerms } from "./follow.js?v=97a96f13b1";
+import { Vocabulary } from "./model.js?v=97a96f13b1";
+import { moduleHead } from "./modulehead.js?v=97a96f13b1";
+import { facetHash, renderTree } from "./nav.js?v=97a96f13b1";
+import { NOTHING_TO_SAVE, refreshChanges } from "./saving.js?v=97a96f13b1";
+import { sheetSection } from "./sheetview.js?v=97a96f13b1";
+import { B, canWrite, S, setState, V } from "./state.js?v=97a96f13b1";
+import { $, clone, h } from "./ui.js?v=97a96f13b1";
 
 // -- the table ---------------------------------------------------------------------------------------
 

@@ -2,20 +2,20 @@
 // while a term is open. The lists and pages have what others may see of a source (S.sourceFiles, as shownSource gives it); the
 // form reads the file itself.
 
-import { articleHash, moduleOf, X } from "./articleparts.js?v=8e4613df18";
-import { ConflictError } from "./backends.js?v=8e4613df18";
-import { load } from "./loading.js?v=8e4613df18";
-import { go, hashOfSource, mayChange, pageHash, renderTree } from "./nav.js?v=8e4613df18";
-import { closeButton, dialog, helpLink, plural, renderMessage } from "./parts.js?v=8e4613df18";
-import { nothingToSave, refreshChanges, saveButtons, saveThen } from "./saving.js?v=8e4613df18";
-import { sourceProblems } from "./sourcechecks.js?v=8e4613df18";
-import { findSources, FITS, GUESSED, KEY, newKey, PEOPLE, readSource, shownSource, UNNAMED, writeSource } from "./sourceedit.js?v=8e4613df18";
-import { citation, citationText, KINDS, one, replacementFor, shortName, SOURCE_FIELDS, sourceByKey, sourceGenre, sourceName, sourceRead } from "./sourcefiles.js?v=8e4613df18";
-import { fill, lookUp, recognise } from "./sourcelookup.js?v=8e4613df18";
-import { sourcesFor, sourcesOf } from "./sources.js?v=8e4613df18";
-import { B, canWrite, changed, lastHash, moduleTitle, O, S, setState, V } from "./state.js?v=8e4613df18";
-import { compareStrings } from "./turtle.js?v=8e4613df18";
-import { $, failed, h, toast } from "./ui.js?v=8e4613df18";
+import { articleHash, moduleOf, X } from "./articleparts.js?v=97a96f13b1";
+import { ConflictError } from "./backends.js?v=97a96f13b1";
+import { load } from "./loading.js?v=97a96f13b1";
+import { go, hashOfSource, mayChange, pageHash, renderTree } from "./nav.js?v=97a96f13b1";
+import { closeButton, dialog, helpLink, plural, renderMessage } from "./parts.js?v=97a96f13b1";
+import { nothingToSave, refreshChanges, saveButtons, saveThen } from "./saving.js?v=97a96f13b1";
+import { sourceProblems } from "./sourcechecks.js?v=97a96f13b1";
+import { findSources, FITS, GUESSED, KEY, newKey, PEOPLE, readSource, shownSource, UNNAMED, writeSource } from "./sourceedit.js?v=97a96f13b1";
+import { citation, citationText, KINDS, one, replacementFor, shortName, SOURCE_FIELDS, sourceByKey, sourceGenre, sourceName, sourceRead } from "./sourcefiles.js?v=97a96f13b1";
+import { fill, lookUp, recognise } from "./sourcelookup.js?v=97a96f13b1";
+import { sourcesFor, sourcesOf } from "./sources.js?v=97a96f13b1";
+import { B, canWrite, changed, lastHash, moduleTitle, O, S, setState, V } from "./state.js?v=97a96f13b1";
+import { compareStrings } from "./turtle.js?v=97a96f13b1";
+import { $, failed, h, toast } from "./ui.js?v=97a96f13b1";
 
 const FIELDS = {
   genre: ["Kind, in your own words", "Such as handbook or policy. Leave it empty when the kind above says enough."],

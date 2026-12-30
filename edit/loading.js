@@ -7,30 +7,30 @@
 //   loadRest(names)   load these too, one after another, while nothing else happens
 
 const PARTS = {
-  article: () => import("./articleview.js?v=8e4613df18"),
-  articles: () => import("./articles.js?v=8e4613df18"), // Markdown and formulas
-  board: () => import("./boardview.js?v=8e4613df18"),
-  changes: () => import("./changesview.js?v=8e4613df18"), // your changes, and submitting them
-  group: () => import("./groupview.js?v=8e4613df18"), // the form of a group of terms
-  mapping: () => import("./mappingview.js?v=8e4613df18"),
-  module: () => import("./moduleview.js?v=8e4613df18"), // a module's page, and making a new one
-  ontology: () => import("./ontologyview.js?v=8e4613df18"),
-  part: () => import("./partview.js?v=8e4613df18"), // one part of a term's page, edited in place
-  pattern: () => import("./patternsview.js?v=8e4613df18"), // the form of a pattern: several terms and classes at once
-  quickadd: () => import("./quickaddview.js?v=8e4613df18"), // opened by nav.js addTerm
-  replaced: () => import("./replacedview.js?v=8e4613df18"), // what still rests on a source that was replaced
-  review: () => import("./reviewroomview.js?v=8e4613df18"),
-  rules: () => import("./termrulesview.js?v=8e4613df18"),
-  second: () => import("./secondview.js?v=8e4613df18"), // a word's other view, when it has no class or term yet
-  settings: () => import("./settingsview.js?v=8e4613df18"),
-  sheet: () => import("./sheet.js?v=8e4613df18"),
-  sheets: () => import("./sheetview.js?v=8e4613df18"), // download and import a sheet
-  source: () => import("./sourceview.js?v=8e4613df18"), // the project's sources: the list, and the form of one
-  start: () => import("./startview.js?v=8e4613df18"), // a project without modules
-  suggestion: () => import("./suggestionview.js?v=8e4613df18"), // a reader's suggestion, to accept or decline
-  table: () => import("./tableview.js?v=8e4613df18"),
-  term: () => import("./termview.js?v=8e4613df18"),
-  workbook: () => import("./workbook.js?v=8e4613df18"),
+  article: () => import("./articleview.js?v=97a96f13b1"),
+  articles: () => import("./articles.js?v=97a96f13b1"), // Markdown and formulas
+  board: () => import("./boardview.js?v=97a96f13b1"),
+  changes: () => import("./changesview.js?v=97a96f13b1"), // your changes, and submitting them
+  group: () => import("./groupview.js?v=97a96f13b1"), // the form of a group of terms
+  mapping: () => import("./mappingview.js?v=97a96f13b1"),
+  module: () => import("./moduleview.js?v=97a96f13b1"), // a module's page, and making a new one
+  ontology: () => import("./ontologyview.js?v=97a96f13b1"),
+  part: () => import("./partview.js?v=97a96f13b1"), // one part of a term's page, edited in place
+  pattern: () => import("./patternsview.js?v=97a96f13b1"), // the form of a pattern: several terms and classes at once
+  quickadd: () => import("./quickaddview.js?v=97a96f13b1"), // opened by nav.js addTerm
+  replaced: () => import("./replacedview.js?v=97a96f13b1"), // what still rests on a source that was replaced
+  review: () => import("./reviewroomview.js?v=97a96f13b1"),
+  rules: () => import("./termrulesview.js?v=97a96f13b1"),
+  second: () => import("./secondview.js?v=97a96f13b1"), // a word's other view, when it has no class or term yet
+  settings: () => import("./settingsview.js?v=97a96f13b1"),
+  sheet: () => import("./sheet.js?v=97a96f13b1"),
+  sheets: () => import("./sheetview.js?v=97a96f13b1"), // download and import a sheet
+  source: () => import("./sourceview.js?v=97a96f13b1"), // the project's sources: the list, and the form of one
+  start: () => import("./startview.js?v=97a96f13b1"), // a project without modules
+  suggestion: () => import("./suggestionview.js?v=97a96f13b1"), // a reader's suggestion, to accept or decline
+  table: () => import("./tableview.js?v=97a96f13b1"),
+  term: () => import("./termview.js?v=97a96f13b1"),
+  workbook: () => import("./workbook.js?v=97a96f13b1"),
 };
 /** @typedef {typeof PARTS} Parts */
 

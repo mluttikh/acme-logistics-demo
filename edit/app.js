@@ -5,35 +5,35 @@
 // This file starts the editor, signs in, and draws the screen for an address (drawPage). Nothing imports it: it is the
 // page's script, and importing it would start a second editor.
 
-import { isSourcePath } from "./sourcefiles.js?v=8e4613df18";
-import { isAnswersPath } from "./answers.js?v=8e4613df18";
-import { isGuidePath } from "./guideanswers.js?v=8e4613df18";
-import { articlesOn, isArticleFile, loadStale, overlayArticle, setupArticles } from "./articleparts.js?v=8e4613df18";
-import { checkToken, GitHubBackend, LocalBackend, refusal, tokenUrl } from "./backends.js?v=8e4613df18";
-import { statusChecks } from "./checking.js?v=8e4613df18";
-import { readView } from "./facets.js?v=8e4613df18";
-import { renderFacets } from "./facetsview.js?v=8e4613df18";
-import { changedFields, renderInspector } from "./inspectorview.js?v=8e4613df18";
-import { load, loaded, loadRest } from "./loading.js?v=8e4613df18";
-import { Vocabulary } from "./model.js?v=8e4613df18";
-import { addTerm, go, mayChange, pageHash, readingKey, renderTree, route, setDrawing, showChanges } from "./nav.js?v=8e4613df18";
-import { Ontology } from "./ontology.js?v=8e4613df18";
-import { renderPage } from "./pageview.js?v=8e4613df18";
-import { openPalette, shortcut } from "./paletteview.js?v=8e4613df18";
-import { closeButton, dialog, renderMessage, sectionIndex } from "./parts.js?v=8e4613df18";
-import { readPattern } from "./patterns.js?v=8e4613df18";
-import { applyDensity, slowWay } from "./prefs.js?v=8e4613df18";
-import { editorSubject, refreshChanges, renderState, saveOpen, saveStatus } from "./saving.js?v=8e4613df18";
-import { Shapes } from "./shapes.js?v=8e4613df18";
-import { setupSidebar } from "./sidebar.js?v=8e4613df18";
+import { isSourcePath } from "./sourcefiles.js?v=97a96f13b1";
+import { isAnswersPath } from "./answers.js?v=97a96f13b1";
+import { isGuidePath } from "./guideanswers.js?v=97a96f13b1";
+import { articlesOn, isArticleFile, loadStale, overlayArticle, setupArticles } from "./articleparts.js?v=97a96f13b1";
+import { checkToken, GitHubBackend, LocalBackend, refusal, tokenUrl } from "./backends.js?v=97a96f13b1";
+import { statusChecks } from "./checking.js?v=97a96f13b1";
+import { readView } from "./facets.js?v=97a96f13b1";
+import { renderFacets } from "./facetsview.js?v=97a96f13b1";
+import { changedFields, renderInspector } from "./inspectorview.js?v=97a96f13b1";
+import { load, loaded, loadRest } from "./loading.js?v=97a96f13b1";
+import { Vocabulary } from "./model.js?v=97a96f13b1";
+import { addTerm, go, mayChange, pageHash, readingKey, renderTree, route, setDrawing, showChanges } from "./nav.js?v=97a96f13b1";
+import { Ontology } from "./ontology.js?v=97a96f13b1";
+import { renderPage } from "./pageview.js?v=97a96f13b1";
+import { openPalette, shortcut } from "./paletteview.js?v=97a96f13b1";
+import { closeButton, dialog, renderMessage, sectionIndex } from "./parts.js?v=97a96f13b1";
+import { readPattern } from "./patterns.js?v=97a96f13b1";
+import { applyDensity, slowWay } from "./prefs.js?v=97a96f13b1";
+import { editorSubject, refreshChanges, renderState, saveOpen, saveStatus } from "./saving.js?v=97a96f13b1";
+import { Shapes } from "./shapes.js?v=97a96f13b1";
+import { setupSidebar } from "./sidebar.js?v=97a96f13b1";
 import { B, canWrite, editor, feedback, groupSeed, isDirty, isViewPath, lastHash, module, moduleOf, moduleTitle, O, parked, S,
-  setAnswers, setGuideFile, setState, side, V, views } from "./state.js?v=8e4613df18";
-import { moduleSwitcher } from "./switcher.js?v=8e4613df18";
-import { drawTree, fitSidebar, setModule, setSide, setSwitcher, showCurrent } from "./treeview.js?v=8e4613df18";
-import { linkedWith } from "./twoviews.js?v=8e4613df18";
-import { $, day, failed, h, MOD, notice, placeIcons } from "./ui.js?v=8e4613df18";
-import { keepOpen, sameWord } from "./word.js?v=8e4613df18";
-import { drawInbox, drawWaiting, refreshInbox, renderInbox } from "./workspaceview.js?v=8e4613df18";
+  setAnswers, setGuideFile, setState, side, V, views } from "./state.js?v=97a96f13b1";
+import { moduleSwitcher } from "./switcher.js?v=97a96f13b1";
+import { drawTree, fitSidebar, setModule, setSide, setSwitcher, showCurrent } from "./treeview.js?v=97a96f13b1";
+import { linkedWith } from "./twoviews.js?v=97a96f13b1";
+import { $, day, failed, h, MOD, notice, placeIcons } from "./ui.js?v=97a96f13b1";
+import { keepOpen, sameWord } from "./word.js?v=97a96f13b1";
+import { drawInbox, drawWaiting, refreshInbox, renderInbox } from "./workspaceview.js?v=97a96f13b1";
 
 const TOKEN_KEY = "termloom-editor-token";
 const BACK_KEY = "termloom-editor-back"; // the page to go back to, while somebody signs in at GitHub

@@ -1,14 +1,14 @@
 // The class-expression builder: a rule or full definition in words or as text (expressions.js), and the checks on
 // data (shapes.js) and inherited rules beside it.
 
-import { ExpressionError, expressionWords, facetDatatype, KEYWORDS, onlyAlone } from "./expressions.js?v=8e4613df18";
-import { markDirty, updateFormState } from "./formview.js?v=8e4613df18";
-import { SEVERITIES } from "./shapes.js?v=8e4613df18";
-import { editor, O, S, SHP } from "./state.js?v=8e4613df18";
-import { NS } from "./turtle.js?v=8e4613df18";
-import { h, markActive, toast } from "./ui.js?v=8e4613df18";
-import { picker, SOURCES } from "./widgets.js?v=8e4613df18";
-import { an } from "./fields.js?v=8e4613df18";
+import { ExpressionError, expressionWords, facetDatatype, KEYWORDS, onlyAlone } from "./expressions.js?v=97a96f13b1";
+import { markDirty, updateFormState } from "./formview.js?v=97a96f13b1";
+import { SEVERITIES } from "./shapes.js?v=97a96f13b1";
+import { editor, O, S, SHP } from "./state.js?v=97a96f13b1";
+import { NS } from "./turtle.js?v=97a96f13b1";
+import { h, markActive, toast } from "./ui.js?v=97a96f13b1";
+import { picker, SOURCES } from "./widgets.js?v=97a96f13b1";
+import { an } from "./fields.js?v=97a96f13b1";
 
 const HOW = { some: "at least one", only: "only", exactly: "exactly", min: "at least", max: "at most" };
 

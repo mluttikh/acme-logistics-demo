@@ -1,20 +1,20 @@
 // Your changes: what they are, undoing one, and submitting them for review; on your own computer, proposing them.
 
-import { blobSha } from "./backends.js?v=8e4613df18";
-import { followTerms } from "./follow.js?v=8e4613df18";
-import { answersText, isAnswersPath, readAnswers, sourceOf } from "./answers.js?v=8e4613df18";
-import { describePath, isArticleFile, loadStale, overlayArticle, undoGroup } from "./articleparts.js?v=8e4613df18";
-import { readView } from "./facets.js?v=8e4613df18";
-import { changedFields } from "./inspectorview.js?v=8e4613df18";
-import { Vocabulary } from "./model.js?v=8e4613df18";
-import { load as loadPart } from "./loading.js?v=8e4613df18";
-import { go, hashOfSource, itemHref, route } from "./nav.js?v=8e4613df18";
-import { isSourcePath, one, sourceByKey } from "./sourcefiles.js?v=8e4613df18";
-import { changesNow, officially, refreshChanges, saveStatus } from "./saving.js?v=8e4613df18";
-import { isGuidePath, moduleOfGuide } from "./guideanswers.js?v=8e4613df18";
-import { B, canWrite, changed, feedback, isDirty, isViewPath, moduleTitle, O, S, setAnswers, setGuideFile, splitSave, V, views, what } from "./state.js?v=8e4613df18";
-import { DOCS, HELP } from "./parts.js?v=8e4613df18";
-import { $, failed, h, notice, plainError, toast } from "./ui.js?v=8e4613df18";
+import { blobSha } from "./backends.js?v=97a96f13b1";
+import { followTerms } from "./follow.js?v=97a96f13b1";
+import { answersText, isAnswersPath, readAnswers, sourceOf } from "./answers.js?v=97a96f13b1";
+import { describePath, isArticleFile, loadStale, overlayArticle, undoGroup } from "./articleparts.js?v=97a96f13b1";
+import { readView } from "./facets.js?v=97a96f13b1";
+import { changedFields } from "./inspectorview.js?v=97a96f13b1";
+import { Vocabulary } from "./model.js?v=97a96f13b1";
+import { load as loadPart } from "./loading.js?v=97a96f13b1";
+import { go, hashOfSource, itemHref, route } from "./nav.js?v=97a96f13b1";
+import { isSourcePath, one, sourceByKey } from "./sourcefiles.js?v=97a96f13b1";
+import { changesNow, officially, refreshChanges, saveStatus } from "./saving.js?v=97a96f13b1";
+import { isGuidePath, moduleOfGuide } from "./guideanswers.js?v=97a96f13b1";
+import { B, canWrite, changed, feedback, isDirty, isViewPath, moduleTitle, O, S, setAnswers, setGuideFile, splitSave, V, views, what } from "./state.js?v=97a96f13b1";
+import { DOCS, HELP } from "./parts.js?v=97a96f13b1";
+import { $, failed, h, notice, plainError, toast } from "./ui.js?v=97a96f13b1";
 
 const keyOf = (path) => path.slice("sources/".length, -3);
 const sourceTitle = (path) => { const r = sourceByKey(S, keyOf(path)); return r ? one(r.data.title) || r.key : keyOf(path); };

@@ -1,8 +1,8 @@
 // What the form of a class says about its place, definition, rules and keys, as one text in Manchester syntax, and back.
 
-import { ExpressionError, Parser, tokenize } from "./expressions.js?v=8e4613df18";
-import { sameRule } from "./ontology.js?v=8e4613df18";
-import { NS } from "./turtle.js?v=8e4613df18";
+import { ExpressionError, Parser, tokenize } from "./expressions.js?v=97a96f13b1";
+import { sameRule } from "./ontology.js?v=97a96f13b1";
+import { NS } from "./turtle.js?v=97a96f13b1";
 
 const HEADERS = ["EquivalentTo", "SubClassOf", "DisjointWith", "DisjointUnionOf", "HasKey"];
 const HELD = [NS.owl + "equivalentClass", NS.rdfs + "subClassOf", NS.owl + "disjointWith", NS.owl + "disjointUnionOf", NS.owl + "hasKey"];

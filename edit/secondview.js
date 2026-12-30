@@ -1,15 +1,15 @@
 // The two views of a word in the editor: The term and The class, or The term and one particular thing ("The company"), as on
 // the website (twoviews.js says how they belong together). The tabs at the top of a term's or class's form, and what a view shows when there is no term or class yet.
 
-import { an } from "./fields.js?v=8e4613df18";
-import { go, itemHref, pageHash, renderTree } from "./nav.js?v=8e4613df18";
-import { curie } from "./page.js?v=8e4613df18";
-import { helpLink, renderMessage } from "./parts.js?v=8e4613df18";
-import { essentials } from "./prefs.js?v=8e4613df18";
-import { saveStatus, unsavedWords } from "./saving.js?v=8e4613df18";
-import { canWrite, editor, hasOntology, moduleTitle, O, parked, V } from "./state.js?v=8e4613df18";
-import { classesAbove, linkedWith, termsAbove, VIEW_WORDS, viewWord } from "./twoviews.js?v=8e4613df18";
-import { $, h, toast } from "./ui.js?v=8e4613df18";
+import { an } from "./fields.js?v=97a96f13b1";
+import { go, itemHref, pageHash, renderTree } from "./nav.js?v=97a96f13b1";
+import { curie } from "./page.js?v=97a96f13b1";
+import { helpLink, renderMessage } from "./parts.js?v=97a96f13b1";
+import { essentials } from "./prefs.js?v=97a96f13b1";
+import { saveStatus, unsavedWords } from "./saving.js?v=97a96f13b1";
+import { canWrite, editor, hasOntology, moduleTitle, O, parked, V } from "./state.js?v=97a96f13b1";
+import { classesAbove, linkedWith, termsAbove, VIEW_WORDS, viewWord } from "./twoviews.js?v=97a96f13b1";
+import { $, h, toast } from "./ui.js?v=97a96f13b1";
 
 const nameOf = (v) => (V.terms.has(v) ? V.label(v) : O.name(v));
 const same = (a, b) => a.trim().toLowerCase() === b.trim().toLowerCase();

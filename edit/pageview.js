@@ -1,22 +1,22 @@
 // Read mode: a term, class or individual as on the website (page.js), with a pencil on the parts that can be edited in
 // place.
 
-import { articleSection, fillArticleSection, writeAction } from "./articleparts.js?v=8e4613df18";
-import { termActions } from "./bulkview.js?v=8e4613df18";
-import { usedBy, usesOf } from "./datause.js?v=8e4613df18";
-import { pictureSaving } from "./facetsview.js?v=8e4613df18";
-import { dataPlaces } from "./formview.js?v=8e4613df18";
-import { renderInspector } from "./inspectorview.js?v=8e4613df18";
-import { BAND } from "./lens.js?v=8e4613df18";
-import { lensView } from "./lensview.js?v=8e4613df18";
-import { load } from "./loading.js?v=8e4613df18";
-import { go, inForm, pageCtx, pageHash, renderTree, setReading, termUrl } from "./nav.js?v=8e4613df18";
-import { entity, pageHtml } from "./page.js?v=8e4613df18";
-import { copyLink, moreMenu } from "./parts.js?v=8e4613df18";
-import { picturesOnRequest, remember, slowWay } from "./prefs.js?v=8e4613df18";
-import { changesNow } from "./saving.js?v=8e4613df18";
-import { B, canWrite, changed, dataUse, O, provenance, S, setState, V } from "./state.js?v=8e4613df18";
-import { $, failed, h, icon, toast, wireCopy } from "./ui.js?v=8e4613df18";
+import { articleSection, fillArticleSection, writeAction } from "./articleparts.js?v=97a96f13b1";
+import { termActions } from "./bulkview.js?v=97a96f13b1";
+import { usedBy, usesOf } from "./datause.js?v=97a96f13b1";
+import { pictureSaving } from "./facetsview.js?v=97a96f13b1";
+import { dataPlaces } from "./formview.js?v=97a96f13b1";
+import { renderInspector } from "./inspectorview.js?v=97a96f13b1";
+import { BAND } from "./lens.js?v=97a96f13b1";
+import { lensView } from "./lensview.js?v=97a96f13b1";
+import { load } from "./loading.js?v=97a96f13b1";
+import { go, inForm, pageCtx, pageHash, renderTree, setReading, termUrl } from "./nav.js?v=97a96f13b1";
+import { entity, pageHtml } from "./page.js?v=97a96f13b1";
+import { copyLink, moreMenu } from "./parts.js?v=97a96f13b1";
+import { picturesOnRequest, remember, slowWay } from "./prefs.js?v=97a96f13b1";
+import { changesNow } from "./saving.js?v=97a96f13b1";
+import { B, canWrite, changed, dataUse, O, provenance, S, setState, V } from "./state.js?v=97a96f13b1";
+import { $, failed, h, icon, toast, wireCopy } from "./ui.js?v=97a96f13b1";
 
 /** Read mode: the entity page (page.js), as the website shows it, built from the files as they are now,
  * with this editor's own additions: Edit, the open feedback and the history of the file. */

@@ -4,26 +4,26 @@
 // The rules are described in rules.json. Rules that need other tools stay in Python: SHACL shapes
 // (pyshacl), competency questions (SPARQL), review campaigns and the layout of the files on disk.
 
-import { ADAPTED } from "./follow.js?v=8e4613df18";
-import { NS, iri, parse, compareStrings } from "./turtle.js?v=8e4613df18";
-import { Graph } from "./store.js?v=8e4613df18";
-import { an, FIELDS, SOURCE_FIELDS, propertyOf, withArticle, fieldNamed } from "./fields.js?v=8e4613df18";
-import { classesOfValue, valueIndex } from "./values.js?v=8e4613df18";
-import { broaderClash, classIndex, severalClasses, unsatisfiable, valueProblem } from "./ontology.js?v=8e4613df18";
-import { runTests, OUTCOMES } from "./testcards.js?v=8e4613df18";
-import { followed, Reasoner } from "./el.js?v=8e4613df18";
-import { reviewCards } from "./reviewcards.js?v=8e4613df18";
-import { NOTATION, codesOf, codeSystems, systemOf } from "./codes.js?v=8e4613df18";
-import { ALLOWED, aiReadiness } from "./aiready.js?v=8e4613df18";
-import { LIMITS, length, injection } from "./usage.js?v=8e4613df18";
-import { graphIndex, notConfusedWith, oneSided, whereWords } from "./contrasts.js?v=8e4613df18";
-import { contentWords, isCircular, normalised, writingProblems } from "./writing.js?v=8e4613df18";
-import { MAX_EXPERTS, handle as expertHandle } from "./experts.js?v=8e4613df18";
-import { nameForSource, replacementFor, shortName, sourceAt } from "./sourcefiles.js?v=8e4613df18";
-import { conceptShapes, termRules } from "./termrules.js?v=8e4613df18";
-import { joinChecks } from "./relationships.js?v=8e4613df18";
-import { groupIndex, groupLoops } from "./groups.js?v=8e4613df18";
-import { guide } from "./guide.js?v=8e4613df18";
+import { ADAPTED } from "./follow.js?v=97a96f13b1";
+import { NS, iri, parse, compareStrings } from "./turtle.js?v=97a96f13b1";
+import { Graph } from "./store.js?v=97a96f13b1";
+import { an, FIELDS, SOURCE_FIELDS, propertyOf, withArticle, fieldNamed } from "./fields.js?v=97a96f13b1";
+import { classesOfValue, valueIndex } from "./values.js?v=97a96f13b1";
+import { broaderClash, classIndex, severalClasses, unsatisfiable, valueProblem } from "./ontology.js?v=97a96f13b1";
+import { runTests, OUTCOMES } from "./testcards.js?v=97a96f13b1";
+import { followed, Reasoner } from "./el.js?v=97a96f13b1";
+import { reviewCards } from "./reviewcards.js?v=97a96f13b1";
+import { NOTATION, codesOf, codeSystems, systemOf } from "./codes.js?v=97a96f13b1";
+import { ALLOWED, aiReadiness } from "./aiready.js?v=97a96f13b1";
+import { LIMITS, length, injection } from "./usage.js?v=97a96f13b1";
+import { graphIndex, notConfusedWith, oneSided, whereWords } from "./contrasts.js?v=97a96f13b1";
+import { contentWords, isCircular, normalised, writingProblems } from "./writing.js?v=97a96f13b1";
+import { MAX_EXPERTS, handle as expertHandle } from "./experts.js?v=97a96f13b1";
+import { nameForSource, replacementFor, shortName, sourceAt } from "./sourcefiles.js?v=97a96f13b1";
+import { conceptShapes, termRules } from "./termrules.js?v=97a96f13b1";
+import { joinChecks } from "./relationships.js?v=97a96f13b1";
+import { groupIndex, groupLoops } from "./groups.js?v=97a96f13b1";
+import { guide } from "./guide.js?v=97a96f13b1";
 
 const RDF_TYPE = NS.rdf + "type";
 const REPLACED = [NS.dcterms + "isReplacedBy", "https://schema.org/supersededBy"]; // "use this one instead"

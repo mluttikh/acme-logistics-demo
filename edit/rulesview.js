@@ -1,11 +1,11 @@
 // The place, definition, rules and keys of a class as one text in Manchester syntax, instead of the fields for them.
 
-import { expressionWords } from "./expressions.js?v=8e4613df18";
-import { textBox } from "./expressionview.js?v=8e4613df18";
-import { markDirty } from "./formview.js?v=8e4613df18";
-import { notInText, readRules, rulesText } from "./rulestext.js?v=8e4613df18";
-import { editor, O } from "./state.js?v=8e4613df18";
-import { $, clone, h, toast } from "./ui.js?v=8e4613df18";
+import { expressionWords } from "./expressions.js?v=97a96f13b1";
+import { textBox } from "./expressionview.js?v=97a96f13b1";
+import { markDirty } from "./formview.js?v=97a96f13b1";
+import { notInText, readRules, rulesText } from "./rulestext.js?v=97a96f13b1";
+import { editor, O } from "./state.js?v=97a96f13b1";
+import { $, clone, h, toast } from "./ui.js?v=97a96f13b1";
 
 const KEY = "termloom.editor.rules";
 export const asText = () => { try { return localStorage.getItem(KEY) === "text"; } catch { return false; } };

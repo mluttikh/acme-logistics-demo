@@ -1,8 +1,8 @@
 // The help on a form that is ready: the guide of each section, and what a word of it means.
 
-import { helpLink } from "./parts.js?v=8e4613df18";
-import { h } from "./ui.js?v=8e4613df18";
-import { WORDS, wordPage } from "./words.js?v=8e4613df18";
+import { helpLink } from "./parts.js?v=97a96f13b1";
+import { h } from "./ui.js?v=97a96f13b1";
+import { WORDS, wordPage } from "./words.js?v=97a96f13b1";
 
 /** "How this works", in the same place on every section that has a guide: at the right of its heading. */
 export function addHelp(formEl, kind = "") {

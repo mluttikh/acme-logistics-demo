@@ -11,11 +11,11 @@
 //
 // P is a property's name ("has carrier", or "carrier" for it). Pure: Python runs the queries
 // (pipeline.run_questions) on the vocabulary and the question's example data.
-import { valueIndex } from "./values.js?v=8e4613df18";
-import { NS, parse } from "./turtle.js?v=8e4613df18";
-import { Graph } from "./store.js?v=8e4613df18";
-import { nameIndex, longest, norm, ARTICLES } from "./testcards.js?v=8e4613df18";
-import { an } from "./fields.js?v=8e4613df18";
+import { valueIndex } from "./values.js?v=97a96f13b1";
+import { NS, parse } from "./turtle.js?v=97a96f13b1";
+import { Graph } from "./store.js?v=97a96f13b1";
+import { nameIndex, longest, norm, ARTICLES } from "./testcards.js?v=97a96f13b1";
+import { an } from "./fields.js?v=97a96f13b1";
 
 const SUB = `<${NS.rdfs}subClassOf>`, BROADER = `<${NS.skos}broader>`, TYPE = `<${NS.rdf}type>`;
 const CONCEPT_LINK = NS.dcterms + "subject"; // from a class to the term it models
