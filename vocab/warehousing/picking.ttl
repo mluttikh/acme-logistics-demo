@@ -10,7 +10,7 @@ acme:picking
         "Orderpicken"@nl ;
     skos:altLabel "order picking"@en,
         "verzamelen"@nl ;
-    skos:definition "Collecting goods from storage locations to fulfil an order."@en,
+    skos:definition "Collecting goods from storage locations to fulfil an order, following a pick list."@en,
         "Het verzamelen van goederen uit opslaglocaties om een order uit te leveren."@nl ;
     skos:broader acme:warehouse-process ;
     skos:related acme:storage-location ;
