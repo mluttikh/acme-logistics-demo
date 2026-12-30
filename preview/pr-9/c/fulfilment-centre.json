@@ -43,6 +43,8 @@
    "https://example.org/acme/def/distribution-centre"
   ]
  ],
+ "things": [],
+ "thingTypes": {},
  "broader": [
   "https://example.org/acme/def/distribution-centre"
  ],
@@ -53,6 +55,7 @@
  "codes": [],
  "mappings": [],
  "classes": [],
+ "valueOf": [],
  "notConfusedWith": [],
  "mentionedIn": [],
  "memberOf": [],

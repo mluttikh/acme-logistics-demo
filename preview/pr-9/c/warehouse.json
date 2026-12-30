@@ -38,6 +38,8 @@
  "replacements": [],
  "why": "",
  "paths": [],
+ "things": [],
+ "thingTypes": {},
  "broader": [],
  "narrower": [
   "https://example.org/acme/def/bulk-store",
@@ -55,6 +57,7 @@
   }
  ],
  "classes": [],
+ "valueOf": [],
  "notConfusedWith": [],
  "mentionedIn": [
   {

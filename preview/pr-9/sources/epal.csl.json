@@ -1,0 +1,22 @@
+[
+ {
+  "id": "epal",
+  "type": "webpage",
+  "title": "European Pallet Association (EPAL)",
+  "genre": "web page",
+  "URL": "https://www.epal-pallets.org/",
+  "accessed": {
+   "date-parts": [
+    [
+     2026,
+     12,
+     27
+    ]
+   ]
+  },
+  "note": "Who may make and repair Euro pallets, and how to recognise one by its marks.",
+  "custom": {
+   "kind": "webpage"
+  }
+ }
+]

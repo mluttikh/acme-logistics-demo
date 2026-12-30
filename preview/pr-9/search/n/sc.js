@@ -1,1 +1,1 @@
-TermloomShard("n/sc",[[72,"mart.dim_carrier.scac","scac","dcterms:identifier"]]);
+TermloomShard("n/sc",[[68,"mart.dim_carrier.scac","scac","SCAC","dcterms:identifier"]]);

@@ -1,1 +1,1 @@
-TermloomShard("d/do",{"dock":[104],"door":[104]});
+TermloomShard("d/do",{"dock":[95],"door":[95]});

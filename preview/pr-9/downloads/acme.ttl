@@ -4,17 +4,25 @@
 @prefix adms: <http://www.w3.org/ns/adms#> .
 @prefix admsstatus: <http://purl.org/adms/status/> .
 @prefix cmns-av: <https://www.omg.org/spec/Commons/AnnotationVocabulary/> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix fabio: <http://purl.org/spar/fabio/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix vcard: <http://www.w3.org/2006/vcard/ns#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 acme:ontology
     a owl:Ontology ;
     dcterms:title "Acme Logistics Vocabulary ontology"@en ;
-    dcterms:description "Shared terms for shipping and warehousing at Acme Logistics, a fictional company used to demonstrate termloom."@en .
+    dcterms:description "Shared terms for shipping and warehousing at Acme Logistics, a fictional company used to demonstrate termloom."@en ;
+    owl:versionIRI acmeo:1.2.0 ;
+    owl:versionInfo "1.2.0" .
 
 acme:shipping
     a skos:ConceptScheme ;
@@ -38,7 +46,8 @@ Shipments from our facilities to customers, returns from customers, and the part
         acme:party,
         acme:shipment,
         acme:shipping-unit,
-        acme:transport-mode .
+        acme:transport-mode ;
+    owl:versionInfo "1.2.0" .
 
 acme:warehousing
     a skos:ConceptScheme ;
@@ -53,13 +62,16 @@ What happens inside our warehouses: receiving, storing, picking, packing and dis
 ## Common mistakes
 - Adding up inventory over several days: inventory is a stock, so use the quantity on the last day."""@en ;
     skos:hasTopConcept acme:inventory,
+        acme:quantity-on-hand,
         acme:stock-keeping-unit,
         acme:storage-location,
         acme:warehouse,
-        acme:warehouse-process .
+        acme:warehouse-process ;
+    owl:versionInfo "1.2.0" .
 
 acme:air-transport
-    a skos:Concept ;
+    a acmeo:TransportMode,
+        skos:Concept ;
     skos:prefLabel "Air transport"@en,
         "Luchtvervoer"@nl ;
     skos:altLabel "air freight"@en ;
@@ -201,12 +213,14 @@ acme:euro-pallet
         "EUR pallet"@en ;
     skos:definition "A pallet of 1200 by 800 millimetres that conforms to the EPAL standard."@en,
         "Een pallet van 1200 bij 800 millimeter volgens de EPAL-norm."@nl ;
-    dcterms:source <https://www.epal-pallets.org/>,
-        "EN 13698-1:2003" ;
+    dcterms:source <https://example.org/acme/def/sources/en-13698-1>,
+        <https://www.epal-pallets.org/> ;
     skos:broader acme:pallet ;
     skos:inScheme acme:shipping ;
     adms:status admsstatus:Completed ;
-    skos:note "Licensed makers burn the EPAL mark into the corner blocks; a pallet of the same size without it is not a Euro pallet."@en .
+    skos:note "Licensed makers burn the EPAL mark into the corner blocks; a pallet of the same size without it is not a Euro pallet."@en ;
+    dc:source "EN 13698-1:2003: Pallet production specification - Part 1: Construction specification for 800 mm x 1200 mm flat wooden pallets, CEN, 2003",
+        "European Pallet Association (EPAL), read 27 December 2026" .
 
 acme:forty-foot-container
     a skos:Concept ;
@@ -357,7 +371,7 @@ acmeo:RoadShipment
             acmeo:Shipment
             [
                 a owl:Restriction ;
-                owl:hasValue acmeid:road ;
+                owl:hasValue acme:road-transport ;
                 owl:onProperty acmeo:usesTransportMode
             ]
         )
@@ -421,6 +435,11 @@ acmeo:TransportMode
         "De manier waarop een zending van de ene naar de andere plaats wordt verplaatst."@nl ;
     adms:status admsstatus:UnderDevelopment ;
     dcterms:subject acme:transport-mode ;
+    owl:equivalentClass [
+        a owl:Restriction ;
+        owl:hasValue acme:transport-mode ;
+        owl:onProperty skos:broaderTransitive
+    ] ;
     rdfs:isDefinedBy acme:shipping .
 
 acmeo:containsUnit
@@ -435,9 +454,12 @@ acmeo:containsUnit
 acmeo:grossWeight
     a owl:DatatypeProperty ;
     rdfs:label "gross weight"@en ;
-    skos:definition "The weight of the unit including packaging, in kilograms."@en ;
+    skos:definition "The weight of a shipping unit or a shipment, including packaging, in kilograms."@en ;
     adms:status admsstatus:Completed ;
-    rdfs:domain acmeo:ShippingUnit ;
+    rdfs:domain [
+        a owl:Class ;
+        owl:unionOf ( acmeo:ShippingUnit acmeo:Shipment )
+    ] ;
     rdfs:isDefinedBy acme:shipping ;
     rdfs:range xsd:decimal .
 
@@ -625,8 +647,21 @@ acme:put-away
     skos:inScheme acme:warehousing ;
     adms:status admsstatus:Completed .
 
-acme:rail-transport
+acme:quantity-on-hand
     a skos:Concept ;
+    skos:prefLabel "Quantity on hand"@en,
+        "Beschikbare voorraad"@nl ;
+    skos:altLabel "stock on hand"@en ;
+    skos:definition "The number of units of a stock-keeping unit in stock at one moment."@en,
+        "Het aantal eenheden van een artikel dat op een bepaald moment op voorraad is."@nl ;
+    skos:related acme:inventory ;
+    skos:topConceptOf acme:warehousing ;
+    skos:inScheme acme:warehousing ;
+    adms:status admsstatus:UnderDevelopment .
+
+acme:rail-transport
+    a acmeo:TransportMode,
+        skos:Concept ;
     skos:prefLabel "Rail transport"@en,
         "Spoorvervoer"@nl ;
     skos:altLabel "rail freight"@en ;
@@ -665,7 +700,8 @@ acme:return-shipment
     adms:status admsstatus:Completed .
 
 acme:road-transport
-    a skos:Concept ;
+    a acmeo:TransportMode,
+        skos:Concept ;
     skos:prefLabel "Road transport"@en,
         "Wegvervoer"@nl ;
     skos:altLabel "trucking"@en ;
@@ -677,7 +713,8 @@ acme:road-transport
     skos:notation "ROAD"^^acme:transport-codes .
 
 acme:sea-transport
-    a skos:Concept ;
+    a acmeo:TransportMode,
+        skos:Concept ;
     skos:prefLabel "Sea transport"@en,
         "Zeevervoer"@nl ;
     skos:altLabel "maritime transport"@en,
@@ -746,6 +783,55 @@ acme:shipping-unit
     skos:topConceptOf acme:shipping ;
     skos:inScheme acme:shipping ;
     adms:status admsstatus:Completed .
+
+<https://example.org/acme/def/sources/en-13698-1>
+    a dcterms:BibliographicResource,
+        foaf:Document ;
+    dcterms:title "Pallet production specification - Part 1: Construction specification for 800 mm x 1200 mm flat wooden pallets"@en ;
+    rdfs:comment "The size, the wood and the nails of a Euro pallet. The standard costs money, so ask the warehouse team for their copy."@en ;
+    dcterms:bibliographicCitation "EN 13698-1:2003: Pallet production specification - Part 1: Construction specification for 800 mm x 1200 mm flat wooden pallets, CEN, 2003" ;
+    dcterms:date "2003" ;
+    dcterms:identifier "EN 13698-1:2003" ;
+    dcterms:publisher "CEN" ;
+    dcterms:type "standard" .
+
+<https://example.org/acme/def/sources/iso-6346>
+    a dcterms:BibliographicResource,
+        foaf:Document ;
+    dcterms:title "Freight containers - Coding, identification and marking"@en ;
+    dcterms:bibliographicCitation "ISO 6346:2022: Freight containers - Coding, identification and marking, ISO, 2022" ;
+    dcterms:date "2022" ;
+    dcterms:identifier "ISO 6346:2022" ;
+    dcterms:publisher "ISO" ;
+    dcterms:type "standard" .
+
+<https://example.org/acme/def/sources/night-shift-venlo>
+    a dcterms:BibliographicResource ;
+    dcterms:title "How the night shift puts goods away"@en ;
+    dcat:contactPoint [
+        vcard:fn "the warehouse team"
+    ] ;
+    dcterms:accessRights [
+        a dcterms:RightsStatement ;
+        rdfs:label "internal"@en
+    ] ;
+    dcterms:bibliographicCitation "How the night shift puts goods away, interview, internal, ask the warehouse team" ;
+    dcterms:type "interview" .
+
+<https://example.org/acme/def/sources/sop-dock>
+    a dcterms:BibliographicResource,
+        foaf:Document ;
+    dcterms:title "Dock check-in"@en ;
+    dcat:contactPoint [
+        vcard:fn "the warehouse team"
+    ] ;
+    dcterms:accessRights [
+        a dcterms:RightsStatement ;
+        rdfs:label "internal"@en
+    ] ;
+    dcterms:bibliographicCitation "Dock check-in, SOP-22, procedure, internal, ask the warehouse team" ;
+    dcterms:identifier "SOP-22" ;
+    dcterms:type "procedure" .
 
 acme:stock-keeping-unit
     a skos:Concept ;
@@ -859,33 +945,51 @@ acmeid:air
     a acmeo:TransportMode,
         owl:NamedIndividual ;
     rdfs:label "Air"@en ;
-    skos:definition "Transport by aircraft."@en ;
-    adms:status admsstatus:Completed ;
+    adms:status admsstatus:Deprecated ;
+    owl:deprecated true ;
+    dcterms:isReplacedBy acme:air-transport ;
+    skos:historyNote "Replaced on 2026-12-30: the term \"Air transport\" is the value now."@en ;
     rdfs:isDefinedBy acme:shipping .
 
 acmeid:rail
     a acmeo:TransportMode,
         owl:NamedIndividual ;
     rdfs:label "Rail"@en ;
-    skos:definition "Transport by train over the rail network."@en ;
-    adms:status admsstatus:Completed ;
+    adms:status admsstatus:Deprecated ;
+    owl:deprecated true ;
+    dcterms:isReplacedBy acme:rail-transport ;
+    skos:historyNote "Replaced on 2026-12-30: the term \"Rail transport\" is the value now."@en ;
     rdfs:isDefinedBy acme:shipping .
 
 acmeid:road
     a acmeo:TransportMode,
         owl:NamedIndividual ;
     rdfs:label "Road"@en ;
-    skos:definition "Transport by truck or van over public roads."@en ;
-    adms:status admsstatus:Completed ;
+    adms:status admsstatus:Deprecated ;
+    owl:deprecated true ;
+    dcterms:isReplacedBy acme:road-transport ;
+    skos:historyNote "Replaced on 2026-12-30: the term \"Road transport\" is the value now."@en ;
     rdfs:isDefinedBy acme:shipping .
 
 acmeid:sea
     a acmeo:TransportMode,
         owl:NamedIndividual ;
     rdfs:label "Sea"@en ;
-    skos:definition "Transport by ship."@en ;
-    adms:status admsstatus:Completed ;
+    adms:status admsstatus:Deprecated ;
+    owl:deprecated true ;
+    dcterms:isReplacedBy acme:sea-transport ;
+    skos:historyNote "Replaced on 2026-12-30: the term \"Sea transport\" is the value now."@en ;
     rdfs:isDefinedBy acme:shipping .
+
+<https://www.epal-pallets.org/>
+    a dcterms:BibliographicResource,
+        foaf:Document ;
+    dcterms:title "European Pallet Association (EPAL)"@en ;
+    rdfs:comment "Who may make and repair Euro pallets, and how to recognise one by its marks."@en ;
+    dcterms:bibliographicCitation "European Pallet Association (EPAL), read 27 December 2026" ;
+    dcterms:type "web page" ;
+    fabio:hasAccessDate "2026-12-27" ;
+    schema:url <https://www.epal-pallets.org/> .
 
 cmns-av:usageNote
     a owl:AnnotationProperty ;

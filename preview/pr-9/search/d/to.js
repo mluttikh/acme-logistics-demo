@@ -1,1 +1,1 @@
-TermloomShard("d/to",{"together":[19,20,114]});
+TermloomShard("d/to",{"together":[18,105]});

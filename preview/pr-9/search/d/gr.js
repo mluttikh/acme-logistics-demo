@@ -1,1 +1,1 @@
-TermloomShard("d/gr",{"grain":[68],"gross":[114]});
+TermloomShard("d/gr",{"grain":[64],"gross":[105]});

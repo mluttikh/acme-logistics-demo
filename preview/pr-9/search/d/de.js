@@ -1,1 +1,1 @@
-TermloomShard("d/de",{"delivered":[21,22],"delivery":[63],"describes":[84],"designed":[66]});
+TermloomShard("d/de",{"delivered":[20],"delivery":[59],"describes":[77],"designed":[62]});

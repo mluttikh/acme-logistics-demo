@@ -1,0 +1,17 @@
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix vcard: <http://www.w3.org/2006/vcard/ns#> .
+
+<https://example.org/acme/def/sources/night-shift-venlo>
+    a dcterms:BibliographicResource ;
+    dcterms:title "How the night shift puts goods away"@en ;
+    dcat:contactPoint [
+        vcard:fn "the warehouse team"
+    ] ;
+    dcterms:accessRights [
+        a dcterms:RightsStatement ;
+        rdfs:label "internal"@en
+    ] ;
+    dcterms:bibliographicCitation "How the night shift puts goods away, interview, internal, ask the warehouse team" ;
+    dcterms:type "interview" .

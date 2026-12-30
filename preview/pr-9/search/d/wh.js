@@ -1,1 +1,1 @@
-TermloomShard("d/wh",{"where":[18,27,28,56,64,83],"whether":[89],"which":[43,44,49,50,77],"whom":[21,22],"why":[78,109]});
+TermloomShard("d/wh",{"where":[17,24,25,26,52,53],"whether":[80],"which":[40,45,46],"whom":[20],"why":[72,100]});

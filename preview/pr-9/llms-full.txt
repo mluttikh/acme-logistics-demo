@@ -48,6 +48,7 @@ Term in Shipping, approved. Page: https://mluttikh.github.io/acme-logistics-demo
 Moving shipments by aircraft.
 
 - Air transport is a kind of Transport mode.
+- It is a value of the class Transport mode.
 - Also called: air freight.
 - Code: AIR (Transport codes).
 
@@ -150,7 +151,7 @@ A pallet of 1200 by 800 millimetres that conforms to the EPAL standard.
 
 - Euro pallet is a kind of Pallet.
 - Also called: EPAL pallet, EUR pallet.
-- Sources: EN 13698-1:2003; https://www.epal-pallets.org/.
+- Sources: EN 13698-1:2003: Pallet production specification - Part 1: Construction specification for 800 mm x 1200 mm flat wooden pallets, CEN, 2003; European Pallet Association (EPAL), read 27 December 2026.
 - Note: Licensed makers burn the EPAL mark into the corner blocks; a pallet of the same size without it is not a Euro pallet.
 - Member of: Load carriers.
 
@@ -191,7 +192,7 @@ Term in Warehousing, approved. Page: https://mluttikh.github.io/acme-logistics-d
 The quantity of goods held in stock at a given moment.
 
 - Inventory is a top term of Warehousing.
-- It is related to Stock-keeping unit and Warehouse.
+- It is related to Quantity on hand, Stock-keeping unit and Warehouse.
 - Also called: stock.
 - Usage: Inventory must not be summed across dates; for a period, use the quantity on its last day, because inventory is a stock, not a flow.
 
@@ -317,6 +318,16 @@ Moving received goods to the storage location where they will be kept.
 - Also called: putaway.
 - Member of: Warehouse flow.
 
+## Quantity on hand
+
+Term in Warehousing, draft. Page: https://mluttikh.github.io/acme-logistics-demo/c/quantity-on-hand.html. IRI: <https://example.org/acme/def/quantity-on-hand>
+
+The number of units of a stock-keeping unit in stock at one moment.
+
+- Quantity on hand is a top term of Warehousing.
+- It is related to Inventory.
+- Also called: stock on hand.
+
 ## Rail transport
 
 Term in Shipping, draft. Page: https://mluttikh.github.io/acme-logistics-demo/c/rail-transport.html. IRI: <https://example.org/acme/def/rail-transport>
@@ -324,6 +335,7 @@ Term in Shipping, draft. Page: https://mluttikh.github.io/acme-logistics-demo/c/
 Moving shipments by train on a railway network.
 
 - Rail transport is a kind of Transport mode.
+- It is a value of the class Transport mode.
 - Also called: rail freight.
 - Code: RAIL (Transport codes).
 
@@ -356,6 +368,7 @@ Term in Shipping, approved. Page: https://mluttikh.github.io/acme-logistics-demo
 Moving shipments by truck or van over public roads.
 
 - Road transport is a kind of Transport mode.
+- It is a value of the class Transport mode.
 - Also called: trucking.
 - Code: ROAD (Transport codes).
 
@@ -367,6 +380,7 @@ Moving shipments by ship across seas and oceans.
 
 - Sea transport is a kind of Transport mode.
 - It is related to Container.
+- It is a value of the class Transport mode.
 - Also called: maritime transport, ocean freight.
 - Code: SEA (Transport codes).
 
@@ -530,7 +544,7 @@ Class in Shipping, approved. Page: https://mluttikh.github.io/acme-logistics-dem
 
 A person or organisation that plays a role in a shipment.
 
-- Every Party is a Agent.
+- Every Party is an Agent.
 - It has 3 narrower classes: Carrier, Consignee and Shipper.
 
 ## Road shipment
@@ -540,7 +554,7 @@ Class in Shipping, draft. Page: https://mluttikh.github.io/acme-logistics-demo/o
 A shipment that travels by road, such as by truck.
 
 - Every Road shipment is a Shipment.
-- Anything that is Shipment and (uses transport mode: Road) is a Road shipment, and the other way round.
+- Anything that is Shipment and (uses transport mode: Road transport) is a Road shipment, and the other way round.
 - Every Road shipment contains unit: at least one Shipping unit (as every Shipment).
 - Every Road shipment has consignee: exactly 1 Consignee (as every Shipment).
 - Every Road shipment has shipper: exactly 1 Shipper (as every Shipment).
@@ -582,6 +596,7 @@ Class in Shipping, draft. Page: https://mluttikh.github.io/acme-logistics-demo/o
 The means by which a shipment is moved from one place to another.
 
 - Transport mode is a top class: it is not a kind of another class.
+- Its values are the terms under Transport mode: 4 now.
 
 ## contains unit
 
@@ -596,9 +611,9 @@ A shipping unit that is part of the shipment.
 
 Value (datatype property) in Shipping, approved. Page: https://mluttikh.github.io/acme-logistics-demo/o/grossWeight.html. IRI: <https://example.org/acme/def/ontology/grossWeight>
 
-The weight of the unit including packaging, in kilograms.
+The weight of a shipping unit or a shipment, including packaging, in kilograms.
 
-- gross weight gives Shipping unit a value: number.
+- gross weight gives Shipping unit or Shipment a value: number.
 
 ## has carrier
 
@@ -608,7 +623,6 @@ The party that transports the shipment.
 
 - has carrier links Shipment to Carrier.
 - Each Shipment links to at most one Carrier; each Carrier is linked from any number of Shipments (many-to-one).
-- It is at most one value.
 
 ## has consignee
 
@@ -652,39 +666,38 @@ How the shipment travels: by road, rail, sea or air.
 
 - uses transport mode links Shipment to Transport mode.
 - Each Shipment links to at most one Transport mode; each Transport mode is linked from any number of Shipments (many-to-one).
-- It is at most one value.
 
 ## Air
 
-Individual in Shipping, approved. Page: https://mluttikh.github.io/acme-logistics-demo/i/air.html. IRI: <https://example.org/acme/id/air>
-
-Transport by aircraft.
+Individual in Shipping, deprecated. Page: https://mluttikh.github.io/acme-logistics-demo/i/air.html. IRI: <https://example.org/acme/id/air>
 
 - Air is a Transport mode.
+- History: Replaced on 2026-12-30: the term "Air transport" is the value now.
+- Deprecated; use Air transport instead.
 
 ## Rail
 
-Individual in Shipping, approved. Page: https://mluttikh.github.io/acme-logistics-demo/i/rail.html. IRI: <https://example.org/acme/id/rail>
-
-Transport by train over the rail network.
+Individual in Shipping, deprecated. Page: https://mluttikh.github.io/acme-logistics-demo/i/rail.html. IRI: <https://example.org/acme/id/rail>
 
 - Rail is a Transport mode.
+- History: Replaced on 2026-12-30: the term "Rail transport" is the value now.
+- Deprecated; use Rail transport instead.
 
 ## Road
 
-Individual in Shipping, approved. Page: https://mluttikh.github.io/acme-logistics-demo/i/road.html. IRI: <https://example.org/acme/id/road>
-
-Transport by truck or van over public roads.
+Individual in Shipping, deprecated. Page: https://mluttikh.github.io/acme-logistics-demo/i/road.html. IRI: <https://example.org/acme/id/road>
 
 - Road is a Transport mode.
+- History: Replaced on 2026-12-30: the term "Road transport" is the value now.
+- Deprecated; use Road transport instead.
 
 ## Sea
 
-Individual in Shipping, approved. Page: https://mluttikh.github.io/acme-logistics-demo/i/sea.html. IRI: <https://example.org/acme/id/sea>
-
-Transport by ship.
+Individual in Shipping, deprecated. Page: https://mluttikh.github.io/acme-logistics-demo/i/sea.html. IRI: <https://example.org/acme/id/sea>
 
 - Sea is a Transport mode.
+- History: Replaced on 2026-12-30: the term "Sea transport" is the value now.
+- Deprecated; use Sea transport instead.
 
 ## Customer tracking
 

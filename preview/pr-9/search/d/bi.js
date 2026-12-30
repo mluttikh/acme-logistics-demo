@@ -1,1 +1,1 @@
-TermloomShard("d/bi",{"big":[78]});
+TermloomShard("d/bi",{"big":[72]});

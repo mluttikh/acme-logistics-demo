@@ -1,1 +1,1 @@
-TermloomShard("d/cr",{"cross":[104]});
+TermloomShard("d/cr",{"cross":[95]});

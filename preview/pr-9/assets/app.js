@@ -73,11 +73,14 @@
   const GROUPS = { term: "Terms", group: "Groups of terms", ontology: "In the ontology", data: "In the data", article: "Articles" };
   const STATUS = (s) => s.charAt(0).toUpperCase() + s.slice(1);
   function hitHtml(e) {
-    const via = e.via === "in the definition" ? "in the definition" : e.searchOnly ? "found by \u201c" + escapeHtml(e.via) + "\u201d" : e.via ? "also called " + escapeHtml(e.via) : "";
-    const where = (e.group || "term") === "term" && e.module ? [e.module, e.where].filter(Boolean).join(" \u203a ") : e.what;
-    return '<li role="option"><a tabindex="-1" href="' + root + e.url + '"><span class="r-name">' + escapeHtml(e.name) + "</span>" +
+    const via = e.via === "in the definition" ? (e.group === "article" ? "in the summary" : e.via) : e.snippet ? e.via : e.searchOnly || (e.via && e.group === "article") ? "found by \u201c" + escapeHtml(e.via) + "\u201d" : e.via ? "also called " + escapeHtml(e.via) : "";
+    const both = /^Term and /.test(e.what || "") ? e.what + " \u00b7 " : "";
+    const where = (e.group || "term") === "term" && e.module ? both + [e.module, e.where].filter(Boolean).join(" \u203a ") : e.what;
+    const href = (/^https?:\/\//.test(e.url) ? "" : root) + escapeHtml(e.url); // a table may have its page on another website
+    return '<li role="option"><a tabindex="-1" href="' + href + '"><span class="r-name">' + escapeHtml(e.name) + (e.section ? " \u203a " + escapeHtml(e.section) : "") + "</span>" +
       (e.status && e.status !== "approved" ? ' <span class="badge s-' + escapeHtml(e.status) + '">' + escapeHtml(STATUS(e.status)) + "</span>" : "") +
       '<span class="r-meta">' + escapeHtml(where || "") + (via ? '<span class="r-via"> · ' + via + "</span>" : "") + "</span>" +
+      (e.snippet ? '<span class="r-def r-found">' + e.snippet.map(([t, found]) => found ? "<mark>" + escapeHtml(t) + "</mark>" : escapeHtml(t)).join("") + "</span>" : "") +
       (e.definition ? '<span class="r-def">' + escapeHtml(e.definition) + "</span>" : "") + "</a></li>";
   }
   // The filters: a module and a status, offered when the hits have more than one of either.
@@ -129,13 +132,18 @@
     if (found.error) {
       list.innerHTML = '<li class="muted" role="presentation" style="padding:8px 10px">Search isn\'t available here. The module pages list every term.</li>';
     } else if (!found.hits.length) {
-      // Nothing found: the next step, not a dead end. Propose it as a new term (the GitHub form, with the
-      // name filled in), or browse.
+      // Nothing found: the next step, not a dead end. Propose it as a new term, ask a question (the GitHub
+      // forms, with the words filled in), or browse.
+      const ask = input.dataset.ask
+        ? '<li role="option"><a tabindex="-1" href="' + escapeHtml(input.dataset.ask + "&title=" + encodeURIComponent("[question] " + q.trim()) +
+          "&concept=" + encodeURIComponent("Searched for: " + q.trim()) + "&verdict=" + encodeURIComponent("I have a question")) +
+          '" target="_blank" rel="noopener">Ask a question about “' + escapeHtml(q.trim()) + '”<span class="r-meta">opens a short form on GitHub</span></a></li>'
+        : "";
       const propose = input.dataset.propose
         ? '<li role="option"><a tabindex="-1" href="' + escapeHtml(input.dataset.propose + "&title=" + encodeURIComponent("[new term] " + q.trim()) + "&label=" + encodeURIComponent(q.trim())) +
           '" target="_blank" rel="noopener">Propose “' + escapeHtml(q.trim()) + '” as a new term<span class="r-meta">opens a short form on GitHub</span></a></li>'
         : "";
-      list.innerHTML = '<li class="muted" role="presentation" style="padding:8px 10px">No term matches “' + escapeHtml(q.trim()) + '”.</li>' + propose +
+      list.innerHTML = '<li class="muted" role="presentation" style="padding:8px 10px">Nothing matches “' + escapeHtml(q.trim()) + '”.</li>' + propose + ask +
         '<li role="option"><a tabindex="-1" href="' + root + 'index.html#modules">Browse the modules<span class="r-meta">every term, module by module</span></a></li>';
     } else {
       const a = facet(byModule, shown.map((e) => e.module), "All modules", (v) => v);
@@ -209,6 +217,29 @@
       }
     });
   });
+  // The icon in the corner of a file (page.js sourceHtml): a check mark for a moment. Refused: the text is selected.
+  // Formal notation: open on every page for who opened it once.
+  document.querySelectorAll("details.formal").forEach((box) => {
+    try { box.open = localStorage.getItem("termloom-formal") === "1"; } catch (e) { /* no storage: closed */ }
+    box.querySelector("summary").addEventListener("click", () => {
+      try { localStorage.setItem("termloom-formal", box.open ? "0" : "1"); } catch (e) { /* as above */ }
+    });
+  });
+  document.querySelectorAll(".copy-icon").forEach((btn) => {
+    const box = btn.parentElement.querySelector("pre"), said = btn.parentElement.querySelector(".copy-said");
+    let timer = 0;
+    const done = (yes) => { btn.classList.toggle("done", yes); said.textContent = yes ? "Copied" : ""; };
+    btn.addEventListener("click", async () => {
+      try { await navigator.clipboard.writeText(box.textContent); } catch (e) {
+        getSelection().selectAllChildren(box);
+        said.textContent = "Not copied: the text is selected";
+        return;
+      }
+      done(true);
+      clearTimeout(timer);
+      timer = setTimeout(() => done(false), 2000);
+    });
+  });
   // ---- the page's actions menu (a <details>): closes on Escape and a click elsewhere ----
   const menus = document.querySelectorAll("details.page-actions");
   if (menus.length) {
@@ -254,14 +285,17 @@
       if (location.hash.startsWith("#feedback")) history.replaceState(null, "", location.pathname + location.search);
     }
 
-    document.querySelectorAll("[data-fb-open]").forEach((b) => b.addEventListener("click", () => open(b.dataset.fbOpen)));
+    document.querySelectorAll("[data-fb-open]").forEach((b) => b.addEventListener("click", (ev) => {
+      ev.preventDefault(); // on an article's page it is a link to GitHub's form, for when there is no JavaScript
+      open(b.dataset.fbOpen);
+    }));
     dialog.querySelectorAll("[data-fb-close]").forEach((b) => b.addEventListener("click", close));
     dialog.addEventListener("click", (ev) => { if (ev.target === dialog) close(); });
 
     fbForm.addEventListener("submit", async (ev) => {
       ev.preventDefault();
       fbForm.querySelectorAll("[aria-invalid]").forEach((el) => el.removeAttribute("aria-invalid"));
-      const missing = Array.from(fbForm.querySelectorAll("fieldset:not([disabled]) [required]")).filter((el) => !el.value.trim());
+      const missing = Array.from(fbForm.querySelectorAll("fieldset:not([disabled]) [required], label > [name=name][required]")).filter((el) => !el.value.trim());
       if (missing.length) {
         missing.forEach((el) => el.setAttribute("aria-invalid", "true"));
         status.className = "fb-status error";
@@ -272,6 +306,9 @@
       const data = new FormData(fbForm);
       const fields = {};
       fbForm.querySelectorAll("fieldset:not([disabled]) [name]").forEach((el) => { fields[el.name] = el.value; });
+      // with the reason, so that every version of the bot passes it on
+      if (fields.known && fields.known.trim()) fields.why = [fields.why.trim(), "How do you know this? " + fields.known.trim()].filter(Boolean).join("\n\n");
+      delete fields.known;
       const d = fbForm.dataset;
       const payload = {
         kind, fields, term: d.term, label: d.label, current: d.current, page: d.page, version: d.version,
@@ -286,6 +323,7 @@
         const result = await r.json().catch(() => ({}));
         if (!r.ok || !result.ok) throw new Error(result.error || "Your feedback could not be sent.");
         fbForm.reset();
+        dialog.dispatchEvent(new Event("termloom-sent"));
         status.textContent = "";
         fbForm.hidden = true;
         done.hidden = false;
@@ -304,10 +342,84 @@
       }
     });
 
+    // "Yes" on a card of check-articles.html: the same form, with the answer in it; the reader adds their name.
+    document.querySelectorAll("[data-check-yes][data-term]").forEach((b) => b.addEventListener("click", (ev) => {
+      ev.preventDefault();
+      const f = fbForm.elements, words = f.proposed.closest("label");
+      open("change");
+      heading.textContent = "“" + b.dataset.title + "” still holds";
+      for (const k of ["term", "label", "current", "page"]) fbForm.dataset[k] = b.dataset[k];
+      f.field.value = "An article still holds";
+      f.proposed.value = b.dataset.proposed;
+      words.hidden = true;
+      f.known.closest("label").hidden = true;
+      f.why.closest("label").firstChild.data = "A remark ";
+      f.why.previousElementSibling.textContent = "Optional.";
+      f.name.required = true;
+      f.name.previousElementSibling.textContent = "The article will say that you checked it.";
+      f.name.focus();
+      const sent = () => window.termloomChecked(b, "Sent. Thank you!");
+      dialog.addEventListener("termloom-sent", sent, { once: true });
+      dialog.addEventListener("close", () => dialog.removeEventListener("termloom-sent", sent), { once: true });
+    }));
+
     // Links like page.html#feedback-change open the form directly.
     const m = location.hash.match(/^#feedback-(comment|change|new)$/);
     if (m) open(m[1]);
   }
+})();
+
+// ---- does this article still hold (check-articles.html): a card that is answered folds, and the next one comes ----
+(function () {
+  const cards = Array.from(document.querySelectorAll(".ck-card"));
+  if (!cards.length) return;
+  const KEY = "termloom-checked";
+  let answered = [];
+  try { answered = JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { /* no storage: asked again next time */ }
+  const fold = (card, text) => {
+    card.classList.add("ck-done");
+    const again = document.createElement("button");
+    again.type = "button"; again.className = "btn small"; again.textContent = "Show again";
+    again.addEventListener("click", () => { card.classList.remove("ck-done"); card.querySelector(".ck-said").textContent = ""; });
+    card.querySelector(".ck-said").replaceChildren(text + " ", again);
+  };
+  const next = (card, text) => {
+    fold(card, text);
+    const to = cards.slice(cards.indexOf(card) + 1).find((x) => !x.classList.contains("ck-done"));
+    (to || card).scrollIntoView({ block: "start" });
+  };
+  window.termloomChecked = (b, text) => {
+    const card = b.closest(".ck-card");
+    answered = [...answered.filter((x) => x !== card.dataset.check), card.dataset.check].slice(-200);
+    try { localStorage.setItem(KEY, JSON.stringify(answered)); } catch (e) { /* as above */ }
+    next(card, text);
+  };
+  for (const card of cards) {
+    if (answered.includes(card.dataset.check)) fold(card, "You answered this one.");
+    card.querySelector("[data-check-skip]").addEventListener("click", () => next(card, "Skipped."));
+    const yes = card.querySelector("[data-check-yes]:not([data-term])"); // GitHub's form, in a new tab
+    if (yes) yes.addEventListener("click", () => window.termloomChecked(yes, "Send the form on GitHub, and your answer is in."));
+  }
+})();
+
+// ---- "Improve this article": assets/improve.js, loaded at the first click. When it can't start, the link's own address ----
+(function () {
+  const button = document.querySelector("[data-improve]");
+  if (!button) return;
+  let loading = null;
+  button.addEventListener("click", (ev) => {
+    if (ev.metaKey || ev.ctrlKey || ev.shiftKey) return;
+    ev.preventDefault();
+    loading ||= new Promise((resolve, reject) => {
+      const s = document.createElement("script");
+      s.src = button.dataset.improve;
+      s.onload = resolve;
+      s.onerror = reject;
+      document.head.append(s);
+    });
+    loading.then(() => window.termloomImprove(button)).catch(() => { location.href = button.href; });
+  });
+  if (location.hash === "#improve") button.click(); // "No, correct it" on a card of check-articles.html
 })();
 
 // ---- the menu: one line, the rest under More ------------------------------------------------
@@ -317,16 +429,24 @@
   const list = nav.querySelector(".nav-list");
   const more = nav.querySelector(".nav-more");
   const extra = nav.querySelector(".nav-more-list");
+  const bar = nav.parentElement;
   const items = [...list.children];
   // The page you are on and the reviews stay in view; the others go, last first.
   const stays = (li) => li.classList.contains("nav-keep") || li.querySelector("[aria-current]");
   function fit() {
+    const tooWide = () => list.scrollWidth > list.clientWidth + 1;
     for (const li of items) list.appendChild(li);
     more.hidden = true;
-    if (list.scrollWidth <= list.clientWidth + 1) return;
+    bar.classList.remove("tight", "two-rows");
+    if (!tooWide()) return;
     more.hidden = false;
     const movable = items.filter((li) => !stays(li));
-    while (list.scrollWidth > list.clientWidth + 1 && movable.length) extra.prepend(movable.pop());
+    while (tooWide() && movable.length) extra.prepend(movable.pop());
+    // Still too wide: the theme button without its word, then the reviews go too, rather than half a word.
+    if (tooWide()) bar.classList.add("tight");
+    const last = items.filter((li) => li.classList.contains("nav-keep") && !li.querySelector("details, [aria-current]"));
+    while (tooWide() && last.length) extra.prepend(last.pop());
+    if (tooWide()) bar.classList.add("two-rows"); // the search below, as on a phone
     if (!extra.children.length) more.hidden = true;
   }
   let queued = false;
@@ -561,6 +681,11 @@
       const a = document.createElement("a");
       a.href = root + rows[i][1];
       a.textContent = rows[i][0];
+      if (rows[i][3]) { // deprecated or withdrawn: struck through, as in the editor, and said
+        a.className = "retired";
+        a.title = rows[i][3].charAt(0).toUpperCase() + rows[i][3].slice(1);
+        a.setAttribute("aria-label", rows[i][0] + ", " + rows[i][3]);
+      }
       if (i === here) a.setAttribute("aria-current", "page");
       if (kids[i].length) {
         const id = "side-tree-" + (n++);
@@ -593,6 +718,59 @@
   const current = nav.querySelector('[aria-current="page"]');
   if (current) current.scrollIntoView({ block: "center" }); // within the tree, which scrolls on its own
   window.scrollTo(0, 0);
+})();
+
+// ---- what a word of the page means, in its place -----------------------------------------------------
+// The question mark beside a word (page.js) is a link to the documentation, so it works without this script. Here it opens
+// the short text below the word instead (assets/words.js, loaded at the first click), with that link in it.
+(function () {
+  const marks = document.querySelectorAll("a.explain[data-word]");
+  if (!marks.length) return;
+  const loaded = () => new Promise((yes, no) => {
+    if (window.TERMLOOM_WORDS) { yes(); return; }
+    const script = document.createElement("script");
+    script.src = document.body.dataset.root + "assets/words.js?v=" + (document.body.dataset.v || "");
+    script.onload = yes;
+    script.onerror = no;
+    document.head.append(script);
+  });
+  const part = (tag, text) => Object.assign(document.createElement(tag), { textContent: text || "" });
+  let made = 0;
+  const open = (a) => {
+    const [say, formal] = window.TERMLOOM_WORDS[a.dataset.word];
+    const box = part("div");
+    box.className = "explained";
+    box.id = "explained-" + ++made;
+    const more = part("a", "Read more");
+    Object.assign(more, { href: a.href, target: "_blank", rel: "noopener" });
+    const line = part("p", formal.length > 1 ? "Formal names: " : "Formal name: ");
+    formal.forEach((name, i) => line.append(i ? ", " : "", part("code", name)));
+    line.append(" · ", more);
+    box.append(part("p", say), line);
+    // In a list of names and values with the value; otherwise below the line that the word is in.
+    const name = a.closest("dt");
+    if (name) name.nextElementSibling.append(box);
+    else if (a.closest("li")) a.closest("li").append(box);
+    else (a.closest("summary") || a.closest("h2, h3, p")).after(box);
+    const fold = a.closest("details");
+    if (fold && a.closest("summary")) fold.open = true;
+    a.setAttribute("aria-controls", box.id);
+    return box;
+  };
+  for (const a of marks) {
+    a.setAttribute("role", "button");
+    a.setAttribute("aria-expanded", "false");
+    let box = null;
+    a.addEventListener("click", (e) => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault();
+      loaded().then(() => {
+        if (box) box.hidden = !box.hidden; else box = open(a);
+        a.setAttribute("aria-expanded", String(!box.hidden));
+      }, () => { location.href = a.href; });
+    });
+    a.addEventListener("keydown", (e) => { if (e.key === " ") { e.preventDefault(); a.click(); } });
+  }
 })();
 
 // ---- on an entity's page: beside it, the fact box and On this page ---------------------------------
@@ -676,8 +854,28 @@
   mark();
 })();
 
+// ---- a Connections picture wider than its place: starts at its own term, and scrolls with the keyboard too --------
+(function () {
+  if (!window.ResizeObserver) return;
+  for (const box of document.querySelectorAll(".lens-scroll")) {
+    let placed = false;
+    new ResizeObserver(() => {
+      if (!box.clientWidth) return;
+      const wide = box.scrollWidth > box.clientWidth + 1;
+      if (wide) { box.tabIndex = 0; box.setAttribute("role", "group"); box.setAttribute("aria-label", "Connections picture, scrolls sideways"); }
+      else for (const a of ["tabindex", "role", "aria-label"]) box.removeAttribute(a);
+      const focus = box.querySelector(".lens-focus");
+      if (placed || !wide || !focus) return;
+      placed = true;
+      const f = focus.getBoundingClientRect(), b = box.getBoundingClientRect();
+      box.scrollLeft += f.left + f.width / 2 - b.left - box.clientWidth / 2;
+    }).observe(box);
+  }
+})();
+
 // ---- hover cards: a term's name, status, where it sits and the start of its definition, on its links -------
-// From the page's .json, so only on a website (a browser doesn't let a page opened from disk read files). On
+// A link to a table or column (data-card, data-column) has one too: what it holds, its grain and its owner.
+// From the .json beside the page, so only on a website (a browser doesn't let a page opened from disk read files). On
 // hover after a moment, or on keyboard focus; the pointer can move onto the card; Escape closes it; no card on
 // touch screens (WCAG 1.4.13).
 (function () {
@@ -702,13 +900,14 @@
   const target = (el) => {
     const a = el && el.closest && el.closest("a[href]");
     if (!a || !main.contains(a) || a.closest(SKIP)) return null;
+    if (a.dataset.card) return a; // a table: its page may be on another website, its card is here
     const url = new URL(a.getAttribute("href"), location.href);
     if (url.origin !== location.origin || !PAGE.test(url.pathname) || url.pathname === location.pathname) return null;
     return a;
   };
   const data = (a) => {
-    const url = new URL(a.getAttribute("href"), location.href);
-    const json = url.pathname.replace(/\.html$/, ".json");
+    const json = a.dataset.card ? new URL(a.dataset.card, location.href).pathname
+      : new URL(a.getAttribute("href"), location.href).pathname.replace(/\.html$/, ".json");
     if (!cache.has(json)) cache.set(json, fetch(json).then((r) => (r.ok ? r.json() : null)).catch(() => null));
     return cache.get(json);
   };
@@ -720,7 +919,20 @@
     return s.length > 220 ? s.slice(0, 217).replace(/\s+\S*$/, "") + "…" : s;
   };
   const el = (tag, cls, text) => { const x = document.createElement(tag); if (cls) x.className = cls; if (text) x.textContent = text; return x; };
-  const fill = (d) => {
+  const fillTable = (d, column) => {
+    const c = column && d.columns[column];
+    const name = el("p", "hc-name", c ? c.title || column : d.title || d.name);
+    const about = [], full = c ? d.name + "." + column : d.name;
+    if (name.textContent !== full) about.push(full);
+    if (c) { if (c.type) about.push(c.type + (c.unit ? ", in " + c.unit : "")); }
+    else about.push(d.grain_statement || (d.grain ? "one row per " + d.grain.join(", ") : ""), d.owner ? "owner: " + d.owner : "");
+    const said = (c || d).description;
+    card.replaceChildren(...[el("p", "hc-where", [d.source, c ? d.title || d.name : d.kind].join(" \u203a ")), name,
+      said ? el("p", "hc-def", firstSentence(said)) : null, el("p", "hc-about muted", about.filter(Boolean).join(" \u00b7 "))]
+      .filter((x) => x && x.textContent));
+  };
+  const fill = (d, a) => {
+    if (a.dataset.card) return fillTable(d, a.dataset.column);
     const defs = d.definitions || {};
     const def = defs[lang] || Object.values(defs)[0] || "";
     const parts = [];
@@ -745,7 +957,7 @@
     clearTimeout(hiding);
     const d = await data(a);
     if (!d || (showing && showing !== a) || !a.isConnected) return;
-    fill(d);
+    fill(d, a);
     card.hidden = false;
     place(a);
     showing = a;

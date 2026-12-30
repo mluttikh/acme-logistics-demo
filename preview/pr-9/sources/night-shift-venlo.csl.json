@@ -1,0 +1,13 @@
+[
+ {
+  "id": "night-shift-venlo",
+  "type": "interview",
+  "title": "How the night shift puts goods away",
+  "genre": "interview",
+  "custom": {
+   "kind": "person",
+   "access": "internal",
+   "owner": "the warehouse team"
+  }
+ }
+]

@@ -1,1 +1,1 @@
-TermloomShard("d/fe",{"feet":[69,74]});
+TermloomShard("d/fe",{"feet":[65,70]});

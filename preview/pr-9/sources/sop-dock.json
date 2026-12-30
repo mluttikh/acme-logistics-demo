@@ -1,0 +1,10 @@
+{
+ "iri": "https://example.org/acme/def/sources/sop-dock",
+ "key": "sop-dock",
+ "type": "document",
+ "genre": "procedure",
+ "title": "Dock check-in",
+ "number": "SOP-22",
+ "access": "internal",
+ "owner": "the warehouse team"
+}

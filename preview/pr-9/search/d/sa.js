@@ -1,1 +1,1 @@
-TermloomShard("d/sa",{"sand":[68]});
+TermloomShard("d/sa",{"sand":[64]});

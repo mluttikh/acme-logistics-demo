@@ -1,0 +1,9 @@
+{
+ "iri": "https://example.org/acme/def/sources/night-shift-venlo",
+ "key": "night-shift-venlo",
+ "type": "person",
+ "genre": "interview",
+ "title": "How the night shift puts goods away",
+ "access": "internal",
+ "owner": "the warehouse team"
+}

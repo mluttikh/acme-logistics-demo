@@ -1,1 +1,1 @@
-TermloomShard("n/po",[[61,"Proof of delivery","Afleverbewijs","POD"],[71,"Pallet rack location","Palletlocatie","pallet position"]]);
+TermloomShard("n/po",[[57,"Proof of delivery","Afleverbewijs","POD"],[67,"Pallet rack location","Palletlocatie","pallet position"]]);
