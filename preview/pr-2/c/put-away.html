@@ -5,91 +5,150 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Preview · Put-away · Acme Logistics Vocabulary</title>
-<link rel="stylesheet" href="../assets/style.css">
-<script src="../assets/search-index.js" defer></script>
-<script src="../assets/app.js" defer></script>
+<link rel="stylesheet" href="../assets/tokens.css?v=97a96f13b1">
+<link rel="stylesheet" href="../assets/style.css?v=97a96f13b1">
+<script>(function () {
+  var root = document.documentElement, dark = [], locked = false;
+  root.classList.add("js");
+  for (var i = 0; i < document.styleSheets.length; i++) {
+    var sheet = document.styleSheets[i], rules;
+    try { rules = sheet.cssRules; } catch (e) { locked = locked || /(tokens|style|site|editor)\.css/.test(sheet.href); continue; }
+    for (var j = 0; j < rules.length; j++) {
+      var m = rules[j].media;
+      if (m && /prefers-color-scheme:\s*dark/.test(m.mediaText)) dark.push([m, m.mediaText]);
+    }
+  }
+  function apply() {
+    var t;
+    try { t = localStorage.getItem("termloom-theme"); } catch (e) {}
+    if (locked || (t !== "light" && t !== "dark")) t = "";
+    dark.forEach(function (d) { d[0].mediaText = t ? (t === "dark" ? "all" : "not all") : d[1]; });
+    if (t) root.setAttribute("data-theme", t); else root.removeAttribute("data-theme");
+    root.style.colorScheme = t;
+    return t;
+  }
+  window.termloomTheme = function (theme) {
+    if (theme === undefined) return apply();
+    try { if (theme) localStorage.setItem("termloom-theme", theme); else localStorage.removeItem("termloom-theme"); } catch (e) {}
+    theme = apply();
+    dispatchEvent(new Event("termloom-theme"));
+    return theme;
+  };
+  window.termloomTheme.locked = locked; /* pages opened from a file: the browser keeps their rules from scripts */
+  addEventListener("storage", function (e) {
+    if (e.key === "termloom-theme") { apply(); dispatchEvent(new Event("termloom-theme")); }
+  });
+  apply();
+})();</script><script src="../assets/search.js?v=97a96f13b1" defer></script>
+<script src="../m/warehousing.tree.js" defer></script><script src="../assets/app.js?v=97a96f13b1" defer></script>
+<script type="speculationrules">{"prerender": [{"where": {"and": [{"href_matches": {"pathname": "/*.html"}}, {"not": {"href_matches": {"pathname": "/edit/*"}}}, {"not": {"href_matches": {"pathname": "/*/edit/*"}}}, {"not": {"selector_matches": "[target], [download], [rel~=nofollow]"}}]}, "eagerness": "moderate"}]}</script><link rel="alternate" type="text/turtle" href="put-away.ttl">
+<link rel="alternate" type="application/ld+json" href="put-away.jsonld">
+<link rel="alternate" type="application/json" href="put-away.json">
+<link rel="alternate" type="text/markdown" href="put-away.md">
 </head>
-<body data-root="../">
+<body class="site has-side" data-root="../" data-v="97a96f13b1" data-mermaid="https://cdn.jsdelivr.net/npm/mermaid@12.4.1/dist/mermaid.min.js" data-mermaid-sri="sha384-z0cuOi4jvuyyFKlaE/uufTDT1IuX+FasUgwIYWcQpTQbzihEruzZs4waB7YMxREO">
 <header class="top">
   <div class="wrap top-inner">
-    <a class="brand" href="../index.html">Acme Logistics Vocabulary</a>
-    <nav class="modules">
-<a href="../m/shipping.html">Shipping</a><a href="../m/warehousing.html">Warehousing</a>    </nav>
-    <div class="search">
-      <input id="q" type="search" placeholder="Search terms and synonyms…" autocomplete="off" aria-label="Search terms">
-      <ol id="results" class="results" hidden></ol>
+    <a class="brand" href="../index.html">Acme Logistics Vocabulary</a>    <nav class="site-switch" aria-label="Vocabulary or data"><a href="../index.html" aria-current="true">Vocabulary</a><a href="https://mluttikh.github.io/acme-logistics-mart-demo/" title="Logistics data mart">Data</a></nav><nav class="site-nav" aria-label="Sections">
+      <ul class="nav-list">
+        <li><a href="../terms.html">Terms</a></li>
+        <li class="nav-keep"><details class="nav-menu nav-modules">
+          <summary aria-current="page">Modules</summary>
+          <ul class="nav-menu-list">
+<li><a href="../m/shipping.html">Shipping</a></li><li><a href="../m/warehousing.html" aria-current="page">Warehousing</a></li>            <li class="nav-all"><a href="../index.html#modules">All 2 modules, with their progress</a></li>
+          </ul>
+        </details></li>        <li><a href="../a/index.html">Articles</a></li>        <li><a href="../changes.html">Changes</a></li>
+        <li class="nav-keep"><details class="nav-menu nav-explore">
+          <summary>Explore</summary>
+          <ul class="nav-menu-list">
+            <li class="js-only"><a href="../map.html">Map</a></li>            <li class="js-only"><a href="../network.html">Network</a></li>            <li><a href="../views.html">Pictures</a></li>            <li><a href="../sources.html">Sources</a></li>            <li><a href="../data/index.html">Data sources</a></li>          </ul>
+        </details></li>      </ul>
+      <details class="nav-menu nav-more js-only" hidden>
+        <summary>More</summary>
+        <ul class="nav-menu-list nav-more-list"></ul>
+      </details>
+    </nav>
+    <div class="search js-only">
+      <input id="q" type="search" placeholder="Search this website" autocomplete="off" aria-label="Search terms, articles and tables"
+        role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="results">
+      <div class="search-pop" hidden>
+        <div class="search-facets" hidden>
+          <select id="q-module" aria-label="Only in module"></select>
+          <select id="q-status" aria-label="Only with status"></select>
+        </div>
+        <ol id="results" class="results" role="listbox" aria-label="Search results"></ol>
+      </div>
     </div>
+    <button type="button" class="theme-toggle js-only" data-theme-now="" hidden><span data-for=""><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg>System</span><span data-for="light"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>Light</span><span data-for="dark"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>Dark</span></button>
   </div>
 </header>
 <div class="preview-bar" role="note">
   <div class="wrap">
-    <strong>Preview of proposal #2.</strong> This is not the official vocabulary.
-    <a href="../changes.html">What changed (1)</a>
+    <strong>Preview of proposal #2.</strong> This is not the official vocabulary. Pages it doesn't change open on the website.    <a href="../changes.html">What changed (1)</a>
  · <a href="https://github.com/mluttikh/acme-logistics-demo/pull/2">Discuss this proposal</a> · <a href="https://mluttikh.github.io/acme-logistics-demo/">Official version</a>  </div>
 </div>
-<main class="wrap">
-<nav class="crumbs">
-  <a href="../index.html">Home</a>
- › <a href="../m/warehousing.html">Warehousing</a> › <a href="../c/warehouse-process.html">Warehouse process</a></nav>
-
+<main class="wrap with-side">
+<nav class="side-tree js-only" aria-label="Terms in Warehousing" data-module="warehousing" data-kind="terms" data-current="c/put-away.html">
+  <p class="side-tree-head"><a href="../m/warehousing.html">Warehousing</a> <span class="muted small">terms</span></p>
+</nav>
+<div class="main-col">
 <div class="concept">
-  <article>
-    <h1>Put-away <span class="badge s-approved">approved</span></h1>
-<p class="definition">Moving received goods to the storage location where they will be kept.</p>
-    <p><span class="label">Also called</span> <span class="chip">putaway</span></p>
+  <div>
+  <article class="entity entity-term" data-key="https://example.org/acme/def/put-away"><nav class="crumbs" aria-label="Where it sits"><div><a href="../index.html">Home</a> › <a href="../m/warehousing.html">Warehousing</a> › <a href="../c/warehouse-process.html" title="An activity performed on goods inside a warehouse.">Warehouse process</a></div></nav>
+<div class="card-top"><div class="card-lead">
+<p class="kind"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/></svg>Term<span class="kind-means">: what people mean by this word</span></p>
+<h1 lang="en">Put-away <span class="badge s-approved"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="m16 9-5.5 5.5L8 12"/></svg>Approved</span></h1>
+<p class="ident"><code>acme:put-away</code> <button type="button" class="copy js-only" data-copy="https://example.org/acme/def/put-away" title="Copy the full identifier" aria-label="Copy the full identifier">Copy</button></p>
+<p class="definition" lang="en">Moving received goods to the <a class="mention" href="../../../c/storage-location.html">storage location</a> where they will be kept.</p>
+<p class="also" lang="en"><span class="label">Other names</span> <span class="also-name">putaway</span></p>
 
-    <h2>Connections</h2>
-    <figure class="graph-wrap"><svg class="graph" viewBox="0 0 760 180" role="img" aria-label="How Put-away relates to other terms"><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="arrowhead"/></marker></defs><text x="24" y="22" class="col">Broader</text><path d="M224 58.0 C 250 58.0, 254 58.0, 280 58.0" class="edge" marker-end="url(#arr)"/><a href="../c/warehouse-process.html"><title>Warehouse process: An activity performed on goods inside a warehouse.</title><rect x="24" y="40.0" width="200" height="36" rx="8" class="n"/><text x="124.0" y="62.5" text-anchor="middle" class="n-t">Warehouse process</text></a><text x="388.0" y="102" class="col">Related</text><path d="M380.0 76.0 V 116" class="edge rel"/><a href="../c/storage-location.html"><title>Storage location: An addressable place in a warehouse where goods can be stored.</title><rect x="280" y="116" width="200" height="36" rx="8" class="n rel"/><text x="380.0" y="138.5" text-anchor="middle" class="n-t">Storage location</text></a><rect x="280" y="40.0" width="200" height="36" rx="8" class="me"/><text x="380.0" y="62.5" text-anchor="middle" class="me-t">Put-away</text></svg></figure>
-    <div class="grid3">
-      <div><h3>Broader</h3><ul class="refs"><li><a href="../c/warehouse-process.html" title="An activity performed on goods inside a warehouse.">Warehouse process</a></li></ul></div>
-      <div><h3>Narrower</h3><p class="muted">None</p></div>
-      <div><h3>Related</h3><ul class="refs"><li><a href="../c/storage-location.html" title="An addressable place in a warehouse where goods can be stored.">Storage location</a></li></ul></div>
-    </div>
+</div>
+<aside class="facts-box" aria-label="About this term"><dl><dt>Module</dt><dd><a href="../m/warehousing.html">Warehousing</a></dd><dt>Steward</dt><dd><a href="https://github.com/mluttikh" rel="noopener">@mluttikh</a></dd><dt>Changed</dt><dd>5 December 2026</dd><dt>Standard</dt><dd>SKOS concept</dd></dl><div class="facts-actions"><p><a href="#ask">Ask a question</a></p><details class="page-actions"><summary>Use this page</summary><div class="pa-menu"><button type="button" class="pa-item js-only" data-copy-url="put-away.md">Copy as Markdown<span class="pa-hint">As text, for a document or a chat</span></button><button type="button" class="pa-item js-only" data-copy="https://example.org/acme/def/put-away">Copy the identifier<span class="pa-hint">https://example.org/acme/def/put-away</span></button><p class="pa-row"><span class="pa-label">As data</span> <a href="put-away.md">Markdown</a> · <a href="put-away.ttl">Turtle</a> · <a href="put-away.jsonld">JSON-LD</a> · <a href="put-away.json">JSON</a></p><p class="pa-row"><span class="pa-label">On GitHub</span> <a href="https://github.com/mluttikh/acme-logistics-demo/blob/main/vocab/warehousing/put-away.ttl" rel="noopener">The file</a> · <a href="https://github.com/mluttikh/acme-logistics-demo/commits/main/vocab/warehousing/put-away.ttl" rel="noopener">Its history</a> · <a href="https://github.com/mluttikh/acme-logistics-demo/edit/main/vocab/warehousing/put-away.ttl" rel="noopener">Edit it</a></p></div></details></div></aside>
+</div>
+<div class="part part-use">
+<h2>Connections</h2>
+<figure class="graph-wrap lens-wrap"><style>@container lens (width < 405px) { #lens-fit > .lens-across { display: none; } #lens-fit > .lens-down { display: block; } }</style><div class="lens-fit" id="lens-fit"><div class="lens-scroll lens-across"><svg class="lens" style="min-width:405px" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 461 294" width="461" height="294" aria-hidden="true" data-focus="https://example.org/acme/def/put-away"><defs><marker id="lens-to" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" class="lens-head"/></marker></defs><path d="M245,122 C245,93 245.5,93 245.5,64" class="lens-e lens-broader"/><path d="M199,139 H183 C163,139 163,139 143,139" class="lens-e lens-related"/><path d="M321,47 H345 V101 H361" class="lens-e lens-broader lens-context"/><path d="M345,101 V149 H361" class="lens-e lens-broader lens-context"/><path d="M345,149 V197 H361" class="lens-e lens-broader lens-context"/><path d="M345,197 V245 H361" class="lens-e lens-broader lens-context"/><a href="../c/put-away.html" tabindex="-1"><g class="lens-n lens-term lens-focus" transform="translate(199,122)" data-key="https://example.org/acme/def/put-away"><title>Put-away (term)</title><rect x="0" y="0" width="92" height="34" rx="7"/><text x="46" y="17" text-anchor="middle" dominant-baseline="central" class="lens-name">Put-away</text></g></a><a href="../c/warehouse-process.html" tabindex="-1"><g class="lens-n lens-term" transform="translate(170,30)" data-key="https://example.org/acme/def/warehouse-process"><title>Warehouse process (term)</title><rect x="0" y="0" width="151" height="34" rx="7"/><text x="75.5" y="17" text-anchor="middle" dominant-baseline="central" class="lens-name">Warehouse process</text></g></a><a href="../../../c/storage-location.html" tabindex="-1"><g class="lens-n lens-term" transform="translate(12,116)" data-key="https://example.org/acme/def/storage-location"><title>Storage location (term), 2 narrower</title><rect x="0" y="0" width="131" height="46" rx="7"/><text x="65.5" y="15" text-anchor="middle" dominant-baseline="central" class="lens-name">Storage location</text><text x="65.5" y="33" text-anchor="middle" dominant-baseline="central" class="lens-count">2 narrower</text></g></a><a href="../c/dispatch.html" tabindex="-1"><g class="lens-n lens-term lens-context" transform="translate(361,84)" data-key="https://example.org/acme/def/dispatch"><title>Dispatch (term, beside it)</title><rect x="0" y="0" width="82" height="34" rx="7"/><text x="41" y="17" text-anchor="middle" dominant-baseline="central" class="lens-name">Dispatch</text></g></a><a href="../c/packing.html" tabindex="-1"><g class="lens-n lens-term lens-context" transform="translate(361,132)" data-key="https://example.org/acme/def/packing"><title>Packing (term, beside it)</title><rect x="0" y="0" width="76" height="34" rx="7"/><text x="38" y="17" text-anchor="middle" dominant-baseline="central" class="lens-name">Packing</text></g></a><a href="../c/picking.html" tabindex="-1"><g class="lens-n lens-term lens-context" transform="translate(361,180)" data-key="https://example.org/acme/def/picking"><title>Picking (term, beside it)</title><rect x="0" y="0" width="73" height="34" rx="7"/><text x="36.5" y="17" text-anchor="middle" dominant-baseline="central" class="lens-name">Picking</text></g></a><a href="../c/receiving.html" tabindex="-1"><g class="lens-n lens-term lens-context" transform="translate(361,228)" data-key="https://example.org/acme/def/receiving"><title>Receiving (term, beside it)</title><rect x="0" y="0" width="88" height="34" rx="7"/><text x="44" y="17" text-anchor="middle" dominant-baseline="central" class="lens-name">Receiving</text></g></a></svg></div><div class="lens-scroll lens-down"><svg class="lens" style="min-width:278px" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 317 376" width="317" height="376" aria-hidden="true" data-focus="https://example.org/acme/def/put-away"><defs><marker id="lens-column-to" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" class="lens-head"/></marker></defs><path d="M30,98 V148" class="lens-e"/><path d="M30,46 v18" class="lens-e lens-broader"/><path d="M30,148 H52" class="lens-e lens-related"/><text x="52" y="120" class="lens-el">related</text><text x="12" y="199" class="lens-el">Beside it, also narrower than Warehouse process:</text><a href="../c/warehouse-process.html" tabindex="-1"><g class="lens-n lens-term" transform="translate(12,12)" data-key="https://example.org/acme/def/warehouse-process"><title>Warehouse process (term)</title><rect x="0" y="0" width="151" height="34" rx="7"/><text x="75.5" y="17" text-anchor="middle" dominant-baseline="central" class="lens-name">Warehouse process</text></g></a><a href="../c/put-away.html" tabindex="-1"><g class="lens-n lens-term lens-focus" transform="translate(12,64)" data-key="https://example.org/acme/def/put-away"><title>Put-away (term)</title><rect x="0" y="0" width="92" height="34" rx="7"/><text x="46" y="17" text-anchor="middle" dominant-baseline="central" class="lens-name">Put-away</text></g></a><a href="../../../c/storage-location.html" tabindex="-1"><g class="lens-n lens-term" transform="translate(52,125)" data-key="https://example.org/acme/def/storage-location"><title>Storage location (term), 2 narrower</title><rect x="0" y="0" width="131" height="46" rx="7"/><text x="65.5" y="15" text-anchor="middle" dominant-baseline="central" class="lens-name">Storage location</text><text x="65.5" y="33" text-anchor="middle" dominant-baseline="central" class="lens-count">2 narrower</text></g></a><a href="../c/dispatch.html" tabindex="-1"><g class="lens-n lens-term lens-context" transform="translate(12,204)" data-key="https://example.org/acme/def/dispatch"><title>Dispatch (term, beside it)</title><rect x="0" y="0" width="82" height="34" rx="7"/><text x="41" y="17" text-anchor="middle" dominant-baseline="central" class="lens-name">Dispatch</text></g></a><a href="../c/packing.html" tabindex="-1"><g class="lens-n lens-term lens-context" transform="translate(12,246)" data-key="https://example.org/acme/def/packing"><title>Packing (term, beside it)</title><rect x="0" y="0" width="76" height="34" rx="7"/><text x="38" y="17" text-anchor="middle" dominant-baseline="central" class="lens-name">Packing</text></g></a><a href="../c/picking.html" tabindex="-1"><g class="lens-n lens-term lens-context" transform="translate(12,288)" data-key="https://example.org/acme/def/picking"><title>Picking (term, beside it)</title><rect x="0" y="0" width="73" height="34" rx="7"/><text x="36.5" y="17" text-anchor="middle" dominant-baseline="central" class="lens-name">Picking</text></g></a><a href="../c/receiving.html" tabindex="-1"><g class="lens-n lens-term lens-context" transform="translate(12,330)" data-key="https://example.org/acme/def/receiving"><title>Receiving (term, beside it)</title><rect x="0" y="0" width="88" height="34" rx="7"/><text x="44" y="17" text-anchor="middle" dominant-baseline="central" class="lens-name">Receiving</text></g></a></svg></div></div><figcaption><details class="lens-words"><summary>The picture in words</summary><ul class="lens-list"><li><a href="../c/put-away.html">Put-away</a> is narrower than <a href="../c/warehouse-process.html">Warehouse process</a></li><li><a href="../c/put-away.html">Put-away</a> is related to <a href="../../../c/storage-location.html">Storage location</a></li><li>Beside it, also narrower than <a href="../c/warehouse-process.html">Warehouse process</a>: <a href="../c/dispatch.html">Dispatch</a>, <a href="../c/packing.html">Packing</a>, <a href="../c/picking.html">Picking</a> and <a href="../c/receiving.html">Receiving</a></li><li><a href="../../../c/storage-location.html">Storage location</a> has 2 narrower terms</li></ul></details></figcaption></figure>
+<dl class="relations"><dt>Broader <a class="explain" data-word="Broader term" href="https://mluttikh.github.io/termloom/concepts/building-blocks/#broader-term" title="What this means" aria-label="Broader term: what this means">?</a></dt><dd><span class="chip chip-link"><a href="../c/warehouse-process.html" title="An activity performed on goods inside a warehouse.">Warehouse process</a></span></dd><dt>Related <a class="explain" data-word="Related term" href="https://mluttikh.github.io/termloom/concepts/building-blocks/#related-term" title="What this means" aria-label="Related term: what this means">?</a></dt><dd><span class="chip chip-link"><a href="../../../c/storage-location.html" title="An addressable place in a warehouse where goods can be stored.">Storage location</a></span></dd><dt>Member of</dt><dd><span class="chip chip-link"><a href="../g/warehouse-flow.html" title="The steps an order goes through in a warehouse, in the order they happen.">Warehouse flow</a></span></dd></dl>
 
-    <h2>Other languages</h2>
-    <table class="langs">
-      <thead><tr><th>Language</th><th>Name</th><th>Synonyms</th><th>Definition</th></tr></thead>
-      <tbody>
-        <tr><td>English</td><td>Put-away</td><td>putaway</td><td>Moving received goods to the storage location where they will be kept.</td></tr>
-        <tr><td>Dutch</td><td>Wegzetten</td><td>inslag</td><td>Het verplaatsen van ontvangen goederen naar de opslaglocatie waar ze worden bewaard.</td></tr>
-      </tbody>
-    </table>
-
-
-    <details class="expert">
-      <summary>Technical details</summary>
-      <p><span class="label">Identifier</span> <code id="iri">https://example.org/acme/def/put-away</code> <button type="button" class="copy" data-copy="https://example.org/acme/def/put-away">Copy</button></p>
-      <p><span class="label">Short form</span> <code>acme:put-away</code> · <span class="label">File</span> <code>vocab/warehousing/put-away.ttl</code></p>
-<p><a href="https://github.com/mluttikh/acme-logistics-demo/blob/main/vocab/warehousing/put-away.ttl">View on GitHub</a> · <a href="https://github.com/mluttikh/acme-logistics-demo/commits/main/vocab/warehousing/put-away.ttl">Change history</a> · <a href="https://github.com/mluttikh/acme-logistics-demo/edit/main/vocab/warehousing/put-away.ttl">Edit file</a></p><pre class="source"><code>@prefix acme: &lt;https://example.org/acme/def/&gt; .
+<p class="ask muted small" id="ask"><span class="label">Ask about this term</span> <a href="https://github.com/mluttikh" rel="noopener">@mluttikh</a> (steward of Warehousing)</p>
+</div>
+<section class="part part-articles" aria-labelledby="articles-head">
+<p class="part-head" id="articles-head">Articles</p>
+<h3>Mentioned in</h3><ul class="refs"><li><a href="../a/warehousing/flow-through-the-warehouse.html">How goods flow through a warehouse</a></li></ul>
+</section>
+<div class="part part-ref"><p class="part-head">Reference</p>
+<h2>Other languages</h2><table class="langs"><thead><tr><th>Language</th><th>Name</th><th>Other names</th><th>Definition</th></tr></thead><tbody><tr><td>English</td><td lang="en">Put-away</td><td lang="en">putaway</td><td lang="en">Moving received goods to the storage location where they will be kept.</td></tr><tr><td>Dutch</td><td lang="nl">Wegzetten</td><td lang="nl">inslag</td><td lang="nl">Het verplaatsen van ontvangen goederen naar de opslaglocatie waar ze worden bewaard.</td></tr></tbody></table>
+<details class="ref-fold history"><summary><h2>History</h2> <span class="muted small">last changed 5 December 2026</span></summary><ol class="history"><li><span class="muted small">5 December 2026</span> Acme Logistics demo vocabulary <span class="muted small">· mluttikh</span></li></ol><p class="muted small">Contributors: mluttikh. <a href="https://github.com/mluttikh/acme-logistics-demo/commits/main/vocab/warehousing/put-away.ttl">All changes</a></p></details>
+<details class="expert"><summary>Technical details</summary><p><span class="label">Identifier</span> <code class="iri">https://example.org/acme/def/put-away</code> <button type="button" class="copy js-only" data-copy="https://example.org/acme/def/put-away">Copy</button></p><p><span class="label">Short form</span> <code>acme:put-away</code> · <span class="label">File</span> <code>vocab/warehousing/put-away.ttl</code></p><div class="copy-box"><pre class="source" tabindex="0"><code>@prefix acme: &lt;https://example.org/acme/def/&gt; .
 @prefix adms: &lt;http://www.w3.org/ns/adms#&gt; .
 @prefix admsstatus: &lt;http://purl.org/adms/status/&gt; .
 @prefix skos: &lt;http://www.w3.org/2004/02/skos/core#&gt; .
 
 acme:put-away
     a skos:Concept ;
-    skos:prefLabel &#34;Put-away&#34;@en,
-        &#34;Wegzetten&#34;@nl ;
-    skos:altLabel &#34;putaway&#34;@en,
-        &#34;inslag&#34;@nl ;
-    skos:definition &#34;Moving received goods to the storage location where they will be kept.&#34;@en,
-        &#34;Het verplaatsen van ontvangen goederen naar de opslaglocatie waar ze worden bewaard.&#34;@nl ;
+    skos:prefLabel &quot;Put-away&quot;@en,
+        &quot;Wegzetten&quot;@nl ;
+    skos:altLabel &quot;putaway&quot;@en,
+        &quot;inslag&quot;@nl ;
+    skos:definition &quot;Moving received goods to the storage location where they will be kept.&quot;@en,
+        &quot;Het verplaatsen van ontvangen goederen naar de opslaglocatie waar ze worden bewaard.&quot;@nl ;
     skos:broader acme:warehouse-process ;
     skos:related acme:storage-location ;
     skos:inScheme acme:warehousing ;
     adms:status admsstatus:Completed .
-</code></pre>    </details>
-  </article>
-
-  <aside class="feedback" aria-labelledby="fb-title">
-    <h2 id="fb-title">Is this right?</h2>
-    <p>This page shows a <strong>proposed</strong> version. Tell the authors what you think of the proposal before it is accepted.</p>
+</code></pre><button type="button" class="copy-icon js-only" title="Copy the file" aria-label="Copy the file"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg></button><span class="copy-said" role="status"></span></div></details>
+</div></article>
+  </div>  <aside class="feedback" aria-labelledby="fb-title">
+<h2 id="fb-title">Is this right?</h2>    <p>This page shows a <strong>proposed</strong> version. Tell the authors what you think of it before it is accepted.</p>
 <a class="btn primary" href="https://github.com/mluttikh/acme-logistics-demo/pull/2" target="_blank" rel="noopener">Discuss this proposal</a>    <a class="btn" href="../changes.html">See everything that changes</a>
-<a class="btn" href="https://mluttikh.github.io/acme-logistics-demo/c/put-away.html">Official version of this page</a>  </aside>
-</div>
-</main>
+<a class="btn" href="https://mluttikh.github.io/acme-logistics-demo/c/put-away.html">Official version of this page</a>  </aside></div>
+</div></main>
 <footer class="wrap foot">
-  <span>Acme Logistics Vocabulary · version e7f2a7c · built 2026-12-05</span>
-  <span><a href="../feedback.html">How to give feedback</a> · made with termloom 0.1.0</span>
+  <span>Acme Logistics Vocabulary · version 1.2.0 · this page: a8f32a1, changed 5 December 2026</span>
+  <div class="theme-switch js-only" role="group" aria-label="Theme">
+    <button type="button" data-theme-choice="" aria-pressed="true"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg>System</button><button type="button" data-theme-choice="light" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>Light</button><button type="button" data-theme-choice="dark" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>Dark</button>
+  </div>
+  <span><a href="../feedback.html">How to give feedback</a> · <a href="../picker.html">Use these terms in your forms</a> · made with termloom 0.25.0</span>
 </footer>
 </body>
 </html>

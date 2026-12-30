@@ -1,0 +1,1 @@
+TermloomShard("n/of",[[45,"Transport mode","Vervoerswijze","mode of transport","modaliteit"],[46,"Transport mode","mart.dim_transport_mode","Transport mode","modaliteit","mode of transport"],[57,"Proof of delivery","Afleverbewijs","POD"],[73,"mart.dim_date.day_of_week","day_of_week"]]);

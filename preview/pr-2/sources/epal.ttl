@@ -1,0 +1,15 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix fabio: <http://purl.org/spar/fabio/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
+
+<https://www.epal-pallets.org/>
+    a dcterms:BibliographicResource,
+        foaf:Document ;
+    dcterms:title "European Pallet Association (EPAL)"@en ;
+    rdfs:comment "Who may make and repair Euro pallets, and how to recognise one by its marks."@en ;
+    dcterms:bibliographicCitation "European Pallet Association (EPAL), read 27 December 2026" ;
+    dcterms:type "web page" ;
+    fabio:hasAccessDate "2026-12-27" ;
+    schema:url <https://www.epal-pallets.org/> .

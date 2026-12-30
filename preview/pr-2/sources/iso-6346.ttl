@@ -1,0 +1,12 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+
+<https://example.org/acme/def/sources/iso-6346>
+    a dcterms:BibliographicResource,
+        foaf:Document ;
+    dcterms:title "Freight containers - Coding, identification and marking"@en ;
+    dcterms:bibliographicCitation "ISO 6346:2022: Freight containers - Coding, identification and marking, ISO, 2022" ;
+    dcterms:date "2022" ;
+    dcterms:identifier "ISO 6346:2022" ;
+    dcterms:publisher "ISO" ;
+    dcterms:type "standard" .
