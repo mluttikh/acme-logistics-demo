@@ -65,6 +65,15 @@
     "page": "https://mluttikh.github.io/acme-logistics-mart-demo/tables/shipment.html#shipment_number"
    }
   ],
+  "http://purl.org/dc/terms/type": [
+   {
+    "source": "logistics-mart",
+    "table": "mart.dim_transport_mode",
+    "column": "transport_mode_code",
+    "how": "is",
+    "page": "https://mluttikh.github.io/acme-logistics-mart-demo/tables/transport-mode.html#transport_mode_code"
+   }
+  ],
   "http://www.w3.org/2000/01/rdf-schema#label": [
    {
     "source": "logistics-mart",
