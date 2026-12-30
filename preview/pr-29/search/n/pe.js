@@ -1,0 +1,1 @@
+TermloomShard("n/pe",[[41,"Stock per day","mart.fct_inventory_snapshot","Inventory","stock"],[99,"Decision: one term per container size","Decision: one term per container size","The question","What we decided","Why","What it means"]]);

@@ -1,0 +1,47 @@
+{
+ "@context": {
+  "acme": "https://example.org/acme/def/",
+  "acmeo": "https://example.org/acme/def/ontology/",
+  "adms": "http://www.w3.org/ns/adms#",
+  "admsstatus": "http://purl.org/adms/status/",
+  "dcterms": "http://purl.org/dc/terms/",
+  "owl": "http://www.w3.org/2002/07/owl#",
+  "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+  "skos": "http://www.w3.org/2004/02/skos/core#"
+ },
+ "@graph": [
+  {
+   "@id": "acmeo:ShippingUnit",
+   "@type": "owl:Class",
+   "rdfs:label": [
+    {
+     "@value": "Shipping unit",
+     "@language": "en"
+    },
+    {
+     "@value": "Verzendeenheid",
+     "@language": "nl"
+    }
+   ],
+   "skos:definition": [
+    {
+     "@value": "A physical unit in which goods are handled and transported as one piece.",
+     "@language": "en"
+    },
+    {
+     "@value": "Een fysieke eenheid waarin goederen als één geheel worden behandeld en vervoerd.",
+     "@language": "nl"
+    }
+   ],
+   "adms:status": {
+    "@id": "admsstatus:Completed"
+   },
+   "dcterms:subject": {
+    "@id": "acme:shipping-unit"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "acme:shipping"
+   }
+  }
+ ]
+}

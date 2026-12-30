@@ -1,0 +1,1 @@
+TermloomShard("n/re",[[20,"Consignee","Ontvanger","receiver","recipient","geadresseerde"],[23,"Receiving","Ontvangst","goods receipt","goods-in","goederenontvangst"],[48,"Return shipment","Retourzending","return","reverse shipment","retour"]]);
