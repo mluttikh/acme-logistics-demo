@@ -1,1 +1,0 @@
-{"columns": {"transport_mode_code": {"type": "string"}, "transport_mode_key": {"type": "integer"}, "transport_mode_name": {"type": "string"}}, "description": "The means by which a shipment is moved.", "kind": "Dimension", "name": "mart.dim_transport_mode", "owner": "Transport", "source": "Logistics data mart", "title": "Transport mode"}

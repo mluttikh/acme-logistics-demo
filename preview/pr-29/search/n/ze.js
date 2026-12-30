@@ -1,1 +1,0 @@
-TermloomShard("n/ze",[[18,"Shipment","Zending","consignment"],[21,"Container","Container","intermodal container","shipping container","zeecontainer"],[38,"Sea transport","Zeevervoer","maritime transport","ocean freight","SEA"],[50,"Inbound shipment","Inkomende zending"],[56,"Outbound shipment","Uitgaande zending"]]);

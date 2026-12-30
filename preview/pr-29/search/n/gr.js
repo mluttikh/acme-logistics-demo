@@ -1,1 +1,0 @@
-TermloomShard("n/gr",[[31,"gross weight"],[100,"mart.fct_shipment_unit.gross_weight_kg","gross_weight_kg","gross weight"],[104,"mart.fct_shipment.total_gross_weight_kg","total_gross_weight_kg","gross weight"],[113,"mart.dim_shipping_unit_type.max_gross_weight_kg","max_gross_weight_kg"]]);

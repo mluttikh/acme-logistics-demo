@@ -1,1 +1,0 @@
-TermloomShard("n/qu",[[51,"Quantity on hand","Beschikbare voorraad","stock on hand"],[99,"Decision: one term per container size","Decision: one term per container size","The question","What we decided","Why","What it means"],[109,"mart.fct_inventory_snapshot.quantity_on_hand","quantity_on_hand","Quantity on hand","stock on hand"]]);
