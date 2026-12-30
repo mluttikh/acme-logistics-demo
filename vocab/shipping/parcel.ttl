@@ -7,7 +7,8 @@ acme:parcel
     a skos:Concept ;
     skos:prefLabel "Parcel"@en,
         "Pakket"@nl ;
-    skos:altLabel "package"@en,
+    skos:altLabel "carton"@en,
+        "package"@en,
         "pakje"@nl ;
     skos:definition "A shipping unit small enough for one person to lift, usually sent through a parcel carrier."@en,
         "Een verzendeenheid die klein genoeg is om door één persoon te worden getild."@nl ;
