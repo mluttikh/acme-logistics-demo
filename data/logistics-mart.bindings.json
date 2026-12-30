@@ -18,7 +18,7 @@
   {
    "name": "acme",
    "title": "Acme Logistics Vocabulary",
-   "version": "1.1.1",
+   "version": "1.2.0",
    "site": "https://mluttikh.github.io/acme-logistics-demo/"
   }
  ],
@@ -188,7 +188,8 @@
      "role": "attribute",
      "description": "The most a unit of this kind may weigh, goods included.",
      "page": "tables/shipping-unit-type.html#max_gross_weight_kg",
-     "unit": "kg"
+     "unit": "kg",
+     "unit_code": "kg"
     }
    ]
   },
@@ -295,6 +296,7 @@
      "required": true,
      "role": "natural_key",
      "page": "tables/transport-mode.html#transport_mode_code",
+     "is": "http://purl.org/dc/terms/type",
      "codes": "TransportModeCode"
     },
     {
@@ -427,6 +429,7 @@
       }
      ],
      "unit": "pieces",
+     "unit_code": "{each}",
      "additivity": "semi_additive",
      "not_summed_over": [
       "snapshot_date_key"
@@ -540,6 +543,7 @@
       }
      ],
      "unit": "units",
+     "unit_code": "{unit}",
      "additivity": "additive"
     },
     {
@@ -556,6 +560,7 @@
       }
      ],
      "unit": "kg",
+     "unit_code": "kg",
      "additivity": "additive"
     }
    ]
@@ -615,6 +620,7 @@
      "page": "tables/shipment-unit.html#gross_weight_kg",
      "is": "https://example.org/acme/def/ontology/grossWeight",
      "unit": "kg",
+     "unit_code": "kg",
      "additivity": "additive"
     }
    ]
