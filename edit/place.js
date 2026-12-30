@@ -1,8 +1,8 @@
 // "Where does it belong?" beside Subclass of, in a project with a foundation: a few questions that lead to a class
 // (foundations/questions.yaml), and what follows from that class. No DOM here: the panel is placeview.js.
 
-import { headPhrase } from "./define.js?v=4c94aac974";
-import { iri, NS } from "./turtle.js?v=4c94aac974";
+import { headPhrase } from "./define.js?v=8e4613df18";
+import { iri, NS } from "./turtle.js?v=8e4613df18";
 
 /**
  * Where the answers so far lead (`given`: the number of each answer, or "unsure"):

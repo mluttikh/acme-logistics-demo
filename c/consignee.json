@@ -46,6 +46,8 @@
    "https://example.org/acme/def/party"
   ]
  ],
+ "things": [],
+ "thingTypes": {},
  "broader": [
   "https://example.org/acme/def/party"
  ],
@@ -58,6 +60,7 @@
  "classes": [
   "https://example.org/acme/def/ontology/Consignee"
  ],
+ "valueOf": [],
  "notConfusedWith": [],
  "mentionedIn": [
   {

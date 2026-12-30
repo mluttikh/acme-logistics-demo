@@ -3,23 +3,24 @@
 // open form. What differs between a term and a class it brings itself: save(), draw() again, reopen() as it is saved,
 // and problems(), when they aren't the ones of a term.
 
-import { meaningChanges } from "./articleindex.js?v=4c94aac974";
-import { articlesOn, explainedIn, loadStale } from "./articleparts.js?v=4c94aac974";
-import { openBeside } from "./beside.js?v=4c94aac974";
-import { dataEffects, usedBy, usesOf } from "./datause.js?v=4c94aac974";
-import { definitionHelp } from "./define.js?v=4c94aac974";
-import { similarNames } from "./duplicates.js?v=4c94aac974";
-import { drawStatusMark, markChanges, panelBelow, previewTab, showFile, showingChanges, showPage } from "./inspectorview.js?v=4c94aac974";
-import { mentionsIn } from "./mentions.js?v=4c94aac974";
-import { go, pageCtx, pageHash } from "./nav.js?v=4c94aac974";
-import { CHARACTERISTICS } from "./ontology.js?v=4c94aac974";
-import { entity, pageHtml, readyToTry, summaryHtml, usedByHtml } from "./page.js?v=4c94aac974";
-import { plural, whyLink } from "./parts.js?v=4c94aac974";
-import { joinsOf, plural as pluralOf, relationship, relationshipText } from "./relationships.js?v=4c94aac974";
-import { savedNote, saveStatus } from "./saving.js?v=4c94aac974";
-import { dataUse, editor, moduleTitle, O, provenance, S, SHP, testCards, V } from "./state.js?v=4c94aac974";
-import { NS } from "./turtle.js?v=4c94aac974";
-import { $, h, sameJson } from "./ui.js?v=4c94aac974";
+import { meaningChanges } from "./articleindex.js?v=8e4613df18";
+import { articlesOn, explainedIn, loadStale } from "./articleparts.js?v=8e4613df18";
+import { openBeside } from "./beside.js?v=8e4613df18";
+import { dataEffects, usedBy, usesOf } from "./datause.js?v=8e4613df18";
+import { definitionHelp } from "./define.js?v=8e4613df18";
+import { similarNames } from "./duplicates.js?v=8e4613df18";
+import { drawStatusMark, markChanges, panelBelow, previewTab, showFile, showingChanges, showPage } from "./inspectorview.js?v=8e4613df18";
+import { mentionsIn } from "./mentions.js?v=8e4613df18";
+import { go, pageCtx, pageHash } from "./nav.js?v=8e4613df18";
+import { CHARACTERISTICS } from "./ontology.js?v=8e4613df18";
+import { entity, pageHtml, readyToTry, summaryHtml, usedByHtml } from "./page.js?v=8e4613df18";
+import { plural, whyLink } from "./parts.js?v=8e4613df18";
+import { joinsOf, plural as pluralOf, relationship, relationshipText } from "./relationships.js?v=8e4613df18";
+import { editorSubject, savedNote, saveStatus, unsavedWords } from "./saving.js?v=8e4613df18";
+import { dataUse, editor, isDirty, moduleTitle, O, parked, provenance, S, setState, SHP, testCards, V } from "./state.js?v=8e4613df18";
+import { NS } from "./turtle.js?v=8e4613df18";
+import { $, h, sameJson, toast } from "./ui.js?v=8e4613df18";
+import { wordChanges } from "./word.js?v=8e4613df18";
 
 /** The key of what the open form is about (for a new one: the key it would get). */
 function formKey() {
@@ -31,12 +32,9 @@ function formKey() {
 /** The files that saving the open form would write now: { own, others }, each { path, text }. `own` has the entity;
  * `others` are, say, the groups a term joins, and the file it leaves when it moves to another module. */
 function formChanges() {
-  const { form, original, file, onto } = editor;
-  const id = editor.id || "new";
-  const all = onto ? O.fileChanges(form.isNew ? null : O.items.get(form.iri), file, { ...O.tidy(form), iri: formKey() }, id)
-    : V.saveChanges(savedForm(), { id, file, had: original?.groups || [] });
-  const own = all[form.home && form.home !== form.module ? 1 : 0]; // a move writes the old file first
-  if (onto && form.checks) all.push(...SHP.fileChanges(form.checks, original?.checks || null, formKey(), id)); // a class's checks have a file of their own
+  const all = wordChanges([...parked, editor]); // with those of the word's other view
+  const path = editor.path(editor);
+  const own = all.find((c) => c.path === path);
   return { own, others: all.filter((c) => c !== own && c.text !== (V.files.get(c.path)?.text ?? null)) };
 }
 
@@ -135,7 +133,7 @@ function refreshLive() {
   if (changes && !empty) readyToTry(V, O);
   const drawn = changes && !empty ? V.asIf([changes.own, ...changes.others], () => {
     const d = entity(V, O, formKey(), { provenance });
-    return d && { summary: summaryHtml(d, pageCtx(), { all: true }), page: tab === "page" ? pageHtml(d, { ...pageCtx(), history: null, file: changes.own.path, source: "" }) : "" };
+    return d && { summary: summaryHtml(d, pageCtx(), { all: true }), page: tab === "page" ? pageHtml(d, { ...pageCtx(), views: true, history: null, file: changes.own.path, source: "" }) : "" };
   }) : null;
   editor.summaryEl.innerHTML = drawn?.summary || "";
   // The page beside the form says it too.
@@ -211,11 +209,22 @@ export function dataPlaces(data) {
   })) : null;
 }
 
+/** The file changes that save the form of a term, or of a class, property or individual (word.js wordChanges). */
+export const termChanges = (x) => V.saveChanges(savedForm(x), { id: x.id || "new", file: x.file, had: x.original?.groups || [] });
+export function itemChanges(x, form) {
+  const id = x.id || "new", target = { ...O.tidy(form), iri: form.isNew ? O.iriFor(form.kind, id) : form.iri };
+  const out = O.fileChanges(form.isNew ? null : O.items.get(form.iri), x.file, target, id);
+  if (form.checks) { // a class's checks live in a shapes file of their own
+    for (const c of SHP.fileChanges(form.checks, x.original?.checks || null, target.iri, id)) out.push({ path: c.path, text: c.text, ...(x.shapeSha !== undefined && { sha: form.checks.isNew ? null : x.shapeSha }) });
+  }
+  return out;
+}
+
 /** The open term's form as Save writes it: a renamed term keeps its old name as another name, unless its box under
  * the name is cleared (oldNameBox). A class's or property's form as it is. */
-export function savedForm() {
-  const { form, original, onto } = editor;
-  return onto || form.isNew ? form : V.renamed(form, original, { keepOldName: editor.keepOldName !== false });
+export function savedForm(x = editor) {
+  const { form, original, onto } = x;
+  return onto || form.isNew ? form : V.renamed(form, original, { keepOldName: x.keepOldName !== false });
 }
 
 /** Under the name of a term: "Keep “Pallet” as another name", there once the name is changed. */
@@ -236,7 +245,7 @@ export function oldNameBox() {
 export function markDirty() {
   if (!editor) return;
   editor.drawOldName?.();
-  editor.dirty = editor.original ? sameJson(editor.form) !== sameJson(editor.original) : true;
+  editor.dirty = editor.original ? sameJson(editor.form) !== sameJson(editor.original) || Object.keys(editor.unread || {}).length > 0 : true;
   updateFormState();
 }
 
@@ -306,7 +315,7 @@ export function updateFormState() {
     if (p.level === "error") control?.setAttribute("aria-invalid", "true");
     atField.push({ p, el });
   });
-  const fieldName = (el) => (el.querySelector(":scope > span")?.textContent || "").trim() || "a field";
+  const fieldName = (el) => (el.querySelector(":scope > span")?.textContent || "").trim() || el.dataset.name || "a field";
   const jump = (el) => h("a", { href: "#", onclick: (e) => {
     e.preventDefault();
     const box = el.closest("details"); if (box) box.open = true;
@@ -323,7 +332,7 @@ export function updateFormState() {
     const box = editor.errorSummaryEl?.isConnected ? editor.errorSummaryEl : h("div", { class: "ed-error-summary", role: "alert", tabindex: "-1" });
     box.replaceChildren(h("h2", {}, `${plural(errors.length, "problem")} to fix before saving`),
       h("ul", {}, errors.map(({ p, el }) => h("li", {}, el ? [jump(el), `: ${p.message}`] : p.message))));
-    if (!box.isConnected) ($(".ed-form > .ed-index-mini") || $(".ed-form > .ed-sub"))?.after(box);
+    if (!box.isConnected) ($(".ed-form > .ed-index-mini") || $(".ed-form > .ed-form-head") || $(".ed-form > .ed-sub"))?.after(box);
     editor.errorSummaryEl = box;
   } else {
     editor.errorSummaryEl?.remove();
@@ -336,7 +345,8 @@ export function updateFormState() {
   }
   // Save is never turned off (it would not say why): with nothing changed, it says so beside it (nothingToSave).
   if (editor.dirty && editor.addedEl) { editor.addedEl.remove(); editor.addedEl = null; }
-  saveStatus(editor.dirty ? "Unsaved changes" : savedNote(editor.form && editor.form.iri));
+  if (editor.dotEl) editor.dotEl.hidden = !editor.dirty; // on its tab (secondview.js)
+  saveStatus(isDirty() ? unsavedWords() : savedNote(editor.form && editor.form.iri));
   drawEffects();
   scheduleLive();
 }
@@ -406,7 +416,14 @@ function drawEffects() {
 
 export function discard() {
   if (!editor) return;
+  const both = parked.length && !editor.form.isNew ? editorSubject() : ""; // one Save, one Undo: both views
   editor.dirty = false;
-  if (editor.form.isNew) go(editor.onto ? `onto=${editor.form.module}` : `module=${editor.form.module}`);
+  if (both) {
+    setState({ parked: [] });
+    toast(`Undid the changes to ${both}.`);
+  }
+  const from = editor.form.isNew && (editor.form.forClass || (editor.form.kind === "class" && editor.form.term)); // made from the word's other view
+  if (from) go(`${pageHash(from)}&edit`);
+  else if (editor.form.isNew) go(editor.onto ? `onto=${editor.form.module}` : `module=${editor.form.module}`);
   else editor.reopen();
 }

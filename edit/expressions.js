@@ -14,7 +14,8 @@
 // where a term is { t: "iri", v } or { t: "lit", v, lang, dt }. A restriction's value is "" for owl:Thing (some,
 // only) or for no class at all (min, max, exactly).
 
-import { NS, iri, lit, bnode, termKey } from "./turtle.js?v=4c94aac974";
+import { isUnder, topOf } from "./values.js?v=8e4613df18";
+import { NS, iri, lit, bnode, termKey } from "./turtle.js?v=8e4613df18";
 
 const OWL = (n) => NS.owl + n;
 const RDF_TYPE = NS.rdf + "type";
@@ -26,7 +27,9 @@ export const HOWS = ["some", "only", "value", "self", "min", "max", "exactly"];
 const COUNTS = { min: "minCardinality", max: "maxCardinality", exactly: "cardinality" };
 const QUALIFIED = { min: "minQualifiedCardinality", max: "maxQualifiedCardinality", exactly: "qualifiedCardinality" };
 
-export class ExpressionError extends Error {}
+export class ExpressionError extends Error {
+  offset = 0; // where in the text, when tokenize() finds it
+}
 
 // Limits on a kind of value (XML Schema facets), as Manchester syntax writes them.
 export const FACETS = { ">=": "minInclusive", ">": "minExclusive", "<=": "maxInclusive", "<": "maxExclusive", length: "length",
@@ -238,39 +241,46 @@ export function writeExpression(x, out, isDt) {
 
 // -- Manchester syntax ---------------------------------------------------------------------------------
 
-const KEYWORDS = new Set(["and", "or", "not", "some", "only", "value", "min", "max", "exactly", "self", "inverse"]);
+export const KEYWORDS = new Set(["and", "or", "not", "some", "only", "value", "min", "max", "exactly", "self", "inverse"]);
 const TOKEN = new RegExp(String.raw`\s*(?:([(){},\[\]])|<([^>\s]*)>|(<=|>=|<|>)|'([^']*)'|"((?:[^"\\]|\\.)*)"(?:@([A-Za-z][A-Za-z0-9-]*)|\^\^(<[^>\s]*>|[A-Za-z_][\w.-]*:[\w.-]*))?|([+-]?\d+(?:\.\d+)?)(?![\w:])|([A-Za-z_][\w.-]*(?::[\w.-]*)?)|(\S))`, "y");
 
-/** [kind, text, extra] tokens; extra is a literal's language (@en) or datatype (^^xsd:date). */
+/** [kind, text, extra, offset] tokens; extra is a literal's language (@en) or datatype (^^xsd:date), offset where it starts in
+ * the text. An ExpressionError has the `offset` of the mistake. */
 export function tokenize(text) {
   const out = [];
-  const src = text.trim();
+  const src = text.trimEnd();
   TOKEN.lastIndex = 0;
   while (TOKEN.lastIndex < src.length) {
     const start = TOKEN.lastIndex;
     const m = TOKEN.exec(src);
     if (!m || TOKEN.lastIndex === start) break;
+    const offset = start + m[0].length - m[0].trimStart().length;
     const [, open, full, compare, quoted, string, lang, dt, number, name, bad] = m;
-    if (open !== undefined) out.push(["open", open, ""]);
-    else if (full !== undefined) out.push(["iri", full, ""]);
-    else if (compare !== undefined) out.push(["compare", compare, ""]);
-    else if (quoted !== undefined) out.push(["quoted", quoted, ""]);
-    else if (string !== undefined) out.push(["string", string.replace(/\\(.)/g, "$1"), lang ? "@" + lang : dt ? "^^" + dt : ""]);
-    else if (number !== undefined) out.push(["number", number, ""]);
-    else if (name !== undefined) out.push(KEYWORDS.has(name.toLowerCase()) ? ["keyword", name.toLowerCase(), ""] : ["name", name, ""]);
-    else if ("'\"<".includes(bad)) throw new ExpressionError(`A closing ${bad} is missing.`);
-    else throw new ExpressionError(`Unexpected '${bad}'.`);
+    if (open !== undefined) out.push(["open", open, "", offset]);
+    else if (full !== undefined) out.push(["iri", full, "", offset]);
+    else if (compare !== undefined) out.push(["compare", compare, "", offset]);
+    else if (quoted !== undefined) out.push(["quoted", quoted, "", offset]);
+    else if (string !== undefined) out.push(["string", string.replace(/\\(.)/g, "$1"), lang ? "@" + lang : dt ? "^^" + dt : "", offset]);
+    else if (number !== undefined) out.push(["number", number, "", offset]);
+    else if (name !== undefined) out.push(KEYWORDS.has(name.toLowerCase()) ? ["keyword", name.toLowerCase(), "", offset] : ["name", name, "", offset]);
+    else if ("'\"<".includes(bad)) throw Object.assign(new ExpressionError(`A closing ${bad} is missing.`), { offset });
+    else throw Object.assign(new ExpressionError(bad === "…" ? "Replace … with a name." : `Unexpected '${bad}'.`), { offset });
   }
   return out;
 }
 
-class Parser {
+/** Reads a text, or its tokens. After an error, `at` is the token that it is about (past the last one when something is missing). */
+export class Parser {
   constructor(text, resolve) {
-    this.tokens = tokenize(text);
+    this.tokens = typeof text === "string" ? tokenize(text) : text;
     this.i = 0;
+    this.at = 0;
     this.resolve = resolve;
   }
-  peek(offset = 0) { return this.tokens[this.i + offset] || ["end", "", ""]; }
+  peek(offset = 0) {
+    if (!offset) this.at = this.i;
+    return this.tokens[this.i + offset] || ["end", "", ""];
+  }
   take() { const t = this.peek(); this.i += 1; return t; }
   isKw(word, offset = 0) { const [k, v] = this.peek(offset); return k === "keyword" && v === word; }
   expect(kind, v, what) {
@@ -481,6 +491,7 @@ export function expressionWords(x, name) {
   if (t === "not") return `not ${sub(x.item)}`;
   if (t === "oneOf") return "one of " + x.items.map((i) => (i.t === "iri" ? name(i.v) : i.v)).join(", ");
   if (t === "facets") return facetWords(x.base, x.facets.map((f) => [f.f, f.v.v]), name);
+  if (isUnder(x)) return `a term under ${x.value ? name(x.value.v) : "…"}`;
   const p = !x.prop ? "…" : x.inverse ? `(inverse of ${name(x.prop)})` : name(x.prop);
   const value = x.value || "";
   if (x.how === "some") return `${p}: at least one ${value ? sub(value) : name(OWL("Thing"))}`;
@@ -513,6 +524,8 @@ export function facetWords(base, facets, name) {
 export function ruleWords(g, node, name, value = (x) => x.v) {
   if (node.t === "iri") return name(node.v);
   if (node.t === "lit") return value(node);
+  const top = topOf(g, node);
+  if (top) return `a term under ${name(top)}`;
   const sub = (n) => {
     const text = ruleWords(g, n, name, value);
     return n.t === "bnode" && text.includes(" ") && !text.startsWith("one of") && !g.value(n, OWL("onDatatype")) ? `(${text})` : text;

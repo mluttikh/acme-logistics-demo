@@ -1,1 +1,1 @@
-TermloomShard("d/ep",{"epal":[36]});
+TermloomShard("d/ep",{"epal":[28]});

@@ -1,1 +1,1 @@
-TermloomShard("d/fo",{"follow":[59],"following":[103],"foot":[74,79],"for":[11,12,14,16,40,44,53,65,66,72,102,103,109],"forklift":[9,10],"former":[40]});
+TermloomShard("d/fo",{"follow":[49],"following":[93],"foot":[64,69],"for":[9,11,12,32,36,44,55,56,62,92,93,99],"forklift":[8],"former":[32]});

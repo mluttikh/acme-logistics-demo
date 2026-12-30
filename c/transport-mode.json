@@ -41,6 +41,8 @@
  "replacements": [],
  "why": "",
  "paths": [],
+ "things": [],
+ "thingTypes": {},
  "broader": [],
  "narrower": [
   "https://example.org/acme/def/air-transport",
@@ -56,11 +58,19 @@
  "classes": [
   "https://example.org/acme/def/ontology/TransportMode"
  ],
+ "valueOf": [],
  "notConfusedWith": [],
  "mentionedIn": [],
  "memberOf": [],
  "more": [],
- "usedBy": [],
+ "usedBy": [
+  {
+   "how": "In the rules of",
+   "keys": [
+    "https://example.org/acme/def/ontology/TransportMode"
+   ]
+  }
+ ],
  "nonExamples": [],
  "stewards": [
   "@mluttikh"

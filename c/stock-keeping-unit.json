@@ -42,6 +42,8 @@
  "replacements": [],
  "why": "",
  "paths": [],
+ "things": [],
+ "thingTypes": {},
  "broader": [],
  "narrower": [],
  "related": [
@@ -55,6 +57,7 @@
   }
  ],
  "classes": [],
+ "valueOf": [],
  "notConfusedWith": [],
  "mentionedIn": [],
  "memberOf": [],

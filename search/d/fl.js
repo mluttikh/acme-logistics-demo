@@ -1,1 +1,1 @@
-TermloomShard("d/fl",{"flat":[9,10]});
+TermloomShard("d/fl",{"flat":[8]});

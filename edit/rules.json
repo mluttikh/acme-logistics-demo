@@ -311,6 +311,12 @@
     "fix": "Add a definition: for a class, what every member of it is.",
     "where": "engine"
   },
+  "class-definition-differs": {
+    "severity": "info",
+    "what": "A class or property has another definition than the term it is linked to. A class has the definition of its term, and changes with it in the editor and with `termloom set`. Somebody probably changed one of the two in its file, and forgot the other.",
+    "fix": "Forgotten? Give both the same definition. Meant to be different, because the class has to be more precise? Then say so: choose *Keep this one* in the class's form, or write `cmns-av:adaptedFrom` with the term in the class's file.",
+    "where": "engine"
+  },
   "class-module": {
     "severity": "error",
     "what": "A class or property doesn't say which module it belongs to.",
@@ -384,9 +390,9 @@
     "where": "engine"
   },
   "concept-as-class": {
-    "severity": "warning",
-    "what": "A resource is both a term (`skos:Concept`) and a class or property.",
-    "fix": "Keep them apart: `termloom add class --term <id>` makes a class that is linked to the term.",
+    "severity": "info",
+    "what": "A resource is both a term (`skos:Concept`) and a class or property. SKOS and OWL 2 allow it, and an imported vocabulary may have it. But it has only one status, steward, date and definition, for both, and tools for OWL DL may take it for two things that have nothing to do with each other.",
+    "fix": "Nothing, if you want it so. To keep them apart: `termloom add class --term <id>` makes a class that is linked to the term.",
     "where": "engine"
   },
   "unknown-external": {
@@ -447,6 +453,18 @@
     "severity": "warning",
     "what": "An individual uses a property that is meant for another class (its `rdfs:domain`), or links to something that isn't of the class the property links to (its `rdfs:range`). A reasoner would conclude that it is a member of that class too, which is rarely meant.",
     "fix": "Use another property, or add the class to the individual if it really is one.",
+    "where": "engine"
+  },
+  "value-twice": {
+    "severity": "warning",
+    "what": "A class says that its values are the terms under a term, and there is also an individual of that class. So the value exists twice, or it is missing in the vocabulary.",
+    "fix": "In the editor, choose *Make it one…* on the class or the individual, or *Use a term instead…* when their names differ. By hand: point what uses the individual to the term, and remove the individual. If there is no such term, add it under the term that the class names.",
+    "where": "engine"
+  },
+  "value-term": {
+    "severity": "error or warning",
+    "what": "A class takes its values from the terms under something that isn't a term (error), or under a retired one (warning).",
+    "fix": "Choose the term that the values are under, on the class's form at *Members*.",
     "where": "engine"
   },
   "ontology-header": {

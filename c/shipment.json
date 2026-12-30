@@ -46,6 +46,8 @@
  "replacements": [],
  "why": "",
  "paths": [],
+ "things": [],
+ "thingTypes": {},
  "broader": [],
  "narrower": [
   "https://example.org/acme/def/inbound-shipment",
@@ -61,6 +63,7 @@
  "classes": [
   "https://example.org/acme/def/ontology/Shipment"
  ],
+ "valueOf": [],
  "notConfusedWith": [
   {
    "iri": "https://example.org/acme/def/parcel",

@@ -70,7 +70,8 @@ What happens inside our warehouses: receiving, storing, picking, packing and dis
     owl:versionInfo "1.1.1" .
 
 acme:air-transport
-    a skos:Concept ;
+    a acmeo:TransportMode,
+        skos:Concept ;
     skos:prefLabel "Air transport"@en,
         "Luchtvervoer"@nl ;
     skos:altLabel "air freight"@en ;
@@ -361,7 +362,7 @@ acmeo:RoadShipment
             acmeo:Shipment
             [
                 a owl:Restriction ;
-                owl:hasValue acmeid:road ;
+                owl:hasValue acme:road-transport ;
                 owl:onProperty acmeo:usesTransportMode
             ]
         )
@@ -425,6 +426,11 @@ acmeo:TransportMode
         "De manier waarop een zending van de ene naar de andere plaats wordt verplaatst."@nl ;
     adms:status admsstatus:UnderDevelopment ;
     dcterms:subject acme:transport-mode ;
+    owl:equivalentClass [
+        a owl:Restriction ;
+        owl:hasValue acme:transport-mode ;
+        owl:onProperty skos:broaderTransitive
+    ] ;
     rdfs:isDefinedBy acme:shipping .
 
 acmeo:containsUnit
@@ -645,7 +651,8 @@ acme:quantity-on-hand
     adms:status admsstatus:UnderDevelopment .
 
 acme:rail-transport
-    a skos:Concept ;
+    a acmeo:TransportMode,
+        skos:Concept ;
     skos:prefLabel "Rail transport"@en,
         "Spoorvervoer"@nl ;
     skos:altLabel "rail freight"@en ;
@@ -684,7 +691,8 @@ acme:return-shipment
     adms:status admsstatus:Completed .
 
 acme:road-transport
-    a skos:Concept ;
+    a acmeo:TransportMode,
+        skos:Concept ;
     skos:prefLabel "Road transport"@en,
         "Wegvervoer"@nl ;
     skos:altLabel "trucking"@en ;
@@ -696,7 +704,8 @@ acme:road-transport
     skos:notation "ROAD"^^acme:transport-codes .
 
 acme:sea-transport
-    a skos:Concept ;
+    a acmeo:TransportMode,
+        skos:Concept ;
     skos:prefLabel "Sea transport"@en,
         "Zeevervoer"@nl ;
     skos:altLabel "maritime transport"@en,
@@ -926,32 +935,40 @@ acmeid:air
     a acmeo:TransportMode,
         owl:NamedIndividual ;
     rdfs:label "Air"@en ;
-    skos:definition "Transport by aircraft."@en ;
-    adms:status admsstatus:Completed ;
+    adms:status admsstatus:Deprecated ;
+    owl:deprecated true ;
+    dcterms:isReplacedBy acme:air-transport ;
+    skos:historyNote "Replaced on 2026-12-30: the term \"Air transport\" is the value now."@en ;
     rdfs:isDefinedBy acme:shipping .
 
 acmeid:rail
     a acmeo:TransportMode,
         owl:NamedIndividual ;
     rdfs:label "Rail"@en ;
-    skos:definition "Transport by train over the rail network."@en ;
-    adms:status admsstatus:Completed ;
+    adms:status admsstatus:Deprecated ;
+    owl:deprecated true ;
+    dcterms:isReplacedBy acme:rail-transport ;
+    skos:historyNote "Replaced on 2026-12-30: the term \"Rail transport\" is the value now."@en ;
     rdfs:isDefinedBy acme:shipping .
 
 acmeid:road
     a acmeo:TransportMode,
         owl:NamedIndividual ;
     rdfs:label "Road"@en ;
-    skos:definition "Transport by truck or van over public roads."@en ;
-    adms:status admsstatus:Completed ;
+    adms:status admsstatus:Deprecated ;
+    owl:deprecated true ;
+    dcterms:isReplacedBy acme:road-transport ;
+    skos:historyNote "Replaced on 2026-12-30: the term \"Road transport\" is the value now."@en ;
     rdfs:isDefinedBy acme:shipping .
 
 acmeid:sea
     a acmeo:TransportMode,
         owl:NamedIndividual ;
     rdfs:label "Sea"@en ;
-    skos:definition "Transport by ship."@en ;
-    adms:status admsstatus:Completed ;
+    adms:status admsstatus:Deprecated ;
+    owl:deprecated true ;
+    dcterms:isReplacedBy acme:sea-transport ;
+    skos:historyNote "Replaced on 2026-12-30: the term \"Sea transport\" is the value now."@en ;
     rdfs:isDefinedBy acme:shipping .
 
 <https://www.epal-pallets.org/>

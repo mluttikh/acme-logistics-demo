@@ -39,8 +39,21 @@
    "dcterms:subject": {
     "@id": "acme:transport-mode"
    },
+   "owl:equivalentClass": {
+    "@id": "_:b0"
+   },
    "rdfs:isDefinedBy": {
     "@id": "acme:shipping"
+   }
+  },
+  {
+   "@id": "_:b0",
+   "@type": "owl:Restriction",
+   "owl:hasValue": {
+    "@id": "acme:transport-mode"
+   },
+   "owl:onProperty": {
+    "@id": "skos:broaderTransitive"
    }
   }
  ]

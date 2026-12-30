@@ -1,1 +1,1 @@
-TermloomShard("d/ki",{"kilograms":[39],"kind":[70,123]});
+TermloomShard("d/ki",{"kilograms":[31],"kind":[60,113]});

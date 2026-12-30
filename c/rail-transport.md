@@ -5,5 +5,6 @@ Term in Shipping, draft. Page: https://mluttikh.github.io/acme-logistics-demo/c/
 Moving shipments by train on a railway network.
 
 - Rail transport is a kind of Transport mode.
+- It is a value of the class Transport mode.
 - Also called: rail freight.
 - Code: RAIL (Transport codes).

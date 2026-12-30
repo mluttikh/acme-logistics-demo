@@ -38,6 +38,8 @@
    "https://example.org/acme/def/ontology/ShippingUnit"
   ]
  ],
+ "things": [],
+ "thingTypes": {},
  "terms": [
   "https://example.org/acme/def/parcel"
  ],
@@ -58,6 +60,8 @@
  "rules": [],
  "inheritedRules": [],
  "equivalent": [],
+ "valuesUnder": [],
+ "values": 0,
  "divisions": [],
  "keys": [],
  "properties": [],

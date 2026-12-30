@@ -1,9 +1,9 @@
 // The panel "Where does it belong?" under Subclass of (place.js has the questions and what follows).
 
-import { startFor } from "./define.js?v=4c94aac974";
-import { alike, below, kindsOf, kindWord, neverAlso, walk } from "./place.js?v=4c94aac974";
-import { O, S, V } from "./state.js?v=4c94aac974";
-import { h } from "./ui.js?v=4c94aac974";
+import { startFor } from "./define.js?v=8e4613df18";
+import { alike, below, kindsOf, kindWord, neverAlso, walk } from "./place.js?v=8e4613df18";
+import { O, S, V } from "./state.js?v=8e4613df18";
+import { h } from "./ui.js?v=8e4613df18";
 
 const link = (text, onclick, more = {}) => h("button", { class: "ed-btn link", type: "button", onclick, ...more }, text);
 

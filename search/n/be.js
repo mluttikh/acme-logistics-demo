@@ -1,1 +1,1 @@
-TermloomShard("n/be",[[61,"Quantity on hand","Beschikbare voorraad","stock on hand"]]);
+TermloomShard("n/be",[[51,"Quantity on hand","Beschikbare voorraad","stock on hand"]]);

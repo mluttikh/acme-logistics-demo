@@ -11,10 +11,11 @@
 //
 // P is a property's name ("has carrier", or "carrier" for it). Pure: Python runs the queries
 // (pipeline.run_questions) on the vocabulary and the question's example data.
-import { NS, parse } from "./turtle.js?v=4c94aac974";
-import { Graph } from "./store.js?v=4c94aac974";
-import { nameIndex, longest, norm, ARTICLES } from "./testcards.js?v=4c94aac974";
-import { an } from "./fields.js?v=4c94aac974";
+import { valueIndex } from "./values.js?v=8e4613df18";
+import { NS, parse } from "./turtle.js?v=8e4613df18";
+import { Graph } from "./store.js?v=8e4613df18";
+import { nameIndex, longest, norm, ARTICLES } from "./testcards.js?v=8e4613df18";
+import { an } from "./fields.js?v=8e4613df18";
 
 const SUB = `<${NS.rdfs}subClassOf>`, BROADER = `<${NS.skos}broader>`, TYPE = `<${NS.rdf}type>`;
 const CONCEPT_LINK = NS.dcterms + "subject"; // from a class to the term it models
@@ -121,7 +122,7 @@ function kindsOf(g, { iri: x, kind }) {
   if (kind !== "class") return `${BROADER}+ <${x}>`;
   const node = { t: "iri", v: x };
   if (g.subjects(NS.rdfs + "subClassOf", node).some((s) => s.t === "iri")) return `${SUB}+ <${x}>`;
-  if (g.subjects(NS.rdf + "type", node).length) return `${TYPE} <${x}>`;
+  if (valueIndex(g).tops.has(x) || g.subjects(NS.rdf + "type", node).length) return `${TYPE} <${x}>`;
   const term = g.objects(node, CONCEPT_LINK).find((t) => g.subjects(NS.skos + "broader", t).length);
   return term ? `${BROADER}+ <${term.v}>` : `${SUB}+ <${x}>`;
 }

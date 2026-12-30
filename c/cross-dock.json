@@ -42,6 +42,8 @@
    "https://example.org/acme/def/warehouse"
   ]
  ],
+ "things": [],
+ "thingTypes": {},
  "broader": [
   "https://example.org/acme/def/warehouse"
  ],
@@ -55,6 +57,7 @@
   }
  ],
  "classes": [],
+ "valueOf": [],
  "notConfusedWith": [],
  "mentionedIn": [],
  "memberOf": [],

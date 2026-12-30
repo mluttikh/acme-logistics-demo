@@ -1,1 +1,1 @@
-TermloomShard("d/ti",{"time":[20]});
+TermloomShard("d/ti",{"time":[15]});

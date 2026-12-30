@@ -1,1 +1,1 @@
-TermloomShard("d/ne",{"network":[4,51]});
+TermloomShard("d/ne",{"network":[42]});

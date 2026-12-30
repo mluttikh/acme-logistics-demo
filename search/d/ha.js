@@ -1,1 +1,1 @@
-TermloomShard("d/ha",{"handed":[24],"handing":[21],"handled":[32,48,49],"handles":[33],"handover":[20],"happen":[57],"has":[109]});
+TermloomShard("d/ha",{"handed":[19],"handing":[16],"handled":[24,40],"handles":[25],"handover":[15],"happen":[47],"has":[99]});

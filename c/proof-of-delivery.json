@@ -46,6 +46,8 @@
    "https://example.org/acme/def/delivery"
   ]
  ],
+ "things": [],
+ "thingTypes": {},
  "broader": [
   "https://example.org/acme/def/delivery"
  ],
@@ -54,6 +56,7 @@
  "codes": [],
  "mappings": [],
  "classes": [],
+ "valueOf": [],
  "notConfusedWith": [
   {
    "iri": "https://example.org/acme/def/delivery",

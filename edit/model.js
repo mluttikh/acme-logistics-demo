@@ -3,18 +3,19 @@
 // one term per file, only skos:broader stored, skos:topConceptOf when a term has no broader term,
 // status as an ADMS status, owl:deprecated true for deprecated terms.
 
-import { NS, iri, lit, parse, serialize, prefixesFor, termKey, compareStrings } from "./turtle.js?v=4c94aac974";
-import { Graph, Lookup } from "./store.js?v=4c94aac974";
-import { FIELDS, changed, withArticle } from "./fields.js?v=4c94aac974";
-import { rank } from "./find.js?v=4c94aac974";
-import { NOTATION, codesFrom, codeLiteral, codeSystems, systemOf, systemName } from "./codes.js?v=4c94aac974";
-import { LIMITS, length, injection } from "./usage.js?v=4c94aac974";
-import { writingProblems } from "./writing.js?v=4c94aac974";
-import { ALLOWED } from "./aiready.js?v=4c94aac974";
-import { MAX_EXPERTS, handle as expertHandle, iriOf as expertIri } from "./experts.js?v=4c94aac974";
-import { nameForSource, replacementFor, shortName, sourceAt, sourceIri, sourceWords } from "./sourcefiles.js?v=4c94aac974";
-import { termRules } from "./termrules.js?v=4c94aac974";
-import { GROUP, ORDERED_GROUP, MEMBER, MEMBER_LIST, describeGroup, applyGroup, setMember, replaceMember } from "./groups.js?v=4c94aac974";
+import { NS, iri, lit, parse, serialize, prefixesFor, termKey, compareStrings } from "./turtle.js?v=8e4613df18";
+import { Graph, Lookup } from "./store.js?v=8e4613df18";
+import { FIELDS, changed, withArticle } from "./fields.js?v=8e4613df18";
+import { rank } from "./find.js?v=8e4613df18";
+import { NOTATION, codesFrom, codeLiteral, codeSystems, systemOf, systemName } from "./codes.js?v=8e4613df18";
+import { LIMITS, length, injection } from "./usage.js?v=8e4613df18";
+import { writingProblems } from "./writing.js?v=8e4613df18";
+import { ALLOWED } from "./aiready.js?v=8e4613df18";
+import { MAX_EXPERTS, handle as expertHandle, iriOf as expertIri } from "./experts.js?v=8e4613df18";
+import { nameForSource, replacementFor, shortName, sourceAt, sourceIri, sourceWords } from "./sourcefiles.js?v=8e4613df18";
+import { followTerms } from "./follow.js?v=8e4613df18";
+import { termRules } from "./termrules.js?v=8e4613df18";
+import { GROUP, ORDERED_GROUP, MEMBER, MEMBER_LIST, describeGroup, applyGroup, setMember, replaceMember } from "./groups.js?v=8e4613df18";
 
 const SKOS = (n) => NS.skos + n;
 const RDF_TYPE = NS.rdf + "type";
@@ -148,6 +149,8 @@ export function slugify(text) {
 export class Vocabulary {
   /** @param {import("./project-data").ProjectSettings} settings @param {Record<string, string>} files {path: text} */
   constructor(settings, files) {
+    /** @type {any} */
+    this.ontology = null; // the Ontology of these files, once it is made (ontology.js)
     this.s = settings;
     this.statusByIri = Object.fromEntries(Object.entries(settings.statuses).map(([k, v]) => [v, k]));
     this.files = new Map();
@@ -836,9 +839,11 @@ export class Vocabulary {
     return out;
   }
 
-  /** The file changes that save `form` (term `t`, read from `file`). A term that moves to another module
-   * gets a file there, and leaves its old file (deleted, or kept for the other terms in it). */
-  fileChanges(t, file, form) {
+  /** The file changes that save `form` (term `t`, read from `file`), with those of the classes that have its definition (follow.js; without
+   * a `sha`). A term that moves to another module gets a file there, and leaves its old file (deleted, or kept for the other terms in it). */
+  fileChanges(t, file, form) { return followTerms(this, this.ownChanges(t, file, form)); }
+
+  ownChanges(t, file, form) {
     if (!form.home || form.home === form.module) {
       return [{ path: file.path, text: this.write(this.applyForm(file.triples, form), file.prefixes), sha: file.sha }];
     }
@@ -858,7 +863,10 @@ export class Vocabulary {
       : this.fileChanges(this.terms.get(form.iri), file, target);
     const systems = this.systemChanges(target); // a new code system, declared in the module's _scheme.ttl
     // Its groups: each group's own file (groups.js), as Move changes two files.
-    return [...own, ...(systems ? [systems] : []), ...this.membershipChanges(target.iri, form.groups || [], had)];
+    const linked = form.isNew && form.forClass && this.ontology?.items.get(form.forClass); // made for a class that had no term
+    const f = linked && this.files.get(linked.path);
+    const cls = f ? [{ path: linked.path, text: this.write([...f.triples, [iri(linked.iri), iri(NS.dcterms + "subject"), iri(target.iri)]], f.prefixes) }] : [];
+    return [...own, ...cls, ...(systems ? [systems] : []), ...this.membershipChanges(target.iri, form.groups || [], had)];
   }
 
   /** Can term `t` be deleted? `officialTexts` are files of the official version (the term may be in any

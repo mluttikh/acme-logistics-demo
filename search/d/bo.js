@@ -1,1 +1,1 @@
-TermloomShard("d/bo",{"box":[28,29]});
+TermloomShard("d/bo",{"box":[21]});

@@ -42,6 +42,8 @@
  "replacements": [],
  "why": "",
  "paths": [],
+ "things": [],
+ "thingTypes": {},
  "broader": [],
  "narrower": [
   "https://example.org/acme/def/container",
@@ -56,6 +58,7 @@
  "classes": [
   "https://example.org/acme/def/ontology/ShippingUnit"
  ],
+ "valueOf": [],
  "notConfusedWith": [],
  "mentionedIn": [],
  "memberOf": [],

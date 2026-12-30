@@ -277,8 +277,10 @@ body:has(.ed-form) .ed-toast.asks { bottom: calc(112px + var(--statusbar)); }
 .ed-expr-nested { flex: 1 1 100%; }
 .ed-expr-textwrap { position: relative; }
 .ed-expr-text { width: 100%; font-family: var(--font-mono); font-size: var(--text-base); }
-.ed-expr-error { margin: 4px 0 0; color: var(--bad); font-size: var(--text-base); }
-.ed-expr-error:empty { display: none; }
+.ed-form .ed-expr-text { font-family: var(--font-mono); line-height: 1.5; }
+.ed-form .ed-rules-text { overflow: auto; white-space: pre; tab-size: 4; }
+.ed-rules-switch { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; margin: 0 0 14px; }
+.ed-rules-switch .ed-tabs { width: 150px; }
 .ed-chain .ed-chip + .ed-chip::before { content: "then"; margin: 0 6px 0 -2px; color: var(--muted); font-size: var(--text-sm); }
 .ed-facets { display: grid; gap: 6px; }
 .ed-facets > .ed-btn.link { justify-self: start; }
@@ -449,6 +451,11 @@ body:has(.ed-form) .ed-toast.asks { bottom: calc(112px + var(--statusbar)); }
 
 /* Edit mode: the page made editable. The kind above the name, "In short" as you type, and the definition
    assistant under the definition. */
+.ed-from-term { margin: 0; padding: 8px 10px; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--soft); min-height: 1em; }
+.ed-whose { margin: -4px 0 14px; }
+.ed-thing:not(:empty) { margin: -4px 0 14px; padding: 10px 14px; border: 1px solid var(--line); border-radius: var(--radius-md); }
+.ed-thing p { margin: 0 0 6px; }
+.ed-whose p { margin: 4px 0; }
 .ed-kind { margin: 0; font-size: var(--text-sm); font-weight: 600; color: var(--muted); }
 .ed-live { margin: 6px 0 14px; }
 .ed-live .summary { margin: 0; }
@@ -798,6 +805,18 @@ body.ed-has-inspector.ed-inspector-closed .ed-main { grid-template-columns: 300p
 .ed-viewswitch a:hover { color: var(--ink); border-bottom-color: var(--control-line); text-decoration: none; }
 .ed-viewswitch a.on { color: var(--ink); font-weight: 600; border-bottom-color: var(--accent); }
 .ed-mod-bar .ed-menu-list { bottom: auto; top: calc(100% + 6px); left: auto; right: 0; } /* in a head at the right edge: down and leftwards */
+/* The two views of a word (secondview.js): its tabs under the name, and its identifier. */
+.ed-word-views { flex-wrap: wrap; margin: 10px 0 0; border-bottom: 1px solid var(--line); }
+.ed-word-views a { display: flex; align-items: center; min-height: 36px; box-sizing: border-box; }
+.ed-form-head .ed-word-views { margin-bottom: -10px; border-bottom: 0; } /* the head has the line */
+:is(.ed-form, .ed-missing) > .ed-word-views { margin: 0 0 14px; }
+.ed-word-views .ed-view-add:not(.on) { font-weight: 400; color: var(--accent); }
+.ed-dot.ed-tab-dot { margin: 0 0 0 6px; }
+.ed-dot.ed-tab-dot[hidden] { display: none; }
+.ed-kind-means { font-weight: 400; }
+.ed-ident { display: flex; align-items: center; gap: 2px; margin: 0; color: var(--muted); font-size: var(--text-sm); overflow-wrap: anywhere; }
+.ed-missing { max-width: 780px; }
+.ed-peek-page .views { display: none; } /* beside the form, whose own tabs do this */
 /* The Workspace: the Inbox beside Your work (renderInbox). */
 .ed-ws-cols { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px 40px; }
 @media (min-width: 1240px) { .ed-ws-cols { grid-template-columns: minmax(0, 1fr) 260px; } }

@@ -6,11 +6,11 @@
 //                            says: [[property, value]], a value being {iri}, {text, lang} or {has: [[property, value]]} for a part without a name
 //                            at: its addresses (addressKey in sources.js), for a term that names one of these and not the source
 //   SOURCE_PREFIXES          those of the properties
-import { citationText, KINDS, one, sourceBase, sourceGenre, sourceName, sourceUrl } from "./sourcefiles.js?v=4c94aac974";
-import { plainText } from "./sourcelists.js?v=4c94aac974";
-import { addressKey } from "./sources.js?v=4c94aac974";
-import { NS } from "./turtle.js?v=4c94aac974";
-import { injection } from "./usage.js?v=4c94aac974";
+import { citationText, KINDS, one, sourceBase, sourceGenre, sourceName, sourceUrl } from "./sourcefiles.js?v=8e4613df18";
+import { plainText } from "./sourcelists.js?v=8e4613df18";
+import { addressKey } from "./sources.js?v=8e4613df18";
+import { NS } from "./turtle.js?v=8e4613df18";
+import { injection } from "./usage.js?v=8e4613df18";
 
 export const SOURCE_PREFIXES = { dc: "http://purl.org/dc/elements/1.1/", dcmitype: "http://purl.org/dc/dcmitype/", fabio: "http://purl.org/spar/fabio/", foaf: "http://xmlns.com/foaf/0.1/", vcard: "http://www.w3.org/2006/vcard/ns#" };
 /** For Python. */

@@ -1,13 +1,13 @@
 // Rules for terms: how many of each field a term may have, from the vocabulary's shapes (termrules.js).
 
-import { reportChecks, shapeFiles } from "./checking.js?v=4c94aac974";
-import { renderTree } from "./nav.js?v=4c94aac974";
-import { DOCS, helpLink } from "./parts.js?v=4c94aac974";
-import { refreshChanges } from "./saving.js?v=4c94aac974";
-import { B, canWrite, S, V } from "./state.js?v=4c94aac974";
-import { FIELD_PATHS, impact, screenRows, writeRules } from "./termrules.js?v=4c94aac974";
-import { NS } from "./turtle.js?v=4c94aac974";
-import { $, failed, h, toast } from "./ui.js?v=4c94aac974";
+import { reportChecks, shapeFiles } from "./checking.js?v=8e4613df18";
+import { renderTree } from "./nav.js?v=8e4613df18";
+import { DOCS, helpLink } from "./parts.js?v=8e4613df18";
+import { refreshChanges } from "./saving.js?v=8e4613df18";
+import { B, canWrite, S, V } from "./state.js?v=8e4613df18";
+import { FIELD_PATHS, impact, screenRows, writeRules } from "./termrules.js?v=8e4613df18";
+import { NS } from "./turtle.js?v=8e4613df18";
+import { $, failed, h, toast } from "./ui.js?v=8e4613df18";
 
 /** How many texts or links each term has of the screen's fields, by language: {iri: {path: {lang: n}}}. */
 function fieldCounts() {

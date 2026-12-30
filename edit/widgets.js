@@ -1,17 +1,18 @@
 // The parts forms are made of: chips, lists of texts, sources, notes, examples and the picker of terms or classes.
 
-import { oneSided, whereWords } from "./contrasts.js?v=4c94aac974";
-import { fieldNamed, TITLES } from "./fields.js?v=4c94aac974";
-import { markDirty } from "./formview.js?v=4c94aac974";
-import { peek } from "./inspectorview.js?v=4c94aac974";
-import { LINK_KINDS, textsOf } from "./model.js?v=4c94aac974";
-import { addTerm, itemHref } from "./nav.js?v=4c94aac974";
-import { KIND_NAMES } from "./ontology.js?v=4c94aac974";
-import { termTexts } from "./page.js?v=4c94aac974";
-import { canWrite, editor, langName, moduleTitle, O, S, V } from "./state.js?v=4c94aac974";
-import { NS } from "./turtle.js?v=4c94aac974";
-import { h, markActive } from "./ui.js?v=4c94aac974";
-import { length, LIMITS } from "./usage.js?v=4c94aac974";
+import { classesOfValue } from "./values.js?v=8e4613df18";
+import { oneSided, whereWords } from "./contrasts.js?v=8e4613df18";
+import { fieldNamed, TITLES } from "./fields.js?v=8e4613df18";
+import { markDirty } from "./formview.js?v=8e4613df18";
+import { peek } from "./inspectorview.js?v=8e4613df18";
+import { LINK_KINDS, textsOf } from "./model.js?v=8e4613df18";
+import { addTerm, itemHref } from "./nav.js?v=8e4613df18";
+import { KIND_NAMES } from "./ontology.js?v=8e4613df18";
+import { termTexts } from "./page.js?v=8e4613df18";
+import { canWrite, editor, langName, moduleTitle, O, S, V } from "./state.js?v=8e4613df18";
+import { NS } from "./turtle.js?v=8e4613df18";
+import { h, markActive } from "./ui.js?v=8e4613df18";
+import { length, LIMITS } from "./usage.js?v=8e4613df18";
 
 /** The usage rules of a term in one language: one text each, with its length, and patterns to start from. */
 const USAGE_PATTERNS = [
@@ -174,7 +175,7 @@ const KEPT_NAMES = {
   [NS.skos + "prefLabel"]: "Name", [NS.skos + "altLabel"]: "Other name", [NS.skos + "hiddenLabel"]: "Search-only name",
   [NS.skos + "definition"]: "Definition", [NS.skos + "scopeNote"]: "Scope note", [NS.skos + "example"]: "Example",
   [NS.skos + "note"]: "Note", [NS.skos + "historyNote"]: "History note", [NS.skos + "editorialNote"]: "Note for editors",
-  [NS.cmnsav + "usageNote"]: "Usage rule", [NS.dcterms + "source"]: "Source", [NS.cmnsav + "directSource"]: "Quoted from", [NS.dcat + "contactPoint"]: "Expert",
+  [NS.cmnsav + "usageNote"]: "Usage rule", [NS.dcterms + "source"]: "Source", [NS.cmnsav + "directSource"]: "Quoted from", [NS.cmnsav + "adaptedFrom"]: "Definition adapted from", [NS.dcat + "contactPoint"]: "Expert",
   [NS.skos + "broader"]: "Broader term", [NS.skos + "related"]: "Related term", [NS.skos + "topConceptOf"]: "Top term of",
   [NS.adms + "status"]: "Status", [NS.owl + "deprecated"]: "Deprecated", [NS.dcterms + "isReplacedBy"]: "Replaced by",
   [NS.skos + "notation"]: "Code", [NS.rdfs + "seeAlso"]: "See also",
@@ -312,7 +313,7 @@ export function picker(form, key, { single = false, ro = false, source = SOURCES
       source.href(i) ? h("a", { href: source.href(i), title: terms ? "Have a look beside the form; with Ctrl or ⌘, go there" : null,
         onclick: terms ? (e) => { if (!(e.metaKey || e.ctrlKey || e.shiftKey) && peek(values(), n)) e.preventDefault(); } : null }, source.label(i)) : source.label(i),
       ro ? null : h("button", { type: "button", "aria-label": `Remove ${source.label(i)}`, onclick: () => set(values().filter((_, m) => m !== n)) }, "×"))),
-    ...(source.explain ? values().map(source.explain) : []),
+    ...(source.explain ? values().map(source.explain).filter(Boolean) : []),
     ...((single && values().length) || (max !== null && values().length >= max) ? [] : [input]), menu);
   }
   draw();
@@ -334,8 +335,14 @@ export const SOURCES = {
     sub: (i) => (O.items.has(i) ? moduleTitle(O.items.get(i).module) : O.externalTitle(i)), about: aboutOutside, href: (i) => itemHref(i), expand: (t) => O.expand(t) },
   property: { placeholder: "Type to find a property", find: (q) => O.search(q, { kinds: ["object", "datatype", "annotation", "property"], limit: 12 }),
     label: (i) => O.name(i), sub: (i) => (O.items.has(i) ? KIND_NAMES[O.items.get(i).kind] : O.externalTitle(i)), href: (i) => itemHref(i), expand: (t) => O.expand(t) },
-  individual: { placeholder: "Type to find an individual", find: (q) => O.search(q, { kinds: ["individual"], limit: 12, external: false }), label: (i) => O.name(i),
-    sub: (i) => (O.items.has(i) ? O.items.get(i).types.map((t) => O.name(t)).join(", ") : ""), href: (i) => itemHref(i), expand: (t) => O.expand(t) },
+  // An individual, or a term that is a value of a class (values.js).
+  individual: { placeholder: "Type to find an individual or a value", label: (i) => O.name(i),
+    find: (q) => {
+      const values = new Set(O.values());
+      return [...O.search(q, { kinds: ["individual"], limit: 12, external: false }), ...(values.size ? V.search(q, 200).filter((v) => values.has(v)) : [])].slice(0, 12);
+    },
+    sub: (i) => (O.items.has(i) ? O.items.get(i).types : classesOfValue(O.g, i)).map((t) => O.name(t)).join(", "),
+    href: (i) => itemHref(i) || SOURCES.term.href(i), expand: (t) => O.expand(t) },
   // What a table or column can mean: a term, or a class or property.
   meaning: { placeholder: "Type to find a term, class or property", label: (i) => (V.terms.has(i) ? V.label(i) : O.name(i)),
     find: (q) => { // the names with these words first, of either kind; then what is only spelled like them

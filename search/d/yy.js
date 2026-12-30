@@ -1,1 +1,1 @@
-TermloomShard("d/yy",{"yyyymmdd":[80]});
+TermloomShard("d/yy",{"yyyymmdd":[70]});

@@ -1,1 +1,1 @@
-TermloomShard("d/eq",{"equal":[74],"equivalent":[74,79]});
+TermloomShard("d/eq",{"equal":[64],"equivalent":[64,69]});

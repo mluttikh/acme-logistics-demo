@@ -4,24 +4,26 @@
 // The rules are described in rules.json. Rules that need other tools stay in Python: SHACL shapes
 // (pyshacl), competency questions (SPARQL), review campaigns and the layout of the files on disk.
 
-import { NS, iri, parse, compareStrings } from "./turtle.js?v=4c94aac974";
-import { Graph } from "./store.js?v=4c94aac974";
-import { an, FIELDS, SOURCE_FIELDS, propertyOf, withArticle, fieldNamed } from "./fields.js?v=4c94aac974";
-import { broaderClash, classIndex, severalClasses, unsatisfiable, valueProblem } from "./ontology.js?v=4c94aac974";
-import { runTests, OUTCOMES } from "./testcards.js?v=4c94aac974";
-import { followed, Reasoner } from "./el.js?v=4c94aac974";
-import { reviewCards } from "./reviewcards.js?v=4c94aac974";
-import { NOTATION, codesOf, codeSystems, systemOf } from "./codes.js?v=4c94aac974";
-import { ALLOWED, aiReadiness } from "./aiready.js?v=4c94aac974";
-import { LIMITS, length, injection } from "./usage.js?v=4c94aac974";
-import { graphIndex, notConfusedWith, oneSided, whereWords } from "./contrasts.js?v=4c94aac974";
-import { contentWords, isCircular, normalised, writingProblems } from "./writing.js?v=4c94aac974";
-import { MAX_EXPERTS, handle as expertHandle } from "./experts.js?v=4c94aac974";
-import { nameForSource, replacementFor, shortName, sourceAt } from "./sourcefiles.js?v=4c94aac974";
-import { conceptShapes, termRules } from "./termrules.js?v=4c94aac974";
-import { joinChecks } from "./relationships.js?v=4c94aac974";
-import { groupIndex, groupLoops } from "./groups.js?v=4c94aac974";
-import { guide } from "./guide.js?v=4c94aac974";
+import { ADAPTED } from "./follow.js?v=8e4613df18";
+import { NS, iri, parse, compareStrings } from "./turtle.js?v=8e4613df18";
+import { Graph } from "./store.js?v=8e4613df18";
+import { an, FIELDS, SOURCE_FIELDS, propertyOf, withArticle, fieldNamed } from "./fields.js?v=8e4613df18";
+import { classesOfValue, valueIndex } from "./values.js?v=8e4613df18";
+import { broaderClash, classIndex, severalClasses, unsatisfiable, valueProblem } from "./ontology.js?v=8e4613df18";
+import { runTests, OUTCOMES } from "./testcards.js?v=8e4613df18";
+import { followed, Reasoner } from "./el.js?v=8e4613df18";
+import { reviewCards } from "./reviewcards.js?v=8e4613df18";
+import { NOTATION, codesOf, codeSystems, systemOf } from "./codes.js?v=8e4613df18";
+import { ALLOWED, aiReadiness } from "./aiready.js?v=8e4613df18";
+import { LIMITS, length, injection } from "./usage.js?v=8e4613df18";
+import { graphIndex, notConfusedWith, oneSided, whereWords } from "./contrasts.js?v=8e4613df18";
+import { contentWords, isCircular, normalised, writingProblems } from "./writing.js?v=8e4613df18";
+import { MAX_EXPERTS, handle as expertHandle } from "./experts.js?v=8e4613df18";
+import { nameForSource, replacementFor, shortName, sourceAt } from "./sourcefiles.js?v=8e4613df18";
+import { conceptShapes, termRules } from "./termrules.js?v=8e4613df18";
+import { joinChecks } from "./relationships.js?v=8e4613df18";
+import { groupIndex, groupLoops } from "./groups.js?v=8e4613df18";
+import { guide } from "./guide.js?v=8e4613df18";
 
 const RDF_TYPE = NS.rdf + "type";
 const REPLACED = [NS.dcterms + "isReplacedBy", "https://schema.org/supersededBy"]; // "use this one instead"
@@ -226,6 +228,7 @@ export function checkProject({ settings, files, external = {}, paths = [], prefi
   structureChecks(P, add);
   owlChecks(P, add);
   individualChecks(P, add);
+  valueChecks(P, add);
   reasonerChecks(P, add, issues);
   moduleChecks(P, add);
   textChecks(P, add);
@@ -614,6 +617,21 @@ function owlChecks(P, add) {
       if (folder && folder !== mods[0]) add(WARNING, "wrong-folder", s, `is stored in the '${folder.title}' folder but belongs to '${mods[0].title}'.`);
     }
   }
+  // Another definition than the term's, without saying that it is its own (follow.js): one of the two was changed alone. Any text in common is enough.
+  for (const s of own) {
+    if (isTombstone(g, s)) continue;
+    const terms = g.objects(s, CONCEPT_LINK).filter((o) => isIri(o) && !g.has(s, ADAPTED, o) && P.isA(o, SKOS("Concept")) && !isTombstone(g, o));
+    const mine = terms.length ? textsOf(g, s, SKOS("definition")) : new Map();
+    const theirs = terms.map((t) => textsOf(g, t, SKOS("definition")));
+    const differs = [...mine].filter(([l, defs]) => {
+      const said = new Set(theirs.flatMap((t) => t.get(l) || []).map(oneLine));
+      return said.size && !defs.some((d) => said.has(oneLine(d)));
+    }).map(([l]) => l);
+    if (differs.length) {
+      add(INFO, "class-definition-differs", s, `has another definition than its term ${terms.map((t) => P.label(t)).join(" or ")}${P.s.languages.length > 1 ? ` (${differs.join(", ")})` : ""}. ` +
+        `Forgotten in a change? Then make them the same. Meant to be different? Then say so: in the editor, or with "cmns-av:adaptedFrom ${P.curie(terms[0])}" in its file.`);
+    }
+  }
   // Links to classes, properties and terms that don't exist.
   const classPreds = new Set([RDFS("subClassOf"), OWL("equivalentClass"), OWL("disjointWith"), OWL("someValuesFrom"), OWL("allValuesFrom"),
     OWL("onClass"), OWL("complementOf"), RDFS("domain")]);
@@ -733,7 +751,7 @@ function owlChecks(P, add) {
   for (const v of sortedStrings(declared)) {
     const s = iri(v);
     if (P.isA(s, SKOS("Concept"))) {
-      add(WARNING, "concept-as-class", s, "is both a term (skos:Concept) and a class or property. Keep them apart: add a class with 'termloom add class --term <id>', which links it to the term.");
+      add(INFO, "concept-as-class", s, "is both a term (skos:Concept) and a class or property. SKOS and OWL 2 allow it, but one status, steward and definition then hold for both, and tools for OWL DL may take it for two things. To keep them apart: 'termloom add class --term <id>'.");
     } else if (v.startsWith(P.s.baseIri) && !P.inNs(s)) {
       add(WARNING, "class-namespace", s, `is a class or property outside the ontology's namespace (${P.s.ontologyNs}), where termloom keeps them apart from the terms.`);
     }
@@ -761,8 +779,9 @@ function reasonerChecks(P, add, issues) {
     if (found.has(c) || k.up(c).slice(1).some((p) => never.has(p))) continue; // a broader class's problem says it
     add(ERROR, "unsatisfiable-class", iri(c), `can never have members, because: ${because(c)}`);
   }
-  for (const s of individuals) {
-    if (found.has(s.v) || !r.never(s.v) || P.typesOf(s).some((t) => never.has(t))) continue;
+  const values = sortedStrings([...valueIndex(P.data).types.keys()]).map(iri);
+  for (const s of [...individuals, ...values]) {
+    if (found.has(s.v) || !r.never(s.v) || [...P.typesOf(s), ...classesOfValue(P.data, s.v)].some((t) => never.has(t))) continue;
     add(ERROR, "individual-classes", s, `contradicts the ontology, because: ${because(s.v)}`);
   }
 }
@@ -865,7 +884,7 @@ function individualChecks(P, add) {
   const never = new Set(unsatisfiable(g, sortedStrings(ownClasses), (v) => P.label(iri(v))).map((p) => p.cls));
   const skip = new Set([RDF_TYPE, RDFS("label"), SKOS("prefLabel"), SKOS("altLabel"), SKOS("definition"), RDFS("comment"), MODULE_LINK,
     CONCEPT_LINK, OWL("sameAs"), OWL("differentFrom"), RDFS("seeAlso")]);
-  const members = (s) => new Set(P.typesOf(s).flatMap((t) => k.up(t)));
+  const members = (s) => new Set([...P.typesOf(s), ...classesOfValue(g, s.v)].flatMap((t) => k.up(t)));
   for (const s of own) {
     if (!P.hasText(s, RDFS("label"), SKOS("prefLabel"))) add(ERROR, "individual-name", s, `is an individual without a name (rdfs:label) in '${lang}'.`);
     const types = P.typesOf(s);
@@ -908,9 +927,32 @@ function individualChecks(P, add) {
         const need = domains.filter((d) => !mine.has(d.v)).map((d) => P.label(d)).join(", ");
         add(WARNING, "individual-fit", s, `uses ${pname}, which is meant for ${an(need)}, but isn't one.`);
       }
-      if (kind === "object" && isIri(rng) && P.isClass(rng) && ownSet.has(o.v) && P.typesOf(o).length && !members(o).has(rng.v)) {
+      if (kind === "object" && isIri(rng) && P.isClass(rng) && (ownSet.has(o.v) ? P.typesOf(o).length : classesOfValue(g, o.v).length) && !members(o).has(rng.v)) {
         add(WARNING, "individual-fit", s, `has ${P.label(o)} as ${pname}, which links to ${an(P.label(rng))}; ${P.label(o)} isn't one.`);
       }
+    }
+  }
+}
+
+/** The terms that are values of a class (values.js): where a class says they are, and values that also exist as an individual. */
+function valueChecks(P, add) {
+  const g = P.data, index = valueIndex(g);
+  for (const [cls, tops] of index.tops) {
+    if (!P.inNs(iri(cls))) continue;
+    for (const top of tops) {
+      if (!P.isA(iri(top), SKOS("Concept"))) add(ERROR, "value-term", iri(cls), `takes its values from the terms under ${P.curie(iri(top))}, which isn't a term.`);
+      else if (isTombstone(g, iri(top)) || g.objects(iri(top), OWL("deprecated")).some((o) => o.v === "true")) add(WARNING, "value-term", iri(cls), `takes its values from the terms under ${P.describe(iri(top))}, which is retired.`);
+    }
+  }
+  if (!index.tops.size) return;
+  for (const s of P.individuals()) {
+    if (isTombstone(g, s) || g.objects(s, OWL("deprecated")).some((o) => o.v === "true")) continue;
+    for (const cls of P.typesOf(s)) {
+      if (!index.tops.has(cls)) continue;
+      const values = index.of.get(cls) || [], name = lower(P.label(s));
+      const same = values.find((v) => g.objects(s, CONCEPT_LINK).some((o) => o.v === v)) || values.find((v) => lower(P.label(iri(v))) === name);
+      if (same) add(WARNING, "value-twice", s, `exists twice: as this individual and as the term ${P.describe(iri(same))}, which is a value of ${P.label(iri(cls))} already. Point what uses the individual to the term, then remove the individual.`);
+      else add(WARNING, "value-twice", s, `is an individual, but the values of ${P.label(iri(cls))} are the terms under ${index.tops.get(cls).map((t) => P.label(iri(t))).join(" and ")}. Use the term that means the same, or add it there.`);
     }
   }
 }
@@ -1040,7 +1082,8 @@ const GUIDANCE_HEADINGS = ["covers", "defaults", "ask first", "common mistakes"]
 const AGENT_TEXTS = [...FIELDS.filter((f) => f.text && f.id !== "changeNote").map((f) => [propertyOf(f), f]), [RDFS("label"), fieldNamed("name")]];
 const PACK_HEAD = 1000; // bytes: a context pack's title, notice and guidance heading (packs.py), about
 const thousands = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
-const quoted = (s) => { const one = s.replace(/\s+/g, " ").trim(); return `"${length(one) > 80 ? [...one].slice(0, 77).join("") + "…" : one}"`; };
+const oneLine = (s) => s.replace(/\s+/g, " ").trim();
+const quoted = (s) => { const one = oneLine(s); return `"${length(one) > 80 ? [...one].slice(0, 77).join("") + "…" : one}"`; };
 
 function textChecks(P, add) {
   const g = P.data;

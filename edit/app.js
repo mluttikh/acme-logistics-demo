@@ -5,34 +5,35 @@
 // This file starts the editor, signs in, and draws the screen for an address (drawPage). Nothing imports it: it is the
 // page's script, and importing it would start a second editor.
 
-import { isSourcePath } from "./sourcefiles.js?v=4c94aac974";
-import { isAnswersPath } from "./answers.js?v=4c94aac974";
-import { isGuidePath } from "./guideanswers.js?v=4c94aac974";
-import { articlesOn, isArticleFile, loadStale, overlayArticle, setupArticles } from "./articleparts.js?v=4c94aac974";
-import { checkToken, GitHubBackend, LocalBackend, refusal, tokenUrl } from "./backends.js?v=4c94aac974";
-import { statusChecks } from "./checking.js?v=4c94aac974";
-import { readView } from "./facets.js?v=4c94aac974";
-import { renderFacets } from "./facetsview.js?v=4c94aac974";
-import { renderGroupForm } from "./groupview.js?v=4c94aac974";
-import { changedFields, renderInspector } from "./inspectorview.js?v=4c94aac974";
-import { load, loaded, loadRest } from "./loading.js?v=4c94aac974";
-import { Vocabulary } from "./model.js?v=4c94aac974";
-import { addTerm, go, mayChange, pageHash, renderTree, route, setDrawing, showChanges } from "./nav.js?v=4c94aac974";
-import { Ontology } from "./ontology.js?v=4c94aac974";
-import { renderPage } from "./pageview.js?v=4c94aac974";
-import { openPalette, shortcut } from "./paletteview.js?v=4c94aac974";
-import { closeButton, dialog, renderMessage, sectionIndex } from "./parts.js?v=4c94aac974";
-import { readPattern } from "./patterns.js?v=4c94aac974";
-import { applyDensity, slowWay } from "./prefs.js?v=4c94aac974";
-import { editorSubject, refreshChanges, renderState, saveOpen, saveStatus } from "./saving.js?v=4c94aac974";
-import { Shapes } from "./shapes.js?v=4c94aac974";
-import { setupSidebar } from "./sidebar.js?v=4c94aac974";
-import { B, canWrite, editor, feedback, groupSeed, isDirty, isViewPath, lastHash, module, moduleOf, moduleTitle, O, S,
-  setAnswers, setGuideFile, setState, side, V, views } from "./state.js?v=4c94aac974";
-import { moduleSwitcher } from "./switcher.js?v=4c94aac974";
-import { drawTree, fitSidebar, setModule, setSide, setSwitcher, showCurrent } from "./treeview.js?v=4c94aac974";
-import { $, day, failed, h, MOD, notice, placeIcons } from "./ui.js?v=4c94aac974";
-import { drawInbox, drawWaiting, refreshInbox, renderInbox } from "./workspaceview.js?v=4c94aac974";
+import { isSourcePath } from "./sourcefiles.js?v=8e4613df18";
+import { isAnswersPath } from "./answers.js?v=8e4613df18";
+import { isGuidePath } from "./guideanswers.js?v=8e4613df18";
+import { articlesOn, isArticleFile, loadStale, overlayArticle, setupArticles } from "./articleparts.js?v=8e4613df18";
+import { checkToken, GitHubBackend, LocalBackend, refusal, tokenUrl } from "./backends.js?v=8e4613df18";
+import { statusChecks } from "./checking.js?v=8e4613df18";
+import { readView } from "./facets.js?v=8e4613df18";
+import { renderFacets } from "./facetsview.js?v=8e4613df18";
+import { changedFields, renderInspector } from "./inspectorview.js?v=8e4613df18";
+import { load, loaded, loadRest } from "./loading.js?v=8e4613df18";
+import { Vocabulary } from "./model.js?v=8e4613df18";
+import { addTerm, go, mayChange, pageHash, readingKey, renderTree, route, setDrawing, showChanges } from "./nav.js?v=8e4613df18";
+import { Ontology } from "./ontology.js?v=8e4613df18";
+import { renderPage } from "./pageview.js?v=8e4613df18";
+import { openPalette, shortcut } from "./paletteview.js?v=8e4613df18";
+import { closeButton, dialog, renderMessage, sectionIndex } from "./parts.js?v=8e4613df18";
+import { readPattern } from "./patterns.js?v=8e4613df18";
+import { applyDensity, slowWay } from "./prefs.js?v=8e4613df18";
+import { editorSubject, refreshChanges, renderState, saveOpen, saveStatus } from "./saving.js?v=8e4613df18";
+import { Shapes } from "./shapes.js?v=8e4613df18";
+import { setupSidebar } from "./sidebar.js?v=8e4613df18";
+import { B, canWrite, editor, feedback, groupSeed, isDirty, isViewPath, lastHash, module, moduleOf, moduleTitle, O, parked, S,
+  setAnswers, setGuideFile, setState, side, V, views } from "./state.js?v=8e4613df18";
+import { moduleSwitcher } from "./switcher.js?v=8e4613df18";
+import { drawTree, fitSidebar, setModule, setSide, setSwitcher, showCurrent } from "./treeview.js?v=8e4613df18";
+import { linkedWith } from "./twoviews.js?v=8e4613df18";
+import { $, day, failed, h, MOD, notice, placeIcons } from "./ui.js?v=8e4613df18";
+import { keepOpen, sameWord } from "./word.js?v=8e4613df18";
+import { drawInbox, drawWaiting, refreshInbox, renderInbox } from "./workspaceview.js?v=8e4613df18";
 
 const TOKEN_KEY = "termloom-editor-token";
 const BACK_KEY = "termloom-editor-back"; // the page to go back to, while somebody signs in at GitHub
@@ -112,8 +113,8 @@ async function main() {
   document.addEventListener("keydown", shortcut);
   $("#ed-new-class").addEventListener("click", () => mayChange() && go(`newclass=${module}`));
   $("#ed-new-property").addEventListener("click", () => mayChange() && go(`newproperty=${module}`));
-  $("#ed-tab-terms").addEventListener("click", () => go(`module=${module}`));
-  $("#ed-tab-onto").addEventListener("click", () => go(`onto=${module}`));
+  $("#ed-tab-terms").addEventListener("click", () => go(otherView("terms") || `module=${module}`));
+  $("#ed-tab-onto").addEventListener("click", () => go(otherView("ontology") || `onto=${module}`));
   $("#ed-tab-articles").addEventListener("click", () => go(`articles=${module}`));
   $("#ed-tab-sources").addEventListener("click", () => go(`sources=${module}`));
   $("#ed-new-source").addEventListener("click", () => mayChange() && go("newsource="));
@@ -126,7 +127,7 @@ async function main() {
 
   await connect();
   route();
-  loadRest(["module", "term", "changes", "part", "quickadd", "ontology", "table", "review", "suggestion", "source", "board", "settings", "mapping", "rules", "pattern", "sheet", "workbook",
+  loadRest(["module", "term", "changes", "part", "quickadd", "ontology", "group", "table", "review", "suggestion", "source", "board", "settings", "mapping", "rules", "pattern", "sheet", "workbook",
     ...(articlesOn() ? /** @type {["article"]} */ (["article"]) : [])]);
 }
 
@@ -235,17 +236,28 @@ async function loadFeedback() {
   }
 }
 
+/** The address of the open word's view in the sidebar's list `to`: a term that is open goes to its class, and back. "" when
+ * there is none, or that list is shown already: then the button opens the module's page. */
+function otherView(to) {
+  const v = editor ? editor.form?.iri : readingKey();
+  const kind = V.terms.has(v) ? "term" : O.items.get(v)?.kind;
+  if (side === to || (to === "ontology" ? kind !== "term" : !["class", "individual"].includes(kind))) return "";
+  const [there] = linkedWith(V, O, kind, v);
+  return there ? pageHash(there) : "";
+}
+
 /** Someone wants to go elsewhere (`hash`) with unsaved changes: ask, where they are, whether to save them
  * first, discard them, or stay. */
 function askLeave(hash) {
-  const table = !editor.saveBtn; // changed rows in the table view
-  const canSave = !table && !editor.readOnly;
-  const fields = editor.onto && editor.original ? changedFields(editor.original, editor.form) : [];
-  if (editor.article || editor.group) { // an article or a group: its own words
+  const table = editor && !editor.saveBtn && !parked.length; // changed rows in the table view
+  const canSave = !table && !editor?.readOnly;
+  const discard = () => { $("#ed-dialog").close(); if (editor) editor.dirty = false; setState({ parked: [] }); go(hash); };
+  const fields = editor?.onto && editor.original && !parked.length ? changedFields(editor.original, editor.form) : [];
+  if (editor?.article || editor?.group) { // an article or a group: its own words
     const saveAndGo = h("button", { class: "ed-btn primary", type: "button", onclick: async () => { $("#ed-dialog").close(); await saveOpen(); if (!isDirty()) go(hash); } }, "Save and go on");
     dialog(h("h2", {}, "Unsaved changes"), h("p", {}, `You changed ${editorSubject()} and haven't saved it yet.`),
       h("div", { class: "ed-actions" }, editor.readOnly ? null : saveAndGo,
-        h("button", { class: "ed-btn", type: "button", onclick: () => { $("#ed-dialog").close(); editor.dirty = false; go(hash); } }, "Discard changes"),
+        h("button", { class: "ed-btn", type: "button", onclick: discard }, "Discard changes"),
         closeButton("Keep editing")));
     return (editor.readOnly ? $("#ed-dialog").querySelector("button") : saveAndGo).focus();
   }
@@ -256,10 +268,10 @@ function askLeave(hash) {
   } }, "Save and go on");
   dialog(h("h2", {}, "Unsaved changes"),
     h("p", {}, table ? `You changed ${editor.form.labels[S.defaultLanguage]} and haven't saved them.`
-      : `You changed ${editorSubject()}${fields.length ? ` (${fields.join(", ")})` : ""} and haven't saved it yet.`),
+      : `You changed ${editorSubject()}${fields.length ? ` (${fields.join(", ")})` : ""} and haven't saved ${parked.length && editor?.dirty ? "them" : "it"} yet.`),
     h("p", { class: "muted" }, canSave ? "Save your changes before you go on, or discard them." : "Discard your changes to go on, or stay to save them."),
     h("div", { class: "ed-actions" }, canSave ? saveAndGo : null,
-      h("button", { class: "ed-btn", type: "button", onclick: () => { $("#ed-dialog").close(); editor.dirty = false; go(hash); } }, "Discard changes"),
+      h("button", { class: "ed-btn", type: "button", onclick: discard }, "Discard changes"),
       closeButton("Keep editing")));
   (canSave ? saveAndGo : $("#ed-dialog").querySelector("button")).focus();
 }
@@ -288,7 +300,8 @@ function drawPage() {
     return;
   }
   const hash = location.hash.slice(1);
-  if (isDirty() && hash !== lastHash) {
+  const stays = isDirty() && hash !== lastHash && opensForm(hash) && sameWord(lastHash, hash); // the word's other view
+  if (isDirty() && hash !== lastHash && !stays) {
     suppressHash = true;
     location.hash = lastHash;
     askLeave(hash);
@@ -299,6 +312,7 @@ function drawPage() {
     window.scrollTo(0, 0); // a new page starts at the top
     $("#ed-content").scrollTop = 0;
   }
+  if (stays) keepOpen(lastHash);
   setState({ lastHash: hash });
   if (hash !== "signin") pageBefore = hash;
   drawing++;
@@ -314,7 +328,7 @@ function drawPage() {
     if (to) return location.replace(`#${to}`);
     return renderMessage("Not found", `Nothing here has the identifier ${params.iri}.`);
   }
-  const onto = ["class", "newclass", "newproperty", "individual", "newindividual", "onto", "classes"].some((k) => params[k] !== undefined);
+  const onto = ["class", "newclass", "newproperty", "individual", "newindividual", "onto", "classes", "noclass"].some((k) => params[k] !== undefined);
   if (articlesOn() && ["article", "newarticle", "articles", "articletodo"].some((k) => params[k] !== undefined)) {
     setSide("articles");
     if (params.articletodo !== undefined) return show("article", (x) => x.renderArticleTodo());
@@ -330,7 +344,7 @@ function drawPage() {
   }
   // the rest needs a module
   if (!S.modules.length && !["signin", "settings", "rules"].some((k) => params[k] !== undefined || hash === k)) return show("start", (x) => x.renderStart(params.start));
-  if (onto || params.term || params.group || params.newgroup || params.new !== undefined || params.table || params.board || params.mapping || params.module || params.map) setSide(onto ? "ontology" : "terms");
+  if (onto || params.term || params.group || params.newgroup || params.new !== undefined || params.noterm || params.table || params.board || params.mapping || params.module || params.map) setSide(onto ? "ontology" : "terms");
   if (params.module) setModule(params.module);
   if (params.onto) { setModule(params.onto); return show("ontology", (x) => x.renderOntoWelcome(params.onto)); }
   if (params.map !== undefined) { if (params.map) setModule(params.map); return show("ontology", (x) => x.renderMap(params.map, params.classes !== undefined ? "classes" : "terms")); }
@@ -339,6 +353,12 @@ function drawPage() {
     if (item && item.module) setModule(item.module);
     if (!item) return renderMessage("Not found", `There is no class or property "${params.class}".`);
     return modeOf(params) === "read" ? renderPage(item.iri) : show("ontology", (x) => x.openItem(item.iri));
+  }
+  if (params.noclass || params.noterm) { // the view of a word that isn't there yet
+    const x = params.noclass ? V.terms.get(S.baseIri + params.noclass) || V.terms.get(params.noclass) : O.items.get(S.ontologyNs + params.noterm) || O.items.get(params.noterm);
+    if (!x) return renderMessage("Not found", `There is nothing with the identifier "${params.noclass || params.noterm}".`);
+    if (x.module) setModule(x.module);
+    return show("second", (s) => s.renderMissing(params.noclass ? "class" : "term", x.iri));
   }
   if (params.newclass) {
     setModule(params.newclass);
@@ -359,14 +379,14 @@ function drawPage() {
     const x = V.groups.get(S.baseIri + params.group) || V.groups.get(params.group);
     if (x && x.module) setModule(x.module);
     if (!x) return renderMessage("Group not found", `There is no group "${params.group}".`);
-    return modeOf(params) === "read" || !x.editable ? renderPage(x.iri) : renderGroupForm(x.iri);
+    return modeOf(params) === "read" || !x.editable ? renderPage(x.iri) : show("group", (s) => s.renderGroupForm(x.iri));
   }
   if (params.newgroup) {
     setModule(params.newgroup);
     if (!canWrite) return renderMessage("New group", B ? "You can't change this vocabulary." : "Sign in to make a group.");
     const seed = groupSeed; // the table view's terms, handed over without putting them in the address
     setState({ groupSeed: [] });
-    return renderGroupForm(null, params.newgroup, seed);
+    return show("group", (s) => s.renderGroupForm(null, params.newgroup, seed));
   }
   if (params.term) {
     const t = V.terms.get(S.baseIri + params.term) || V.terms.get(params.term);
@@ -377,7 +397,7 @@ function drawPage() {
   if (params.new !== undefined) { // without a module: that of the entity it is near, or the one that is open
     const at = params.new || (V.terms.get(params.near) || O.items.get(params.near) || {}).module || module;
     setModule(at);
-    return show("term", (x) => x.openNew(at, params.under ? [S.baseIri + params.under] : [], { name: params.name, definition: params.definition, answers: params.answers }));
+    return show("term", (x) => x.openNew(at, params.under ? [S.baseIri + params.under] : [], { name: params.name, definition: params.definition, answers: params.answers, forClass: params.for ? (O.items.get(S.ontologyNs + params.for) || O.items.get(params.for))?.iri : "" }));
   }
   if (params.table) { setModule(params.table); return show("table", (x) => x.renderTable(params.table)); }
   if (params.board) { setModule(params.board); return show("board", (x) => x.renderBoard(params.board)); }
@@ -418,6 +438,13 @@ function modeOf(params) {
   const mode = params.edit !== undefined ? "edit" : params.read !== undefined ? "read" : (localStorage.getItem(MODE_KEY) || "read");
   localStorage.setItem(MODE_KEY, mode);
   return mode;
+}
+
+/** Whether the address `hash` opens a form, or the view of a word that isn't there yet; not the page to read. */
+function opensForm(hash) {
+  const params = new URLSearchParams(hash);
+  if (["newclass", "new", "noclass", "noterm"].some((k) => params.has(k))) return true;
+  return params.has("edit") || (!params.has("read") && localStorage.getItem(MODE_KEY) === "edit");
 }
 
 function readState(text) {

@@ -50,6 +50,8 @@
    "https://example.org/acme/def/shipment"
   ]
  ],
+ "things": [],
+ "thingTypes": {},
  "broader": [
   "https://example.org/acme/def/shipment"
  ],
@@ -58,6 +60,7 @@
  "codes": [],
  "mappings": [],
  "classes": [],
+ "valueOf": [],
  "notConfusedWith": [
   {
    "iri": "https://example.org/acme/def/inbound-shipment",

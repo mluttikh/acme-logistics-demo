@@ -1,9 +1,9 @@
 // Each person's choices, kept in this browser: Essentials or Full view, how dense the rows are, and the pictures.
 
-import { renderTree, route } from "./nav.js?v=4c94aac974";
-import { closeButton, dialog } from "./parts.js?v=4c94aac974";
-import { O, S, V } from "./state.js?v=4c94aac974";
-import { $, h, MOD, toast } from "./ui.js?v=4c94aac974";
+import { renderTree, route } from "./nav.js?v=8e4613df18";
+import { closeButton, dialog } from "./parts.js?v=8e4613df18";
+import { O, S, V } from "./state.js?v=8e4613df18";
+import { $, h, MOD, toast } from "./ui.js?v=8e4613df18";
 
 /** The terms, classes and individuals opened last (at most 8, newest first), kept in this browser per
  * vocabulary: the Workspace and the palette offer them, to go back to without searching. */
@@ -48,7 +48,7 @@ const VIEW_KEY = "termloom.editor.view";
 export const essentials = () => { try { return localStorage.getItem(VIEW_KEY) === "essentials"; } catch { return false; } };
 /** What Essentials hides: [its name, what it is, the section's title on the form (if it is one)]. */
 export const ESSENTIALS_HIDES = [
-  ["In the ontology", "The classes that model the term, for data and AI. Shown when it has one.", "In the ontology"],
+  ["The tab to make a class", "For a term that data has to describe. When it has a class, the tab The class is there.", null],
   ["Used by", "What refers to the term: other terms, classes and data. Check it before changing what a term means.", "Used by"],
   ["Technical details", "The identifier, the file, and what it says that the form has no field for. Also the File tab beside the form.", "Technical details"],
   ["Module", "Moving a term to another module.", null],

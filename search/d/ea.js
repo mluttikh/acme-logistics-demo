@@ -1,1 +1,1 @@
-TermloomShard("d/ea",{"each":[50,109]});
+TermloomShard("d/ea",{"each":[41,99]});

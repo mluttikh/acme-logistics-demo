@@ -12,9 +12,7 @@
  "labels": {
   "en": "Road"
  },
- "definitions": {
-  "en": "Transport by truck or van over public roads."
- },
+ "definitions": {},
  "synonyms": {},
  "ai": [],
  "examples": {
@@ -24,14 +22,22 @@
  "scope": {},
  "usage": {},
  "notes": {},
- "history": {},
+ "history": {
+  "en": [
+   "Replaced on 2026-12-30: the term \"Road transport\" is the value now."
+  ]
+ },
  "sources": [],
- "status": "approved",
- "deprecated": false,
- "replacedBy": null,
- "replacements": [],
+ "status": "deprecated",
+ "deprecated": true,
+ "replacedBy": "https://example.org/acme/def/road-transport",
+ "replacements": [
+  "https://example.org/acme/def/road-transport"
+ ],
  "why": "",
  "paths": [],
+ "things": [],
+ "thingTypes": {},
  "terms": [],
  "types": [
   "https://example.org/acme/def/ontology/TransportMode"
@@ -39,14 +45,7 @@
  "values": [],
  "sameAs": [],
  "differentFrom": [],
- "usedBy": [
-  {
-   "how": "In the rules of",
-   "keys": [
-    "https://example.org/acme/def/ontology/RoadShipment"
-   ]
-  }
- ],
+ "usedBy": [],
  "nonExamples": [],
  "stewards": [
   "@mluttikh"

@@ -34,6 +34,8 @@
  "replacements": [],
  "why": "",
  "paths": [],
+ "things": [],
+ "thingTypes": {},
  "terms": [
   "https://example.org/acme/def/shipment"
  ],
@@ -76,6 +78,8 @@
  ],
  "inheritedRules": [],
  "equivalent": [],
+ "valuesUnder": [],
+ "values": 0,
  "divisions": [],
  "keys": [
   [

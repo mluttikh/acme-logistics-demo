@@ -1,9 +1,9 @@
 // Where things are in the editor: the address of each page, and going there. app.js draws the page for an address.
 
-import { sourceAt } from "./sourcefiles.js?v=4c94aac974";
-import { load } from "./loading.js?v=4c94aac974";
-import { B, canWrite, editor, O, S, setState, V } from "./state.js?v=4c94aac974";
-import { failed, h, toast } from "./ui.js?v=4c94aac974";
+import { sourceAt } from "./sourcefiles.js?v=8e4613df18";
+import { load } from "./loading.js?v=8e4613df18";
+import { B, canWrite, editor, O, S, setState, V } from "./state.js?v=8e4613df18";
+import { failed, h, toast } from "./ui.js?v=8e4613df18";
 
 // What app.js draws with, so that a screen can ask for it without importing app.js or the other screens.
 /** @type {{page: () => void, tree: () => void, changes: () => void, addTerm: (options: object) => void}} */

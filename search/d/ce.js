@@ -1,1 +1,1 @@
-TermloomShard("d/ce",{"centre":[65]});
+TermloomShard("d/ce",{"centre":[55]});

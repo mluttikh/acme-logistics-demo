@@ -43,6 +43,8 @@
    "https://example.org/acme/def/transport-mode"
   ]
  ],
+ "things": [],
+ "thingTypes": {},
  "broader": [
   "https://example.org/acme/def/transport-mode"
  ],
@@ -58,11 +60,21 @@
  ],
  "mappings": [],
  "classes": [],
+ "valueOf": [
+  "https://example.org/acme/def/ontology/TransportMode"
+ ],
  "notConfusedWith": [],
  "mentionedIn": [],
  "memberOf": [],
  "more": [],
- "usedBy": [],
+ "usedBy": [
+  {
+   "how": "Replaces",
+   "keys": [
+    "https://example.org/acme/id/sea"
+   ]
+  }
+ ],
  "nonExamples": [],
  "stewards": [
   "@mluttikh"
@@ -79,6 +91,10 @@
   {
    "aspect": "is",
    "text": "It is related to Container."
+  },
+  {
+   "aspect": "is",
+   "text": "It is a value of the class Transport mode."
   }
  ]
 }

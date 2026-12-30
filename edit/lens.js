@@ -10,8 +10,9 @@
 //   lensSvg(model, layout, options)  the picture, with every node a link to its page
 //   lensList(model, options)         the same as a list, for screen readers and keyboards
 // The figure on the website, also in one column for a phone: lenspage.js, which the editor doesn't load.
-import { NS } from "./turtle.js?v=4c94aac974";
-import { nameOf } from "./page.js?v=4c94aac974";
+import { classesOfValue, valueIndex } from "./values.js?v=8e4613df18";
+import { NS } from "./turtle.js?v=8e4613df18";
+import { nameOf } from "./page.js?v=8e4613df18";
 
 const RDF_TYPE = NS.rdf + "type";
 const SKOS = (x) => NS.skos + x;
@@ -106,6 +107,7 @@ export function edgesOf(V, O, key) {
     for (const r of g.objects(s, SKOS("related"))) if (named(r)) add(key, r.v, "related");
     for (const r of g.subjects(SKOS("related"), s)) if (named(r)) add(r.v, key, "related");
     for (const c of g.subjects(CONCEPT_LINK, s)) if (named(c)) add(c.v, key, "term");
+    for (const c of classesOfValue(g, key)) add(key, c, "type");
     return out;
   }
   const item = O.items.get(key);
@@ -115,6 +117,7 @@ export function edgesOf(V, O, key) {
     for (const t of g.objects(s, CONCEPT_LINK)) if (named(t)) add(key, t.v, "term");
     for (const x of [...g.objects(s, OWL("disjointWith")), ...g.subjects(OWL("disjointWith"), s)]) if (named(x)) add(key, x.v, "disjoint");
     for (const i of g.subjects(RDF_TYPE, s)) if (named(i) && O.items.get(i.v)?.kind === "individual") add(i.v, key, "type");
+    for (const v of valueIndex(g).of.get(key) || []) add(v, key, "type");
     for (const b of g.objects(s, RDFS("subClassOf"))) {
       if (b.t !== "bnode") continue;
       const r = O.readRule(g, b);
@@ -184,7 +187,15 @@ export function lensModel(V, O, focus, { open = [], hidden = [], max = 120, fold
     const nowIds = new Set(now.map(edgeId)), wasIds = new Set(was.map(edgeId));
     return [...now.map((e) => (wasIds.has(edgeId(e)) ? e : { ...e, diff: "added" })), ...was.filter((e) => !nowIds.has(edgeId(e))).map((e) => ({ ...e, diff: "removed" }))];
   };
-  const edgesAt = (k) => cache.get(k) || cache.set(k, compute(k).filter((e) => !off.has(e.rel))).get(k);
+  // A value is under its term, and a member of the class of that term: twice the same, which pulls a picture apart. The class's
+  // picture has it at the class; every other one at the term.
+  // An old identifier that points to such a value is left out as well: its own page has it.
+  const twice = ({ from, to, rel }) => {
+    if (rel === "type" && from !== focus && O.g.objects(node(from), NS.dcterms + "isReplacedBy").some((o) => (valueIndex(O.g).of.get(to) || []).includes(o.v))) return true;
+    if (rel === "type") return to !== focus && (valueIndex(O.g).tops.get(to) || []).some((top) => from !== top && V.terms.has(from) && O.g.has(node(to), CONCEPT_LINK, node(top)));
+    return rel === "broader" && (valueIndex(O.g).tops.get(focus) || []).includes(to) && O.g.has(node(focus), CONCEPT_LINK, node(to));
+  };
+  const edgesAt = (k) => cache.get(k) || cache.set(k, compute(k).filter((e) => !off.has(e.rel) && !twice(e))).get(k);
   const name = (k) => (kindOf(V, O, k) ? nameOf(V, O, k, lang) || O.name(k) : before ? nameOf(before.V, before.O, k, lang) || before.O.name(k) : O.name(k));
   const include = (k) => {
     if (nodes.has(k)) return true;

@@ -1,7 +1,6 @@
 {
  "@context": {
   "acme": "https://example.org/acme/def/",
-  "acmeid": "https://example.org/acme/id/",
   "acmeo": "https://example.org/acme/def/ontology/",
   "adms": "http://www.w3.org/ns/adms#",
   "admsstatus": "http://purl.org/adms/status/",
@@ -46,7 +45,7 @@
    "@id": "_:b1",
    "@type": "owl:Restriction",
    "owl:hasValue": {
-    "@id": "acmeid:road"
+    "@id": "acme:road-transport"
    },
    "owl:onProperty": {
     "@id": "acmeo:usesTransportMode"

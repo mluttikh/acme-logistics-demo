@@ -47,6 +47,8 @@
    "https://example.org/acme/def/shipping-unit"
   ]
  ],
+ "things": [],
+ "thingTypes": {},
  "broader": [
   "https://example.org/acme/def/shipping-unit"
  ],
@@ -60,6 +62,7 @@
  "classes": [
   "https://example.org/acme/def/ontology/Parcel"
  ],
+ "valueOf": [],
  "notConfusedWith": [
   {
    "iri": "https://example.org/acme/def/shipment",

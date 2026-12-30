@@ -38,6 +38,8 @@
    "https://example.org/acme/def/ontology/Party"
   ]
  ],
+ "things": [],
+ "thingTypes": {},
  "terms": [
   "https://example.org/acme/def/consignee"
  ],
@@ -52,6 +54,8 @@
  "rules": [],
  "inheritedRules": [],
  "equivalent": [],
+ "valuesUnder": [],
+ "values": 0,
  "divisions": [],
  "keys": [],
  "properties": [],

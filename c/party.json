@@ -34,6 +34,8 @@
  "replacements": [],
  "why": "",
  "paths": [],
+ "things": [],
+ "thingTypes": {},
  "broader": [],
  "narrower": [
   "https://example.org/acme/def/consignee",
@@ -45,6 +47,7 @@
  "classes": [
   "https://example.org/acme/def/ontology/Party"
  ],
+ "valueOf": [],
  "notConfusedWith": [],
  "mentionedIn": [],
  "memberOf": [],

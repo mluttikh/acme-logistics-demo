@@ -1,1 +1,1 @@
-TermloomShard("d/na",{"name":[40]});
+TermloomShard("d/na",{"name":[32]});

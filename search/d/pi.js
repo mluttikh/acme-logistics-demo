@@ -1,1 +1,1 @@
-TermloomShard("d/pi",{"picked":[16],"picks":[65],"piece":[48,49]});
+TermloomShard("d/pi",{"picked":[12],"picks":[55],"piece":[40]});

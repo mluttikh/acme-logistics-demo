@@ -12,9 +12,7 @@
  "labels": {
   "en": "Rail"
  },
- "definitions": {
-  "en": "Transport by train over the rail network."
- },
+ "definitions": {},
  "synonyms": {},
  "ai": [],
  "examples": {
@@ -24,14 +22,22 @@
  "scope": {},
  "usage": {},
  "notes": {},
- "history": {},
+ "history": {
+  "en": [
+   "Replaced on 2026-12-30: the term \"Rail transport\" is the value now."
+  ]
+ },
  "sources": [],
- "status": "approved",
- "deprecated": false,
- "replacedBy": null,
- "replacements": [],
+ "status": "deprecated",
+ "deprecated": true,
+ "replacedBy": "https://example.org/acme/def/rail-transport",
+ "replacements": [
+  "https://example.org/acme/def/rail-transport"
+ ],
  "why": "",
  "paths": [],
+ "things": [],
+ "thingTypes": {},
  "terms": [],
  "types": [
   "https://example.org/acme/def/ontology/TransportMode"

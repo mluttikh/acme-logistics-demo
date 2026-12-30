@@ -6,5 +6,6 @@ Moving shipments by ship across seas and oceans.
 
 - Sea transport is a kind of Transport mode.
 - It is related to Container.
+- It is a value of the class Transport mode.
 - Also called: maritime transport, ocean freight.
 - Code: SEA (Transport codes).

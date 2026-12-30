@@ -45,6 +45,8 @@
  "replacements": [],
  "why": "",
  "paths": [],
+ "things": [],
+ "thingTypes": {},
  "broader": [],
  "narrower": [
   "https://example.org/acme/def/last-mile-delivery",
@@ -57,6 +59,7 @@
  "codes": [],
  "mappings": [],
  "classes": [],
+ "valueOf": [],
  "notConfusedWith": [
   {
    "iri": "https://example.org/acme/def/dispatch",

@@ -1,14 +1,14 @@
 // Saving, and what you changed: the save state of the open form, your changes compared with the official version, and
 // saving many files at once.
 
-import { blobSha, ConflictError } from "./backends.js?v=4c94aac974";
-import { reportChecks, statusChecks } from "./checking.js?v=4c94aac974";
-import { beforeModel, changesBetween } from "./compare.js?v=4c94aac974";
-import { renderTree, route, showChanges } from "./nav.js?v=4c94aac974";
-import { DOCS, HELP } from "./parts.js?v=4c94aac974";
-import { B, changed, editor, guideFiles, isDirty, O, S, setGuideFile, setState, splitSave, V, views, what } from "./state.js?v=4c94aac974";
-import { isGuidePath } from "./guideanswers.js?v=4c94aac974";
-import { $, failed, h, notice, toast } from "./ui.js?v=4c94aac974";
+import { blobSha, ConflictError } from "./backends.js?v=8e4613df18";
+import { reportChecks, statusChecks } from "./checking.js?v=8e4613df18";
+import { beforeModel, changesBetween } from "./compare.js?v=8e4613df18";
+import { renderTree, route, showChanges } from "./nav.js?v=8e4613df18";
+import { DOCS, HELP } from "./parts.js?v=8e4613df18";
+import { B, changed, editor, guideFiles, isDirty, O, parked, S, setGuideFile, setState, splitSave, V, views, what } from "./state.js?v=8e4613df18";
+import { isGuidePath } from "./guideanswers.js?v=8e4613df18";
+import { $, failed, h, notice, toast } from "./ui.js?v=8e4613df18";
 
 const changedPaths = () => (B ? [...changed.keys()].filter((p) => p.endsWith(".ttl")).sort() : []);
 let beforeCache = null;
@@ -127,11 +127,17 @@ export function savedNote(key) {
 
 /** What the open, changed form is about, for messages: "the class Shipment", "a new term". */
 export function editorSubject() {
-  if (editor.subject) return editor.subject();
-  const kind = editor.onto ? what(editor.form.kind) : "term";
-  const name = (editor.form.labels?.[S.defaultLanguage] || "").trim();
-  return editor.form.isNew ? (name ? `the new ${kind} "${name}"` : `a new ${kind}`) : `the ${kind} "${name || editor.id}"`;
+  const about = (x) => {
+    if (x.subject) return x.subject();
+    const kind = x.onto ? what(x.form.kind) : "term";
+    const name = (x.form.labels?.[S.defaultLanguage] || "").trim();
+    return x.form.isNew ? (name ? `the new ${kind} "${name}"` : `a new ${kind}`) : `the ${kind} "${name || x.id}"`;
+  };
+  return [...(editor && (editor.dirty || !parked.length) ? [editor] : []), ...parked].map(about).join(" and ");
 }
+
+/** Which of the word's views has changes: "Unsaved changes", with the views when it isn't only the open one. */
+export const unsavedWords = () => (parked.length ? `Unsaved changes in ${[...parked, ...(editor?.dirty ? [editor] : [])].map((x) => `the ${x.kind}`).sort().reverse().join(" and ")}` : "Unsaved changes");
 
 // -- the split Save (on GitHub): save, or save and submit for review ------------------------
 
@@ -178,12 +184,12 @@ export function saveButtons(saveBtn, run) {
 }
 
 /** Save what is open: a term's or class's form, or an article. */
-export const saveOpen = () => editor.save();
+export const saveOpen = () => (editor || parked[0]).save();
 
 /** An action that needs the changes saved first: say so where it is seen, and point at the Save button. */
 export function saveFirst() {
   toast(`Save or undo your changes to ${editorSubject()} first.`);
-  const btn = editor.saveBtn;
+  const btn = editor?.saveBtn;
   if (btn) {
     btn.classList.remove("ed-attention");
     void btn.offsetWidth; // restart the animation

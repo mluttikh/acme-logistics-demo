@@ -1,1 +1,1 @@
-TermloomShard("d/re",{"received":[22,67],"receives":[7,43],"record":[67],"reusable":[28,29]});
+TermloomShard("d/re",{"received":[17,57],"receives":[7,35],"record":[57],"reusable":[21]});

@@ -45,6 +45,8 @@
    "https://example.org/acme/def/warehouse-process"
   ]
  ],
+ "things": [],
+ "thingTypes": {},
  "broader": [
   "https://example.org/acme/def/warehouse-process"
  ],
@@ -61,6 +63,7 @@
   }
  ],
  "classes": [],
+ "valueOf": [],
  "notConfusedWith": [],
  "mentionedIn": [],
  "memberOf": [

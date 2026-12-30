@@ -22,10 +22,10 @@
  "examples": {
   "texts": {},
   "items": [
-   "https://example.org/acme/id/air",
-   "https://example.org/acme/id/rail",
-   "https://example.org/acme/id/road",
-   "https://example.org/acme/id/sea"
+   "https://example.org/acme/def/air-transport",
+   "https://example.org/acme/def/rail-transport",
+   "https://example.org/acme/def/road-transport",
+   "https://example.org/acme/def/sea-transport"
   ]
  },
  "scope": {},
@@ -39,6 +39,8 @@
  "replacements": [],
  "why": "",
  "paths": [],
+ "things": [],
+ "thingTypes": {},
  "terms": [
   "https://example.org/acme/def/transport-mode"
  ],
@@ -51,15 +53,19 @@
  "rules": [],
  "inheritedRules": [],
  "equivalent": [],
+ "valuesUnder": [
+  "https://example.org/acme/def/transport-mode"
+ ],
+ "values": 4,
  "divisions": [],
  "keys": [],
  "properties": [],
  "inheritedProperties": [],
  "members": [
-  "https://example.org/acme/id/air",
-  "https://example.org/acme/id/rail",
-  "https://example.org/acme/id/road",
-  "https://example.org/acme/id/sea"
+  "https://example.org/acme/def/air-transport",
+  "https://example.org/acme/def/rail-transport",
+  "https://example.org/acme/def/road-transport",
+  "https://example.org/acme/def/sea-transport"
  ],
  "usedBy": [
   {
@@ -86,6 +92,10 @@
   {
    "aspect": "is",
    "text": "Transport mode is a top class: it is not a kind of another class."
+  },
+  {
+   "aspect": "has",
+   "text": "Its values are the terms under Transport mode: 4 now."
   }
  ]
 }

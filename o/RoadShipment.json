@@ -36,6 +36,8 @@
    "https://example.org/acme/def/ontology/Shipment"
   ]
  ],
+ "things": [],
+ "thingTypes": {},
  "terms": [],
  "superclasses": [
   "https://example.org/acme/def/ontology/Shipment"
@@ -91,11 +93,13 @@
    },
    ": ",
    {
-    "key": "https://example.org/acme/id/road"
+    "key": "https://example.org/acme/def/road-transport"
    },
    ")"
   ]
  ],
+ "valuesUnder": [],
+ "values": 0,
  "divisions": [],
  "keys": [],
  "properties": [],
@@ -193,7 +197,7 @@
   },
   {
    "aspect": "is",
-   "text": "Anything that is Shipment and (uses transport mode: Road) is a Road shipment, and the other way round."
+   "text": "Anything that is Shipment and (uses transport mode: Road transport) is a Road shipment, and the other way round."
   },
   {
    "aspect": "has",

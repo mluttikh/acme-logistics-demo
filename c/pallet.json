@@ -46,6 +46,8 @@
    "https://example.org/acme/def/shipping-unit"
   ]
  ],
+ "things": [],
+ "thingTypes": {},
  "broader": [
   "https://example.org/acme/def/shipping-unit"
  ],
@@ -65,6 +67,7 @@
  "classes": [
   "https://example.org/acme/def/ontology/Pallet"
  ],
+ "valueOf": [],
  "notConfusedWith": [],
  "mentionedIn": [],
  "memberOf": [

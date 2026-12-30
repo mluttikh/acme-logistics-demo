@@ -1,18 +1,18 @@
 // The Workspace: the Inbox (inbox.js) in fixed sections, what else waits for a decision, the checks' findings as
 // Suggestions, and Your work beside them.
 
-import { articleTodo, staleKnown } from "./articleparts.js?v=4c94aac974";
-import { currentRows, loadRules, projectChecks } from "./checking.js?v=4c94aac974";
-import { queues } from "./facets.js?v=4c94aac974";
-import { drawSavedViews } from "./facetsview.js?v=4c94aac974";
-import { isSuggestion } from "./backends.js?v=4c94aac974";
-import { asksCount, inboxItems, notInInbox, stillOpen } from "./inbox.js?v=4c94aac974";
-import { load } from "./loading.js?v=4c94aac974";
-import { facetHash, pageHash, renderTree, newModule } from "./nav.js?v=4c94aac974";
-import { cantCheck, helpLink, whyLink } from "./parts.js?v=4c94aac974";
-import { recentlyOpened, recentName, viewSwitch } from "./prefs.js?v=4c94aac974";
-import { aimOf, B, canAddModule, checksRun, feedback, feedbackAll, lastHash, moduleTitle, O, S, setState, V, what } from "./state.js?v=4c94aac974";
-import { $, day, h, toast } from "./ui.js?v=4c94aac974";
+import { articleTodo, staleKnown } from "./articleparts.js?v=8e4613df18";
+import { currentRows, loadRules, projectChecks } from "./checking.js?v=8e4613df18";
+import { queues } from "./facets.js?v=8e4613df18";
+import { drawSavedViews } from "./facetsview.js?v=8e4613df18";
+import { isSuggestion } from "./backends.js?v=8e4613df18";
+import { asksCount, inboxItems, notInInbox, stillOpen } from "./inbox.js?v=8e4613df18";
+import { load } from "./loading.js?v=8e4613df18";
+import { facetHash, pageHash, renderTree, newModule } from "./nav.js?v=8e4613df18";
+import { cantCheck, helpLink, whyLink } from "./parts.js?v=8e4613df18";
+import { recentlyOpened, recentName, viewSwitch } from "./prefs.js?v=8e4613df18";
+import { aimOf, B, canAddModule, checksRun, feedback, feedbackAll, lastHash, moduleTitle, O, S, setState, V, what } from "./state.js?v=8e4613df18";
+import { $, day, h, toast } from "./ui.js?v=8e4613df18";
 
 /** On the Workspace: the terms and classes opened last, if any. */
 function recentSection() {

@@ -1,1 +1,1 @@
-TermloomShard("d/ph",{"photo":[67],"physical":[47,48,49,70],"physically":[13,15]});
+TermloomShard("d/ph",{"photo":[57],"physical":[39,40,60],"physically":[10]});

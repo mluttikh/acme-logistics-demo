@@ -12,9 +12,7 @@
  "labels": {
   "en": "Sea"
  },
- "definitions": {
-  "en": "Transport by ship."
- },
+ "definitions": {},
  "synonyms": {},
  "ai": [],
  "examples": {
@@ -24,14 +22,22 @@
  "scope": {},
  "usage": {},
  "notes": {},
- "history": {},
+ "history": {
+  "en": [
+   "Replaced on 2026-12-30: the term \"Sea transport\" is the value now."
+  ]
+ },
  "sources": [],
- "status": "approved",
- "deprecated": false,
- "replacedBy": null,
- "replacements": [],
+ "status": "deprecated",
+ "deprecated": true,
+ "replacedBy": "https://example.org/acme/def/sea-transport",
+ "replacements": [
+  "https://example.org/acme/def/sea-transport"
+ ],
  "why": "",
  "paths": [],
+ "things": [],
+ "thingTypes": {},
  "terms": [],
  "types": [
   "https://example.org/acme/def/ontology/TransportMode"

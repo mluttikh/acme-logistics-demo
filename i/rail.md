@@ -1,7 +1,7 @@
 # Rail
 
-Individual in Shipping, approved. Page: https://mluttikh.github.io/acme-logistics-demo/i/rail.html. IRI: <https://example.org/acme/id/rail>
-
-Transport by train over the rail network.
+Individual in Shipping, deprecated. Page: https://mluttikh.github.io/acme-logistics-demo/i/rail.html. IRI: <https://example.org/acme/id/rail>
 
 - Rail is a Transport mode.
+- History: Replaced on 2026-12-30: the term "Rail transport" is the value now.
+- Deprecated; use Rail transport instead.

@@ -1,7 +1,7 @@
 # Road
 
-Individual in Shipping, approved. Page: https://mluttikh.github.io/acme-logistics-demo/i/road.html. IRI: <https://example.org/acme/id/road>
-
-Transport by truck or van over public roads.
+Individual in Shipping, deprecated. Page: https://mluttikh.github.io/acme-logistics-demo/i/road.html. IRI: <https://example.org/acme/id/road>
 
 - Road is a Transport mode.
+- History: Replaced on 2026-12-30: the term "Road transport" is the value now.
+- Deprecated; use Road transport instead.

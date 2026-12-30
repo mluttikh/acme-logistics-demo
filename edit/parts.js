@@ -1,9 +1,9 @@
 // Small parts that several screens use: the dialog, menus, the help links and sections of a form.
 
-import { PAGE_KINDS } from "./page.js?v=4c94aac974";
-import { pathsTo } from "./tree.js?v=4c94aac974";
-import { $, h, toast } from "./ui.js?v=4c94aac974";
-import { DOCS } from "./words.js?v=4c94aac974";
+import { PAGE_KINDS } from "./page.js?v=8e4613df18";
+import { pathsTo } from "./tree.js?v=8e4613df18";
+import { $, h, toast } from "./ui.js?v=8e4613df18";
+import { DOCS } from "./words.js?v=8e4613df18";
 
 export { DOCS };
 
@@ -38,7 +38,7 @@ export function sectionIndex() {
     sec.scrollIntoView({ behavior: "smooth", block: "start" });
     sec.querySelector("input, textarea, select, summary")?.focus({ preventScroll: true });
   } }, label);
-  form.querySelector(":scope > .ed-sub")?.after(h("nav", { class: "ed-index-mini", "aria-label": "Jump to a section" }, targets.map(link)));
+  (form.querySelector(":scope > .ed-viewswitch") || form.querySelector(":scope > .ed-sub"))?.after(h("nav", { class: "ed-index-mini", "aria-label": "Jump to a section" }, targets.map(link)));
 }
 
 /** A form's less used sections, folded to one line that says what they hold ("Codes · 1 code"): only the
@@ -57,11 +57,12 @@ export const HELP = {
   "Links to other vocabularies": "guides/editor/link-vocabularies/",
   Status: "concepts/statuses/",
   "Place among the classes": "guides/engineers/ontology/#add-classes-for-your-terms",
+  "Place, definition, rules and keys": "guides/editor/rules-and-definitions/#all-rules-as-one-text",
   "How it is used": "guides/engineers/ontology/#domain-and-range",
   Rules: "guides/engineers/ontology/#add-rules",
   "Full definition (equivalent class)": "guides/engineers/ontology/#full-definitions",
   Keys: "guides/engineers/ontology/#keys-and-kinds-without-overlap",
-  Individuals: "guides/engineers/ontology/#add-individuals",
+  Members: "guides/engineers/ontology/#values-of-a-class",
   "Checks on data (SHACL)": "guides/engineers/shacl/",
   Workspace: "guides/editor/workspace/",
   Sources: "guides/stewards/sources/#in-the-editor",
@@ -125,7 +126,7 @@ export function moreMenu(items) {
 }
 
 /** Above a form's name, as on the page: what kind it is. */
-export const kindLine = (kind) => h("p", { class: "ed-kind" }, PAGE_KINDS[kind] || "Property");
+export const kindLine = (kind, words = null) => h("p", { class: "ed-kind" }, PAGE_KINDS[kind] || "Property", words);
 
 export function renderMessage(title, text) {
   $("#ed-content").replaceChildren(h("h1", {}, title), h("p", {}, text));

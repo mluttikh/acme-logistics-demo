@@ -3,12 +3,14 @@
 // Mirrors src/termloom/model/ontology.py (identifiers, datatypes in words, describe, values), consistency.py
 // (classes that can never have members) and validate.py (_individual_checks).
 
-import { NS, iri, lit, bnode, parse, termKey, compareStrings } from "./turtle.js?v=4c94aac974";
-import { an, fieldOf, labelOf } from "./fields.js?v=4c94aac974";
-import { checkSources, closureOf, readSource, SOURCE_LISTS, sourceObjects } from "./model.js?v=4c94aac974";
-import { Graph, Lookup } from "./store.js?v=4c94aac974";
-import { normalize, rank, words as wordsOf } from "./find.js?v=4c94aac974";
-import { readExpression, writeExpression, expressionText, parseExpression, incomplete, restrictionsIn, partsOf, facetDatatype, ruleWords } from "./expressions.js?v=4c94aac974";
+import { ADAPTED, differs, termDefinitions } from "./follow.js?v=8e4613df18";
+import { NS, iri, lit, bnode, parse, termKey, compareStrings } from "./turtle.js?v=8e4613df18";
+import { an, fieldOf, labelOf } from "./fields.js?v=8e4613df18";
+import { checkSources, closureOf, readSource, SOURCE_LISTS, sourceObjects } from "./model.js?v=8e4613df18";
+import { Graph, Lookup } from "./store.js?v=8e4613df18";
+import { normalize, rank, words as wordsOf } from "./find.js?v=8e4613df18";
+import { valueIndex } from "./values.js?v=8e4613df18";
+import { readExpression, writeExpression, expressionText, parseExpression, incomplete, restrictionsIn, partsOf, facetDatatype, ruleWords } from "./expressions.js?v=8e4613df18";
 
 const RDF_TYPE = NS.rdf + "type";
 const RDF_FIRST = NS.rdf + "first";
@@ -26,6 +28,9 @@ const COMMENT = RDFS("comment");
 const PREF_LABEL = SKOS("prefLabel");
 const ALT_LABEL = SKOS("altLabel");
 const BOOLEAN = NS.xsd + "boolean";
+
+/** Whether an item is only an old identifier: retired, with what replaced it. */
+export const isReplaced = (i) => ["deprecated", "withdrawn"].includes(i.status) && i.replacedBy.length > 0;
 
 export const CLASS_TYPES = [OWL("Class"), RDFS("Class")];
 export const KINDS = { [OWL("ObjectProperty")]: "object", [OWL("DatatypeProperty")]: "datatype", [OWL("AnnotationProperty")]: "annotation", [NS.rdf + "Property"]: "property" };
@@ -119,10 +124,14 @@ const canon = (x) => {
   if (t === "fixed") return { t, key: termKey(x.node) };
   if (t === "and" || t === "or" || t === "oneOf") return { t, items: x.items.map(canon) };
   if (t === "not") return { t, item: canon(x.item) };
+  if (t === "iri" || t === "lit") return { t, v: x.v, lang: x.lang || "", dt: x.dt || "" };
+  if (t === "facets") return { t, base: x.base, facets: x.facets.map((f) => ({ f: f.f, v: f.v ? canon({ t: "lit", ...f.v }) : "" })) };
   return { t, prop: x.prop || "", inverse: !!x.inverse, how: x.how, n: ["min", "max", "exactly"].includes(x.how) ? Number(x.n) : 0,
-    value: x.how === "value" ? x.value || "" : x.how === "self" ? "" : canon(x.value) };
+    value: x.how === "self" ? "" : canon(x.value) };
 };
 const ruleKey = (r) => (r.fixed ? "fixed" : JSON.stringify(canon(r)));
+/** Do two rules or definitions say the same? */
+export const sameRule = (a, b) => !a.fixed && !b.fixed && ruleKey(a) === ruleKey(b);
 // Fields whose values are lists of named things, each saved as an RDF list: [statement, kinds of form, fewest items].
 const LIST_FIELDS = { chains: OWL("propertyChainAxiom"), keys: OWL("hasKey"), divisions: OWL("disjointUnionOf") };
 const LIST_KINDS = { chains: ["object"], keys: ["class"], divisions: ["class"] };
@@ -325,10 +334,22 @@ export class Ontology {
     return [...this.items.values()].filter((i) => i.kind === "individual" && (moduleId === null || i.module === moduleId));
   }
 
-  /** Individuals that are members of class `v` (directly, or through a narrower class). */
+  /** The members of class `v` (directly, or through a narrower class): individuals, and the terms that are its values. */
   membersOf(v) {
     const k = classIndex(this.g);
-    return this.sorted(this.individuals().filter((i) => i.types.some((t) => k.up(t).includes(v))).map((i) => i.iri));
+    return this.sorted([...this.individuals().filter((i) => !isReplaced(i) && i.types.some((t) => k.up(t).includes(v))).map((i) => i.iri), ...this.valuesOf(v)]);
+  }
+
+  /** Every term that is a value of a class (values.js). */
+  values() {
+    return [...valueIndex(this.g).types.keys()].filter((v) => this.V.terms.has(v));
+  }
+
+  /** The terms that are values of class `v` or of a narrower class (values.js), by name. */
+  valuesOf(v) {
+    const k = classIndex(this.g), out = new Set();
+    for (const [cls, terms] of valueIndex(this.g).of) if (k.up(cls).includes(v)) for (const t of terms) if (this.V.terms.has(t)) out.add(t);
+    return this.sorted(out);
   }
 
   /** Top classes of a module: without a broader class in the same module. */
@@ -456,6 +477,8 @@ export class Ontology {
       moduleLink: g.objects(s, MODULE_LINK).some((o) => o.v === this.s.baseIri + moduleId),
       labels, otherNames, definitions: texts(SKOS("definition"))[0], comments: texts(COMMENT)[0], quotedFrom: sources(SOURCE_LISTS.quotedFrom), sources: sources(SOURCE_LISTS.sources),
       status, deprecated: g.objects(s, DEPRECATED).some(isTrue), replacedBy: one(REPLACED_BY), term: one(CONCEPT_LINK),
+      // A class says when its definition isn't that of its term (follow.js).
+      ownDefinition: kind === "class" && !!one(CONCEPT_LINK) && g.has(s, ADAPTED, iri(one(CONCEPT_LINK))),
       superclasses: named(RDFS("subClassOf")).sort(compareStrings), equivalent: named(OWL("equivalentClass")),
       defined: kind === "class" ? g.objects(s, OWL("equivalentClass")).filter((o) => o.t === "bnode").map((b) => this.expressionOf(g, b)) : [],
       disjoint: named(OWL("disjointWith")),
@@ -586,14 +609,18 @@ export class Ontology {
     const items = [...this.items.values()].filter(fits);
     const byId = items.find((i) => i.id === text);
     if (byId) return byId.iri;
+    const values = kind === "individual" ? this.values().map((v) => this.V.terms.get(v)) : []; // terms that are values of a class
+    const value = values.find((t) => t.id === text);
+    if (value) return value.iri;
     const q = text.trim().toLowerCase();
     if (kind === "class" || kind === "datatype") {
       const dt = (this.s.datatypeChoices || []).find(([, n]) => n.toLowerCase() === q);
       if (dt) return dt[0];
       if (kind === "datatype") return null;
     }
-    const named = items.filter((i) => Object.values(i.labels).some((l) => l.trim().toLowerCase() === q));
-    return named.length === 1 ? named[0].iri : null;
+    const named = [...items.filter((i) => Object.values(i.labels).some((l) => l.trim().toLowerCase() === q)).map((i) => i.iri),
+      ...values.filter((t) => this.V.label(t.iri).trim().toLowerCase() === q).map((t) => t.iri)];
+    return named.length === 1 ? named[0] : null;
   }
 
   /** Text of an expression in Manchester syntax; null if part of it is kept as written. */
@@ -659,6 +686,7 @@ export class Ontology {
     if (form.replacedBy) add(REPLACED_BY, iri(form.replacedBy));
     if (form.module && (form.isNew || form.moduleLink !== false || form.module !== form.home)) add(MODULE_LINK, iri(this.s.baseIri + form.module));
     if (form.term) add(CONCEPT_LINK, iri(form.term));
+    if (isClass && form.term && form.ownDefinition) add(ADAPTED, iri(form.term));
     if (isClass) {
       for (const c of form.superclasses) add(RDFS("subClassOf"), iri(c));
       for (const c of form.equivalent || []) add(OWL("equivalentClass"), iri(c));
@@ -726,6 +754,7 @@ export class Ontology {
 
   /** `form` as it is saved: names and texts without spaces around them. */
   tidy(form) {
+    if (form.ownDefinition && form.term && !differs(form.definitions, termDefinitions(this.V, form.term))) form = { ...form, ownDefinition: false }; // the same after all
     const trim = (o) => Object.fromEntries(Object.entries(o || {}).map(([l, v]) => [l, Array.isArray(v) ? v.map((x) => x.trim()).filter(Boolean) : v.trim()]));
     return { ...form, labels: trim(form.labels), otherNames: trim(form.otherNames), definitions: trim(form.definitions), comments: trim(form.comments) };
   }
@@ -962,17 +991,22 @@ export class Ontology {
 
   // -- deleting -----------------------------------------------------------------------------------------
 
-  /** Can `item` be deleted? As for terms: never approved, and nothing else refers to it. */
-  deletable(item, officialTexts) {
+  /** The status of `item` in the official version (its texts), when others may already use it: anything but a draft. Else "". */
+  officialStatus(item, officialTexts) {
     for (const text of officialTexts) {
       if (!text.includes(item.id)) continue;
       let triples;
       try { triples = parse(text).triples; } catch (e) { continue; }
       const status = triples.find(([s, p]) => s.v === item.iri && p.v === STATUS);
-      if (status && this.V.statusByIri[status[2].v] !== "draft") {
-        return { ok: false, reason: `"${this.name(item.iri)}" is ${this.V.statusByIri[status[2].v] || "published"} in the official ontology, and others may already use it. Set its status to deprecated (or withdrawn) instead.` };
-      }
+      if (status && this.V.statusByIri[status[2].v] !== "draft") return this.V.statusByIri[status[2].v] || "published";
     }
+    return "";
+  }
+
+  /** Can `item` be deleted? As for terms: never approved, and nothing else refers to it. */
+  deletable(item, officialTexts) {
+    const status = this.officialStatus(item, officialTexts);
+    if (status) return { ok: false, reason: `"${this.name(item.iri)}" is ${status} in the official ontology, and others may already use it. Set its status to deprecated (or withdrawn) instead.` };
     const users = new Set();
     for (const [s] of this.g.pointingTo(iri(item.iri))) {
       const owner = this.ownerOf(s);

@@ -1,1 +1,1 @@
-TermloomShard("d/ar",{"are":[32,34,44,48,49],"arrive":[31],"arrives":[60]});
+TermloomShard("d/ar",{"are":[24,26,36,40],"arrive":[23],"arrives":[50]});

@@ -5,13 +5,13 @@
 // doesn't show, adds rows without an existing identifier as new terms, and never deletes. `_version` holds a checksum
 // of the exported row, so a term changed after the export isn't overwritten by an old row.
 
-import { NS, compareStrings } from "./turtle.js?v=4c94aac974";
-import { LINK_KINDS, slugify } from "./model.js?v=4c94aac974";
-import { FIELDS as ALL_FIELDS, changed, propertyOf } from "./fields.js?v=4c94aac974";
-import { Edits } from "./edits.js?v=4c94aac974";
-import { handle as expertHandle, iriOf as expertIri } from "./experts.js?v=4c94aac974";
-import { sourceWords } from "./sourcefiles.js?v=4c94aac974";
-import { NOTATION, codesFrom, codesCell, parseCodes, systemRefs, systemResolver } from "./codes.js?v=4c94aac974";
+import { NS, compareStrings } from "./turtle.js?v=8e4613df18";
+import { LINK_KINDS, slugify } from "./model.js?v=8e4613df18";
+import { FIELDS as ALL_FIELDS, changed, propertyOf } from "./fields.js?v=8e4613df18";
+import { Edits } from "./edits.js?v=8e4613df18";
+import { handle as expertHandle, iriOf as expertIri } from "./experts.js?v=8e4613df18";
+import { sourceWords } from "./sourcefiles.js?v=8e4613df18";
+import { NOTATION, codesFrom, codesCell, parseCodes, systemRefs, systemResolver } from "./codes.js?v=8e4613df18";
 
 export const VERSION = "_version";
 const SEP = "; ";

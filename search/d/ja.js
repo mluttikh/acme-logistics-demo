@@ -1,1 +1,1 @@
-TermloomShard("d/ja",{"jack":[9,10]});
+TermloomShard("d/ja",{"jack":[8]});

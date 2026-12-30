@@ -1,1 +1,1 @@
-TermloomShard("d/fa",{"facilities":[58,60,66],"facility":[34],"fast":[72]});
+TermloomShard("d/fa",{"facilities":[48,50,56],"facility":[26],"fast":[62]});

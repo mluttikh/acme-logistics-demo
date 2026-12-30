@@ -1,1 +1,1 @@
-TermloomShard("d/ag",{"agreed":[20]});
+TermloomShard("d/ag",{"agreed":[15]});

@@ -11,14 +11,15 @@
 //
 // Each line has the steps of why (the shortest first), each linked to what it is about. Only what the
 // files say counts, as for the checks (no full OWL reasoner): fast enough to run as you type. Pure.
-import { NS, compareStrings, parse } from "./turtle.js?v=4c94aac974";
-import { Graph } from "./store.js?v=4c94aac974";
-import { classIndex, ownRules, unsatisfiable } from "./ontology.js?v=4c94aac974";
-import { Reasoner } from "./el.js?v=4c94aac974";
-import { runTests, nameIndex, withNames, OUTCOMES } from "./testcards.js?v=4c94aac974";
-import { dataEffects } from "./datause.js?v=4c94aac974";
-import { lostLinks, whereWords } from "./contrasts.js?v=4c94aac974";
-import { an } from "./fields.js?v=4c94aac974";
+import { NS, compareStrings, parse } from "./turtle.js?v=8e4613df18";
+import { Graph } from "./store.js?v=8e4613df18";
+import { classIndex, ownRules, unsatisfiable } from "./ontology.js?v=8e4613df18";
+import { valueIndex } from "./values.js?v=8e4613df18";
+import { Reasoner } from "./el.js?v=8e4613df18";
+import { runTests, nameIndex, withNames, OUTCOMES } from "./testcards.js?v=8e4613df18";
+import { dataEffects } from "./datause.js?v=8e4613df18";
+import { lostLinks, whereWords } from "./contrasts.js?v=8e4613df18";
+import { an } from "./fields.js?v=8e4613df18";
 
 const THING = NS.owl + "Thing";
 const RDF_TYPE = NS.rdf + "type";
@@ -110,6 +111,7 @@ export function consequences(before, after, { self, kind = "class", names = [], 
     out.push({ sign: "+", rank: 4, text: `${nm(self)} now never overlaps with ${nm(d)}.`, why: [...(u === self ? [] : upA.get(u)()), { text: `${nm(u)} and ${nm(d)} never overlap.`, focus: u }], focus: d, apart: d });
   }
   for (const [d] of apartB) if (!apartA.has(d) && d !== self) out.push({ sign: "-", rank: 4, text: `${nm(self)} and ${nm(d)} may overlap now.`, why: [], focus: d, apart: d });
+  if (kind === "class") out.push(...valueLines(before, after, self, nm));
   // Narrower classes and members change with it.
   if (kind === "class" && (gained.length || lost.length)) {
     const children = new Map();
@@ -118,13 +120,32 @@ export function consequences(before, after, { self, kind = "class", names = [], 
     const stack = [...(children.get(self) || [])];
     while (stack.length) { const c = stack.pop(); if (c !== self && !below.has(c)) { below.add(c); stack.push(...(children.get(c) || [])); } }
     const members = new Set();
-    for (const c of [self, ...below]) for (const x of after.subjects(RDF_TYPE, { t: "iri", v: c })) if (named(x)) members.add(x.v);
+    for (const c of [self, ...below]) {
+      for (const x of after.subjects(RDF_TYPE, { t: "iri", v: c })) if (named(x)) members.add(x.v);
+      for (const v of valueIndex(after).of.get(c) || []) members.add(v);
+    }
     const list = (xs) => { const s = [...xs].map(nm).sort(compareStrings); return s.slice(0, 3).join(", ") + (s.length > 3 ? ` and ${s.length - 3} more` : ""); };
     const what = gained.length ? `now also ${gained.map(nm).join(", ")}` : `no longer ${lost.map(nm).join(", ")}`;
     if (below.size) out.push({ sign: "·", rank: 5, text: `${below.size === 1 ? "1 narrower class changes" : `${below.size} narrower classes change`} with it (${what}): ${list(below)}.`, why: [], focus: "" });
     if (members.size) out.push({ sign: "·", rank: 5, text: `${members.size === 1 ? "1 member changes" : `${members.size} members change`} with it: ${list(members)}.`, why: [], focus: "" });
   }
   return sorted(out);
+}
+
+/** The terms that are now, or no longer, values of class `cls` (values.js). `both`: only terms that were there and still are. */
+function valueLines(before, after, cls, nm, both = false) {
+  const values = (g) => new Set(valueIndex(g).of.get(cls) || []);
+  const old = values(before), its = values(after), out = [];
+  const isTerm = (g, v) => g.has({ t: "iri", v }, RDF_TYPE, { t: "iri", v: NS.skos + "Concept" });
+  const line = (sign, from, to, how) => {
+    const list = [...to].filter((v) => !from.has(v) && (!both || (isTerm(before, v) && isTerm(after, v)))).sort((a, b) => compareStrings(nm(a), nm(b)));
+    if (!list.length) return;
+    const names = list.length > 4 ? `${list.slice(0, 3).map(nm).join(", ")} and ${list.length - 3} more` : list.map(nm).join(", ").replace(/, ([^,]*)$/, " and $1");
+    out.push({ sign, rank: 2, text: `${names} ${list.length === 1 ? `is ${how} a value` : `are ${how} values`} of ${nm(cls)}.`, why: [], focus: list[0] });
+  };
+  line("+", old, its, "now");
+  line("-", its, old, "no longer");
+  return out;
 }
 
 const sorted = (out) => out.sort((a, b) => a.rank - b.rank).map(({ rank, ...x }) => x);
@@ -253,6 +274,10 @@ export function proposalEffects({ before, after, testsBefore = [], testsAfter = 
       if (pair) said.add(pair);
       effects.push(c);
     }
+  }
+  // Terms that moved: into the values of a class, or out of them.
+  for (const cls of [...new Set([...valueIndex(gb).of.keys(), ...valueIndex(ga).of.keys()])].sort(compareStrings)) {
+    if (!subjects.includes(cls)) effects.push(...valueLines(gb, ga, cls, name, true).map(({ rank, ...x }) => x));
   }
   // Contrasts ("not to be confused with") the change loses: a renamed term that a note still calls by its old
   // name, or a note rewritten without the contrast.

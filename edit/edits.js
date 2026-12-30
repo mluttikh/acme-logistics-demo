@@ -20,12 +20,13 @@
 //
 // `term`, and the `to` of links and moves, are IRIs; `field` is an id of fields.js. The files stay the record: a list of
 // edits says how to change them, and is never kept instead. Pure, without the DOM; Python runs it in V8 (forpython.js).
-import { NS, compareStrings } from "./turtle.js?v=4c94aac974";
-import { LINK_KINDS, slugify, textsOf } from "./model.js?v=4c94aac974";
-import { handle as expertHandle, iriOf as expertIri } from "./experts.js?v=4c94aac974";
-import { setMember } from "./groups.js?v=4c94aac974";
-import { typedSource } from "./sourcefiles.js?v=4c94aac974";
-import { SOURCE_FIELDS, TITLES, fieldNamed, labelOf, propertyOf, withArticle } from "./fields.js?v=4c94aac974";
+import { NS, compareStrings } from "./turtle.js?v=8e4613df18";
+import { LINK_KINDS, slugify, textsOf } from "./model.js?v=8e4613df18";
+import { handle as expertHandle, iriOf as expertIri } from "./experts.js?v=8e4613df18";
+import { followTerms } from "./follow.js?v=8e4613df18";
+import { setMember } from "./groups.js?v=8e4613df18";
+import { typedSource } from "./sourcefiles.js?v=8e4613df18";
+import { SOURCE_FIELDS, TITLES, fieldNamed, labelOf, propertyOf, withArticle } from "./fields.js?v=8e4613df18";
 
 const RELATED = NS.skos + "related";
 const STATUS = NS.adms + "status";
@@ -75,7 +76,7 @@ export class Draft {
     if (prefixes) this.prefixes.set(path, prefixes);
   }
 
-  /** The changes, for the files whose text changed. */
+  /** The changes, for the files whose text changed, and the classes that have the definition of a term in them (follow.js). */
   changes() {
     const out = [];
     for (const [path, triples] of this.files) {
@@ -83,7 +84,7 @@ export class Draft {
       const text = triples.length ? this.V.write(triples, this.prefixes.get(path)) : null;
       if (text !== (before ? before.text : null)) out.push({ path, text });
     }
-    return out;
+    return followTerms(this.V, out);
   }
 }
 

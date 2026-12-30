@@ -1,1 +1,1 @@
-TermloomShard("d/en",{"enough":[11,12]});
+TermloomShard("d/en",{"enough":[9]});

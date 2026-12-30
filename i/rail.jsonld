@@ -5,9 +5,11 @@
   "acmeo": "https://example.org/acme/def/ontology/",
   "adms": "http://www.w3.org/ns/adms#",
   "admsstatus": "http://purl.org/adms/status/",
+  "dcterms": "http://purl.org/dc/terms/",
   "owl": "http://www.w3.org/2002/07/owl#",
   "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
-  "skos": "http://www.w3.org/2004/02/skos/core#"
+  "skos": "http://www.w3.org/2004/02/skos/core#",
+  "xsd": "http://www.w3.org/2001/XMLSchema#"
  },
  "@graph": [
   {
@@ -20,12 +22,19 @@
     "@value": "Rail",
     "@language": "en"
    },
-   "skos:definition": {
-    "@value": "Transport by train over the rail network.",
-    "@language": "en"
-   },
    "adms:status": {
-    "@id": "admsstatus:Completed"
+    "@id": "admsstatus:Deprecated"
+   },
+   "owl:deprecated": {
+    "@value": "true",
+    "@type": "xsd:boolean"
+   },
+   "dcterms:isReplacedBy": {
+    "@id": "acme:rail-transport"
+   },
+   "skos:historyNote": {
+    "@value": "Replaced on 2026-12-30: the term \"Rail transport\" is the value now.",
+    "@language": "en"
    },
    "rdfs:isDefinedBy": {
     "@id": "acme:shipping"
