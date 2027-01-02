@@ -1,20 +1,20 @@
 // "Add a term": a short panel beside the page.
 
-import { ConflictError } from "./backends.js?v=97a96f13b1";
-import { chipList } from "./chips.js?v=97a96f13b1";
-import { similarNames } from "./duplicates.js?v=97a96f13b1";
-import { TITLES } from "./fields.js?v=97a96f13b1";
-import { slugify } from "./model.js?v=97a96f13b1";
-import { load } from "./loading.js?v=97a96f13b1";
-import { go, mayChange, pageCtx, pageHash, renderTree } from "./nav.js?v=97a96f13b1";
-import { entity, readyToTry, summaryHtml } from "./page.js?v=97a96f13b1";
-import { addWords } from "./formhelp.js?v=97a96f13b1";
-import { busy } from "./parts.js?v=97a96f13b1";
-import { refreshChanges, savedAt } from "./saving.js?v=97a96f13b1";
-import { B, canWrite, moduleTitle, O, S, setState, V } from "./state.js?v=97a96f13b1";
-import { SOURCES_HINT, sourceList } from "./sourcelist.js?v=97a96f13b1";
-import { h, plainError, toast } from "./ui.js?v=97a96f13b1";
-import { picker } from "./widgets.js?v=97a96f13b1";
+import { ConflictError } from "./backends.js?v=d7d72d23c3";
+import { chipList } from "./chips.js?v=d7d72d23c3";
+import { similarNames } from "./duplicates.js?v=d7d72d23c3";
+import { TITLES } from "./fields.js?v=d7d72d23c3";
+import { slugify } from "./model.js?v=d7d72d23c3";
+import { load } from "./loading.js?v=d7d72d23c3";
+import { go, mayChange, pageCtx, pageHash, renderTree } from "./nav.js?v=d7d72d23c3";
+import { entity, readyToTry, summaryHtml } from "./page.js?v=d7d72d23c3";
+import { addWords } from "./formhelp.js?v=d7d72d23c3";
+import { busy } from "./parts.js?v=d7d72d23c3";
+import { refreshChanges, savedAt } from "./saving.js?v=d7d72d23c3";
+import { B, canWrite, moduleTitle, O, S, setState, V } from "./state.js?v=d7d72d23c3";
+import { SOURCES_HINT, sourceList } from "./sourcelist.js?v=d7d72d23c3";
+import { h, plainError, toast } from "./ui.js?v=d7d72d23c3";
+import { picker } from "./widgets.js?v=d7d72d23c3";
 
 /** "Add a term": a short panel beside the page with the fields most new terms need (name, definition,
  * source, broader, other names), the "In short" read-back and the near-duplicate guard. Add term saves it as it
@@ -79,7 +79,8 @@ export function quickAdd({ module: moduleId, name = "", broader = [], onAdded = 
       savedAt.set(iriValue, new Date());
       panel.close();
       await refreshChanges();
-      toast(`Added "${label}".`);
+      const open = { label: "Open it", run: () => go(pageHash(iriValue)) };
+      toast(`Added "${label}".`, openFull || onAdded ? {} : { action: open });
       if (openFull) { setState({ justAdded: iriValue }); go(`term=${encodeURIComponent(id)}&edit`); }
       else if (onAdded) onAdded(iriValue);
       else {

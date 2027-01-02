@@ -1,13 +1,13 @@
 // Naming a source, the same everywhere (sourceEntry): type to find one of the project's sources or make a new one, then say where
 // in it. A term's form has a list of them, where a text or a web address is a source too; an article has one in a panel.
 
-import { load } from "./loading.js?v=97a96f13b1";
-import { markDirty } from "./formview.js?v=97a96f13b1";
-import { hashOfSource } from "./nav.js?v=97a96f13b1";
-import { findSources } from "./sourceedit.js?v=97a96f13b1";
-import { citationText, sourceAt, sourceIri, sourceName, typedSource } from "./sourcefiles.js?v=97a96f13b1";
-import { canWrite, S } from "./state.js?v=97a96f13b1";
-import { failed, h, markActive } from "./ui.js?v=97a96f13b1";
+import { load } from "./loading.js?v=d7d72d23c3";
+import { markDirty } from "./formview.js?v=d7d72d23c3";
+import { hashOfSource } from "./nav.js?v=d7d72d23c3";
+import { findSources } from "./sourceedit.js?v=d7d72d23c3";
+import { citationText, sourceAt, sourceIri, sourceName, typedSource } from "./sourcefiles.js?v=d7d72d23c3";
+import { canWrite, S } from "./state.js?v=d7d72d23c3";
+import { failed, h, markActive } from "./ui.js?v=d7d72d23c3";
 
 export const SOURCES_HINT = "Where does this come from? A standard, a contract, a web page, or what somebody told you. Type a part of its title, or paste a web address.";
 

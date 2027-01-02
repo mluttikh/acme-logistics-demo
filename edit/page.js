@@ -9,24 +9,24 @@
 // `entity(V, O, key, {lang})` collects what the page shows, as plain data; `pageHtml(data, ctx)` makes the
 // HTML. Both are pure: no document, no fetch, so they run in the browser, in V8 and in Node.js alike.
 
-import { mentionsIn, linkMentions } from "./mentions.js?v=97a96f13b1";
-import { contrastIndex, notConfusedWith, whereWords } from "./contrasts.js?v=97a96f13b1";
-import { NS, compareStrings } from "./turtle.js?v=97a96f13b1";
-import { handle as expertHandle, stewardHref } from "./experts.js?v=97a96f13b1";
-import { LINK_KINDS } from "./model.js?v=97a96f13b1";
-import { citationText, replacementFor, shortName, sourceAt, sourceRead, sourceWords, dateWords } from "./sourcefiles.js?v=97a96f13b1";
-import { followed } from "./el.js?v=97a96f13b1";
-import { classesOfValue, topOf, valueIndex } from "./values.js?v=97a96f13b1";
-import { CHARACTERISTICS, KIND_NAMES, classIndex, definedKinds, isReplaced } from "./ontology.js?v=97a96f13b1";
-import { TITLES } from "./fields.js?v=97a96f13b1";
-import { pathsTo } from "./tree.js?v=97a96f13b1";
-import { codesOf } from "./codes.js?v=97a96f13b1";
-import { iconSvg } from "./icons.js?v=97a96f13b1";
-import { countWords, relationship, relationshipShort, relationshipText } from "./relationships.js?v=97a96f13b1";
-import { wordPage } from "./words.js?v=97a96f13b1";
-import { ADAPTED } from "./follow.js?v=97a96f13b1";
-import { VIEW_WORDS, formalNotation, otherSide, placement, sameDefinition, thingsOf, viewWord } from "./twoviews.js?v=97a96f13b1";
-import { groupIndex, groupsOf as groupsHolding, membersInOrder } from "./groups.js?v=97a96f13b1";
+import { mentionsIn, linkMentions } from "./mentions.js?v=d7d72d23c3";
+import { contrastIndex, notConfusedWith, whereWords } from "./contrasts.js?v=d7d72d23c3";
+import { NS, compareStrings } from "./turtle.js?v=d7d72d23c3";
+import { handle as expertHandle, stewardHref } from "./experts.js?v=d7d72d23c3";
+import { LINK_KINDS } from "./model.js?v=d7d72d23c3";
+import { citationText, replacementFor, shortName, sourceAt, sourceRead, sourceWords, dateWords } from "./sourcefiles.js?v=d7d72d23c3";
+import { followed } from "./el.js?v=d7d72d23c3";
+import { classesOfValue, topOf, valueIndex } from "./values.js?v=d7d72d23c3";
+import { CHARACTERISTICS, KIND_NAMES, classIndex, definedKinds, isReplaced } from "./ontology.js?v=d7d72d23c3";
+import { TITLES } from "./fields.js?v=d7d72d23c3";
+import { pathsTo } from "./tree.js?v=d7d72d23c3";
+import { codesOf } from "./codes.js?v=d7d72d23c3";
+import { iconSvg } from "./icons.js?v=d7d72d23c3";
+import { countWords, relationship, relationshipShort, relationshipText } from "./relationships.js?v=d7d72d23c3";
+import { wordPage } from "./words.js?v=d7d72d23c3";
+import { ADAPTED } from "./follow.js?v=d7d72d23c3";
+import { VIEW_WORDS, formalNotation, otherSide, placement, sameDefinition, thingsOf, viewWord } from "./twoviews.js?v=d7d72d23c3";
+import { groupIndex, groupsOf as groupsHolding, membersInOrder } from "./groups.js?v=d7d72d23c3";
 
 const RDF_TYPE = NS.rdf + "type";
 const SKOS = (x) => NS.skos + x;
@@ -654,7 +654,7 @@ export const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ESC[c]);
  *   V, O         the model, for names and tooltips
  *   href(key)    the address of an entity's page, or null (then an IRI links to itself, and a datatype to nothing)
  *   home         {href, label}: the first crumb (the website's home page), or null
- *   moduleHref(m) the address of a module's page, or null
+ *   moduleHref(m) the address of a module's page, or null; moduleWord: what a module is called (the website says Subject)
  *   history      [{date, message, author, url?}] newest first, or null to leave the section out; historyMore: a link to all
  *   slots        HTML to add: top (under the name), afterDefinition, connections (the Lens figure: lenspage.js), aside
  *   source       the item's file, as text; file: its path; repo: {view, history, edit} links
@@ -843,7 +843,7 @@ export function pageHtml(d, ctx) {
     const plain = d.mentionedIn.filter((m) => !apart.has(m.iri));
     if (plain.length) out.push(`<p>${label("Mentioned in", plain.map((m) => (m.field === "scope" ? "the scope note of " : "a usage rule of ") + link(m.iri)).join(", "))}</p>`);
   } else if (d.kind === "group") {
-    groupHtml(d, out, { V, link, links, label });
+    groupHtml(d, out, { V, link, links, label, moduleWord: ctx.moduleWord || "Module" });
   } else {
     if (ctx.slots?.connections) out.push(`<h2>Connections</h2>${ctx.slots.connections}`);
     if (d.terms.length && !others.length) out.push(`<p>${label("Models the term", links(d.terms))}</p>`);
@@ -953,7 +953,7 @@ function factsBox(d, ctx, { changed, stewardLink, w, lang }) {
   const { explain } = kit(d, ctx);
   const row = (k, v, word) => { if (v) rows.push(`<dt>${esc(k)}${word ? explain(word) : ""}</dt><dd>${v}</dd>`); };
   const moduleHref = d.module && ctx.moduleHref ? ctx.moduleHref(d.module) : "";
-  row("Module", d.module ? (moduleHref ? `<a href="${esc(moduleHref)}">${esc(d.module.title)}</a>` : esc(d.module.title)) : "");
+  row(ctx.moduleWord || "Module", d.module ? (moduleHref ? `<a href="${esc(moduleHref)}">${esc(d.module.title)}</a>` : esc(d.module.title)) : "");
   row("Steward", stewardLink);
   row(d.experts.length === 1 ? "Expert" : "Experts", d.experts.map((x) => webLink(x.iri, x.handle)).join(", "));
   row("Changed", changed ? esc(day(changed.date)) : "");
@@ -1084,7 +1084,7 @@ function classHtml(d, out, { V, link, links, list, parts, name, label, explain, 
 
 /** A group's members: in its order (numbered) or A to Z, each with its module and broader terms, so the reader sees
  * where each comes from; then the groups it is part of. */
-function groupHtml(d, out, { V, link, links, label }) {
+function groupHtml(d, out, { V, link, links, label, moduleWord }) {
   out.push("<h2>Members</h2>");
   if (!d.members.length) out.push('<p class="muted">No members yet.</p>');
   else {
@@ -1099,7 +1099,7 @@ function groupHtml(d, out, { V, link, links, label }) {
         : grp ? '<span class="muted">a group</span>' : '<span class="muted">not in the vocabulary</span>';
       return `<tr>${d.ordered ? `<td>${i + 1}</td>` : ""}<td>${link(k)}${status}</td><td>${esc(moduleTitle((t || grp || {}).module))}</td><td>${where}</td></tr>`;
     };
-    out.push(`<table class="props members"><thead><tr>${d.ordered ? "<th>Step</th>" : ""}<th>Member</th><th>Module</th><th>Broader terms</th></tr></thead>`
+    out.push(`<table class="props members"><thead><tr>${d.ordered ? "<th>Step</th>" : ""}<th>Member</th><th>${esc(moduleWord)}</th><th>Broader terms</th></tr></thead>`
       + `<tbody>${d.members.map(row).join("")}</tbody></table>`);
   }
   if (d.memberOf.length) out.push(`<p>${label("Part of", links(d.memberOf))}</p>`);

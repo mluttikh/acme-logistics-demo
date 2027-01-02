@@ -4,9 +4,9 @@
 // names it by its address or number belongs to it.
 // Pure, without the DOM, like articles.js.
 
-import { DEFINITION_TEXTS, nameOf, shortUrl, sourcesIn } from "./page.js?v=97a96f13b1";
-import { citation, sourceAt, sourceBase, sourceName, sourceRead, sourceUrl } from "./sourcefiles.js?v=97a96f13b1";
-import { NS, compareStrings } from "./turtle.js?v=97a96f13b1";
+import { DEFINITION_TEXTS, nameOf, shortUrl, sourcesIn } from "./page.js?v=d7d72d23c3";
+import { citation, sourceAt, sourceBase, sourceName, sourceRead, sourceUrl } from "./sourcefiles.js?v=d7d72d23c3";
+import { NS, compareStrings } from "./turtle.js?v=d7d72d23c3";
 
 const SOURCE = NS.dcterms + "source", QUOTED = NS.cmnsav + "directSource";
 const WEB = /^https?:\/\/[^\s/]/i;

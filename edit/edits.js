@@ -20,13 +20,13 @@
 //
 // `term`, and the `to` of links and moves, are IRIs; `field` is an id of fields.js. The files stay the record: a list of
 // edits says how to change them, and is never kept instead. Pure, without the DOM; Python runs it in V8 (forpython.js).
-import { NS, compareStrings } from "./turtle.js?v=97a96f13b1";
-import { LINK_KINDS, slugify, textsOf } from "./model.js?v=97a96f13b1";
-import { handle as expertHandle, iriOf as expertIri } from "./experts.js?v=97a96f13b1";
-import { followTerms } from "./follow.js?v=97a96f13b1";
-import { setMember } from "./groups.js?v=97a96f13b1";
-import { typedSource } from "./sourcefiles.js?v=97a96f13b1";
-import { SOURCE_FIELDS, TITLES, fieldNamed, labelOf, propertyOf, withArticle } from "./fields.js?v=97a96f13b1";
+import { NS, compareStrings } from "./turtle.js?v=d7d72d23c3";
+import { LINK_KINDS, slugify, textsOf } from "./model.js?v=d7d72d23c3";
+import { handle as expertHandle, iriOf as expertIri } from "./experts.js?v=d7d72d23c3";
+import { followTerms } from "./follow.js?v=d7d72d23c3";
+import { setMember } from "./groups.js?v=d7d72d23c3";
+import { typedSource } from "./sourcefiles.js?v=d7d72d23c3";
+import { SOURCE_FIELDS, TITLES, fieldNamed, labelOf, propertyOf, withArticle } from "./fields.js?v=d7d72d23c3";
 
 const RELATED = NS.skos + "related";
 const STATUS = NS.adms + "status";

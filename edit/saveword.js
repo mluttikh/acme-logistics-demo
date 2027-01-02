@@ -1,13 +1,13 @@
 // One Save for a word: the open form, and the form of the word's other view when that has changes too (word.js).
 
-import { blobSha, ConflictError } from "./backends.js?v=97a96f13b1";
-import { reportChecks } from "./checking.js?v=97a96f13b1";
-import { articlesAfterSave, updateFormState } from "./formview.js?v=97a96f13b1";
-import { go, pageHash } from "./nav.js?v=97a96f13b1";
-import { nothingToSave, refreshChanges, savedAt, saveStatus } from "./saving.js?v=97a96f13b1";
-import { B, editor, parked, setState, V } from "./state.js?v=97a96f13b1";
-import { failed, notice, toast } from "./ui.js?v=97a96f13b1";
-import { wordChanges } from "./word.js?v=97a96f13b1";
+import { blobSha, ConflictError } from "./backends.js?v=d7d72d23c3";
+import { reportChecks } from "./checking.js?v=d7d72d23c3";
+import { articlesAfterSave, updateFormState } from "./formview.js?v=d7d72d23c3";
+import { go, pageHash } from "./nav.js?v=d7d72d23c3";
+import { nothingToSave, refreshChanges, savedAt, saveStatus } from "./saving.js?v=d7d72d23c3";
+import { B, editor, parked, setState, V } from "./state.js?v=d7d72d23c3";
+import { failed, notice, toast } from "./ui.js?v=d7d72d23c3";
+import { wordChanges } from "./word.js?v=d7d72d23c3";
 
 /** Save the open form, and the form of the word's other view if that has changes too. */
 export async function saveWord() {

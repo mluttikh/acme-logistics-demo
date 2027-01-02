@@ -1,16 +1,15 @@
 // The panel beside a term, class or individual: its checks, open feedback, proposals and history; and what a form
 // says about its changes (the version pill, Show changes).
 
-import { projectChecks } from "./checking.js?v=97a96f13b1";
-import { changed as changedWords, FIELDS, SOURCE_FIELDS } from "./fields.js?v=97a96f13b1";
-import { pageCtx, pageHash, readLink } from "./nav.js?v=97a96f13b1";
-import { entity, historyHtml, pageHtml, sourceHtml, statusBadge } from "./page.js?v=97a96f13b1";
-import { kindLine, whyLink } from "./parts.js?v=97a96f13b1";
-import { essentials } from "./prefs.js?v=97a96f13b1";
-import { changesNow, officially, versionState } from "./saving.js?v=97a96f13b1";
-import { isSuggestion } from "./backends.js?v=97a96f13b1";
-import { B, changed, editor, feedback, moduleOf, moduleTitle, O, S, V } from "./state.js?v=97a96f13b1";
-import { $, day, h, plainError, sameJson, wireCopy } from "./ui.js?v=97a96f13b1";
+import { projectChecks } from "./checking.js?v=d7d72d23c3";
+import { changed as changedWords, FIELDS, SOURCE_FIELDS } from "./fields.js?v=d7d72d23c3";
+import { pageCtx, pageHash, readLink } from "./nav.js?v=d7d72d23c3";
+import { entity, historyHtml, pageHtml, sourceHtml, statusBadge } from "./page.js?v=d7d72d23c3";
+import { kindLine, whyLink } from "./parts.js?v=d7d72d23c3";
+import { changesNow, officially, versionState } from "./saving.js?v=d7d72d23c3";
+import { isSuggestion } from "./backends.js?v=d7d72d23c3";
+import { B, changed, editor, feedback, moduleOf, moduleTitle, O, S, V } from "./state.js?v=d7d72d23c3";
+import { $, day, h, plainError, sameJson, wireCopy } from "./ui.js?v=d7d72d23c3";
 
 // -- history ------------------------------------------------------------------------------------------
 
@@ -65,7 +64,7 @@ export function renderInspector(v, path, { form = false } = {}) {
     return;
   }
   const open = (feedback && feedback.get(v)) || [];
-  const tabs = [...(form ? [["page", "Page"], !essentials() || formTab === "file" ? ["file", "File"] : null] : []),
+  const tabs = [...(form ? [["page", "Page"], ["file", "File"]] : []),
     ...(v ? [["checks", "Checks"], ["feedback", open.length ? `Feedback (${open.length})` : "Feedback"],
       B && B.proposals ? ["proposals", "Proposals"] : null, B && B.history && path ? ["history", "History"] : null] : [])].filter(Boolean);
   const chosen = form ? formTab : inspectorTab;
@@ -190,7 +189,7 @@ export function drawStatusMark(form) {
 /** The head of a term's form, which stays in view as you scroll: its name, its status, the version pill,
  * the module with its steward and the term's experts, and the open proposals of others that change it. The rest
  * comes from secondview.js: what the view is about, the identifier and the tabs of the word's two views. */
-export function termHead(form, name, moduleTitle, view, { means: about = null, ident = null, tabs = null } = {}) {
+export function termHead(form, name, moduleTitle, view, { means: about = null, word = null, ident = null, tabs = null } = {}) {
   const title = h("h1", {}, form.isNew ? (form.forClass ? `New term for the class ${O.name(form.forClass)}` : `New term in ${moduleTitle}`) : name || editor.id);
   const [tone, words, means] = versionState(form, editor.file.path);
   const steward = moduleOf(form.module).steward;
@@ -214,11 +213,11 @@ export function termHead(form, name, moduleTitle, view, { means: about = null, i
     } }, "Show changes");
   editor.changesLine = h("p", { class: "ed-changes-line small", "aria-live": "polite", hidden: true });
   return [h("div", { class: "ed-form-head" },
-    kindLine("term", about),
+    form.isNew ? kindLine("term", about) : null,
     h("div", { class: "ed-form-title" }, title, statusMark(form), editor.pillEl, pending, h("span", { class: "ed-spacer" }), compare),
     ident,
     h("p", { class: "ed-sub" }, form.isNew ? "Fill in at least a name; a definition helps everyone." : [
-      h("a", { href: `#module=${form.module}` }, moduleTitle),
+      word, " in ", h("a", { href: `#module=${form.module}` }, moduleTitle),
       steward ? ` · steward ${steward}` : "", experts.length ? ` · ${experts.length === 1 ? "expert" : "experts"} ${experts.join(", ")}` : "",
       " · ", readLink(form.iri), view ? " · " : "", view]),
     editor.changesLine, tabs)];

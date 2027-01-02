@@ -1,6 +1,6 @@
 // A sheet of terms (sheet.js) as a file: Excel (.xlsx) or CSV, written and read in the browser. Python has its own
 // (spreadsheet.py), and tests/test_spreadsheet.py has each read what the other wrote.
-import { VERSION } from "./sheet.js?v=97a96f13b1";
+import { VERSION } from "./sheet.js?v=d7d72d23c3";
 
 // -- CSV ------------------------------------------------------------------------------------------------
 

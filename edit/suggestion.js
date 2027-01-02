@@ -11,8 +11,8 @@
 //   markChecked(text, by, when)            an article with who checked it and when, or an EditError
 //
 // Pure, without the DOM.
-import { composeArticle, fieldsOf } from "./articleedit.js?v=97a96f13b1";
-import { EditError, findTerm } from "./edits.js?v=97a96f13b1";
+import { composeArticle, fieldsOf } from "./articleedit.js?v=d7d72d23c3";
+import { EditError, findTerm } from "./edits.js?v=d7d72d23c3";
 
 const lines = (text) => String(text || "").replace(/\r\n?/g, "\n").split("\n");
 /** Undo the protection against mentions (an invisible space after the at sign), and put it back. */

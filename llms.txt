@@ -6,8 +6,8 @@ Every term, group of terms, class, property and individual has a page (HTML) and
 
 ## Modules
 
-- [Shipping](https://mluttikh.github.io/acme-logistics-demo/m/shipping.html): 24 terms, 11 classes.
-- [Warehousing](https://mluttikh.github.io/acme-logistics-demo/m/warehousing.html): 16 terms.
+- [Shipping](https://mluttikh.github.io/acme-logistics-demo/m/shipping.html): 24 terms, 11 classes. How goods travel to customers and back, and who takes part.
+- [Warehousing](https://mluttikh.github.io/acme-logistics-demo/m/warehousing.html): 16 terms. How goods are received, stored, picked and sent from a warehouse.
 
 ## Data
 
@@ -21,7 +21,7 @@ Every term, group of terms, class, property and individual has a page (HTML) and
 
 ## Context packs
 
-Each module's approved vocabulary, compact (at most 10,000 bytes each): read the one for the domain at hand first.
+Each module's approved vocabulary, compact (at most 11,000 bytes each): read the one for the domain at hand first.
 
 - [Shipping](https://mluttikh.github.io/acme-logistics-demo/packs/shipping.md) (JSON: https://mluttikh.github.io/acme-logistics-demo/packs/shipping.json)
 - [Warehousing](https://mluttikh.github.io/acme-logistics-demo/packs/warehousing.md) (JSON: https://mluttikh.github.io/acme-logistics-demo/packs/warehousing.json)

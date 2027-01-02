@@ -57,6 +57,7 @@ input[data-lpignore] + div[data-lastpass-icon-root], textarea[data-lpignore] + d
 .ed-tree a.current.changed::after { color: var(--on-accent); }
 .ed-tree .twisty { flex: none; width: 14px; margin-left: -14px; border: 0; background: none; color: var(--muted); cursor: pointer; padding: 0; font-size: var(--text-sm); }
 .ed-tree .draft { color: var(--muted); font-size: var(--text-sm); margin-left: 4px; }
+.ed-tree .ed-below { flex: none; margin-left: 4px; font-variant-numeric: tabular-nums; }
 .ed-tree .deprecated a { text-decoration: line-through; color: var(--muted); }
 .ed-tree .again a { color: var(--muted); font-style: italic; }
 .ed-content { padding: 24px 32px 80px; min-width: 0; }
@@ -84,9 +85,19 @@ details.ed-fold[open] > summary .ed-fold-sum { display: none; }
 details.ed-fold > :not(summary) { margin-left: 20px; margin-right: 20px; }
 details.ed-fold[open] { padding-bottom: 16px; }
 /* A long form's sections as a compact list under the title (sectionIndex). */
-.ed-index-mini { display: flex; flex-wrap: wrap; gap: 2px 14px; margin: -10px 0 18px; font-size: var(--text-base); }
+.ed-index-mini { display: flex; gap: 14px; padding: 8px 28px 8px 4px; font-size: var(--text-base); white-space: nowrap; overflow-x: auto; scrollbar-width: none; background: var(--bg);
+  mask-image: linear-gradient(to right, black calc(100% - 28px), transparent); } /* the edge fades: there is more */
+.ed-form > .ed-index-mini { position: sticky; top: var(--top-h, 49px); z-index: 3; margin: 0 -4px 14px; }
+.ed-form-head > .ed-index-mini { padding-bottom: 0; }
 .ed-index-mini a { color: var(--muted); }
 .ed-index-mini a:hover { color: var(--accent); }
+/* A list beside the form where there is room for both: with the panel closed, or in a very wide window. */
+@media (min-width: 1420px) {
+  body.ed-inspector-closed .ed-form .ed-index-mini { float: right; display: grid; gap: 6px; width: 180px; margin: 0 -204px 0 0; padding: 0; white-space: normal; overflow: visible; background: none; mask-image: none; }
+}
+@media (min-width: 2400px) {
+  .ed-form .ed-index-mini { float: right; display: grid; gap: 6px; width: 180px; margin: 0 -204px 0 0; padding: 0; white-space: normal; overflow: visible; background: none; mask-image: none; }
+}
 .ed-field { display: block; margin: 0 0 14px; }
 .ed-field[hidden] { display: none; }
 .ed-field:last-child { margin-bottom: 0; }
@@ -258,6 +269,11 @@ body:has(.ed-form) .ed-toast.asks { bottom: calc(112px + var(--statusbar)); }
 .ed-rule [aria-invalid], .ed-rule:has([aria-invalid]) { border-color: var(--bad); }
 /* the class-expression builder: groups (all of / any of / not) and rules, or the same as text */
 .ed-expr { border: 1px solid var(--line); border-radius: var(--radius-md); padding: 8px; display: grid; gap: 6px; }
+.ed-said { display: block; width: 100%; text-align: left; font: inherit; color: var(--ink); background: none; border: 1px solid var(--line); border-radius: var(--radius-md); padding: 8px 12px; cursor: pointer; }
+.ed-said:hover { border-color: var(--control-line); background: var(--accent-soft); }
+.ed-said[hidden], .ed-expr[hidden], .ed-check-row[hidden] { display: none; }
+.ed-one > .ed-field-msg { margin: 4px 0 0; }
+.ed-check-row > .ed-expr-foot { padding: 0 8px 8px; }
 .ed-expr:has([aria-invalid]) { border-color: var(--bad); }
 .ed-expr > .ed-expr-body > .ed-rule { border: 0; padding: 0; }
 .ed-expr-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px; }
@@ -647,7 +663,10 @@ html { scroll-padding-top: 64px; scroll-padding-bottom: 72px; }
 .ed-find:hover { border-color: var(--accent); }
 @media (max-width: 1000px) { .ed-find { min-width: 0; } .ed-find-more { display: none; } }
 
-/* "How this works" (app.js addHelp): always at the right of a section's heading. */
+/* The explanations on a form (formhelp.js): of what is filled in, and the guide of each section, only when somebody asks. */
+.ed-form:not(.ed-explains) :is(.ed-known, .ed-section .ed-help) { display: none; }
+.ed-sub .ed-explain-all { padding: 0 4px; margin: 0 -4px; font-weight: 400; }
+/* "How this works" (formhelp.js addHelp): always at the right of a section's heading. */
 .ed-why { font-weight: 400; white-space: nowrap; color: inherit; text-decoration: underline; }
 .ed-help { float: right; margin-left: 12px; font-size: var(--text-sm); font-weight: 400; }
 .ed-fold > summary .ed-help { float: none; margin-left: auto; }
@@ -851,18 +870,19 @@ body.ed-has-inspector.ed-inspector-closed .ed-main { grid-template-columns: 300p
 .ed-status-mark:empty { display: none; }
 /* Show changes (markChanges): a changed field has a line beside it and says what it was. */
 .ed-form-title .ed-spacer { flex: 1; }
-.ed-btn.ed-show-changes[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--ink); }
+.ed-btn:is(.ed-show-changes, .ed-explain-all)[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--ink); }
 .ed-changes-line { margin: 4px 0 0; color: var(--muted); }
 .ed-changed { border-left: 3px solid var(--warn); padding-left: 10px; margin-left: -13px; }
 .ed-was { margin: 6px 0 0; font-size: var(--text-sm); color: var(--muted); white-space: pre-wrap; }
 .ed-was-word { color: var(--warn); font-weight: 600; }
 .ed-changed-mark { margin-left: 8px; }
-/* The term form: + Add field (addFieldMenu), status dots on chips, the peek (peek). */
-.ed-form .ed-field[hidden] { display: none; } /* a field + Add field keeps out of the way */
-.ed-add-field { margin: 4px 0 16px; }
+/* The forms: Add (addfield.js), status dots on chips, the peek (peek). */
+.ed-form .ed-field[hidden] { display: none; } /* an empty field that Add has */
+.ed-add-field { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 4px 0 16px; }
+.ed-add-often { display: contents; }
 /* In the page's flow, not floating: a floating list at the end of the form scrolls the window past <body>, and
    the status bar leaves the bottom with it. */
-.ed-add-field-panel { width: min(360px, 100%); margin-top: 6px; scroll-margin-bottom: calc(var(--statusbar, 0px) + 70px); box-sizing: border-box; padding: 10px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-md); box-shadow: var(--shadow-menu); }
+.ed-add-field-panel { width: min(360px, 100%); scroll-margin-bottom: calc(var(--statusbar, 0px) + 70px); box-sizing: border-box; padding: 10px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-md); box-shadow: var(--shadow-menu); }
 .ed-add-field-list { list-style: none; margin: 8px 0 0; padding: 0; }
 .ed-add-field-list .ed-btn { width: 100%; justify-content: flex-start; text-align: left; padding: 6px 8px; }
 .ed-dot { display: inline-block; width: 8px; height: 8px; border-radius: var(--radius-pill); margin-right: 6px; background: var(--muted); flex: none; }
@@ -884,12 +904,6 @@ h2 > .ed-pencil { margin-left: 8px; vertical-align: middle; }
 .ed-part-edit-actions { display: flex; align-items: center; gap: 8px; }
 .ed-part-edit textarea { width: 100%; }
 .ed-part-edit .ed-field { margin: 0; }
-/* Essentials or Full view (viewSwitch, whatsHidden, essentialsForm). */
-.ed-view-switch .ed-tabs { display: inline-flex; }
-.ed-view-switch p { margin: 6px 0 0; }
-.ed-hidden-list dt { font-weight: 600; margin-top: 10px; }
-.ed-hidden-list dd { margin: 2px 0 0; color: var(--muted); }
-.ed-ess-line { margin: 8px 0; }
 /* The split Save (saveButtons) and Check your changes (showChanges). */
 .ed-split { display: inline-flex; align-items: stretch; position: relative; }
 .ed-split > .ed-save-menu { position: static; }

@@ -1,14 +1,14 @@
 // "Make it one": the dialog for values that exist twice (onevalue.js), and the question for a new individual whose word is
 // a term already.
 
-import { dataVerdict } from "./checking.js?v=97a96f13b1";
-import { oneValuePlan, termNamed } from "./onevalue.js?v=97a96f13b1";
-import { busy, closeButton, dialog, plural } from "./parts.js?v=97a96f13b1";
-import { commitAll, saveFirst } from "./saving.js?v=97a96f13b1";
-import { B, editor, guideFiles, isDirty, O, S, snapshotFiles, V, views } from "./state.js?v=97a96f13b1";
-import { nosText, readNos } from "./guideanswers.js?v=97a96f13b1";
-import { failed, h } from "./ui.js?v=97a96f13b1";
-import { picker, SOURCES } from "./widgets.js?v=97a96f13b1";
+import { dataVerdict } from "./checking.js?v=d7d72d23c3";
+import { oneValuePlan, termNamed } from "./onevalue.js?v=d7d72d23c3";
+import { busy, closeButton, dialog, plural } from "./parts.js?v=d7d72d23c3";
+import { commitAll, saveFirst } from "./saving.js?v=d7d72d23c3";
+import { B, editor, guideFiles, isDirty, O, S, snapshotFiles, V, views } from "./state.js?v=d7d72d23c3";
+import { nosText, readNos } from "./guideanswers.js?v=d7d72d23c3";
+import { failed, h } from "./ui.js?v=d7d72d23c3";
+import { picker, SOURCES } from "./widgets.js?v=d7d72d23c3";
 
 const few = (xs, n = 6) => `${xs.slice(0, n).join(", ")}${xs.length > n ? ` and ${xs.length - n} more` : ""}`;
 const nameOf = (x) => (V.terms.has(x) ? V.label(x) : O.items.has(x) ? O.name(x) : x);

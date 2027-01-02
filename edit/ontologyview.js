@@ -1,49 +1,45 @@
-// The ontology's screens: a module's classes and properties, their connections and map, and the form of a class,
+// The ontology's screens: a module's classes and properties, their connections, and the form of a class,
 // property or individual.
 
-import { classesOfValue, isUnder, termsUnder, under, valueIndex } from "./values.js?v=97a96f13b1";
-import { differs } from "./follow.js?v=97a96f13b1";
-import { ConflictError } from "./backends.js?v=97a96f13b1";
-import { askRename } from "./bulkview.js?v=97a96f13b1";
-import { dataVerdict } from "./checking.js?v=97a96f13b1";
-import { chips } from "./chips.js?v=97a96f13b1";
-import { consequences } from "./consequences.js?v=97a96f13b1";
-import { facetDatatype } from "./expressions.js?v=97a96f13b1";
-import { checksSection, expressionBox, facetRows, inheritedRules, newRule, unread } from "./expressionview.js?v=97a96f13b1";
-import { readView } from "./facets.js?v=97a96f13b1";
-import { pictureSaving, saveViewDialog } from "./facetsview.js?v=97a96f13b1";
-import { an, TITLES } from "./fields.js?v=97a96f13b1";
-import { addHelp } from "./formhelp.js?v=97a96f13b1";
+import { classesOfValue, isUnder, termsUnder, under, valueIndex } from "./values.js?v=d7d72d23c3";
+import { differs } from "./follow.js?v=d7d72d23c3";
+import { ConflictError } from "./backends.js?v=d7d72d23c3";
+import { askRename } from "./bulkview.js?v=d7d72d23c3";
+import { dataVerdict } from "./checking.js?v=d7d72d23c3";
+import { chips } from "./chips.js?v=d7d72d23c3";
+import { consequences } from "./consequences.js?v=d7d72d23c3";
+import { facetDatatype } from "./expressions.js?v=d7d72d23c3";
+import { checksSection, expressionBox, facetRows, inheritedRules, newRule, sentence, unread } from "./expressionview.js?v=d7d72d23c3";
+import { pictureSaving } from "./facetsview.js?v=d7d72d23c3";
+import { an, TITLES } from "./fields.js?v=d7d72d23c3";
+import { addFieldMenu } from "./addfield.js?v=d7d72d23c3";
+import { addHelp } from "./formhelp.js?v=d7d72d23c3";
 import { assistBox, discard, effectsBox, HOW_MANY, howManyField, itemChanges, liveSummary, markDirty, trackVisits, updateFormState,
-  usedBySection } from "./formview.js?v=97a96f13b1";
-import { changedFields, renderInspector, statusMark } from "./inspectorview.js?v=97a96f13b1";
-import { kindOf } from "./lens.js?v=97a96f13b1";
-import { lensView } from "./lensview.js?v=97a96f13b1";
-import { mapTree } from "./map.js?v=97a96f13b1";
-import { mapView } from "./mapview.js?v=97a96f13b1";
-import { slugify } from "./model.js?v=97a96f13b1";
-import { moduleHead } from "./modulehead.js?v=97a96f13b1";
-import { addTerm, go, itemHref, pageCtx, pageHash, readLink, renderTree } from "./nav.js?v=97a96f13b1";
-import { CHARACTERISTICS, classId, classIndex, KIND_NAMES, propertyId } from "./ontology.js?v=97a96f13b1";
-import { PAGE_KINDS } from "./page.js?v=97a96f13b1";
-import { breadcrumbs, copyLink, foldSections, kindLine, moreMenu, plural, renderMessage } from "./parts.js?v=97a96f13b1";
-import { termFor, topFor, twins } from "./onevalue.js?v=97a96f13b1";
-import { askOneValue, thingQuestion } from "./onevalueview.js?v=97a96f13b1";
-import { placeHelp } from "./placeview.js?v=97a96f13b1";
-import { remember, slowWay } from "./prefs.js?v=97a96f13b1";
-import { asText, atTheText, rulesSwitch, rulesTextField } from "./rulesview.js?v=97a96f13b1";
-import { changesNow, refreshChanges, removedOf, saveButtons, savedNote, saveFirst,
-  saveThen } from "./saving.js?v=97a96f13b1";
-import { saveWord } from "./saveword.js?v=97a96f13b1";
-import { formTabs, ident, viewWords } from "./secondview.js?v=97a96f13b1";
-import { sourceList } from "./sourcelist.js?v=97a96f13b1";
-import { B, canWrite, changed, editor, langName, moduleOf, moduleTitle, O, S, setState, SHP, snapshotFiles, V, views,
-  what } from "./state.js?v=97a96f13b1";
-import { NS } from "./turtle.js?v=97a96f13b1";
-import { classesAbove } from "./twoviews.js?v=97a96f13b1";
-import { $, clone, failed, h, notice, plainError, toast } from "./ui.js?v=97a96f13b1";
-import { picker, SOURCES } from "./widgets.js?v=97a96f13b1";
-import { follow, takeBack, termTexts } from "./word.js?v=97a96f13b1";
+  usedBySection } from "./formview.js?v=d7d72d23c3";
+import { changedFields, renderInspector, statusMark } from "./inspectorview.js?v=d7d72d23c3";
+import { kindOf } from "./lens.js?v=d7d72d23c3";
+import { lensView } from "./lensview.js?v=d7d72d23c3";
+import { slugify } from "./model.js?v=d7d72d23c3";
+import { addTerm, go, itemHref, pageCtx, pageHash, readLink, renderTree } from "./nav.js?v=d7d72d23c3";
+import { CHARACTERISTICS, classId, classIndex, KIND_NAMES, propertyId } from "./ontology.js?v=d7d72d23c3";
+import { PAGE_KINDS } from "./page.js?v=d7d72d23c3";
+import { breadcrumbs, copyLink, foldSections, kindLine, moreMenu, plural, renderMessage } from "./parts.js?v=d7d72d23c3";
+import { termFor, topFor, twins } from "./onevalue.js?v=d7d72d23c3";
+import { askOneValue, thingQuestion } from "./onevalueview.js?v=d7d72d23c3";
+import { placeHelp } from "./placeview.js?v=d7d72d23c3";
+import { remember, slowWay } from "./prefs.js?v=d7d72d23c3";
+import { asText, atTheText, rulesSwitch, rulesTextField } from "./rulesview.js?v=d7d72d23c3";
+import { changesNow, refreshChanges, saveButtons, savedNote, saveFirst,
+  saveThen } from "./saving.js?v=d7d72d23c3";
+import { saveWord } from "./saveword.js?v=d7d72d23c3";
+import { aboutActions, formTabs, ident, kindWord, viewWords } from "./secondview.js?v=d7d72d23c3";
+import { sourceList } from "./sourcelist.js?v=d7d72d23c3";
+import { B, canWrite, changed, editor, langName, moduleTitle, O, S, setState, SHP, snapshotFiles, V, what } from "./state.js?v=d7d72d23c3";
+import { NS } from "./turtle.js?v=d7d72d23c3";
+import { classesAbove } from "./twoviews.js?v=d7d72d23c3";
+import { $, clone, failed, h, notice, plainError, toast } from "./ui.js?v=d7d72d23c3";
+import { picker, SOURCES } from "./widgets.js?v=d7d72d23c3";
+import { follow, takeBack, termTexts } from "./word.js?v=d7d72d23c3";
 
 const saying = (text, kind = "say") => h("li", { role: "presentation", class: `ed-suggest-${kind}` }, text);
 
@@ -74,6 +70,45 @@ function itemSummaries(form, others) {
     },
   };
 }
+/** What Add offers on the form of a class, a property or an individual (addfield.js). */
+const IN_NAME = "Name and definition", IN_PLACE = "Place among the classes", IN_USE = "How it is used";
+const ABOUT = [
+  { name: "Other names", section: IN_NAME, field: "otherNames" },
+  { name: "Comment", section: IN_NAME, field: "comments" },
+];
+const MODELLED = { name: TITLES.modelledTerm, section: IN_NAME, field: "term" };
+const OF_A_PROPERTY = [
+  { name: "Characteristics", section: IN_USE, field: "characteristics", often: true,
+    value: (form) => Object.entries(form.characteristics).some(([k, on]) => on && !(form.kind === "object" && HOW_MANY.includes(k))) },
+  { name: TITLES.superproperty, section: IN_USE, field: "superproperties", often: true },
+  { name: TITLES.inverse, section: IN_USE, field: "inverse", often: true },
+  ...ABOUT,
+  { name: "Equivalent to", section: IN_USE, field: "sameProperties" },
+  { name: "Disjoint with", section: IN_USE, field: "disjointProperties" },
+  { name: "Property chain", section: IN_USE, field: "chains" },
+];
+const ADD_FIELDS = {
+  class: [
+    { name: "Rule", section: "Rules", field: "rules", often: true },
+    { name: "Check", section: "Checks on data (SHACL)", field: "checks", value: (form) => form.checks?.rows, often: true },
+    { name: TITLES.disjointClass, section: IN_PLACE, field: "disjoint", often: true },
+    { name: "Full definition", section: "Full definition (equivalent class)", field: "defined", value: (form) => form.defined.filter((d) => !isUnder(d)), often: true },
+    MODELLED, ...ABOUT,
+    { name: TITLES.equivalentClass, section: IN_PLACE, field: "equivalent" },
+    { name: "Disjoint union of", section: IN_PLACE, field: "divisions" },
+    { name: "Key", section: "Keys", field: "keys" },
+    { name: "Members", section: "Members", field: "valuesUnder", value: (form) => form.defined.some(isUnder) },
+  ],
+  object: OF_A_PROPERTY,
+  datatype: OF_A_PROPERTY, // it has no inverse and no chain
+  individual: [
+    { ...MODELLED, often: true },
+    { name: "Same as", section: "What it is", field: "sameAs", often: true },
+    { name: "Different from", section: "What it is", field: "differentFrom" },
+    ...ABOUT,
+  ],
+};
+
 /** A class's members: the term that its values are under, and what is in it now. */
 function membersSection(form, ro, field, readAgain) {
   const at = () => form.defined.findIndex(isUnder);
@@ -120,8 +155,7 @@ export function renderOntoWelcome(moduleId) {
     h("div", { class: "ed-actions" },
       canWrite ? h("a", { class: "ed-btn primary", href: `#newclass=${encodeURIComponent(moduleId)}` }, "+ New class") : null,
       canWrite ? h("a", { class: "ed-btn", href: `#newproperty=${encodeURIComponent(moduleId)}` }, "+ New property") : null,
-      canWrite && n ? h("a", { class: "ed-btn", href: `#newindividual=${encodeURIComponent(moduleId)}` }, "+ New individual") : null,
-      n ? h("a", { class: "ed-btn", href: `#map=${encodeURIComponent(moduleId)}&classes` }, "See them on the map") : null)));
+      canWrite && n ? h("a", { class: "ed-btn", href: `#newindividual=${encodeURIComponent(moduleId)}` }, "+ New individual") : null)));
 }
 
 /** A saved view of a Connections picture: its title, what it is for, and the picture as it was saved. */
@@ -138,46 +172,6 @@ export function renderConnectionsView(path, v) {
     v.description ? h("p", { class: "ed-sub" }, v.description) : null,
     lens || h("p", { class: "ed-error" }, known ? "There is nothing connected to show." : `The picture is about ${focus}, which is no longer in the project. Delete the view, or save a new one.`),
     known ? h("p", { class: "small" }, h("a", { href: `#${pageHash(focus)}` }, `Go to the page of ${V.terms.has(focus) ? V.label(focus) : O.name(focus)}`)) : null].filter(Boolean));
-}
-
-/** The Map (map.js, mapview.js): every term, or every class, of the project as an icicle, starting at
- * this module. Selecting one shows its Lens under the map. */
-export async function renderMap(moduleId, what, { at = "", colour = "", view: path = null } = {}) {
-  renderTree();
-  setState({ editor: null });
-  // With changes not yet official, the map opens on what they do (compared with the official version).
-  let compared = null;
-  if (changed.size) {
-    const hash = location.hash;
-    $("#ed-content").replaceChildren(h("h1", {}, "Map"), h("p", { class: "muted" }, "Comparing with the official version…"));
-    compared = await changesNow().catch(() => null);
-    if (location.hash !== hash) return; // gone elsewhere meanwhile
-  }
-  const tree = mapTree(V, O, { what, ...(compared ? { changes: compared.changes, removed: removedOf(compared) } : {}) });
-  const start = Math.max(0, at ? tree.keys.indexOf(at) : tree.keys.findIndex((k, i) => tree.kind[i] === "m" && k === moduleId));
-  const saved = path && views.has(path) ? readView(views.get(path)) : null;
-  // Save as a view: where it is zoomed in, and the colours.
-  const saveBtn = canWrite && B ? h("button", { class: "ed-btn", type: "button", onclick: () => {
-    const st = view.mapState();
-    const key = st.zoomed > 0 ? tree.keys[st.zoomed] : "";
-    saveViewDialog({ map: { of: what, at: key, colour: st.mode } }, { path, title: saved?.title || `The ${what}${key ? ` under ${tree.names[st.zoomed]}` : ""}`, what: "this map, as it is now" });
-  } }, path ? "Update this view…" : "Save as a view…") : null;
-  const hashOf = (i) => pageHash(tree.keys[i]);
-  const view = mapView(tree, {
-    start, noun: what, colour, tools: saveBtn ? [saveBtn] : [],
-    href: (i) => (hashOf(i) ? `#${hashOf(i)}` : null),
-    open: (i) => hashOf(i) && go(hashOf(i)),
-    detail: (i) => lensView(V, O, tree.keys[i], { href: pageCtx().href, go: (k) => go(pageHash(k)), diff: compared ? changesNow : null, ...pictureSaving() }),
-  });
-  const other = what === "terms" ? "classes" : "terms";
-  const hasClasses = O.classes().length > 0;
-  $("#ed-content").replaceChildren(...[
-    saved ? h("p", { class: "small muted" }, "Saved view · ", h("code", {}, path)) : null,
-    !saved && moduleOf(moduleId).id ? moduleHead(moduleId, "map") : h("h1", {}, saved ? saved.title : "Map"),
-    saved?.description ? h("p", { class: "ed-sub" }, saved.description) : null,
-    h("p", { class: "ed-sub" }, `Every ${what === "terms" ? "term" : "class"} of the project: the modules on the left, then their top ones, and so on to the right; the taller a branch, the more is below it. Click one to zoom in, the one on the left to go back; select one to see its connections below. `,
-      hasClasses ? h("a", { href: `#map=${encodeURIComponent(moduleId)}${other === "classes" ? "&classes" : ""}` }, `Show the ${other}`) : null),
-    view].filter(Boolean));
 }
 
 /** What the open form can do (formview.js): save it, draw it again, open it again as it is saved, and its problems. */
@@ -476,30 +470,32 @@ export function renderItemForm() {
   }
 
   const page = `${isIndividual ? "i" : "o"}/${encodeURIComponent(editor.id)}.html`;
-  const view = form.isNew ? null : h("a", { href: S.siteUrl ? S.siteUrl + page : "../" + page, target: "_blank", rel: "noopener", class: "small" }, "View on the website");
+  const url = S.siteUrl ? S.siteUrl + page : "../" + page;
+  const view = form.isNew || !ro ? null : h("a", { href: url, target: "_blank", rel: "noopener", class: "small" }, "View on the website");
   $("#ed-content").replaceChildren(h("form", { class: "ed-form", onsubmit: (e) => { e.preventDefault(); saveWord(); } },
     form.isNew || form.kind !== "class" ? null : breadcrumbs(form.iri, (v) => (O.items.get(v)?.parents || []).filter((p) => O.items.has(p)), (v) => O.name(v), itemHref),
-    kindLine(form.kind, viewWords(form.kind)),
+    form.isNew ? kindLine(form.kind, viewWords(form.kind)) : null,
     h("div", { class: "ed-form-title" }, h("h1", {}, form.isNew ? (isClass && form.term ? `New class for the term ${V.label(form.term)}` : `New ${what(form.kind)} in ${moduleTitle(form.module)}`) : name || editor.id), statusMark(form)),
-    form.isNew ? null : ident(form.iri),
+    view && ident(form.iri),
     h("p", { class: "ed-sub" }, form.isNew ? "Fill in at least a name; a definition helps everyone."
-      : [moduleTitle(form.module), " · ", readLink(form.iri), view ? " · " : "", view]),
+      : [kindWord(form.kind), " in ", moduleTitle(form.module), " · ", readLink(form.iri), view ? " · " : "", view]),
     isClass || isIndividual ? formTabs(form, name, ro) : null,
     liveSummary(),
     ...sections, detailsBox, effectsBox(consequences), problems,
     ro ? h("p", { class: "muted" }, B ? `You can't change this ${what(form.kind)} here.` : ["Viewing only. ", h("a", { href: "#signin" }, "Sign in"), " to make changes."])
       : h("div", { class: "ed-actions" }, ...saveButtons(saveBtn, saveWord),
         h("button", { class: "ed-btn", type: "button", onclick: discard }, form.isNew ? "Cancel" : "Undo changes"),
-        form.isNew || !isClass ? null : h("button", { class: "ed-btn", type: "button", onclick: () => go(`newclass=${form.module}&under=${encodeURIComponent(editor.id)}`) }, "+ Narrower class"),
-        form.isNew || !isClass ? null : h("button", { class: "ed-btn", type: "button", onclick: () => go(`newproperty=${form.module}&domain=${encodeURIComponent(editor.id)}`) }, "+ Property"),
         status,
         form.isNew ? null : moreMenu([
+          isClass ? { label: "Add a narrower class", run: () => go(`newclass=${form.module}&under=${encodeURIComponent(editor.id)}`) } : null,
+          isClass ? { label: "Add a property", run: () => go(`newproperty=${form.module}&domain=${encodeURIComponent(editor.id)}`) } : null,
           ["deprecated", "withdrawn"].includes(O.items.get(form.iri)?.status) ? null : { label: "Change identifier…", run: askRename },
           isIndividual && !["deprecated", "withdrawn"].includes(form.status) ? { label: "Use a term instead…",
             run: () => askOneValue([[form.iri, termFor(V, O, form.iri)]], (plan) => go(pageHash(plan.done[0][1]))) } : null,
-          { label: "Copy link", run: copyLink },
+          { label: "Copy link", run: copyLink }, ...aboutActions(form.iri, url),
           { label: `Delete ${what(form.kind)}…`, run: askDeleteItem, danger: true }]))));
   foldSections($(".ed-form"), itemSummaries(form, others));
+  if (!ro) addFieldMenu($(".ed-form"), ADD_FIELDS[form.kind], form, detailsBox);
   addHelp($(".ed-form"), form.kind);
   trackVisits($(".ed-form"));
   updateFormState();
@@ -589,10 +585,11 @@ function listsField(form, key, { label, hint, source, repeat = false, what, add,
     const words = h("p", { class: "ed-expr-words muted small" });
     const update = () => { words.textContent = say(form[key][k]); }; // the picker replaces the list: read it afresh
     update();
-    return h("div", { class: "ed-expr", dataset: { field: `${prefix}-${k}` } },
+    const text = () => { const x = say(form[key][k]).replace(/^Means: /, ""); return { text: x[0].toUpperCase() + x.slice(1) }; };
+    return sentence({ field: `${prefix}-${k}`, name: `A ${what}`, ro: editor.readOnly, say: text, whole: () => form[key][k].length >= (key === "keys" ? 1 : 2), build: (close) => h("div", { class: "ed-expr" },
       h("div", { class: key === "chains" ? "ed-chain" : null }, picker(form[key], k, { ro: editor.readOnly, repeat, source, onchange: () => { update(); markDirty(); } })),
-      h("div", { class: "ed-expr-foot" }, words, editor.readOnly ? null : h("button", { class: "ed-btn link", type: "button", "aria-label": `Remove ${what}`,
-        onclick: () => { form[key].splice(k, 1); draw(); markDirty(); } }, "Remove")));
+      h("div", { class: "ed-expr-foot" }, words, h("span", { class: "ed-expr-actions" }, editor.readOnly ? null : h("button", { class: "ed-btn link", type: "button", "aria-label": `Remove ${what}`,
+        onclick: () => { form[key].splice(k, 1); draw(); markDirty(); } }, "Remove"), close))) });
   }));
   draw();
   return h("div", { class: "ed-field", dataset: { field: key } }, h("span", {}, label), h("span", { class: "ed-hint" }, hint),

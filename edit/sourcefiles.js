@@ -12,7 +12,7 @@
 //   readRefs(text)             the sources between [ and ] in an article: [{key, place}], or null when it is something else
 //
 // A place in a source (a page, a clause, a minute) is the part of its IRI after the #: <…/sources/en-13698-1#clause%204.2>.
-import { injection } from "./usage.js?v=97a96f13b1";
+import { injection } from "./usage.js?v=d7d72d23c3";
 
 const kind = (name, behaviour, ...genres) => ({ name, behaviour, genres });
 /** How a source ages (`behaviour`): an "edition" gets a successor (replaced_by); a "living" one changes in place, so the day it

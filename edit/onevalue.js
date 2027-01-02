@@ -3,11 +3,11 @@
 // may use already stays in its file, retired and replaced by the term, as an old identifier does (bulk.js renamePlan).
 // Gives the changes for one commit, and what a person has to know first. Saves nothing itself.
 
-import { writable } from "./bulk.js?v=97a96f13b1";
-import { Edits } from "./edits.js?v=97a96f13b1";
-import { closureOf } from "./model.js?v=97a96f13b1";
-import { NS, iri, lit, termKey } from "./turtle.js?v=97a96f13b1";
-import { valueIndex } from "./values.js?v=97a96f13b1";
+import { writable } from "./bulk.js?v=d7d72d23c3";
+import { Edits } from "./edits.js?v=d7d72d23c3";
+import { closureOf } from "./model.js?v=d7d72d23c3";
+import { NS, iri, lit, termKey } from "./turtle.js?v=d7d72d23c3";
+import { valueIndex } from "./values.js?v=d7d72d23c3";
 
 const LINK = NS.dcterms + "subject";
 const same = (a, b) => a.trim().toLowerCase() === b.trim().toLowerCase();

@@ -2,7 +2,7 @@
 // on the button. Every part that can be changed gets a button; its text opens in a dialog with a preview, and goes to the
 // feedback form when the site has the feedback bot, else to GitHub's form. When the texts can't be read (a site opened from
 // disk), the button's own address opens: the article on GitHub.
-import { ARTICLE_TEXT, fenced, formUrl, previewHtml, problemWith } from "./improve.js?v=97a96f13b1";
+import { ARTICLE_TEXT, fenced, formUrl, previewHtml, problemWith } from "./improve.js?v=d7d72d23c3";
 
 function el(tag, attrs = {}, ...kids) {
   const e = document.createElement(tag);

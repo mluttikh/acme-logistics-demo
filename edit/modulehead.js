@@ -1,20 +1,20 @@
 // The head of a module's page and its views: its name, the row of views, and More actions.
 
-import { askReplace } from "./bulkview.js?v=97a96f13b1";
-import { addTerm, go } from "./nav.js?v=97a96f13b1";
-import { moreMenu } from "./parts.js?v=97a96f13b1";
-import { downloadSheet } from "./sheetview.js?v=97a96f13b1";
-import { canWrite, hasOntology, lastHash, moduleOf, patterns, side } from "./state.js?v=97a96f13b1";
-import { $, h } from "./ui.js?v=97a96f13b1";
+import { askReplace } from "./bulkview.js?v=d7d72d23c3";
+import { addTerm, go } from "./nav.js?v=d7d72d23c3";
+import { moreMenu } from "./parts.js?v=d7d72d23c3";
+import { downloadSheet } from "./sheetview.js?v=d7d72d23c3";
+import { canWrite, hasOntology, lastHash, moduleOf, patterns } from "./state.js?v=d7d72d23c3";
+import { $, h } from "./ui.js?v=d7d72d23c3";
 
-const MODULE_VIEWS = [["module", "Overview"], ["table", "Table"], ["board", "Board"], ["map", "Map"]];
+const MODULE_VIEWS = [["module", "Overview"], ["table", "Table"], ["board", "Board"]];
 
-/** The head of every view of a module (its overview, table, board and map): its name, a line under it, the
+/** The head of every view of a module (its overview, table and board): its name, a line under it, the
  * views to switch between (just above what they show), + New term and More actions with the rest of what
  * can be done to the module. One place for each, so the sidebar and the pages need no rows of buttons. */
 export function moduleHead(id, view, sub = null) {
   const m = moduleOf(id);
-  const href = (k) => `#${k}=${encodeURIComponent(id)}${k === "map" && side === "ontology" ? "&classes" : ""}`;
+  const href = (k) => `#${k}=${encodeURIComponent(id)}`;
   return h("header", { class: "ed-mod-head" },
     h("h1", {}, m.title || id),
     sub ? h("p", { class: "ed-sub" }, sub) : null,

@@ -1,20 +1,19 @@
 // The actions on a term, and changes to many terms at once, each planned first and shown before it is saved (bulk.js):
 // merge, deprecate, change the identifier, move a branch, replace words, add to a group; and deleting a term.
 
-import { ConflictError } from "./backends.js?v=97a96f13b1";
-import { branchOf, deprecatePlan, mergePlan, moveBranchPlan, renamePlan, replacePlan } from "./bulk.js?v=97a96f13b1";
-import { dataVerdict } from "./checking.js?v=97a96f13b1";
-import { usedBy, usesOf } from "./datause.js?v=97a96f13b1";
-import { FIELDS } from "./fields.js?v=97a96f13b1";
-import { changeMembers } from "./groups.js?v=97a96f13b1";
-import { go } from "./nav.js?v=97a96f13b1";
-import { busy, closeButton, copyLink, dialog, listOf, plural } from "./parts.js?v=97a96f13b1";
-import { essentials, fullOnly } from "./prefs.js?v=97a96f13b1";
-import { commitAll, refreshChanges, saveFirst } from "./saving.js?v=97a96f13b1";
-import { nosText, readNos } from "./guideanswers.js?v=97a96f13b1";
-import { B, canWrite, dataUse, editor, guideFiles, isDirty, moduleTitle, O, S, setState, snapshotFiles, V, views, what } from "./state.js?v=97a96f13b1";
-import { $, failed, h, toast } from "./ui.js?v=97a96f13b1";
-import { picker, SOURCES } from "./widgets.js?v=97a96f13b1";
+import { ConflictError } from "./backends.js?v=d7d72d23c3";
+import { branchOf, deprecatePlan, mergePlan, moveBranchPlan, renamePlan, replacePlan } from "./bulk.js?v=d7d72d23c3";
+import { dataVerdict } from "./checking.js?v=d7d72d23c3";
+import { usedBy, usesOf } from "./datause.js?v=d7d72d23c3";
+import { FIELDS } from "./fields.js?v=d7d72d23c3";
+import { changeMembers } from "./groups.js?v=d7d72d23c3";
+import { go } from "./nav.js?v=d7d72d23c3";
+import { busy, closeButton, copyLink, dialog, listOf, plural } from "./parts.js?v=d7d72d23c3";
+import { commitAll, refreshChanges, saveFirst } from "./saving.js?v=d7d72d23c3";
+import { nosText, readNos } from "./guideanswers.js?v=d7d72d23c3";
+import { B, canWrite, dataUse, editor, guideFiles, isDirty, moduleTitle, O, S, setState, snapshotFiles, V, views, what } from "./state.js?v=d7d72d23c3";
+import { $, failed, h, toast } from "./ui.js?v=d7d72d23c3";
+import { picker, SOURCES } from "./widgets.js?v=d7d72d23c3";
 
 /** Merge the open term into another: it is deprecated, and everything that pointed to it points to the other. */
 export function askMerge() {
@@ -282,17 +281,14 @@ export function askReplace(moduleId) {
 export function termActions(v, wrap) {
   const t = V.terms.get(v);
   const live = t && !["deprecated", "withdrawn"].includes(t.status);
-  // In Essentials the structural ones stay in the menu and say where they are (fullOnly).
-  const ess = essentials();
-  const full = (label, what, run) => (ess ? { label: `${label} · Full view`, run: fullOnly(what) } : { label, run });
   return [
-    canWrite ? full("Merge into another term…", "Merging two terms", wrap(askMerge)) : null,
+    canWrite ? { label: "Merge into another term…", run: wrap(askMerge) } : null,
     canWrite && S.modules.length > 1 && V.childrenOf(v).some((k) => V.terms.get(k).module === t.module)
-      ? full("Move with its narrower terms…", "Moving a branch", wrap(askMoveBranch)) : null,
+      ? { label: "Move with its narrower terms…", run: wrap(askMoveBranch) } : null,
     canWrite && live ? { label: "Deprecate…", run: wrap(askDeprecate) } : null,
-    canWrite && live ? full("Change identifier…", "Changing the identifier", wrap(askRename)) : null,
+    canWrite && live ? { label: "Change identifier…", run: wrap(askRename) } : null,
     { label: "Copy link", run: copyLink },
-    canWrite ? { ...full("Delete term…", "Deleting a term", wrap(askDelete)), danger: !ess } : null,
+    canWrite ? { label: "Delete term…", run: wrap(askDelete), danger: true } : null,
   ];
 }
 

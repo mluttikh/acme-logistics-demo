@@ -1,4 +1,4 @@
-// Diff mode: the project as it was, and what a change did to each entity, for Lens and the Map to show
+// Diff mode: the project as it was, and what a change did to each entity, for Lens to show
 // (added, changed, removed). The editor compares with the official version of the files you changed; a
 // website built for a proposal (termloom build --preview-base) with the version it would change.
 //
@@ -6,9 +6,9 @@
 //   changesBetween(A, B, paths)     Map key -> "added" | "removed" | "changed", for the entities in `paths`
 //
 // Pure, without the DOM: the site build runs it in V8.
-import { Vocabulary } from "./model.js?v=97a96f13b1";
-import { Ontology } from "./ontology.js?v=97a96f13b1";
-import { kindOf } from "./lens.js?v=97a96f13b1";
+import { Vocabulary } from "./model.js?v=d7d72d23c3";
+import { Ontology } from "./ontology.js?v=d7d72d23c3";
+import { kindOf } from "./lens.js?v=d7d72d23c3";
 
 /** The project before: V's files, with `before` ({path: text, or null for a file that wasn't there})
  * instead. The external ontologies are O's. */

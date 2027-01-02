@@ -1,33 +1,34 @@
 // The form of a term: its fields, what is hidden while empty, and saving.
 
-import { followedWords } from "./follow.js?v=97a96f13b1";
-import { SOURCES_HINT, sourceList } from "./sourcelist.js?v=97a96f13b1";
-import { aiBox, lookupBox } from "./aidraftview.js?v=97a96f13b1";
-import { termActions } from "./bulkview.js?v=97a96f13b1";
-import { chipList, chips } from "./chips.js?v=97a96f13b1";
-import { handle as expertHandle, iriOf as expertIri, MAX_EXPERTS } from "./experts.js?v=97a96f13b1";
-import { TITLES } from "./fields.js?v=97a96f13b1";
-import { addHelp } from "./formhelp.js?v=97a96f13b1";
+import { addFieldMenu } from "./addfield.js?v=d7d72d23c3";
+import { followedWords } from "./follow.js?v=d7d72d23c3";
+import { SOURCES_HINT, sourceList } from "./sourcelist.js?v=d7d72d23c3";
+import { aiBox, lookupBox } from "./aidraftview.js?v=d7d72d23c3";
+import { termActions } from "./bulkview.js?v=d7d72d23c3";
+import { chipList, chips } from "./chips.js?v=d7d72d23c3";
+import { handle as expertHandle, iriOf as expertIri, MAX_EXPERTS } from "./experts.js?v=d7d72d23c3";
+import { TITLES } from "./fields.js?v=d7d72d23c3";
+import { addHelp } from "./formhelp.js?v=d7d72d23c3";
 import { assistBox, discard, effectsBox, liveSummary, markDirty, oldNameBox, savedForm, termChanges, trackVisits, updateFormState,
-  usedBySection } from "./formview.js?v=97a96f13b1";
-import { load } from "./loading.js?v=97a96f13b1";
-import { renderInspector, termHead } from "./inspectorview.js?v=97a96f13b1";
-import { LINK_KINDS, slugify, TEXT_FIELDS, Vocabulary } from "./model.js?v=97a96f13b1";
-import { addTerm, pageCtx, pageHash, renderTree, termUrl } from "./nav.js?v=97a96f13b1";
-import { entity, moreHtml } from "./page.js?v=97a96f13b1";
-import { breadcrumbs, foldSections, moreMenu, plural, renderMessage } from "./parts.js?v=97a96f13b1";
-import { essentials, ESSENTIALS_HIDES, remember, setView, slowWay, whatsHidden } from "./prefs.js?v=97a96f13b1";
-import { answerChange, answersNote, requestNamed } from "./requestsview.js?v=97a96f13b1";
-import { formTabs, ident, viewWords } from "./secondview.js?v=97a96f13b1";
-import { saveButtons, savedNote, saveThen } from "./saving.js?v=97a96f13b1";
-import { saveWord } from "./saveword.js?v=97a96f13b1";
-import { B, canWrite, editor, hasOntology, justAdded, langName, moduleOf, O, parked, pendingAction, S,
-  setAnswers, setState, V } from "./state.js?v=97a96f13b1";
-import { termsAbove } from "./twoviews.js?v=97a96f13b1";
-import { $, clone, h, notice, plainError } from "./ui.js?v=97a96f13b1";
+  usedBySection } from "./formview.js?v=d7d72d23c3";
+import { load } from "./loading.js?v=d7d72d23c3";
+import { renderInspector, termHead } from "./inspectorview.js?v=d7d72d23c3";
+import { LINK_KINDS, slugify, TEXT_FIELDS, Vocabulary } from "./model.js?v=d7d72d23c3";
+import { addTerm, pageCtx, pageHash, renderTree, termUrl } from "./nav.js?v=d7d72d23c3";
+import { entity, moreHtml } from "./page.js?v=d7d72d23c3";
+import { breadcrumbs, foldSections, moreMenu, plural, renderMessage } from "./parts.js?v=d7d72d23c3";
+import { remember, slowWay } from "./prefs.js?v=d7d72d23c3";
+import { answerChange, answersNote, requestNamed } from "./requestsview.js?v=d7d72d23c3";
+import { aboutActions, formTabs, ident, kindWord, viewWords } from "./secondview.js?v=d7d72d23c3";
+import { saveButtons, savedNote, saveThen } from "./saving.js?v=d7d72d23c3";
+import { saveWord } from "./saveword.js?v=d7d72d23c3";
+import { B, canWrite, editor, justAdded, langName, moduleOf, O, parked, pendingAction, S,
+  setAnswers, setState, V } from "./state.js?v=d7d72d23c3";
+import { termsAbove } from "./twoviews.js?v=d7d72d23c3";
+import { $, clone, h, notice, plainError } from "./ui.js?v=d7d72d23c3";
 import { exampleList, extraTexts, keptSection, matchingNotes, notesSection, otherNotes, picker, SOURCES,
-  usageRules } from "./widgets.js?v=97a96f13b1";
-import { takeBack } from "./word.js?v=97a96f13b1";
+  usageRules } from "./widgets.js?v=d7d72d23c3";
+import { takeBack } from "./word.js?v=d7d72d23c3";
 
 // -- the term form ----------------------------------------------------------------------------------
 
@@ -108,7 +109,7 @@ export function renderForm() {
   const extras = (key, l) => extraTexts(form, key, l, ro);
   // The rules for terms (termrules.js, from the shapes): "required" beside a field's name, one box or a list.
   const rules = V.rules;
-  const need = (key) => (rules[key] && rules[key].min ? h("span", { class: "ed-required" }, "required") : null);
+  const need = (key) => (rules[key] && rules[key].min ? h("span", { class: "ed-required" }, key === "definitions" && V.definitionMayWait ? "needed for approval" : "required") : null);
 
   const idInput = h("input", { class: "ed-input", value: editor.id, disabled: ro || !form.isNew, name: "id",
     oninput: (e) => { editor.id = e.target.value.trim(); editor.idTouched = true; markDirty(); } });
@@ -192,11 +193,11 @@ export function renderForm() {
   editor.statusEl = status;
   $("#ed-sb-save").textContent = status.textContent;
 
-  const view = form.isNew ? null : h("a", { href: termUrl(editor.id), target: "_blank", rel: "noopener", class: "small" }, "View on the website");
+  const view = form.isNew || !ro ? null : h("a", { href: termUrl(editor.id), target: "_blank", rel: "noopener", class: "small" }, "View on the website");
   $("#ed-content").replaceChildren(h("form", { class: "ed-form", onsubmit: (e) => { e.preventDefault(); saveWord(); } },
     form.isNew ? null : breadcrumbs(form.iri, (v) => (V.terms.get(v)?.broader || []).filter((b) => V.terms.has(b)), (v) => V.label(v),
       (v) => `#term=${encodeURIComponent(V.terms.get(v).id)}`),
-    ...termHead(form, name, moduleTitle, view, { means: viewWords("term"), ident: form.isNew ? null : ident(form.iri), tabs: formTabs(form, name, ro) }),
+    ...termHead(form, name, moduleTitle, view, { means: viewWords("term"), word: kindWord("term"), ident: view && ident(form.iri), tabs: formTabs(form, name, ro) }),
     added,
     answersNote(editor.answers),
     liveSummary(),
@@ -280,12 +281,11 @@ export function renderForm() {
     ro ? h("p", { class: "muted" }, B ? "You can't change this term here." : ["Viewing only. ", h("a", { href: "#signin" }, "Sign in"), " to make changes."])
       : h("div", { class: "ed-actions" }, ...saveButtons(saveBtn, saveWord),
         h("button", { class: "ed-btn", type: "button", onclick: discard }, form.isNew ? "Cancel" : "Undo changes"),
-        form.isNew ? null : h("button", { class: "ed-btn", type: "button", onclick: () => addTerm({ module: form.module, broader: [form.iri] }) }, "+ Narrower term"),
         status,
-        form.isNew ? null : moreMenu(termActions(form.iri, (run) => run)))));
+        form.isNew ? null : moreMenu([{ label: "Add a narrower term", run: () => addTerm({ module: form.module, broader: [form.iri] }) },
+          ...termActions(form.iri, (run) => run), ...aboutActions(form.iri, termUrl(editor.id))]))));
   foldSections($(".ed-form"), termSummaries(form, lang, others));
-  if (!ro) addFieldMenu($(".ed-form"), form, lang, detailsBox);
-  if (essentials()) essentialsForm($(".ed-form"), form, detailsBox);
+  if (!ro) addFieldMenu($(".ed-form"), ADD_FIELDS, form, detailsBox);
   addHelp($(".ed-form"));
   trackVisits($(".ed-form"));
   const hint = $(".ed-form [data-field=status] + .ed-hint");
@@ -295,121 +295,21 @@ export function renderForm() {
   if (pendingAction && !form.isNew) { const run = pendingAction; setState({ pendingAction: null }); run(); }
 }
 
-/** Essentials: the parts of the form ESSENTIALS_HIDES names are out of the way, unless they hold
- * something for this term, and a line says so, with What's hidden and the way to Full view. */
-function essentialsForm(formEl, form, detailsBox) {
-  const hid = hasOntology(form.module) && !O.classesOfTerm(form.iri).length ? [ESSENTIALS_HIDES[0][0]] : []; // its tab (secondview.js)
-  for (const sec of formEl.querySelectorAll(":scope > .ed-section")) {
-    const title = sec.querySelector(":scope > h2, :scope > summary > h2, :scope > summary > strong")?.firstChild?.textContent;
-    const hide = ESSENTIALS_HIDES.find(([, , t]) => t && t === title);
-    if (hide) { sec.hidden = true; hid.push(hide[0]); }
-  }
-  const moduleField = formEl.querySelector('[data-field="module"]');
-  if (moduleField && !form.isNew) { moduleField.hidden = true; hid.push("Module"); }
-  formEl.insertBefore(h("p", { class: "ed-ess-line muted small" }, `Essentials view: ${hid.join(", ") || "nothing here"} ${hid.length === 1 ? "is" : "are"} out of the way. `,
-    h("button", { type: "button", class: "ed-btn link small", onclick: whatsHidden }, "What's hidden"), " · ",
-    h("button", { type: "button", class: "ed-btn link small", onclick: () => setView(false) }, "Full view")), detailsBox.nextSibling);
-}
-
-/** What + Add field offers: { name, section, field, adds (the button that adds one) }; `whole`: the
- * section is hidden while it is empty, else the field alone. */
+/** What Add offers on a term's form (addfield.js). Sources always show: a definition without one is what asks for one. */
 const ADD_FIELDS = [
+  { name: "Code", section: "Codes", field: "codes", often: true },
+  { name: "Related terms", section: "Connections", field: "related", rule: "related", often: true },
+  { name: "Scope", section: "How to use", field: "scope", of: "scopeNotes", rule: "scopeNotes", often: true },
+  { name: "Example", section: "How to use", field: "examples", rule: "examples", often: true },
+  { name: "Usage rule", section: "How to use", field: "usage", rule: "usage", often: true },
   { name: "Search-only names", section: "Name and definition", field: "searchNames", rule: "searchNames" },
   { name: "Quoted from", section: "Name and definition", field: "quotedFrom" },
-  { name: "Scope", section: "How to use", field: "scope", whole: true }, { name: "Usage rules", section: "How to use", field: "usage", whole: true },
-  { name: "Examples", section: "How to use", field: "examples", whole: true },
-  { name: "History note", section: "Notes", field: "history", whole: true }, { name: "Note", section: "Notes", field: "notes", whole: true },
-  { name: "Note for editors", section: "Notes", field: "editorial", whole: true },
-  { name: "Code", section: "Codes", field: "codes", adds: "+ Add code", whole: true },
-  { name: "Related terms", section: "Connections", field: "related", rule: "related" },
-  { name: "Group", section: "Groups", field: "groups", whole: true },
-  { name: "Link to another vocabulary", section: "Links to other vocabularies", field: "links", adds: "+ Add link", whole: true },
+  { name: "History note", section: "Notes", field: "history" }, { name: "Note", section: "Notes", field: "notes" },
+  { name: "Note for editors", section: "Notes", field: "editorial" },
+  { name: "Group", section: "Groups", field: "groups" },
+  { name: "Link to another vocabulary", section: "Links to other vocabularies", field: "links" },
   { name: "Experts", section: "Status", field: "experts" },
 ];
-
-/** The form shows only what the term has: a field or section that is empty, and isn't
- * required, is hidden, and + Add field (with a search) brings back the one you need. Sources always show: a
- * definition without one is what asks for one. */
-function addFieldMenu(formEl, form, lang, before) {
-  const filled = (key) => Object.values(form[key] || {}).some((x) => (Array.isArray(x) ? x.some((y) => String(y).trim()) : String(x || "").trim()));
-  const required = (...keys) => keys.some((k) => V.rules[k] && V.rules[k].min);
-  const emptySection = {
-    "How to use": !(form.scopeNotes[lang] || "").trim() && !(form.usage[lang] || []).length && !(form.examples[lang] || []).length
-      && !required("scopeNotes", "usage", "examples"),
-    Notes: !["history", "notes", "editorial"].some(filled) && !form.changeNotes.length,
-    Codes: !form.codes.length,
-    Groups: !form.groups.length,
-    "Links to other vocabularies": !form.links.length,
-  };
-  const emptyField = {
-    searchNames: !(form.searchNames[lang] || []).length, quotedFrom: !form.quotedFrom.length,
-    related: !form.related.length, experts: !(form.experts || []).length,
-  };
-  const sectionOf = (title) => [...formEl.querySelectorAll(":scope > .ed-section")].find((x) => x.querySelector(":scope > h2, :scope > summary > h2")?.textContent === title);
-  // Found now, by their titles (a "How this works" link joins the titles later).
-  const sections = new Map(ADD_FIELDS.map((it) => [it.section, sectionOf(it.section)]));
-  const fieldEl = (it) => sections.get(it.section)?.querySelector(`[data-field="${it.field}"]`);
-  const hidden = new Set(); // the items whose field is out of sight
-  for (const it of ADD_FIELDS) {
-    const el = it.whole ? (emptySection[it.section] && sections.get(it.section)) : (emptyField[it.field] && !required(it.rule || it.field) && fieldEl(it));
-    if (!el) continue;
-    el.hidden = true;
-    hidden.add(it);
-  }
-  if (!hidden.size) return;
-  const hint = h("span", { class: "muted small" });
-  const say = () => { hint.textContent = ` Hidden while empty: ${[...hidden].map((it) => it.name).join(", ")}.`; };
-  say();
-  const btn = h("button", { type: "button", class: "ed-btn", "aria-expanded": "false", "aria-controls": "ed-add-field-list" }, "+ Add field");
-  const search = h("input", { type: "search", class: "ed-input", placeholder: "Find a field…", "aria-label": "Find a field", autocomplete: "off" });
-  const list = h("ul", { id: "ed-add-field-list", class: "ed-add-field-list" });
-  const panel = h("div", { class: "ed-add-field-panel", hidden: true }, search, list);
-  const close = (focus = true) => { panel.hidden = true; btn.setAttribute("aria-expanded", "false"); if (focus) btn.focus(); };
-  const pick = (it) => {
-    const sec = sections.get(it.section);
-    if (it.whole) {
-      sec.hidden = false;
-      for (const x of [...hidden]) if (x.section === it.section) hidden.delete(x);
-    } else {
-      fieldEl(it).hidden = false;
-      hidden.delete(it);
-    }
-    if (sec.tagName === "DETAILS") sec.open = true;
-    close(false);
-    if (!hidden.size) row.remove(); else { draw(); say(); }
-    if (it.adds) [...sec.querySelectorAll("button")].find((b) => b.textContent === it.adds)?.click();
-    const el = sec.querySelector(`[data-field="${it.field}"]`) || sec;
-    el.scrollIntoView({ block: "center" });
-    const inputs = el.querySelectorAll("input:not([type=hidden]), textarea, select");
-    (inputs[inputs.length - 1] || el.querySelector("button"))?.focus({ preventScroll: true });
-  };
-  const draw = () => {
-    const q = search.value.trim().toLowerCase();
-    const items = [...hidden].filter((it) => !q || `${it.name} ${it.section}`.toLowerCase().includes(q));
-    list.replaceChildren(...(items.length ? items.map((it) => h("li", {}, h("button", { type: "button", class: "ed-btn link", onclick: () => pick(it) }, it.name,
-      h("small", { class: "muted" }, ` · ${it.section}`)))) : [h("li", { class: "muted small" }, "No field by that name is hidden.")]));
-    return items;
-  };
-  search.addEventListener("input", draw);
-  search.addEventListener("keydown", (e) => {
-    if (e.key === "Enter") { e.preventDefault(); const items = draw(); if (items[0]) pick(items[0]); }
-    else if (e.key === "Escape") { e.preventDefault(); close(); }
-    else if (e.key === "ArrowDown") { e.preventDefault(); list.querySelector("button")?.focus(); }
-  });
-  list.addEventListener("keydown", (e) => {
-    const all = [...list.querySelectorAll("button")], at = all.indexOf(document.activeElement);
-    if (e.key === "Escape") { e.preventDefault(); close(); }
-    else if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); (e.key === "ArrowDown" ? all[at + 1] : all[at - 1] || search)?.focus(); }
-  });
-  btn.addEventListener("click", () => {
-    const open = panel.hidden;
-    panel.hidden = !open;
-    btn.setAttribute("aria-expanded", String(open));
-    if (open) { search.value = ""; draw(); search.focus({ preventScroll: true }); panel.scrollIntoView({ block: "nearest" }); }
-  });
-  const row = h("div", { class: "ed-add-field" }, btn, hint, panel);
-  before.before(row);
-}
 
 /** On a term's form: its narrower terms (they say what their broader one is, so they're changed on their own forms). */
 function narrowerList(form) {

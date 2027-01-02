@@ -13,7 +13,7 @@
 // an error, as in SHACL). sh:deactivated true turns a shape off. Where the shapes say nothing about how many,
 // the defaults below hold.
 
-import { NS, termKey, iri, lit } from "./turtle.js?v=97a96f13b1";
+import { NS, termKey, iri, lit } from "./turtle.js?v=d7d72d23c3";
 
 const SH = (n) => NS.sh + n;
 const SKOS = (n) => NS.skos + n;
@@ -39,6 +39,13 @@ const DEFAULTS = { labels: ["error"], definitions: ["warning"], scopeNotes: ["wa
 function blank(field) {
   const d = DEFAULTS[field];
   return { single: !!d, severity: d ? d[0] : "error", max: null, min: 0, minSeverity: "error", declared: false, shapes: [] };
+}
+
+/** Whether a draft may still wait for its definition: a definition is needed, and no shape says itself how bad it is without one
+ * (checks.js, validate.py: a warning for a draft, an error once approved). */
+export function definitionMayWait(shapeFiles) {
+  const needs = conceptShapes(shapeFiles).filter((s) => s.path === SKOS("definition") && s.min && !s.off);
+  return needs.length > 0 && needs.every((s) => !s.graded);
 }
 
 /** The property shapes of the node shapes for terms (sh:targetClass skos:Concept) in shape files ({path: [[s, p, o],

@@ -1,12 +1,12 @@
 // A project without modules: what to do first. Write the first words, bring a list, or look at an example. The words go
 // in a module, which is made with them, so nobody has to know what a module is before the first word.
 
-import { slugify } from "./model.js?v=97a96f13b1";
-import { load } from "./loading.js?v=97a96f13b1";
-import { mayChange, newModule } from "./nav.js?v=97a96f13b1";
-import { busy } from "./parts.js?v=97a96f13b1";
-import { B, canAddModule, canWrite, S, setState, V } from "./state.js?v=97a96f13b1";
-import { $, h, icon, plainError } from "./ui.js?v=97a96f13b1";
+import { slugify } from "./model.js?v=d7d72d23c3";
+import { load } from "./loading.js?v=d7d72d23c3";
+import { mayChange, newModule } from "./nav.js?v=d7d72d23c3";
+import { busy } from "./parts.js?v=d7d72d23c3";
+import { B, canAddModule, canWrite, S, setState, V } from "./state.js?v=d7d72d23c3";
+import { $, h, icon, plainError } from "./ui.js?v=d7d72d23c3";
 
 const EXAMPLE = "https://mluttikh.github.io/acme-logistics-demo/";
 const SHOWN = 8; // rows of a list to look at before it is added

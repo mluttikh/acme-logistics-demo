@@ -1,18 +1,18 @@
 // The Workspace: the Inbox (inbox.js) in fixed sections, what else waits for a decision, the checks' findings as
 // Suggestions, and Your work beside them.
 
-import { articleTodo, staleKnown } from "./articleparts.js?v=97a96f13b1";
-import { currentRows, loadRules, projectChecks } from "./checking.js?v=97a96f13b1";
-import { queues } from "./facets.js?v=97a96f13b1";
-import { drawSavedViews } from "./facetsview.js?v=97a96f13b1";
-import { isSuggestion } from "./backends.js?v=97a96f13b1";
-import { asksCount, inboxItems, notInInbox, stillOpen } from "./inbox.js?v=97a96f13b1";
-import { load } from "./loading.js?v=97a96f13b1";
-import { facetHash, pageHash, renderTree, newModule } from "./nav.js?v=97a96f13b1";
-import { cantCheck, helpLink, whyLink } from "./parts.js?v=97a96f13b1";
-import { recentlyOpened, recentName, viewSwitch } from "./prefs.js?v=97a96f13b1";
-import { aimOf, B, canAddModule, checksRun, feedback, feedbackAll, lastHash, moduleTitle, O, S, setState, V, what } from "./state.js?v=97a96f13b1";
-import { $, day, h, toast } from "./ui.js?v=97a96f13b1";
+import { articleTodo, staleKnown } from "./articleparts.js?v=d7d72d23c3";
+import { currentRows, loadRules, projectChecks } from "./checking.js?v=d7d72d23c3";
+import { queues } from "./facets.js?v=d7d72d23c3";
+import { drawSavedViews } from "./facetsview.js?v=d7d72d23c3";
+import { isSuggestion } from "./backends.js?v=d7d72d23c3";
+import { asksCount, inboxItems, notInInbox, stillOpen } from "./inbox.js?v=d7d72d23c3";
+import { load } from "./loading.js?v=d7d72d23c3";
+import { facetHash, pageHash, renderTree, newModule } from "./nav.js?v=d7d72d23c3";
+import { cantCheck, helpLink, whyLink } from "./parts.js?v=d7d72d23c3";
+import { recentlyOpened, recentName } from "./prefs.js?v=d7d72d23c3";
+import { aimOf, B, canAddModule, checksRun, feedback, feedbackAll, lastHash, moduleTitle, O, S, setState, V, what } from "./state.js?v=d7d72d23c3";
+import { $, day, h, toast } from "./ui.js?v=d7d72d23c3";
 
 /** On the Workspace: the terms and classes opened last, if any. */
 function recentSection() {
@@ -139,7 +139,6 @@ export function renderInbox() {
           h("small", { class: "muted" }, ` · ${S.aims ? S.aims[aimOf(m.id)].toLowerCase() + ", " : ""}${counts[m.id] || 0} terms${O.classes(m.id).length ? `, ${O.classes(m.id).length} classes` : ""}${m.steward ? ` · ${m.steward}` : ""}`)))),
         canAddModule() ? h("p", {}, h("button", { type: "button", class: "ed-btn link", onclick: newModule }, S.mode === "local" ? "+ New module" : "+ Ask for a new module")) : null,
         h("p", { class: "small" }, h("a", { href: "#sources" }, "Sources"), ": what definitions and articles rest on."),
-        h("h3", {}, "View"), viewSwitch(),
         h("p", { class: "small" }, h("a", { href: "#rules" }, "Rules for terms"), ": how many of each field a term may have.")))));
   drawSavedViews(saved, currentRows(checksRun && checksRun.version === V.version && checksRun.done ? checksRun.done : null));
   drawWaiting(wait);

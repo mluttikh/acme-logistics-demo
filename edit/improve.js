@@ -2,7 +2,7 @@
 // or quote), and it is sent as a suggested change with the old and the new text. This file is the part without the page
 // (improveview.js has that): the texts as they are sent, which services/suggestions.py puts in the article when a
 // maintainer accepts it, and the preview.
-import { markdownit } from "./markdownit.js?v=97a96f13b1";
+import { markdownit } from "./markdownit.js?v=d7d72d23c3";
 
 /** The form's "What should change?" for a part of an article (suggest-change.yml, suggestions.py APPLICABLE). */
 export const ARTICLE_TEXT = "Text of an article";

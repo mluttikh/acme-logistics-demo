@@ -1,12 +1,12 @@
 // Mapping: the module's terms next to another vocabulary, to say which mean the same (lookup.js).
 
-import { lookupOutside, lookupSources, mappingPlan, MATCH_KINDS, matchesOf, suggestLocal } from "./lookup.js?v=97a96f13b1";
-import { isWebAddress } from "./model.js?v=97a96f13b1";
-import { go, renderTree } from "./nav.js?v=97a96f13b1";
-import { plural } from "./parts.js?v=97a96f13b1";
-import { commitAll } from "./saving.js?v=97a96f13b1";
-import { canWrite, lastHash, moduleTitle, O, S, setState, V } from "./state.js?v=97a96f13b1";
-import { $, h } from "./ui.js?v=97a96f13b1";
+import { lookupOutside, lookupSources, mappingPlan, MATCH_KINDS, matchesOf, suggestLocal } from "./lookup.js?v=d7d72d23c3";
+import { isWebAddress } from "./model.js?v=d7d72d23c3";
+import { go, renderTree } from "./nav.js?v=d7d72d23c3";
+import { plural } from "./parts.js?v=d7d72d23c3";
+import { commitAll } from "./saving.js?v=d7d72d23c3";
+import { canWrite, lastHash, moduleTitle, O, S, setState, V } from "./state.js?v=d7d72d23c3";
+import { $, h } from "./ui.js?v=d7d72d23c3";
 
 // -- mapping: the module's terms next to another vocabulary -------------------------------------------
 

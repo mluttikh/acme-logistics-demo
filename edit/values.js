@@ -3,7 +3,7 @@
 // a term that is added there is a value at once. A term can also say itself which class it is a value of (rdf:type).
 // Mirrored by value_types in model/ontology.py, which writes the class of every value into what is published.
 
-import { NS, compareStrings } from "./turtle.js?v=97a96f13b1";
+import { NS, compareStrings } from "./turtle.js?v=d7d72d23c3";
 
 export const UNDER = NS.skos + "broaderTransitive";
 const RDF_TYPE = NS.rdf + "type";

@@ -11,9 +11,9 @@
 //   patternPlan({settings, files, ...})          the same from files, for termloom sheet fill
 //
 // Pure, without the DOM.
-import { Vocabulary, slugify } from "./model.js?v=97a96f13b1";
-import { Ontology, classId } from "./ontology.js?v=97a96f13b1";
-import { similarNames, termsNamed } from "./duplicates.js?v=97a96f13b1";
+import { Vocabulary, slugify } from "./model.js?v=d7d72d23c3";
+import { Ontology, classId } from "./ontology.js?v=d7d72d23c3";
+import { similarNames, termsNamed } from "./duplicates.js?v=d7d72d23c3";
 
 const KINDS = ["text", "term", "class", "individual", "property"];
 const FILTERS = { lower: (s) => s.toLowerCase(), upper: (s) => s.toUpperCase(), capital: (s) => s.charAt(0).toUpperCase() + s.slice(1) };

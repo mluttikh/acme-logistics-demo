@@ -1,27 +1,27 @@
 // The command palette (find or do), the keyboard shortcuts and the tips that teach them.
 
-import { articleHits } from "./articleparts.js?v=97a96f13b1";
-import { askDelete, askDeprecate, askMerge, askMoveBranch, askRename, askReplace } from "./bulkview.js?v=97a96f13b1";
-import { currentRows } from "./checking.js?v=97a96f13b1";
-import { filterRows, queryOrder, readView } from "./facets.js?v=97a96f13b1";
-import { rank, reason } from "./find.js?v=97a96f13b1";
-import { openTab } from "./inspectorview.js?v=97a96f13b1";
-import { addTerm, facetHash, go, inForm, itemHref, pageHash, readingKey, showChanges, termUrl, newModule } from "./nav.js?v=97a96f13b1";
-import { closeButton, dialog } from "./parts.js?v=97a96f13b1";
-import { compact, essentials, recentlyOpened, recentName, setDensity, setView, whatsHidden } from "./prefs.js?v=97a96f13b1";
-import { saveOpen } from "./saving.js?v=97a96f13b1";
-import { load } from "./loading.js?v=97a96f13b1";
-import { openSidebar } from "./sidebar.js?v=97a96f13b1";
+import { articleHits } from "./articleparts.js?v=d7d72d23c3";
+import { askDelete, askDeprecate, askMerge, askMoveBranch, askRename, askReplace } from "./bulkview.js?v=d7d72d23c3";
+import { currentRows } from "./checking.js?v=d7d72d23c3";
+import { filterRows, queryOrder, readView } from "./facets.js?v=d7d72d23c3";
+import { rank, reason } from "./find.js?v=d7d72d23c3";
+import { openTab } from "./inspectorview.js?v=d7d72d23c3";
+import { addTerm, facetHash, go, inForm, itemHref, pageHash, readingKey, showChanges, termUrl, newModule } from "./nav.js?v=d7d72d23c3";
+import { closeButton, dialog, goToField } from "./parts.js?v=d7d72d23c3";
+import { compact, recentlyOpened, recentName, setDensity } from "./prefs.js?v=d7d72d23c3";
+import { saveOpen } from "./saving.js?v=d7d72d23c3";
+import { load } from "./loading.js?v=d7d72d23c3";
+import { openSidebar } from "./sidebar.js?v=d7d72d23c3";
 import { aimOf, B, canAddModule, canWrite, editor, hasOntology, module, moduleTitle, O, patterns, S, side, V, views,
-  what } from "./state.js?v=97a96f13b1";
-import { $, failed, h, MAC, markActive, MOD } from "./ui.js?v=97a96f13b1";
+  what } from "./state.js?v=d7d72d23c3";
+import { $, failed, h, MAC, markActive, MOD } from "./ui.js?v=d7d72d23c3";
 
 // -- command palette and keyboard shortcuts --------------------------------------------------------------
 
-/** The fields of a class's or property's form, for the palette: found by the standard name and by everyday words.
+/** The fields of a class's or property's form, for the palette and the search of Add: found by the standard name and by everyday words.
  * [data-field, name, everyday words, the kinds that have it (both kinds of property, when left out)].
  * @type {[string, string, string, string[]?][]} */
-const ITEM_FIELDS = [
+export const ITEM_FIELDS = [
   ["domain", "domain", "used for class subject source from who has it rdfs:domain"],
   ["range", "range", "links to value target datatype kind of value limits rdfs:range"],
   ["howMany", "cardinality: how many each side can have", "functional inverse functional at most one identifies number", ["object"]],
@@ -109,8 +109,6 @@ function actions() {
   add("New source", () => go("newsource="), "", canWrite, { also: "add create reference book standard citation", rare: true });
   add("Settings", () => go("settings"), "", true, { also: "preferences options configuration ontology.yaml yaml density compact comfortable" });
   add(compact() ? "Comfortable rows" : "Compact rows: more terms on the screen", () => setDensity(!compact()), "", true, { also: "density dense spacing tight small", rare: true });
-  add(essentials() ? "Full view: every field and action" : "Essentials view: fewer fields and actions", () => setView(!essentials()), "", true, { also: "simple simpler advanced expert basic view mode", rare: true });
-  add("What's hidden in Essentials", whatsHidden, "", essentials(), { also: "hidden missing where", rare: true });
   if (window.termloomTheme && !window.termloomTheme.locked) {
     const theme = window.termloomTheme();
     add("Theme: light mode", () => window.termloomTheme("light"), "", theme !== "light", { also: "colours appearance", rare: true });
@@ -140,9 +138,8 @@ function toField(iri, key) {
   const focus = () => {
     const el = document.querySelector(`.ed-form [data-field="${key}"]`);
     if (!el) return;
-    const box = el.closest("details"); if (box) box.open = true;
-    el.scrollIntoView({ block: "center" });
-    el.querySelector("input, textarea, select")?.focus({ preventScroll: true });
+    if (el.closest("[hidden]") && editor.addField?.(key)) return; // it was empty: Add has it
+    goToField(el);
   };
   if (editor && editor.form && editor.form.iri === iri) return focus();
   inForm(iri, focus)();

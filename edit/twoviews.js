@@ -2,10 +2,10 @@
 // themselves. So has one that is a term and one particular thing, such as a company (an individual). This says how the two belong together, for the views at the top of a page (page.js), and writes a class
 // or property in formal notation. Pure: no document, no fetch.
 
-import { NS } from "./turtle.js?v=97a96f13b1";
-import { classesOfValue } from "./values.js?v=97a96f13b1";
-import { expressionText, readExpression } from "./expressions.js?v=97a96f13b1";
-import { CHARACTERISTICS, definedKinds, isReplaced } from "./ontology.js?v=97a96f13b1";
+import { NS } from "./turtle.js?v=d7d72d23c3";
+import { classesOfValue } from "./values.js?v=d7d72d23c3";
+import { expressionText, readExpression } from "./expressions.js?v=d7d72d23c3";
+import { CHARACTERISTICS, definedKinds, isReplaced } from "./ontology.js?v=d7d72d23c3";
 
 const CONCEPT_LINK = NS.dcterms + "subject";
 const RDFS = (x) => NS.rdfs + x, OWL = (x) => NS.owl + x;

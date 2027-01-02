@@ -1,15 +1,14 @@
 // The two views of a word in the editor: The term and The class, or The term and one particular thing ("The company"), as on
 // the website (twoviews.js says how they belong together). The tabs at the top of a term's or class's form, and what a view shows when there is no term or class yet.
 
-import { an } from "./fields.js?v=97a96f13b1";
-import { go, itemHref, pageHash, renderTree } from "./nav.js?v=97a96f13b1";
-import { curie } from "./page.js?v=97a96f13b1";
-import { helpLink, renderMessage } from "./parts.js?v=97a96f13b1";
-import { essentials } from "./prefs.js?v=97a96f13b1";
-import { saveStatus, unsavedWords } from "./saving.js?v=97a96f13b1";
-import { canWrite, editor, hasOntology, moduleTitle, O, parked, V } from "./state.js?v=97a96f13b1";
-import { classesAbove, linkedWith, termsAbove, VIEW_WORDS, viewWord } from "./twoviews.js?v=97a96f13b1";
-import { $, h, toast } from "./ui.js?v=97a96f13b1";
+import { an } from "./fields.js?v=d7d72d23c3";
+import { go, itemHref, pageHash, renderTree } from "./nav.js?v=d7d72d23c3";
+import { curie, PAGE_KINDS } from "./page.js?v=d7d72d23c3";
+import { helpLink, renderMessage } from "./parts.js?v=d7d72d23c3";
+import { saveStatus, unsavedWords } from "./saving.js?v=d7d72d23c3";
+import { canWrite, editor, hasOntology, moduleTitle, O, parked, V } from "./state.js?v=d7d72d23c3";
+import { classesAbove, linkedWith, termsAbove, VIEW_WORDS, viewWord } from "./twoviews.js?v=d7d72d23c3";
+import { $, h, toast } from "./ui.js?v=d7d72d23c3";
 
 const nameOf = (v) => (V.terms.has(v) ? V.label(v) : O.name(v));
 const same = (a, b) => a.trim().toLowerCase() === b.trim().toLowerCase();
@@ -19,10 +18,21 @@ const idOf = (v) => (V.terms.get(v) || O.items.get(v)).id;
 /** What the view is about, for the line above the name: "Term: what people mean by this word". */
 export const viewWords = (kind) => (VIEW_WORDS[kind] ? h("span", { class: "ed-kind-means" }, `: ${VIEW_WORDS[kind]}`) : null);
 
+async function copyIdentifier(v) {
+  try { await navigator.clipboard.writeText(v); toast("Copied."); } catch { toast(v); }
+}
+
 /** The identifier under a name, short, with a button that copies the whole of it. */
 export const ident = (v) => h("p", { class: "ed-ident" }, h("code", {}, curie(V, v)),
   h("button", { type: "button", class: "ed-btn link small", title: "Copy the full identifier", "aria-label": "Copy the full identifier",
-    onclick: async () => { try { await navigator.clipboard.writeText(v); toast("Copied."); } catch { toast(v); } } }, "Copy"));
+    onclick: () => copyIdentifier(v) }, "Copy"));
+
+/** What kind of thing the form is about, as the first word of the line under its name (its explanation goes with it: formhelp.js). */
+export const kindWord = (kind) => h("span", { class: "ed-kind", title: VIEW_WORDS[kind] || null }, PAGE_KINDS[kind] || "Property");
+
+/** What More actions has for each form: its identifier, and its page on the website. */
+export const aboutActions = (v, url) => [{ label: "Copy the identifier", run: () => copyIdentifier(v) },
+  { label: "View on the website", run: () => { window.open(url, "_blank", "noopener"); } }];
 
 /**
  * The tabs of a word: The term and The class, or the thing. `kind` is the view that is open, `name` its name and `linked` the keys on
@@ -50,7 +60,7 @@ function openDot() {
 }
 
 /** The tabs on the form of a term, class or individual (formview.js): `ro` when it can't be changed. A term offers a class only in a
- * module with an ontology, and in Full view. */
+ * module with an ontology. */
 export function formTabs(form, name, ro) {
   const kind = VIEW_WORDS[form.kind] ? form.kind : "term";
   if (kind === "individual") return form.isNew ? null : viewTabs(kind, nameOf(form.iri), linkedWith(V, O, kind, form.iri), "", viewWord(O, form.iri));
@@ -58,7 +68,7 @@ export function formTabs(form, name, ro) {
     const from = kind === "class" ? form.term : form.forClass;
     return from ? viewTabs(kind, name, [from]) : null;
   }
-  const may = canWrite && !ro && !["deprecated", "withdrawn"].includes(form.status) && (kind === "class" || (hasOntology(form.module) && !essentials()));
+  const may = canWrite && !ro && !["deprecated", "withdrawn"].includes(form.status) && (kind === "class" || hasOntology(form.module));
   return viewTabs(kind, nameOf(form.iri), linkedWith(V, O, kind, form.iri), may ? `no${other(kind)}=${encodeURIComponent(idOf(form.iri))}` : "");
 }
 

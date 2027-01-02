@@ -2,17 +2,17 @@
 // addresses and titles that terms and footnotes repeat. It reads only what the project says; it doesn't go to a website. What it can't be
 // sure of (what kind of thing it is, a title that nobody wrote) it marks in the file, and a footnote that says more than it
 // understands keeps those words. An article changes only when its text for readers, apart from the footnotes, stays the same.
-import { indexArticles, renderArticle } from "./articles.js?v=97a96f13b1";
-import { readFrontMatter } from "./articleindex.js?v=97a96f13b1";
-import { Draft } from "./edits.js?v=97a96f13b1";
-import { Vocabulary } from "./model.js?v=97a96f13b1";
-import { Ontology } from "./ontology.js?v=97a96f13b1";
-import { shortUrl } from "./page.js?v=97a96f13b1";
-import { INSIDE } from "./sourcechecks.js?v=97a96f13b1";
-import { GUESSED, newKey, UNNAMED, yaml } from "./sourceedit.js?v=97a96f13b1";
-import { LANGUAGES, one, sourceBase, sourceIri } from "./sourcefiles.js?v=97a96f13b1";
-import { sameAddress, sourcesOf } from "./sources.js?v=97a96f13b1";
-import { NS, iri } from "./turtle.js?v=97a96f13b1";
+import { indexArticles, renderArticle } from "./articles.js?v=d7d72d23c3";
+import { readFrontMatter } from "./articleindex.js?v=d7d72d23c3";
+import { Draft } from "./edits.js?v=d7d72d23c3";
+import { Vocabulary } from "./model.js?v=d7d72d23c3";
+import { Ontology } from "./ontology.js?v=d7d72d23c3";
+import { shortUrl } from "./page.js?v=d7d72d23c3";
+import { INSIDE } from "./sourcechecks.js?v=d7d72d23c3";
+import { GUESSED, newKey, UNNAMED, yaml } from "./sourceedit.js?v=d7d72d23c3";
+import { LANGUAGES, one, sourceBase, sourceIri } from "./sourcefiles.js?v=d7d72d23c3";
+import { sameAddress, sourcesOf } from "./sources.js?v=d7d72d23c3";
+import { NS, iri } from "./turtle.js?v=d7d72d23c3";
 
 const RELATIONS = [NS.dcterms + "source", NS.cmnsav + "directSource"];
 const WEB = /^https?:\/\/[^\s/]/i;

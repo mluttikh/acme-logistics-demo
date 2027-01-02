@@ -1,9 +1,9 @@
 // Small parts that several screens use: the dialog, menus, the help links and sections of a form.
 
-import { PAGE_KINDS } from "./page.js?v=97a96f13b1";
-import { pathsTo } from "./tree.js?v=97a96f13b1";
-import { $, h, toast } from "./ui.js?v=97a96f13b1";
-import { DOCS } from "./words.js?v=97a96f13b1";
+import { PAGE_KINDS } from "./page.js?v=d7d72d23c3";
+import { pathsTo } from "./tree.js?v=d7d72d23c3";
+import { $, h, toast } from "./ui.js?v=d7d72d23c3";
+import { DOCS } from "./words.js?v=d7d72d23c3";
 
 export { DOCS };
 
@@ -14,39 +14,60 @@ export function cantCheck(what, command) {
     h("details", { class: "ed-details" }, h("summary", {}, "For maintainers"), "The same answer on the command line: ", h("code", {}, command)));
 }
 
-// -- a long form's sections, as links under its title -------------------------------------------------
+// -- getting around in a form -----------------------------------------------------------------------
 
-/** List a long form's sections under its title, so that "Status" or "Other languages" is one
- * click away rather than a long scroll. Runs whenever the page changes. */
+/** Put the cursor in the first box of `el` that can be seen. */
+export function focusIn(el) {
+  [...el.querySelectorAll("input:not([type=hidden]), textarea, select, .ed-said")].find((x) => x.checkVisibility() && !x.disabled)?.focus({ preventScroll: true });
+}
+
+/** Go to a field of the form: its section opens, and so does a rule that is closed to a sentence. */
+export function goToField(el) {
+  const box = el.closest("details"); if (box) box.open = true;
+  el.scrollIntoView({ block: "center" });
+  const said = el.querySelector(":scope > .ed-said:not([hidden])");
+  if (said) said.click(); else focusIn(el);
+}
+
+/** What the list of parts counts in a section. */
+const COUNTED = ".ed-rules > *, .ed-checklist > *, .ed-code-row, .ed-link-row, .ed-values > *, .ed-members > li, .ed-kept > li";
+
+/** The parts of a form as one line under its head (beside the form in a wide window), with how much is in each, so that
+ * "Status" or "Rules" is one click away rather than a long scroll. Runs whenever the page changes. */
 export function sectionIndex() {
-  const content = $("#ed-content");
-  const form = content.querySelector(":scope > .ed-form");
-  if (form?.querySelector(":scope > .ed-index-mini")) return; // already there
-  const heads = form ? [...form.querySelectorAll(":scope > .ed-section > h2, :scope > details.ed-section > summary")] : [];
+  const form = $("#ed-content").querySelector(":scope > .ed-form");
+  if (!form || form.querySelector(".ed-index-mini")) return; // already there
+  const heads = [...form.querySelectorAll(":scope > .ed-section:not([hidden]) > h2, :scope > details.ed-section:not([hidden]) > summary")];
   if (heads.length < 4) return;
   const slug = (s) => "s-" + s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-  const targets = heads.map((hd) => {
-    const sec = hd.closest(".ed-section");
-    const label = [...(hd.querySelector("h2") || hd).childNodes].filter((n) => !["ed-help", "ed-fold-sum", "explain"].some((c) => n.classList?.contains(c))) // not "How this works" or what it holds
-      .map((n) => n.textContent).join("").replace(/^[▸▾\s]+/, "").trim();
+  const parts = heads.map((hd) => {
+    const sec = /** @type {any} */ (hd.closest(".ed-section"));
+    const label = [...(hd.querySelector("h2, strong") || hd).childNodes].filter((n) => n.nodeType === 3).map((n) => n.textContent).join("").trim(); // not its help
     if (!sec.id) sec.id = slug(label);
-    return { sec, label };
+    const count = h("span", { class: "muted" });
+    return { sec, count, link: h("a", { href: `#${sec.id}`, onclick: (e) => {
+      e.preventDefault();
+      if (sec.tagName === "DETAILS") sec.open = true;
+      sec.style.scrollMarginTop = `${Math.ceil((form.querySelector(".ed-form-head") || nav).getBoundingClientRect().height) + 64}px`; // what stays in view above it
+      sec.scrollIntoView({ behavior: "smooth", block: "start" });
+      focusIn(sec);
+    } }, label.replace(/ \(.+\)$/, ""), count) };
   });
-  const link = ({ sec, label }) => h("a", { href: `#${sec.id}`, onclick: (e) => {
-    e.preventDefault();
-    if (sec.tagName === "DETAILS") sec.open = true;
-    sec.scrollIntoView({ behavior: "smooth", block: "start" });
-    sec.querySelector("input, textarea, select, summary")?.focus({ preventScroll: true });
-  } }, label);
-  (form.querySelector(":scope > .ed-viewswitch") || form.querySelector(":scope > .ed-sub"))?.after(h("nav", { class: "ed-index-mini", "aria-label": "Jump to a section" }, targets.map(link)));
+  const nav = /** @type {any} */ (h("nav", { class: "ed-index-mini", "aria-label": "Parts of the form" }, parts.map((x) => x.link)));
+  nav.refresh = () => { for (const { sec, count } of parts) { const n = sec.querySelectorAll(COUNTED).length; count.textContent = n ? `\u00a0${n}` : ""; } };
+  nav.refresh();
+  const head = form.querySelector(":scope > .ed-form-head");
+  if (head) head.append(nav); else [...form.querySelectorAll(":scope > .ed-sub, :scope > .ed-form-tabs")].pop()?.after(nav);
 }
 
 /** A form's less used sections, folded to one line that says what they hold ("Codes · 1 code"): only the
  * essentials stay open. A section opens on click and stays open next time (kept in this browser), and opens
  * by itself when it has a problem (updateFormState). summaries: {section title: () => text}; the sections
  * named there are the ones folded. */
-/** Which part of termloom's guides (under DOCS) explains each section of the forms (addHelp in formhelp.js). */
+/** Which part of termloom's guides (under DOCS) explains each form, and each section of them (addHelp in formhelp.js). */
 export const HELP = {
+  "The form of a term": "guides/editor/screen/#what-the-form-shows",
+  "The form of a class": "guides/editor/classes-and-properties/",
   "Name and definition": "guides/editor/add-a-term/#the-definition-assistant",
   "How to use": "guides/stewards/usage-rules/",
   Notes: "guides/editor/describe-a-term/#notes",
@@ -59,19 +80,20 @@ export const HELP = {
   "Place among the classes": "guides/engineers/ontology/#add-classes-for-your-terms",
   "Place, definition, rules and keys": "guides/editor/rules-and-definitions/#all-rules-as-one-text",
   "How it is used": "guides/engineers/ontology/#domain-and-range",
-  Rules: "guides/engineers/ontology/#add-rules",
-  "Full definition (equivalent class)": "guides/engineers/ontology/#full-definitions",
-  Keys: "guides/engineers/ontology/#keys-and-kinds-without-overlap",
-  Members: "guides/engineers/ontology/#values-of-a-class",
+  Rules: "guides/engineers/ontology-rules/#add-rules",
+  "Full definition (equivalent class)": "guides/engineers/ontology-rules/#full-definitions",
+  Keys: "guides/engineers/ontology-rules/#keys-and-kinds-without-overlap",
+  Members: "guides/engineers/ontology-rules/#values-of-a-class",
   "Checks on data (SHACL)": "guides/engineers/shacl/",
   Workspace: "guides/editor/workspace/",
   Sources: "guides/stewards/sources/#in-the-editor",
   "Using a source": "guides/stewards/sources/#where-in-the-source",
-  Replaced: "guides/stewards/sources/#a-newer-one",
+  Replaced: "guides/stewards/sources-up-to-date/#a-newer-one",
   "A suggestion": "guides/stewards/suggestions/",
   "Rules for terms": "guides/stewards/rules-for-terms/",
   "On your computer": "guides/editor/save-and-submit/#on-your-computer", // the top bar's "How to publish"
 };
+export const guide = (key) => h("a", { class: "small", href: DOCS + HELP[key], target: "_blank", rel: "noopener" }, "Guide");
 export const helpLink = (key) => (HELP[key] ? h("a", { class: "ed-help", href: DOCS + HELP[key], target: "_blank", rel: "noopener" }, "How this works") : null);
 /** Where the documentation says what a rule of the checks means, with how to repair it. */
 export const whyLink = (rule) => (rule ? [" ", h("a", { class: "ed-why", href: `${DOCS}reference/validation-rules/#${rule}`, target: "_blank", rel: "noopener",

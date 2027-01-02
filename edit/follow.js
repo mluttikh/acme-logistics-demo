@@ -2,7 +2,7 @@
 // name. The text is in both files, so that every tool finds it with the class; when the term's changes, the class's changes with it. A class with a definition of its
 // own says so with cmns-av:adaptedFrom and the term ("adapted from": the definition of one made for the other).
 // Pure: no document, no fetch; Python runs it in V8 with the edits (edits.js).
-import { NS, parse } from "./turtle.js?v=97a96f13b1";
+import { NS, parse } from "./turtle.js?v=d7d72d23c3";
 
 const CONCEPT_LINK = NS.dcterms + "subject", DEFINITION = NS.skos + "definition", NAME = NS.skos + "prefLabel", LABEL = NS.rdfs + "label";
 export const ADAPTED = NS.cmnsav + "adaptedFrom";

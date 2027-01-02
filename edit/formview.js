@@ -3,24 +3,24 @@
 // open form. What differs between a term and a class it brings itself: save(), draw() again, reopen() as it is saved,
 // and problems(), when they aren't the ones of a term.
 
-import { meaningChanges } from "./articleindex.js?v=97a96f13b1";
-import { articlesOn, explainedIn, loadStale } from "./articleparts.js?v=97a96f13b1";
-import { openBeside } from "./beside.js?v=97a96f13b1";
-import { dataEffects, usedBy, usesOf } from "./datause.js?v=97a96f13b1";
-import { definitionHelp } from "./define.js?v=97a96f13b1";
-import { similarNames } from "./duplicates.js?v=97a96f13b1";
-import { drawStatusMark, markChanges, panelBelow, previewTab, showFile, showingChanges, showPage } from "./inspectorview.js?v=97a96f13b1";
-import { mentionsIn } from "./mentions.js?v=97a96f13b1";
-import { go, pageCtx, pageHash } from "./nav.js?v=97a96f13b1";
-import { CHARACTERISTICS } from "./ontology.js?v=97a96f13b1";
-import { entity, pageHtml, readyToTry, summaryHtml, usedByHtml } from "./page.js?v=97a96f13b1";
-import { plural, whyLink } from "./parts.js?v=97a96f13b1";
-import { joinsOf, plural as pluralOf, relationship, relationshipText } from "./relationships.js?v=97a96f13b1";
-import { editorSubject, savedNote, saveStatus, unsavedWords } from "./saving.js?v=97a96f13b1";
-import { dataUse, editor, isDirty, moduleTitle, O, parked, provenance, S, setState, SHP, testCards, V } from "./state.js?v=97a96f13b1";
-import { NS } from "./turtle.js?v=97a96f13b1";
-import { $, h, sameJson, toast } from "./ui.js?v=97a96f13b1";
-import { wordChanges } from "./word.js?v=97a96f13b1";
+import { meaningChanges } from "./articleindex.js?v=d7d72d23c3";
+import { articlesOn, explainedIn, loadStale } from "./articleparts.js?v=d7d72d23c3";
+import { openBeside } from "./beside.js?v=d7d72d23c3";
+import { dataEffects, usedBy, usesOf } from "./datause.js?v=d7d72d23c3";
+import { definitionHelp } from "./define.js?v=d7d72d23c3";
+import { similarNames } from "./duplicates.js?v=d7d72d23c3";
+import { drawStatusMark, markChanges, panelBelow, previewTab, showFile, showingChanges, showPage } from "./inspectorview.js?v=d7d72d23c3";
+import { mentionsIn } from "./mentions.js?v=d7d72d23c3";
+import { go, pageCtx, pageHash } from "./nav.js?v=d7d72d23c3";
+import { CHARACTERISTICS } from "./ontology.js?v=d7d72d23c3";
+import { entity, pageHtml, readyToTry, summaryHtml, usedByHtml } from "./page.js?v=d7d72d23c3";
+import { goToField, plural, whyLink } from "./parts.js?v=d7d72d23c3";
+import { joinsOf, plural as pluralOf, relationship, relationshipText } from "./relationships.js?v=d7d72d23c3";
+import { editorSubject, savedNote, saveStatus, unsavedWords } from "./saving.js?v=d7d72d23c3";
+import { dataUse, editor, isDirty, moduleTitle, O, parked, provenance, S, setState, SHP, testCards, V } from "./state.js?v=d7d72d23c3";
+import { NS } from "./turtle.js?v=d7d72d23c3";
+import { $, h, sameJson, toast } from "./ui.js?v=d7d72d23c3";
+import { wordChanges } from "./word.js?v=d7d72d23c3";
 
 /** The key of what the open form is about (for a new one: the key it would get). */
 function formKey() {
@@ -273,13 +273,28 @@ function applyFix(fix) {
   markDirty();
 }
 
-/** A field counts as visited once focus leaves it: its errors show from then on (updateFormState). */
+/** A field counts as visited once focus leaves it: its errors show from then on (updateFormState). After a click elsewhere they wait
+ * until the click is over: a message moves what is below it, and then the click would miss its button. */
 export function trackVisits(formEl) {
   editor.touched = new Set();
+  let pressed = false, waiting = false;
+  formEl.addEventListener("pointerdown", () => {
+    pressed = true;
+    const over = new AbortController();
+    const up = () => {
+      over.abort();
+      setTimeout(() => {
+        pressed = false;
+        if (waiting && formEl.isConnected) updateFormState();
+        waiting = false;
+      });
+    };
+    for (const x of ["pointerup", "pointercancel"]) window.addEventListener(x, up, { signal: over.signal });
+  });
   formEl.addEventListener("focusout", (e) => {
     const f = e.target.closest?.("[data-field]")?.dataset.field;
     if (!editor || !editor.touched) return; // the form was left while a field had focus
-    if (f && !editor.touched.has(f)) { editor.touched.add(f); updateFormState(); }
+    if (f && !editor.touched.has(f)) { editor.touched.add(f); if (pressed) waiting = true; else updateFormState(); }
   });
 }
 
@@ -318,9 +333,7 @@ export function updateFormState() {
   const fieldName = (el) => (el.querySelector(":scope > span")?.textContent || "").trim() || el.dataset.name || "a field";
   const jump = (el) => h("a", { href: "#", onclick: (e) => {
     e.preventDefault();
-    const box = el.closest("details"); if (box) box.open = true;
-    el.scrollIntoView({ block: "center" });
-    el.querySelector("input, textarea, select")?.focus({ preventScroll: true });
+    goToField(el);
   } }, fieldName(el));
   const worst = (list) => (list.some((p) => p.level === "error") ? "error" : list.some((p) => p.level === "warning") ? "warning" : "info");
   editor.problemsEl.replaceChildren(...elsewhere.map((p) => h("li", { class: p.level }, p.message, whyLink(p.rule))),
@@ -348,6 +361,7 @@ export function updateFormState() {
   if (editor.dotEl) editor.dotEl.hidden = !editor.dirty; // on its tab (secondview.js)
   saveStatus(isDirty() ? unsavedWords() : savedNote(editor.form && editor.form.iri));
   drawEffects();
+  for (const x of /** @type {NodeListOf<any>} */ (document.querySelectorAll(".ed-form :is(.ed-one, .ed-index-mini)"))) x.refresh();
   scheduleLive();
 }
 

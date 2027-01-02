@@ -1,26 +1,24 @@
 // The website's entity pages, made with the editor's own page (page.js) when the site is built: termloom
 // build calls load() once with the project, then render() for the pages, a few hundred at a time (engine.py).
 
-import { neighbours as agentNeighbours, search as agentSearch } from "./agent.js?v=97a96f13b1";
-import { articlesFor, curieOf, indexFrom, moduleOfArticle, readFrontMatter, versionsOf } from "./articleindex.js?v=97a96f13b1";
-import { articleText, indexArticles, renderArticle, renderNote } from "./articles.js?v=97a96f13b1";
-import { beforeModel, changesBetween } from "./compare.js?v=97a96f13b1";
-import { similarNames } from "./duplicates.js?v=97a96f13b1";
-import { rank } from "./find.js?v=97a96f13b1";
-import { BAND, edgesOf, lensLayout, lensMermaid, lensModel, lensSvgFile } from "./lens.js?v=97a96f13b1";
-import { lensFigure } from "./lenspage.js?v=97a96f13b1";
-import { fillLive } from "./live.js?v=97a96f13b1";
-import { mapData, mapTree } from "./map.js?v=97a96f13b1";
-import { Vocabulary } from "./model.js?v=97a96f13b1";
-import { networkData, networkGraph, networkLayout } from "./network.js?v=97a96f13b1";
-import { Ontology } from "./ontology.js?v=97a96f13b1";
-import { entity, entityJson, entityText, nameOf, pageHtml } from "./page.js?v=97a96f13b1";
-import { KINDS, sourceBase, sourceByKey, sourceGenre, sourceName } from "./sourcefiles.js?v=97a96f13b1";
-import { searchSources, shareSources, sourceForAgent as agentSource } from "./sourceagent.js?v=97a96f13b1";
-import { outwardNames, SOURCE_PREFIXES } from "./sourceout.js?v=97a96f13b1";
-import { addressKey, sourcesOf } from "./sources.js?v=97a96f13b1";
-import { bnode, iri, lit, NS, prefixesFor, serialize, toJsonLd } from "./turtle.js?v=97a96f13b1";
-import { injection, withhold } from "./usage.js?v=97a96f13b1";
+import { neighbours as agentNeighbours, search as agentSearch } from "./agent.js?v=d7d72d23c3";
+import { articlesFor, curieOf, indexFrom, moduleOfArticle, readFrontMatter, versionsOf } from "./articleindex.js?v=d7d72d23c3";
+import { articleText, indexArticles, renderArticle, renderNote } from "./articles.js?v=d7d72d23c3";
+import { beforeModel, changesBetween } from "./compare.js?v=d7d72d23c3";
+import { similarNames } from "./duplicates.js?v=d7d72d23c3";
+import { rank } from "./find.js?v=d7d72d23c3";
+import { BAND, lensLayout, lensMermaid, lensModel, lensSvgFile } from "./lens.js?v=d7d72d23c3";
+import { lensFigure } from "./lenspage.js?v=d7d72d23c3";
+import { fillLive } from "./live.js?v=d7d72d23c3";
+import { Vocabulary } from "./model.js?v=d7d72d23c3";
+import { Ontology } from "./ontology.js?v=d7d72d23c3";
+import { entity, entityJson, entityText, nameOf, pageHtml } from "./page.js?v=d7d72d23c3";
+import { KINDS, sourceBase, sourceByKey, sourceGenre, sourceName } from "./sourcefiles.js?v=d7d72d23c3";
+import { searchSources, shareSources, sourceForAgent as agentSource } from "./sourceagent.js?v=d7d72d23c3";
+import { outwardNames, SOURCE_PREFIXES } from "./sourceout.js?v=d7d72d23c3";
+import { addressKey, sourcesOf } from "./sources.js?v=d7d72d23c3";
+import { bnode, iri, lit, NS, prefixesFor, serialize, toJsonLd } from "./turtle.js?v=d7d72d23c3";
+import { injection, withhold } from "./usage.js?v=d7d72d23c3";
 
 let V = null, O = null, urls = {}, site = "", diff = null, provenance = [], chats = [];
 // The articles (articles.js): {index, texts: {path: text}, url: {id: "a/x.html"}, assets: {path: "a/x.png"},
@@ -42,7 +40,7 @@ export function load({ settings, files, external, urls: pageUrls, site: siteUrl 
   urls = pageUrls;
   site = siteUrl;
   chats = aiChats; // site.ai_chats: the AI chats a page offers to ask about it (needs the site's address)
-  // A website for a proposal: its files as they were (`before`), so Lens and the Map show what it does.
+  // A website for a proposal: its files as they were (`before`), so Lens shows what it does.
   diff = null;
   if (Object.keys(before || {}).length) {
     const was = beforeModel(V, O, before);
@@ -50,25 +48,6 @@ export function load({ settings, files, external, urls: pageUrls, site: siteUrl 
   }
   A = articles ? loadArticles(articles) : null;
   return { unreadable: [...V.files].filter(([, f]) => f.error).map(([path]) => path) };
-}
-
-/** The Map's data: {"map/terms.js": script, "map/classes.js": script (when there are classes)}. Each script
- * calls TermloomMap(tree) (map.js mapData). dates: {key: "2026-12-01"}, when each last changed. */
-export function mapFiles({ dates = {} }) {
-  const out = {};
-  for (const what of ["terms", "classes"]) {
-    if (what === "classes" && !O.classes().length) continue;
-    const data = mapData(mapTree(V, O, { what, dates, ...(diff ? { changes: diff.changes, removed: removedOf(diff) } : {}) }), urls);
-    out[`map/${what}.js`] = `TermloomMap(${JSON.stringify(data)});\n`;
-  }
-  return out;
-}
-
-/** The Network's data (site.network): network/data.js, a script that hands it to the page. */
-export function networkFiles({ dates = {} }) {
-  const graph = networkGraph(V, O, { edgesOf, dates });
-  const data = networkData(graph, networkLayout(graph), urls);
-  return { "network/data.js": `TermloomNetwork(${JSON.stringify(data)});\n` };
 }
 
 /** The website's saved pictures (views/<name>.json with connections): for each {name, title, connections},
@@ -90,11 +69,6 @@ export function pictureFiles({ views }) {
     };
   }
   return out;
-}
-
-/** What a proposal removes: [{key, name, kind}]. */
-function removedOf({ before, changes }) {
-  return [...changes].filter(([, d]) => d === "removed").map(([key]) => ({ key, name: before.O.name(key), kind: before.V.terms.has(key) ? "term" : before.O.items.get(key)?.kind }));
 }
 
 // -- for termloom ai serve (agent.js): the same entities and pages, asked for one at a time ---------------
@@ -219,6 +193,7 @@ export function render({ pages }) {
     const html = pageHtml(d, {
       V, O, href, words: true, views: true,
       home: { href: "../index.html", label: "Home" },
+      moduleWord: "Subject",
       moduleHref: (m) => `../m/${m.id}.html${d.kind === "term" || d.kind === "group" ? "" : "#classes"}`,
       history: p.history || [], historyMore: p.repo ? p.repo.history : "",
       repo: p.repo || null, file: p.file || "", source: data,
